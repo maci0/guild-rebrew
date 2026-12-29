@@ -4365,8 +4365,8 @@ void d3fl_AllocTile(D3_FLOOR_CHUNK_GOLD* chunk, unsigned int width, unsigned cha
 	chunk->currentLodStep = 255;
 	chunk->lodChangeFrames = 0;
 	chunk->pendingLodStep = 0;
-	chunk->f_20 = 0;
-	chunk->f_10 = 0;
+	chunk->faceCount = 0;
+	chunk->vertexCount = 0;
 	if (count != 0) {
 		goto L_47;
 	}
@@ -4395,23 +4395,23 @@ L_86:
 	if (chunk->bpBuffer != 0) {
 		goto L_b7;
 	}
-	chunk->f_44 = side * 8 + 16;
+	chunk->splitVertexBudget = side * 8 + 16;
 	count = side + 1;
 	count = count * count;
 	count = count * 2;
-	count = chunk->f_44 + count;
+	count = chunk->splitVertexBudget + count;
 	count = count * 3;
 	count = count << 3;
 	chunk->bpBuffer = m_alloc(count, "d3_fl:TileBPBuffer");
 L_b7:
-	if (chunk->f_34 != 0) {
+	if (chunk->waterRowBuffer != 0) {
 		goto L_cb;
 	}
-	chunk->f_60 = 0;
-	chunk->f_1c = 0;
-	chunk->f_2c = 0;
-	chunk->f_24 = 0;
-	chunk->f_14 = 0;
+	chunk->hasWater = 0;
+	chunk->waterPointBuffer = 0;
+	chunk->waterPolygonBuffer = 0;
+	chunk->waterFaceCount = 0;
+	chunk->waterVertexCount = 0;
 L_cb:
 	count = (side + 2) * (side + 2);
 	if (count <= 0) {

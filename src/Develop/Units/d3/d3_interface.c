@@ -3115,12 +3115,12 @@ unsigned char FindTextureBBox(int sceneObject, int* selectionBounds)
 	if (*(int*) (*(char**) &sceneObject + 0x1ec) != 0 && *(char**) (sceneObject + 0x1cc) != 0) {
 		mesh = *(D3_MESH**) (*(char**) (sceneObject + 0x1cc) + 0x318);
 		if (mesh != 0) {
-			for (index = 0; index < mesh->f_1e4; index++) {
+			for (index = 0; index < mesh->textureCount; index++) {
 				if (((int*) mesh->textures)[index] == ctx->texture) {
 					break;
 				}
 			}
-			if (index < mesh->f_1e4) {
+			if (index < mesh->textureCount) {
 				D3DXMatrixIdentity(&view);
 				d3_UpdateObjectMatrices((char*) sceneObject, d3_ActiveCamera, 0);
 				verts = m_alloc(mesh->vertexCount * 6 * sizeof(float), "!d3:TransformedPoints");

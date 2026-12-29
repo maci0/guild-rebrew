@@ -368,7 +368,7 @@ void ecmd_runscript(char* task)
 	script = evt_OpenScript(task + 0x90);
 	if (script != 0) {
 		evt_RunScript((char*) script);
-		script->f_104 = *(int*) (task + 0x17c);
+		script->context = *(int*) (task + 0x17c);
 	}
 }
 

@@ -1583,16 +1583,16 @@ int d3_BuildStockObjectMesh(D3_MESH* o)
 	}
 	o->vertexPositions = m_alloc(o->vertexCount * 0xc, "d3io:StockObjectVertices");
 	for (i = 0; i < o->vertexCount; i++) {
-		((int*) o->vertexPositions)[i * 3 + 0] = ((int*) (o->f_40 + i * 0x18))[0];
-		((int*) o->vertexPositions)[i * 3 + 1] = ((int*) (o->f_40 + i * 0x18))[1];
-		((int*) o->vertexPositions)[i * 3 + 2] = ((int*) (o->f_40 + i * 0x18))[2];
+		((int*) o->vertexPositions)[i * 3 + 0] = ((int*) (o->vertices + i * 0x18))[0];
+		((int*) o->vertexPositions)[i * 3 + 1] = ((int*) (o->vertices + i * 0x18))[1];
+		((int*) o->vertexPositions)[i * 3 + 2] = ((int*) (o->vertices + i * 0x18))[2];
 	}
 	o->triangleIndices = m_alloc(o->triangleCount * 6, "d3io:Indices");
 	if (((LockFn) (*mesh)[0x58 / 4])(mesh, 0, &buf) >= 0) {
 		for (i = 0; i < o->triangleCount; i++) {
-			buf[i] = *(int*) (o->f_48 + i * 0x38 + 0x28);
+			buf[i] = *(int*) (o->faces + i * 0x38 + 0x28);
 			for (j = 0; j < 3; j++) {
-				((u16*) o->triangleIndices)[i * 3 + j] = *(u16*) (o->f_48 + i * 0x38 + 0x18 + j * 4);
+				((u16*) o->triangleIndices)[i * 3 + j] = *(u16*) (o->faces + i * 0x38 + 0x18 + j * 4);
 			}
 		}
 		((UnlockFn) (*mesh)[0x5c / 4])(mesh);
@@ -1600,15 +1600,15 @@ int d3_BuildStockObjectMesh(D3_MESH* o)
 	if (((LockFn) (*mesh)[0x38 / 4])(mesh, 0, &vb) >= 0) {
 		for (i = 0; i < o->triangleCount; i++) {
 			for (j = 0; j < 3; j++) {
-				k = *(int*) (o->f_48 + i * 0x38 + 0x18 + j * 4);
-				vb[(i * 3 + j) * 8 + 0] = *(int*) (o->f_40 + k * 0x18 + 0x00);
-				vb[(i * 3 + j) * 8 + 1] = *(int*) (o->f_40 + k * 0x18 + 0x04);
-				vb[(i * 3 + j) * 8 + 2] = *(int*) (o->f_40 + k * 0x18 + 0x08);
-				vb[(i * 3 + j) * 8 + 3] = *(int*) (o->f_40 + k * 0x18 + 0x0c);
-				vb[(i * 3 + j) * 8 + 4] = *(int*) (o->f_40 + k * 0x18 + 0x10);
-				vb[(i * 3 + j) * 8 + 5] = *(int*) (o->f_40 + k * 0x18 + 0x14);
-				vb[(i * 3 + j) * 8 + 6] = *(int*) (o->f_48 + i * 0x38 + j * 8);
-				vb[(i * 3 + j) * 8 + 7] = *(int*) (o->f_48 + i * 0x38 + j * 8 + 4);
+				k = *(int*) (o->faces + i * 0x38 + 0x18 + j * 4);
+				vb[(i * 3 + j) * 8 + 0] = *(int*) (o->vertices + k * 0x18 + 0x00);
+				vb[(i * 3 + j) * 8 + 1] = *(int*) (o->vertices + k * 0x18 + 0x04);
+				vb[(i * 3 + j) * 8 + 2] = *(int*) (o->vertices + k * 0x18 + 0x08);
+				vb[(i * 3 + j) * 8 + 3] = *(int*) (o->vertices + k * 0x18 + 0x0c);
+				vb[(i * 3 + j) * 8 + 4] = *(int*) (o->vertices + k * 0x18 + 0x10);
+				vb[(i * 3 + j) * 8 + 5] = *(int*) (o->vertices + k * 0x18 + 0x14);
+				vb[(i * 3 + j) * 8 + 6] = *(int*) (o->faces + i * 0x38 + j * 8);
+				vb[(i * 3 + j) * 8 + 7] = *(int*) (o->faces + i * 0x38 + j * 8 + 4);
 			}
 		}
 		((UnlockFn) (*mesh)[0x3c / 4])(mesh);

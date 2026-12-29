@@ -2021,9 +2021,9 @@ void he_UpdateNecromancerFog(char* u)
 	d3r_World(e->scene_object.p, e->scene_object.p + 0x4c, pos);
 	pos[1] += 500.0f;
 	evt_RunScriptWithCommandline((char*) o, 3, (int) pos[0], (int) pos[1], (int) pos[2]);
-	o->f_104 = 0;
+	o->context = 0;
 	d3_SelectUniverse(saved, 1);
-	((HE_ACTION_RECORD*) u)->f_b0 = o->f_100;
+	((HE_ACTION_RECORD*) u)->f_b0 = o->id;
 }
 
 #if !defined(REBREW_GOLD) || defined(REBREW_GOLDDE)

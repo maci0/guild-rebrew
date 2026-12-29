@@ -6,20 +6,20 @@
 /* SIZE 0x2a4 */
 typedef struct D3_MESH {
 	unsigned char pad_0[0x40];   /* +0x000 */
-	int f_40;                    /* +0x040 */
+	int vertices;                /* +0x040 */
 	int vertexCount;             /* +0x044 */
-	int f_48;                    /* +0x048 */
+	int faces;                   /* +0x048 */
 	int triangleCount;           /* +0x04c */
 	unsigned char pad_50[0x18];  /* +0x050 */
 	float f_68;                  /* +0x068 */
 	float f_6c;                  /* +0x06c */
 	float f_70;                  /* +0x070 */
 	unsigned char pad_74[0x160]; /* +0x074 */
-	float f_1d4;                 /* +0x1d4 */
+	float boundingRadius;        /* +0x1d4 */
 	float f_1d8;                 /* +0x1d8 */
 	float f_1dc;                 /* +0x1dc */
 	int f_1e0;                   /* +0x1e0 */
-	int f_1e4;                   /* +0x1e4 */
+	int textureCount;            /* +0x1e4 */
 	union {                      /* +0x1e8 */
 		int s32;
 		unsigned int u32;

@@ -6580,9 +6580,9 @@ void he_RunErnten(char* harvest_action)
 										(int) harvest_plant->f_d.c /
 											(int) ((PLANT_INFO_VIEW*) plantInfo)->growth_stage_divisor.u8
 									);
-									script->f_c94 = (int) worker_script_target;
-									*(int*) (worker_script_target + 0x28) = script->f_100;
-									((HE_ACTION_RECORD*) harvest_action)->f_b4.s32 = script->f_100;
+									script->owner = (int) worker_script_target;
+									*(int*) (worker_script_target + 0x28) = script->id;
+									((HE_ACTION_RECORD*) harvest_action)->f_b4.s32 = script->id;
 								}
 							}
 						}
@@ -6636,9 +6636,9 @@ void he_RunErnten(char* harvest_action)
 										(int) harvest_plant->f_d.c /
 											(int) ((PLANT_INFO_VIEW*) plantInfo)->growth_stage_divisor.u8
 									);
-									script->f_c94 = (int) worker_script_target;
-									*(int*) (worker_script_target + 0x28) = script->f_100;
-									((HE_ACTION_RECORD*) harvest_action)->f_b4.s32 = script->f_100;
+									script->owner = (int) worker_script_target;
+									*(int*) (worker_script_target + 0x28) = script->id;
+									((HE_ACTION_RECORD*) harvest_action)->f_b4.s32 = script->id;
 								}
 							}
 						}

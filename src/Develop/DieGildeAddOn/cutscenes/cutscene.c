@@ -5682,7 +5682,7 @@ int cut_PlayEventScript(const char* a)
 		p = (void*) evt_OpenScript(a);
 		if (p != 0) {
 			evt_RunScript(p);
-			return p->f_100;
+			return p->id;
 		}
 	}
 	return 0;

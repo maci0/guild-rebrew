@@ -85,9 +85,9 @@ char* RunScript(int* scriptName)
 	if (p == 0) {
 		return 0;
 	}
-	p->f_104 = *(int*) (evt_CurrentScript + 0x104);
+	p->context = *(int*) (evt_CurrentScript + 0x104);
 	p->f_c8c = *(int*) (evt_CurrentScript + 0xc8c);
-	p->f_c90 = *(int*) (evt_CurrentScript + 0xc90);
+	p->scene_context = *(int*) (evt_CurrentScript + 0xc90);
 	evt_RunScript((char*) p);
 	return (char*) p;
 }
@@ -103,9 +103,9 @@ char* RunScriptInt2(int* a, int* b, int* c)
 	if (o == 0) {
 		return 0;
 	}
-	o->f_104 = *(int*) (evt_CurrentScript + 0x104);
+	o->context = *(int*) (evt_CurrentScript + 0x104);
 	o->f_c8c = *(int*) (evt_CurrentScript + 0xc8c);
-	o->f_c90 = *(int*) (evt_CurrentScript + 0xc90);
+	o->scene_context = *(int*) (evt_CurrentScript + 0xc90);
 	evt_RunScriptWithCommandline((char*) o, 2, *b, *c);
 	return (char*) o;
 }
@@ -120,9 +120,9 @@ char* RunScriptInt(int* script_name, int* argument)
 	if (script == 0) {
 		return 0;
 	}
-	script->f_104 = *(int*) (evt_CurrentScript + 0x104);
+	script->context = *(int*) (evt_CurrentScript + 0x104);
 	script->f_c8c = *(int*) (evt_CurrentScript + 0xc8c);
-	script->f_c90 = *(int*) (evt_CurrentScript + 0xc90);
+	script->scene_context = *(int*) (evt_CurrentScript + 0xc90);
 	evt_RunScriptWithCommandline((char*) script, 1, *argument);
 	return (char*) script;
 }
@@ -137,9 +137,9 @@ char* RunScriptInt(int* script_name, int* argument)
 	if (script == 0) {
 		return 0;
 	}
-	script->f_104 = *(int*) (evt_CurrentScript + 0x104);
+	script->context = *(int*) (evt_CurrentScript + 0x104);
 	script->f_c8c = *(int*) (evt_CurrentScript + 0xc8c);
-	script->f_c90 = *(int*) (evt_CurrentScript + 0xc90);
+	script->scene_context = *(int*) (evt_CurrentScript + 0xc90);
 	evt_RunScriptWithCommandline((char*) script, 1, *argument);
 	return (char*) script;
 }
@@ -154,9 +154,9 @@ char* RunScriptInt2(int* a, int* b, int* c)
 	if (o == 0) {
 		return 0;
 	}
-	o->f_104 = *(int*) (evt_CurrentScript + 0x104);
+	o->context = *(int*) (evt_CurrentScript + 0x104);
 	o->f_c8c = *(int*) (evt_CurrentScript + 0xc8c);
-	o->f_c90 = *(int*) (evt_CurrentScript + 0xc90);
+	o->scene_context = *(int*) (evt_CurrentScript + 0xc90);
 	evt_RunScriptWithCommandline((char*) o, 2, *b, *c);
 	return (char*) o;
 }
@@ -171,9 +171,9 @@ char* RunScriptString(int* a, int* b)
 	if (o == 0) {
 		return 0;
 	}
-	o->f_104 = *(int*) (evt_CurrentScript + 0x104);
+	o->context = *(int*) (evt_CurrentScript + 0x104);
 	o->f_c8c = *(int*) (evt_CurrentScript + 0xc8c);
-	o->f_c90 = *(int*) (evt_CurrentScript + 0xc90);
+	o->scene_context = *(int*) (evt_CurrentScript + 0xc90);
 	evt_RunScriptWithCommandline((char*) o, 1, *b);
 	return (char*) o;
 }

@@ -3103,9 +3103,9 @@ float GetAnimRadius(D3_DISTANCE_VERTEX* vertices, int vertex_count)
 }
 /* Vertex and triangle records of a mesh. */
 typedef int MESH_INDEX;
-#define MESH_VERTICES f_40
+#define MESH_VERTICES vertices
 #define MESH_VERTEX_SIZE 0x18
-#define MESH_TRIANGLES f_48
+#define MESH_TRIANGLES faces
 #define MESH_TRIANGLE_SIZE 0x38
 #define MESH_TRIANGLE_INDEX(i) (0x18 + (i) * 4)
 #else
@@ -3180,7 +3180,8 @@ void CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 					working_vector[2] + *(float*) (mesh->MESH_VERTICES + vertex_or_face_index * MESH_VERTEX_SIZE + 8);
 			}
 		}
-		*(float*) (frame + 0x38) = mesh->f_1d4 - GetAnimRadius((D3_DISTANCE_VERTEX*) points, mesh->vertexCount);
+		*(float*) (frame + 0x38) =
+			mesh->boundingRadius - GetAnimRadius((D3_DISTANCE_VERTEX*) points, mesh->vertexCount);
 		for (vertex_or_face_index = 0; vertex_or_face_index < mesh->triangleCount; vertex_or_face_index++) {
 			vNormal(
 				points + *(MESH_INDEX*) (mesh->MESH_TRIANGLES + vertex_or_face_index * MESH_TRIANGLE_SIZE +

@@ -801,7 +801,7 @@ void he_UpdateEvent0a0(char* p)
 			d3_SelectUniverse(r, 1);
 			e = evt_OpenScript("locations/zirkuszelt/theaterauffuehrung.esc");
 			if (e != 0) {
-				e->f_104 = wnd->entity_id.s32;
+				e->context = wnd->entity_id.s32;
 				e->f_c8c = 1;
 				evt_RunScriptWithCommandline(e, 1, ((HE_ACTION_RECORD*) p)->f_ac.s32);
 			}

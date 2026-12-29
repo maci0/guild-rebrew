@@ -2783,7 +2783,7 @@ int evt_DefaultHandler(int unused1, int unused2, int script_name)
 	script = (EVT_SCRIPT_RECORD*) evt_OpenScript((char*) script_name);
 	if (script != 0) {
 		evt_RunScript((void*) script);
-		result = script->f_100;
+		result = script->id;
 		evt_LastGfxScriptId = result;
 		return result;
 	}

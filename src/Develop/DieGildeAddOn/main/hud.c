@@ -9041,8 +9041,8 @@ void sv_HandleScripts(unsigned char* building)
 						script = evt_LoadScript(path);
 						if (script != 0) {
 							evt_RunScriptWithCommandline((char*) script, 1, sp);
-							script->f_c94 = (int) info;
-							*(int*) (info + 0x28) = script->f_100;
+							script->owner = (int) info;
+							*(int*) (info + 0x28) = script->id;
 						}
 					}
 				}

@@ -16,15 +16,15 @@
 /* SIZE 0x20c */
 typedef struct FAST_CHUNK_MESH {
 	unsigned char pad_0[0x40];
-	int f_40;
+	int vertices;
 	int vertexCount;
-	int f_48;
+	int faces;
 	int triangleCount;
 	unsigned char pad_50[0x24];
 	unsigned char pad_74[0x160];
-	float f_1d4;
+	float boundingRadius;
 	unsigned char pad_1d8[8];
-	int f_1e4;
+	int textureCount;
 	union {
 		int s32;
 		unsigned int u32;
@@ -381,59 +381,59 @@ int d3_LoadFastChunk(
 	if (inputStream != 0) {
 		chunk = m_alloc(sizeof(FAST_CHUNK_MESH), "d3_io_fl:LoadFastChunk(obj)");
 		strncpy((char*) chunk, (char*) chunkName, 0x3f);
-		((void (*)(void*, void*)) vfs_ReadDwordTL)(inputStream, &chunk->f_1e4);
+		((void (*)(void*, void*)) vfs_ReadDwordTL)(inputStream, &chunk->textureCount);
 		((void (*)(void*, void*)) vfs_ReadDwordTL)(inputStream, &chunk->vertexCount);
 		((void (*)(void*, void*)) vfs_ReadDwordTL)(inputStream, &chunk->triangleCount);
 		if (chunk->vertexCount > 0) {
-			chunk->f_40 = (int) m_alloc((chunk->vertexCount + 8) * 0x18, "d3_io_fl:LoadFastChunk(poi)");
+			chunk->vertices = (int) m_alloc((chunk->vertexCount + 8) * 0x18, "d3_io_fl:LoadFastChunk(poi)");
 			for (i = 0; i < chunk->vertexCount + 8; i++) {
-				bio_rd_vec(inputStream, ((D3_FAST_CHUNK_POINT*) chunk->f_40)[i].position);
-				bio_rd_vec(inputStream, ((D3_FAST_CHUNK_POINT*) chunk->f_40)[i].normal);
+				bio_rd_vec(inputStream, ((D3_FAST_CHUNK_POINT*) chunk->vertices)[i].position);
+				bio_rd_vec(inputStream, ((D3_FAST_CHUNK_POINT*) chunk->vertices)[i].normal);
 			}
 		}
-		bio_rd_int(inputStream, &chunk->f_1d4);
-		chunk->f_48 = (int) m_alloc(chunk->triangleCount * 0x38, "d3_io_fl:LoadFastChunk(pol)");
+		bio_rd_int(inputStream, &chunk->boundingRadius);
+		chunk->faces = (int) m_alloc(chunk->triangleCount * 0x38, "d3_io_fl:LoadFastChunk(pol)");
 		for (j = 0; j < chunk->triangleCount; j++) {
 			((void (*)(void*, void*))
-				 vfs_ReadDwordTL)(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].corner[0]);
+				 vfs_ReadDwordTL)(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].corner[0]);
 			((void (*)(void*, void*))
-				 vfs_ReadDwordTL)(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].corner[1]);
+				 vfs_ReadDwordTL)(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].corner[1]);
 			((void (*)(void*, void*))
-				 vfs_ReadDwordTL)(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].corner[2]);
+				 vfs_ReadDwordTL)(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].corner[2]);
 			bio_rd_vec(inputStream, vec);
-			((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].uv[0][0] = vec[0];
-			((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].uv[1][0] = vec[1];
-			((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].uv[2][0] = vec[2];
+			((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].uv[0][0] = vec[0];
+			((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].uv[1][0] = vec[1];
+			((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].uv[2][0] = vec[2];
 			bio_rd_vec(inputStream, vec);
-			((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].uv[0][1] = vec[0];
-			((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].uv[1][1] = vec[1];
-			((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].uv[2][1] = vec[2];
-			bio_rd_vec(inputStream, ((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].normal);
-			((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].texture_bank_index = -1;
-			if (chunk->f_1e4 > 0xfe) {
+			((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].uv[0][1] = vec[0];
+			((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].uv[1][1] = vec[1];
+			((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].uv[2][1] = vec[2];
+			bio_rd_vec(inputStream, ((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].normal);
+			((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].texture_bank_index = -1;
+			if (chunk->textureCount > 0xfe) {
 				((void (*)(void*, void*))
-					 vfs_ReadDwordTL)(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].texture_index);
+					 vfs_ReadDwordTL)(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].texture_index);
 			}
 			else {
 				bio_rd_byte(inputStream, &compact_texture_index);
 				if (compact_texture_index == 0xff) {
-					((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].texture_index = -1;
+					((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].texture_index = -1;
 				}
 				else {
-					((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].texture_index = compact_texture_index;
+					((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].texture_index = compact_texture_index;
 				}
 			}
 		}
-		if (texture_name_table != 0 && texture_name_stride > 0 && texture_name_count == chunk->f_1e4) {
+		if (texture_name_table != 0 && texture_name_stride > 0 && texture_name_count == chunk->textureCount) {
 			chunk->f_1e8.s32 = texture_name_stride;
 			chunk->f_200 = (void*) texture_name_table;
 			uses_shared_texture_names = 1;
 		}
 		else {
 			chunk->f_1e8.s32 = 1;
-			chunk->f_200 = m_alloc(chunk->f_1e4 * 64, "d3_io_fl:LoadFastChunk(texset)");
+			chunk->f_200 = m_alloc(chunk->textureCount * 64, "d3_io_fl:LoadFastChunk(texset)");
 		}
-		for (i = 0; i < chunk->f_1e4; i++) {
+		for (i = 0; i < chunk->textureCount; i++) {
 			char* loaded_texture;
 			char* source;
 			char* target;
@@ -513,9 +513,9 @@ int d3_LoadFastChunk(
 			for (j = 0; j < chunk->triangleCount; j++) {
 				int texture_index;
 
-				texture_index = ((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].texture_index;
+				texture_index = ((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].texture_index;
 				if (texture_index == i) {
-					((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].texture_bank_index = count;
+					((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].texture_bank_index = count;
 				}
 			}
 		}
@@ -593,7 +593,7 @@ void FSCalculateObjectSize(D3_MESH* o)
 			r = d;
 		}
 	}
-	o->f_1d4 = r;
+	o->boundingRadius = r;
 	if (o->vertexCount <= 0) {
 		return;
 	}

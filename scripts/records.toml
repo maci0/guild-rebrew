@@ -774,9 +774,18 @@ seed_locals = [
 [records.evt_script.field_records]
 
 [records.evt_script.field_names]
+"0x100" = "id"
+"0x104" = "context"
+"0x108" = "variablen"
+"0x10c" = "funktionsadresse"
+"0x110" = "anzahl_funktionen"
+"0x114" = "anzahl_variablen"
 "0x118" = "skript_text_zeiger"
 "0x11c" = "skript_text_basis"
 "0x120" = "skript_text_laenge"
+"0x124" = "flags"
+"0xc90" = "scene_context"
+"0xc94" = "owner"
 
 [records.entity_table_entry]
 struct_name = "ENTITY_TABLE_ENTRY"
@@ -1316,13 +1325,22 @@ seed_params = [
 [records.d3_floor_chunk_gold.field_records]
 
 [records.d3_floor_chunk_gold.field_names]
+"0x10" = "vertexCount"
+"0x14" = "waterVertexCount"
 "0x18" = "pointBuffer"
+"0x1c" = "waterPointBuffer"
+"0x20" = "faceCount"
+"0x24" = "waterFaceCount"
 "0x28" = "polygonBuffer"
+"0x2c" = "waterPolygonBuffer"
 "0x30" = "splitUpdateBuffer"
+"0x34" = "waterRowBuffer"
 "0x3c" = "bpBuffer"
+"0x44" = "splitVertexBudget"
 "0x58" = "lodChangeFrames"
 "0x5e" = "currentLodStep"
 "0x5f" = "previousLodStep"
+"0x60" = "hasWater"
 "0x61" = "pendingLodStep"
 
 [records.d3_floor_cell]
@@ -1406,8 +1424,12 @@ seed_params = [
 [records.d3_mesh.field_records]
 
 [records.d3_mesh.field_names]
+"0x40" = "vertices"
 "0x44" = "vertexCount"
+"0x48" = "faces"
 "0x4c" = "triangleCount"
+"0x1d4" = "boundingRadius"
+"0x1e4" = "textureCount"
 "0x264" = "originalMesh"
 "0x268" = "blendedMesh"
 "0x27c" = "vertexPositions"

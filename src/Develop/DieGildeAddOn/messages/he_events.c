@@ -8041,9 +8041,9 @@ void he_RunBarde(char* obj)
 				q = evt_OpenScript("SpecialEvents\\barde\\barde_create.esc");
 				if (q != 0) {
 					q->f_0 = 0x68427244;
-					((HE_ACTION_RECORD*) obj)->f_b4.s32 = q->f_100;
+					((HE_ACTION_RECORD*) obj)->f_b4.s32 = q->id;
 					evt_RunScriptWithCommandline((char*) q, 1, x->f_8);
-					q->f_104 = 0;
+					q->context = 0;
 				}
 				d3_SelectUniverse(t, 1);
 			}

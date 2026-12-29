@@ -224,8 +224,16 @@ void misc_CheckScripts(void)
 		total = 0;
 		for (i = 0; i < 128; i++) {
 			e = (EVT_SCRIPT_RECORD*) (evt_ScriptSlots + i * 0xc98);
-			if ((((char*) e)[0] != 0 && e->f_100 != -1) || (e->f_124 & 1)) {
-				sprintf(buf, "%i  %s   %i   %i   %i$A", e->f_100, e, e->f_110, e->f_114, evt_GetScriptMemory(e));
+			if ((((char*) e)[0] != 0 && e->id != -1) || (e->flags & 1)) {
+				sprintf(
+					buf,
+					"%i  %s   %i   %i   %i$A",
+					e->id,
+					e,
+					e->anzahl_funktionen,
+					e->anzahl_variablen,
+					evt_GetScriptMemory(e)
+				);
 				io_Text(buf);
 				total += evt_GetScriptMemory(e);
 			}
