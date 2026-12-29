@@ -436,7 +436,7 @@
     "functions": ["sim_UpdateTileStats"],
     "verdict": "part-of",
     "machine": "round-update",
-    "reason": "First step of the round change."
+    "reason": "First step of the round change. Gold T&L updates the building count byte at offset 4 of each 24-byte grid cell."
   },
   {
     "functions": ["gm_UpdateBuildingSmokeEffect"],

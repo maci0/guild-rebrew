@@ -204933,15 +204933,21 @@ size = 4
 name = "g_99ef84"
 storage_kind = "alias"
 backing = "gm_CrimeGrid"
-type = "int[64]"
-size = 256
+type = "unsigned char"
+size = 1
+note = "First tile building count at offset 4 in gm_CrimeGrid. Tile statistics read and write this byte at a 24-byte cell stride."
+updated_by = "data"
+updated_at = "2026-12-29T12:35:11+00:00"
 
 ["GOLDTL.0x0099ef8c"]
 name = "g_0091ae6c"
 storage_kind = "alias"
 backing = "gm_CrimeGrid"
-type = "int[64]"
-size = 256
+type = "float"
+size = 4
+note = "First tile half crime score at offset 12 in gm_CrimeGrid. Crime rebuilding accesses this float at a 24-byte cell stride."
+updated_by = "data"
+updated_at = "2026-12-29T12:35:11+00:00"
 
 ["GOLDTL.0x0099f5e4"]
 name = "g_99f5e4"

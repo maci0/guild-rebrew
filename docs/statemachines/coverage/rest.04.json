@@ -402,7 +402,7 @@
   {
     "functions": ["gm_RebuildCrimeGrid"],
     "verdict": "stateless",
-    "reason": "Clears and recomputes the 8 by 8 crime heat grid from all crime records near non-city buildings; nothing is kept between calls (GOLD body RELOC)."
+    "reason": "Clears and recomputes the 8 by 8 crime heat grid from crime records near non-city buildings. Gold T&L accumulates the half crime score as a float at offset 12 of each 24-byte cell (GOLD body RELOC)."
   },
   {
     "functions": ["gm_RecordAssassinEvidence"],
