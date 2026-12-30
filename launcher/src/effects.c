@@ -737,6 +737,44 @@ static void place_aurora(int width);
 static void place_flakes(float seconds);
 static void place_drops(float seconds);
 
+/* A trough darkens the reflection. A crest adds the sky color. */
+enum {
+	TROUGH = 110,
+	CREST = 150
+};
+typedef struct {
+	u32 keep, rb, green;
+} ReflectionLight;
+
+static ReflectionLight reflection_light[TROUGH + CREST + 1];
+static u32 water_deep, water_shine;
+
+static void prepare_water_colors(void)
+{
+	u32 deep = color_mul(HEX(0x2f5560), color_mix(sc.now.light, HEX(0xffffff), 0.1f));
+	u32 shine = color_mix(sc.now.sky[3], HEX(0xffffff), 0.35f);
+	int i;
+
+	/* By day the depth takes some blue from above. */
+	deep = color_mix(deep, sc.now.sky[1], 0.34f * (1 - sc.now.night) * (1 - 0.6f * sc.rain));
+	deep = color_mix(deep, HEX(0x0c1624), sc.dim * 0.7f);
+	shine = color_mix(shine, HEX(0x1c2638), sc.dim * 0.8f);
+	water_deep = deep;
+	/* Reuse the packed products until the highlights change. */
+	if (water_shine == shine && reflection_light[TROUGH].keep) {
+		return;
+	}
+	water_shine = shine;
+	for (i = -TROUGH; i <= CREST; i++) {
+		ReflectionLight* p = reflection_light + (i + TROUGH);
+		u32 k = (u32) (i > 0 ? i : -i);
+
+		p->keep = 256 - k;
+		p->rb = i > 0 ? (shine & 0x00ff00ffu) * k : 0;
+		p->green = i > 0 ? (shine >> 8 & 0xffu) * k : 0;
+	}
+}
+
 void fx_ready(int width)
 {
 	static float zoom;
@@ -750,6 +788,7 @@ void fx_ready(int width)
 	place_aurora(width);
 	place_flakes(sc.seconds);
 	place_drops(sc.seconds);
+	prepare_water_colors();
 	if (zoom == sc.zoom && width == last_width) {
 		if (fx.ripples_dirty) {
 			prepare_ripples(width);
@@ -1011,12 +1050,6 @@ static void glints(Gfx* g, float seconds)
 	}
 }
 
-static __m128i water_mean(__m128i a, __m128i b, __m128i one)
-{
-	/* SSE2 averages round up. The reflection rounds down. */
-	return _mm_sub_epi8(_mm_avg_epu8(a, b), _mm_and_si128(_mm_xor_si128(a, b), one));
-}
-
 static __m128i water_tint(__m128i color, __m128i keep, __m128i add)
 {
 	return _mm_srli_epi16(_mm_add_epi16(_mm_mullo_epi16(color, keep), add), 8);
@@ -1026,7 +1059,7 @@ static __m128i water_tint(__m128i color, __m128i keep, __m128i add)
 static void calm_water(u32* out, const u32* const* rows, int count, u32 deep, int tint, u32 shine, int crest)
 {
 	const __m128i zero = _mm_setzero_si128();
-	const __m128i one = _mm_set1_epi8(1);
+	const __m128i inverse = _mm_cmpeq_epi8(zero, zero);
 	const __m128i opaque = _mm_set1_epi32((int) 0xff000000u);
 	const __m128i keep = _mm_set1_epi16((short) (256 - tint));
 	const __m128i highlight = _mm_set1_epi16((short) (256 - crest));
@@ -1041,7 +1074,10 @@ static void calm_water(u32* out, const u32* const* rows, int count, u32 deep, in
 		__m128i b = _mm_loadu_si128((const __m128i*) (rows[1] + x));
 		__m128i c = _mm_loadu_si128((const __m128i*) (rows[2] + x));
 		__m128i d = _mm_loadu_si128((const __m128i*) (rows[3] + x));
-		__m128i color = water_mean(water_mean(a, b, one), water_mean(c, d, one), one);
+		/* Inverting before and after both SSE2 averages rounds down at each step like mean(). */
+		__m128i ab = _mm_avg_epu8(_mm_xor_si128(a, inverse), _mm_xor_si128(b, inverse));
+		__m128i cd = _mm_avg_epu8(_mm_xor_si128(c, inverse), _mm_xor_si128(d, inverse));
+		__m128i color = _mm_xor_si128(_mm_avg_epu8(ab, cd), inverse);
 		__m128i low = water_tint(_mm_unpacklo_epi8(color, zero), keep, tint_add);
 		__m128i high = water_tint(_mm_unpackhi_epi8(color, zero), keep, tint_add);
 
@@ -1080,16 +1116,18 @@ static int calm_span(
 	return first + count;
 }
 
-static void shade_water(u32* o, int x, int limit, u32 shine, int light)
+static void shade_water(u32* o, int x, int limit, int light)
 {
-	u32 k = light > 0 ? (u32) (light > 150 ? 150 : light) : (u32) (light < -110 ? 110 : -light);
-	u32 rb_add = light > 0 ? (shine & 0x00ff00ffu) * k : 0;
-	u32 gg_add = light > 0 ? (shine >> 8 & 0xffu) * k : 0;
+	int level = light > CREST ? CREST : light < -TROUGH ? -TROUGH : light;
+	const ReflectionLight* p = reflection_light + (level + TROUGH);
+	u32 keep = p->keep;
+	u32 rb_add = p->rb;
+	u32 gg_add = p->green;
 
 	for (; x < limit; x++) {
 		u32 c = o[x];
-		u32 rb = ((c & 0x00ff00ffu) * (256 - k) + rb_add) >> 8 & 0x00ff00ffu;
-		u32 gg = ((c >> 8 & 0xffu) * (256 - k) + gg_add) >> 8 & 0xffu;
+		u32 rb = ((c & 0x00ff00ffu) * keep + rb_add) >> 8 & 0x00ff00ffu;
+		u32 gg = ((c >> 8 & 0xffu) * keep + gg_add) >> 8 & 0xffu;
 
 		o[x] = 0xff000000u | rb | gg << 8;
 	}
@@ -1100,15 +1138,11 @@ void fx_water_from(Gfx* g, u32* const* rows)
 	const Image* im = g->im;
 	int top = (int) (WATER_Y * sc.zoom);
 	int w = im->w;
-	u32 deep = color_mul(HEX(0x2f5560), color_mix(sc.now.light, HEX(0xffffff), 0.1f));
-	u32 shine = color_mix(sc.now.sky[3], HEX(0xffffff), 0.35f);
+	u32 deep = water_deep;
+	u32 shine = water_shine;
 	int y;
 	int x;
 
-	/* By day the depth takes some blue from above. */
-	deep = color_mix(deep, sc.now.sky[1], 0.34f * (1 - sc.now.night) * (1 - 0.6f * sc.rain));
-	deep = color_mix(deep, HEX(0x0c1624), sc.dim * 0.7f);
-	shine = color_mix(shine, HEX(0x1c2638), sc.dim * 0.8f);
 	for (y = top > g->clip.y0 ? top : g->clip.y0; y < g->clip.y1; y++) {
 		float d = (float) (y - top) / sc.zoom;
 		float depth = d / (SCENE_H - WATER_Y);
@@ -1202,7 +1236,7 @@ void fx_water_from(Gfx* g, u32* const* rows)
 						break;
 					}
 					if (level) {
-						shade_water(o, x, end, shine, level);
+						shade_water(o, x, end, level);
 					}
 					x = end;
 					if (x == middle_end) {
@@ -1242,7 +1276,7 @@ void fx_water_from(Gfx* g, u32* const* rows)
 				}
 			}
 			if (light) {
-				shade_water(o, x, limit, shine, light);
+				shade_water(o, x, limit, light);
 			}
 			x = limit;
 		}

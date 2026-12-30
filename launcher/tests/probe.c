@@ -1186,6 +1186,25 @@ static int reflected_rows(Image* whole, Image* strips)
 		}
 		ok = !memcmp(whole->px, strips->px, whole->w * whole->h * sizeof(u32));
 	}
+	/* Change only the horizon between wake ticks. The same crest must
+	 * reflect the new sky even though its displacement stays cached. */
+	if (ok) {
+		u32 sky = sc.now.sky[3];
+		int at = 719 * whole->w + 300;
+
+		g.clip = box_make(300, 719, 303, 720);
+		fx_touch(300, 718, 5);
+		sc.now.sky[3] = HEX(0x000000);
+		fx_ready(whole->w);
+		g.im = whole;
+		fx_water(&g);
+		sc.now.sky[3] = HEX(0xffffff);
+		fx_ready(strips->w);
+		g.im = strips;
+		fx_water(&g);
+		ok = (whole->px[at] & 255) < (strips->px[at] & 255);
+		sc.now.sky[3] = sky;
+	}
 	gfx_end(&g);
 	return ok;
 }
