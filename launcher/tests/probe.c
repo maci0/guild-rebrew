@@ -34,6 +34,7 @@
 #include <time.h>
 
 static int noting;
+static int blocks;
 
 static void note(const Gfx* g, int kind, float x, float y, float w, float h, const char* s)
 {
@@ -103,6 +104,7 @@ int __wrap_text_block(
 	int lines = __real_text_block(g, face, size, x, y, width, leading, color, s, draw);
 
 	if (draw) {
+		blocks++;
 		note(g, 'b', x, y - size * 0.62f, width, (float) (lines - 1) * leading + size * 0.68f, s);
 	}
 	return lines;
@@ -632,10 +634,45 @@ static int unchanged(const Image* old, const Image* now, Box box)
 	return 1;
 }
 
+/* Moving vertically or beyond the right end of the gold keeps the
+ * lettering. Compare each frame with a forced redraw in normal order. */
+static int play_sheet(Image* frame, Image* copy)
+{
+	static const Point mouse[] = {{830, 210}, {830, 406}, {1080, 320}, {1010, 580}, {710, 330}, {710, 210}};
+	int i;
+
+	ui.state = STATE_IDLE;
+	ui_changed();
+	scene_first_pass = gfx_each;
+	for (i = 0; i < (int) (sizeof(mouse) / sizeof(mouse[0])); i++) {
+		if (i == 5) {
+			/* Same shine, new miniature. */
+			ui.season = SUMMER;
+		}
+		ui_mouse(mouse[i].x, mouse[i].y);
+		ui_tick(0.05f);
+		gfx_pool = reverse_pass;
+		blocks = 0;
+		ui_paint(frame);
+		if ((blocks == 0) != (i == 1 || i == 3)) {
+			return 0;
+		}
+		image_copy(copy, frame, 0);
+		gfx_pool = 0;
+		ui_changed();
+		ui_paint(frame);
+		if (!unchanged(copy, frame, box_make(48, 42, 616, 682))) {
+			return 0;
+		}
+	}
+	return 1;
+}
+
 static int present(void)
 {
 	static const int steps[] = {1, 54, 120, 1, 1, 1, 1};
 	Image old = {0, 0, 0};
+	int ok;
 	int i;
 
 	if (!open_frame(&previous, 14, WINTER) || !image_new(&old, previous.w, previous.h)) {
@@ -675,8 +712,9 @@ static int present(void)
 			return 1;
 		}
 	}
+	ok = play_sheet(&previous, &old);
 	image_free(&old);
-	return 0;
+	return !ok;
 }
 
 typedef struct {

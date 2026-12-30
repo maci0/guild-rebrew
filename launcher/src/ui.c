@@ -25,6 +25,13 @@
 #define TOP_SPOTS 4
 
 enum {
+	PLAY_INITIAL,
+	PLAY_BADGE,
+	PLAY_CARDS,
+	PLAY_ORNAMENTS
+};
+
+enum {
 	ID_NONE,
 	ID_TAB = 1,
 	ID_LAUNCHER = 5, /* English, German */
@@ -73,6 +80,9 @@ static struct {
 	Image stage; /* the town alone, which the river mirrors */
 	Gfx controls;
 	Gfx overlay;
+	Gfx ornaments[PLAY_ORNAMENTS];
+	float sheen;
+	int card_season;
 	Image paper;
 	Image sheet;
 	Box sky_cover;
@@ -397,11 +407,16 @@ void ui_copy_result(int success)
 	}
 }
 
+static void badge(Gfx* g, float cx, float y, float w)
+{
+	charter_mantling(g, cx, y, w);
+	u.badge.design = &u.arms;
+	arms_draw(g, &u.badge, cx - w / 2, y, w, HEX(0xffffff), 0);
+}
+
 static void rule_seal(Gfx* g, int compact)
 {
 	float cx = compact ? 559.0f : 180.0f;
-	float y = compact ? 173.0f : 508.0f;
-	float w = compact ? 32.0f : 48.0f;
 	float baseline = compact ? 235.0f : 518.0f;
 	float x = COL;
 	float action = 387;
@@ -412,10 +427,8 @@ static void rule_seal(Gfx* g, int compact)
 		label = u.copied ? S_COPIED : S_RETRY;
 	}
 	word = tr(label);
-	charter_mantling(g, cx, y, w);
-	u.badge.design = &u.arms;
-	arms_draw(g, &u.badge, cx - w / 2, y, w, HEX(0xffffff), 0);
 	if (compact) {
+		badge(g, cx, 173, 32);
 		x = cx;
 		action = cx - text_width(g, FACE_BODY, 15, word) / 2;
 	}
@@ -427,15 +440,61 @@ static void rule_seal(Gfx* g, int compact)
 	link_(g, ID_COPY, FACE_BODY, 15, action, baseline + (compact ? 20 : 0), word);
 }
 
+static float play_sheen(void)
+{
+	return u.inside ? clampf((u.mouse.x - 60) / 900, 0, 1) : 0.35f + 0.2f * (float) sin(u.seconds * 0.4f);
+}
+
+static float card_x(int i)
+{
+	return L + 5 + (float) i * 240;
+}
+
+/* The three ornaments occupy separate rows. Keep the two miniatures
+ * together because scene_card uses the same canvas for both. */
+static void play_art(void* data, int part)
+{
+	const Gfx* page = (const Gfx*) data;
+	Gfx* g = u.ornaments + part;
+	const Game* game = ui_game();
+	int i;
+
+	gfx_reuse(g, page->im, page->zoom);
+	g->m = page->m;
+	g->alpha = page->alpha;
+	if (part == PLAY_INITIAL) {
+		charter_initial(g, L, 122, 76, tr(S_INITIAL), u.sheen);
+		return;
+	}
+	if (part == PLAY_BADGE) {
+		badge(g, 180, 508, 48);
+		return;
+	}
+	for (i = 0; i < 2; i++) {
+		float cx = card_x(i);
+		float t = clampf(u.pick[ID_EDITION + i], 0, 1);
+		float lift = u.heat[ID_EDITION + i];
+		int gone = game && !game->exe[i][0];
+
+		charter_frame(g, cx, 256, SCENE_CARD_W, SCENE_CARD_H, t, u.sheen);
+		card(g, cx, 256, 1, i == EDITION_CLASSIC);
+		if (t < 0.99f || gone) {
+			gfx_rect(g, cx, 256, SCENE_CARD_W, SCENE_CARD_H);
+			gfx_fill(g, color_alpha(HEX(0xe9d8b2), gone ? 0.72f : 0.42f * (1 - t) * (1 - lift * 0.8f)));
+		}
+	}
+}
+
 static void page_play(Gfx* g)
 {
 	static const char* const sizes[3] = {"800 × 600", "1024 × 768", "1152 × 864"};
 	const Game* game = ui_game();
-	float sheen = u.inside ? clampf((u.mouse.x - 60) / 900, 0, 1) : 0.35f + 0.2f * (float) sin(u.seconds * 0.4f);
 	float x;
 	int i;
 
-	charter_initial(g, L, 122, 76, tr(S_INITIAL), sheen);
+	u.sheen = play_sheen();
+	u.card_season = ui.season;
+	gfx_each(play_art, g, PLAY_ORNAMENTS);
 	text_block(g, FACE_ITALIC, 18, L + 86, 137, R - L - 86, 21.5f, INK_, tr(S_PREAMBLE), 1);
 
 	heading(g, 230, S_LANGUAGE);
@@ -443,19 +502,12 @@ static void page_play(Gfx* g)
 	option(g, ID_LANGUAGE + 1, x, 230, "Deutsch", ui.language == GERMAN, ui.chosen[GERMAN] < 0);
 
 	for (i = 0; i < 2; i++) {
-		float cx = L + 5 + (float) i * 240;
-		float w = 216;
+		float cx = card_x(i);
+		float w = SCENE_CARD_W;
 		float t = pick(ID_EDITION + i, ui.edition == i);
-		float lift = u.heat[ID_EDITION + i];
 		int gone = game && !game->exe[i][0];
 
 		spot(ID_EDITION + i, cx - 6, 247, w + 12, 150);
-		charter_frame(g, cx, 256, w, 84, t, sheen);
-		card(g, cx, 256, 1, i == EDITION_CLASSIC);
-		if (t < 0.99f || gone) {
-			gfx_rect(g, cx, 256, w, 84);
-			gfx_fill(g, color_alpha(HEX(0xe9d8b2), gone ? 0.72f : 0.42f * (1 - t) * (1 - lift * 0.8f)));
-		}
 		text_draw(
 			g,
 			FACE_BOLD,
@@ -1702,9 +1754,13 @@ int ui_tick(float seconds)
 	if (sheet) {
 		u.sheet_old = 1;
 	}
-	/* Gold glints with the mouse. */
+	/* Vertical motion still moves the light across the town and wax.
+	 * Only the horizontal position moves the gold on the sheet. */
 	if (ui.page == PAGE_PLAY && u.inside && moved) {
-		u.sheet_old = 1;
+		if (u.sheen != play_sheen() || u.card_season != ui.season) {
+			u.sheet_old = 1;
+		}
+		u.all_old = 1;
 	}
 	return moved || sheet || ui.state == STATE_STARTING;
 }
@@ -2385,6 +2441,11 @@ int ui_zoom(float zoom)
 
 void ui_free(void)
 {
+	int i;
+
+	for (i = 0; i < PLAY_ORNAMENTS; i++) {
+		gfx_end(u.ornaments + i);
+	}
 	arms_end(&u.badge);
 	gfx_end(&u.controls);
 	gfx_end(&u.overlay);
