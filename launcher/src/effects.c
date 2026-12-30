@@ -618,7 +618,6 @@ int fx_over_alive(void)
 /* ---- The river ---- */
 
 /* Tables for the drawing, which runs in several threads at once. */
-static u8 curtain[256];
 static u16 cell[4096];       /* column of the pool for each pixel */
 static int cell_end[POOL_W]; /* first pixel past each visible column */
 
@@ -767,12 +766,6 @@ void fx_ready(int width)
 		cell_end[cell[i]] = i + 1;
 	}
 	prepare_ripples(width);
-	for (i = 0; i < 256; i++) {
-		float t = (float) i / 255;
-
-		/* Sharp below, fading far above. */
-		curtain[i] = (u8) (255 * (t < 0.06f ? t / 0.06f : (float) exp(-(t - 0.06f) * 3.1f)) * (1 - t));
-	}
 }
 
 float water_wave(float d, float seconds)
@@ -1324,6 +1317,30 @@ typedef struct {
 
 static Fold folds[2][FOLD_WIDTH];
 static float aurora_power;
+static u8 curtain[256];
+static float fold_height[256]; /* maximum visible fraction for each light level */
+
+static void prepare_curtain(void)
+{
+	int i;
+	int top = 255;
+
+	for (i = 0; i < 256; i++) {
+		float t = (float) i / 255;
+
+		/* Sharp below, fading far above. */
+		curtain[i] = (u8) (255 * (t < 0.06f ? t / 0.06f : (float) exp(-(t - 0.06f) * 3.1f)) * (1 - t));
+	}
+	/* The RGB factors are at most one. Round the light up and keep
+	 * the last entry that can add one color unit. Above full light
+	 * only zero entries can be skipped. */
+	for (i = 255; i >= 0; i--) {
+		while (top > 0 && (i + 1) * curtain[top] < 256) {
+			top--;
+		}
+		fold_height[i] = (float) (top + 1) / 255;
+	}
+}
 
 /* VC6 used a rounded reciprocal for both axes in the original inner loop. */
 #ifdef _MSC_VER
@@ -1337,17 +1354,24 @@ static void sample_fold(Fold* f, float ux, int band)
 {
 	float z = sc.zoom;
 	float t = sc.seconds * 0.11f + (float) band * 40;
-	float low = 286 - (float) band * 52 + 26 * (float) sin(ux * 0.011f + t * 0.8f) +
-				34 * (noise1(ux / 90 + t * 0.5f, 81 + band) - 0.5f);
-	float tall = 150 + 70 * noise1(ux / 40 - t, 83 + band);
 	float light = noise1(ux / 70 - t * 0.7f, 85 + band);
 
-	f->low = low;
-	f->tall = tall;
 	f->light =
 		light * light * (0.45f + 0.75f * noise1(ux / 6 + t * 2.2f, 87 + band)) * aurora_power * (band ? 0.75f : 1.0f);
-	f->y0 = (int) ((low - tall) * z);
-	f->y1 = f->light < 0.02f ? 0 : (int) (low * z);
+	if (f->light < 0.02f) {
+		f->y0 = f->y1 = 0;
+	}
+	else {
+		float low = 286 - (float) band * 52 + 26 * (float) sin(ux * 0.011f + t * 0.8f) +
+					34 * (noise1(ux / 90 + t * 0.5f, 81 + band) - 0.5f);
+		float tall = 150 + 70 * noise1(ux / 40 - t, 83 + band);
+		int level = (int) (f->light * 256);
+
+		f->low = low;
+		f->tall = tall;
+		f->y0 = (int) ((low - tall * fold_height[level < 255 ? level : 255]) * z);
+		f->y1 = (int) (low * z);
+	}
 }
 
 static void sample_folds(void* data, int job)
@@ -1366,6 +1390,9 @@ static void place_aurora(int width)
 {
 	aurora_power = sc.season == WINTER ? clampf((sc.now.night - 0.75f) * 4, 0, 1) * (1 - sc.rain) : 0;
 	if (aurora_power >= 0.02f) {
+		if (fold_height[255] == 0) {
+			prepare_curtain();
+		}
 #ifdef _MSC_VER
 		aurora_unit = 1 / sc.zoom;
 #endif

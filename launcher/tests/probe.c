@@ -1201,17 +1201,20 @@ static int northern_lights(Image* whole, Image* strips)
 	sc.season = WINTER;
 	sc.now.night = 1;
 	sc.rain = 0;
+	sc.seconds = 0;
 	image_clear(whole, HEX(0x182038));
 	image_clear(strips, HEX(0x182038));
 	fx_ready(whole->w);
 	gfx_begin(&g, whole, 1);
 	g.clip = sky;
 	fx_sky(&g);
+	/* At second zero the untrimmed fold first adds one blue unit here. */
+	ok = whole->px[108 * whole->w + 191] == HEX(0x182038) && whole->px[109 * whole->w + 191] == HEX(0x182039);
 	g.im = strips;
 	sc.season = SUMMER;
 	fx_ready(strips->w);
 	fx_sky(&g);
-	ok = checksum(whole) != checksum(strips);
+	ok = ok && checksum(whole) != checksum(strips);
 	sc.season = WINTER;
 	fx_ready(strips->w);
 	image_clear(strips, HEX(0x182038));
