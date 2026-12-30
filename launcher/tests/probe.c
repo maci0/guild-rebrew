@@ -13,7 +13,6 @@
 #include "../src/art.h"
 #include "../src/effects.h"
 #include "../src/jpeg.h"
-#include "../src/life.h"
 #include "../src/scene.h"
 #include "../src/sound.h"
 #include "../src/text.h"
@@ -470,8 +469,7 @@ static int sail(void)
 
 		arms_make(&arms, i == 1 ? 1u : 0u);
 		image_clear(&frame, 0);
-		life_ready(&arms);
-		life_river(&g);
+		scene_live(&g, &arms, 1);
 		printf("%08lx\n", (unsigned long) checksum(&frame));
 	}
 	gfx_end(&g);

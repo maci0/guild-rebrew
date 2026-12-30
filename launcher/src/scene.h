@@ -37,10 +37,8 @@ const Image* scene_card(int flat, float hour);
 #define SCENE_MARGIN 14
 /* Moves the town on. The layers shift against each other as `mouse` moves. */
 void scene_step(float step, const Point* mouse);
-/* Prepare shared images and weather once before drawing the frame's clips. */
-void scene_ready(int width, const Arms* arms);
-/* Draws the part of the town inside the clip. The image must keep its content from frame to frame. */
-void scene_live(Gfx* g, const Arms* arms);
+/* Draw the town inside the clip. Set first for the first clip of each frame. Keep the image between frames. */
+void scene_live(Gfx* g, const Arms* arms, int first);
 /* What lies under a point of the window. */
 int scene_at(float x, float y);
 /* Lets the town answer to a click. */

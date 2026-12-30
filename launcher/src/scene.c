@@ -156,6 +156,7 @@ typedef struct {
 	int band; /* rows */
 	int top;
 	int low;
+	int ship;
 	void (*draw)(Gfx* g, const Arms* arms);
 } Pass;
 
@@ -192,6 +193,13 @@ static void draw_band(void* data, int i)
 	Gfx local;
 	Gfx* g;
 
+	if (p->ship) {
+		if (!i) {
+			life_ready(p->arms);
+			return;
+		}
+		i--;
+	}
 	if (i < CACHED_BANDS) {
 		g = band_gfx + i;
 		gfx_reuse(g, p->g->im, sc.zoom);
@@ -209,37 +217,48 @@ static void draw_band(void* data, int i)
 	}
 }
 
-static void pass(const Gfx* g, const Arms* arms, int top, int low, int units, void (*draw)(Gfx* g, const Arms* arms))
+static void pass(
+	const Gfx* g,
+	const Arms* arms,
+	int top,
+	int low,
+	int units,
+	int ship,
+	void (*draw)(Gfx* g, const Arms* arms)
+)
 {
 	Pass p;
+	int jobs = ship != 0;
 
 	p.g = g;
 	p.arms = arms;
 	p.top = top > g->clip.y0 ? top : g->clip.y0;
 	p.low = low < g->clip.y1 ? low : g->clip.y1;
 	p.band = (int) (units * sc.zoom);
+	p.ship = ship;
 	p.draw = draw;
 	if (p.low > p.top && g->clip.x1 > g->clip.x0) {
-		gfx_each(draw_band, &p, (p.low - p.top + p.band - 1) / p.band);
+		jobs += (p.low - p.top + p.band - 1) / p.band;
+	}
+	if (jobs) {
+		gfx_each(draw_band, &p, jobs);
 	}
 }
 
-void scene_ready(int width, const Arms* arms)
-{
-	fx_ready(width);
-	life_ready(arms);
-	heavens_ready();
-}
-
-void scene_live(Gfx* g, const Arms* arms)
+void scene_live(Gfx* g, const Arms* arms, int first)
 {
 	int shore = (int) (WATER_Y * sc.zoom);
 
+	if (first) {
+		fx_ready(g->im->w);
+		heavens_ready();
+	}
+	/* The ship has its own buffer. Paint it alongside the land before drawing its reflection. */
+	pass(g, arms, 0, shore, 24, first, draw_land);
 	/* The water mirrors the finished land, and what floats covers both. */
-	pass(g, arms, 0, shore, 24, draw_land);
-	pass(g, arms, shore, g->im->h, 24, draw_water);
+	pass(g, arms, shore, g->im->h, 24, 0, draw_water);
 	/* Wider bands repeat less work for moving objects spanning several rows. */
-	pass(g, arms, 0, g->im->h, 48, draw_river);
+	pass(g, arms, 0, g->im->h, 48, 0, draw_river);
 	heavens_lens(g);
 }
 
