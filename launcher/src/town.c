@@ -459,11 +459,32 @@ static void paint_slice(void* data, int i)
 	s->dirty = 0;
 }
 
+static void shade_row(void* data, int y)
+{
+	float power = *(const float*) data;
+	int x;
+
+	for (x = 0; x < ART_CELLS_X; x++) {
+		/* The pattern lies on the ground, so it is flatter near the horizon. */
+		float ux = (float) x * ART_CELL - sc.seconds * 15;
+		float uy = (float) y * ART_CELL + sc.seconds * 1.5f;
+		float v = noise2(ux / 300, uy / 150, 91) * 0.72f + noise2(ux / 115, uy / 62, 92) * 0.28f;
+		int at = y * ART_CELLS_X + x;
+		u8 next;
+
+		v = smooth(clampf((v - 0.44f) * 5.0f, 0, 1));
+		next = (u8) (255 * (1 - power * v));
+		if (next != shade[at]) {
+			shade[at] = next;
+			shade_changed[at] = shade_revision;
+		}
+	}
+}
+
 /* Shadows of clouds drift over the town. */
 static void cast_shade(float power)
 {
 	int x;
-	int y;
 
 	if (++shade_revision == 0) {
 		memset(shade_changed, 0, sizeof(shade_changed));
@@ -472,24 +493,36 @@ static void cast_shade(float power)
 			slice[x].dirty = 1;
 		}
 	}
-	for (y = 0; y < ART_CELLS_Y; y++) {
-		for (x = 0; x < ART_CELLS_X; x++) {
-			/* The pattern lies on the ground, so it is flatter near the horizon. */
-			float ux = (float) x * ART_CELL - sc.seconds * 15;
-			float uy = (float) y * ART_CELL + sc.seconds * 1.5f;
-			float v = noise2(ux / 300, uy / 150, 91) * 0.72f + noise2(ux / 115, uy / 62, 92) * 0.28f;
-			int at = y * ART_CELLS_X + x;
-			u8 next;
-
-			v = smooth(clampf((v - 0.44f) * 5.0f, 0, 1));
-			next = (u8) (255 * (1 - power * v));
-			if (next != shade[at]) {
-				shade[at] = next;
-				shade_changed[at] = shade_revision;
-			}
-		}
-	}
+	gfx_each(shade_row, &power, ART_CELLS_Y);
 	shaded_at = sc.seconds;
+}
+
+static int shade_due(void)
+{
+	return sc.seconds < shaded_at || sc.seconds > shaded_at + 0.2f;
+}
+
+/* Until the light changes, only the cloud shadows need to move. */
+static float last_light[9];
+
+static int light_changed(void)
+{
+	float now[9];
+
+	now[0] = sc.zoom;
+	now[1] = sc.hour;
+	now[2] = (float) sc.season;
+	now[3] = sc.rain;
+	now[4] = sc.dim;
+	now[5] = sc.flash[0];
+	now[6] = sc.flash[1];
+	now[7] = sc.flash[2];
+	now[8] = (float) sc.moving;
+	if (!memcmp(last_light, now, sizeof(now))) {
+		return 0;
+	}
+	memcpy(last_light, now, sizeof(now));
+	return 1;
 }
 
 /* Puts the light of this moment into the tables of the painters. */
@@ -583,7 +616,7 @@ static void set_lights(void)
 		float sun = (1 - sc.now.night) * (1 - storm);
 
 		if (sun > 0.05f && sc.moving) {
-			if (sc.seconds < shaded_at || sc.seconds > shaded_at + 0.2f || !art_shading) {
+			if (shade_due() || !art_shading) {
 				cast_shade(0.74f * sun);
 				changed |= !art_shading;
 			}
@@ -640,6 +673,7 @@ int town_fit(void)
 	if (zoom == sc.zoom && season == sc.season) {
 		return 1;
 	}
+	last_light[0] = 0;
 	sky_open();
 	place_things();
 	slices = 0;
@@ -666,7 +700,7 @@ int town_fit(void)
 void town_light(int most)
 {
 	Slice* pending[SLICES];
-	int all = jumped();
+	int all = 0;
 	int n;
 	int count = 0;
 	int i;
@@ -674,10 +708,13 @@ void town_light(int most)
 	if (!slices) {
 		return;
 	}
-	if (all) {
-		fresh = 0;
+	if (light_changed() || (art_shading && shade_due())) {
+		all = jumped();
+		if (all) {
+			fresh = 0;
+		}
+		set_lights();
 	}
-	set_lights();
 	if (art_shading) {
 		n = most;
 	}

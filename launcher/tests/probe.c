@@ -1782,6 +1782,35 @@ static void weather(void)
 	image_free(&frame);
 }
 
+/* A steady sun still casts moving shadows. Changing the flash between
+ * shadow updates must relight the town and leave no tint when it ends. */
+static int moving_shade(void)
+{
+	const Image* front = sc.picture + ART_FRONT;
+	u32 start, later, flash;
+
+	scene_paint(1, 14, WINTER);
+	sc.seconds = 1;
+	town_light(10000);
+	start = checksum(front);
+	sc.seconds += 0.1f;
+	town_light(10000);
+	if (checksum(front) != start) {
+		return 0;
+	}
+	sc.seconds += 1;
+	gfx_pool = reverse_pass;
+	town_light(10000);
+	gfx_pool = 0;
+	later = checksum(front);
+	sc.flash[2] = 0.25f;
+	town_light(10000);
+	flash = checksum(front);
+	sc.flash[2] = 0;
+	town_light(10000);
+	return start != later && later != flash && later == checksum(front);
+}
+
 static int shadows(void)
 {
 	u8 shade[ART_CELLS_X * ART_CELLS_Y];
@@ -1829,6 +1858,10 @@ static int shadows(void)
 	art_shade(0);
 	image_free(&kept);
 	image_free(&full);
+	if (!moving_shade()) {
+		return 1;
+	}
+	scene_free();
 	art_free();
 	free(town);
 	return !changed;
