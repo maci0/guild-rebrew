@@ -7312,9 +7312,9 @@ int d2_GetControlValue(int);
 /* ADDRESS: GOLDDETL 0x005b3cd0 */
 /* ADDRESS: GOLDDE 0x005c6050 */
 /* ADDRESS: GOLD 0x005c61a0 */
-int d2_ShowGiftDialog(void* arg2Arg, void* target)
+int d2_ShowGiftDialog(void* senderArg, void* target)
 {
-	ENTITY_SLOT* arg2 = (ENTITY_SLOT*) arg2Arg;
+	ENTITY_SLOT* sender = (ENTITY_SLOT*) senderArg;
 	unsigned char _mk_26 = -1;
 	int minGift = _mk_26;
 	int ebp;
@@ -7348,7 +7348,7 @@ int d2_ShowGiftDialog(void* arg2Arg, void* target)
 	if (ebp <= 0) {
 		return 0;
 	}
-	flag = (arg2->f_1c8.u32 >> 5) & 1;
+	flag = (sender->f_1c8.u32 >> 5) & 1;
 	dlg = d2_LoadForm(0, 0, "misc\\geschenck");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
@@ -7388,16 +7388,16 @@ int d2_ShowGiftDialog(void* arg2Arg, void* target)
 					*&gm_ActiveTownIndex
 				) != 0) {
 				int flags;
-				flags = arg2->f_1c8.u32;
+				flags = sender->f_1c8.u32;
 				flags |= 0x20;
 				cm_SendLogAction((int) "gift");
 				cm_RequestMoveCredits(
 					((ENTITY_SLOT*) target)->entity_id.s32,
-					arg2->entity_id.s32,
+					sender->entity_id.s32,
 					*&gm_ActiveTownIndex,
 					uv
 				);
-				cm_BeginPacketFieldDelta((char*) arg2, arg2->entity_id.s32);
+				cm_BeginPacketFieldDelta((char*) sender, sender->entity_id.s32);
 				cm_AppendPacketFieldDelta(4, 1, 0x1c8, (char*) &flags);
 				cm_RequestChangeAttribute();
 				cm_SendTraceEnd((int) "gift");

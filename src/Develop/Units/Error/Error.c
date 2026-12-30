@@ -38,9 +38,9 @@ int WINAPI err_CrashHandler(EXCEPTION_POINTERS* pExceptionPointers);
 
 void err_DoOut(const char* text, int output_mask, int severity);
 unsigned char EmitCrashModuleLine(int*);
-char* GetDebugRecordByIndex(char* arg1, unsigned int arg2);
+char* GetDebugRecordByIndex(char* table, unsigned int index);
 char check_memory_protection(unsigned int);
-char AnalyzeInstruction(int, int, int, int*);
+char AnalyzeInstruction(int ret_addr, int max_back, int call_base, int* out_target);
 void err_DoLog(char* module, unsigned int line, char* msg, int severity);
 
 /* One log file per severity level: the server keeps three, the clients twelve. */
@@ -985,18 +985,18 @@ found:
 /* ADDRESS: GOLDDETL 0x0041b170 */
 /* ADDRESS: SERVERDE 0x10003050 */
 /* ADDRESS: GOLDDE 0x00421ed0 */
-char* GetDebugRecordByIndex(char* arg1, unsigned int arg2)
+char* GetDebugRecordByIndex(char* table, unsigned int index)
 {
 	char* result;
 
-	if (arg2 < *(unsigned int*) (arg1 + 4)) {
-		result = arg1 + 0x10;
-		if (arg2 <= 0) {
+	if (index < *(unsigned int*) (table + 4)) {
+		result = table + 0x10;
+		if (index <= 0) {
 			return result;
 		}
 		do {
 			result = result + *(int*) result + 4;
-		} while (--arg2);
+		} while (--index);
 		return result;
 	}
 	return 0;
@@ -1039,29 +1039,29 @@ char check_memory_protection(unsigned int protect)
 /* ADDRESS: GOLDDETL 0x0041b290 */
 /* ADDRESS: SERVERDE 0x10003170 */
 /* ADDRESS: GOLDDE 0x00421ff0 */
-char AnalyzeInstruction(int arg1, int arg2, int arg3, int* arg4)
+char AnalyzeInstruction(int ret_addr, int max_back, int call_base, int* out_target)
 {
-	*arg4 = 0;
-	if (arg2 >= 5 && *(unsigned char*) (arg1 - 5) == 0xe8) {
-		*arg4 = *(int*) (arg1 - 4) + arg3;
+	*out_target = 0;
+	if (max_back >= 5 && *(unsigned char*) (ret_addr - 5) == 0xe8) {
+		*out_target = *(int*) (ret_addr - 4) + call_base;
 		return 1;
 	}
-	if (arg2 >= 3 && *(char*) (arg1 - 3) == -1 && *(unsigned char*) (arg1 - 2) == 0x14) {
+	if (max_back >= 3 && *(char*) (ret_addr - 3) == -1 && *(unsigned char*) (ret_addr - 2) == 0x14) {
 		return 2;
 	}
-	if (arg2 >= 6 && *(char*) (arg1 - 6) == -1 && *(unsigned char*) (arg1 - 5) == 0x15) {
+	if (max_back >= 6 && *(char*) (ret_addr - 6) == -1 && *(unsigned char*) (ret_addr - 5) == 0x15) {
 		return 2;
 	}
-	if (arg2 >= 2 && *(char*) (arg1 - 2) == -1 && *(unsigned char*) (arg1 - 1) < 0x40) {
+	if (max_back >= 2 && *(char*) (ret_addr - 2) == -1 && *(unsigned char*) (ret_addr - 1) < 0x40) {
 		return 2;
 	}
-	if (arg2 >= 2 && *(char*) (arg1 - 2) == -1 && (*(unsigned char*) (arg1 - 1) & 0xf8) == 0xd0) {
+	if (max_back >= 2 && *(char*) (ret_addr - 2) == -1 && (*(unsigned char*) (ret_addr - 1) & 0xf8) == 0xd0) {
 		return 2;
 	}
-	if (arg2 >= 3 && *(char*) (arg1 - 3) == -1 && (*(unsigned char*) (arg1 - 2) & 0xf8) == 0x50) {
+	if (max_back >= 3 && *(char*) (ret_addr - 3) == -1 && (*(unsigned char*) (ret_addr - 2) & 0xf8) == 0x50) {
 		return 2;
 	}
-	if (arg2 >= 7 && *(char*) (arg1 - 7) == -1 && (*(unsigned char*) (arg1 - 6) & 0xf8) == 0x90) {
+	if (max_back >= 7 && *(char*) (ret_addr - 7) == -1 && (*(unsigned char*) (ret_addr - 6) & 0xf8) == 0x90) {
 		return 2;
 	}
 	return 0;

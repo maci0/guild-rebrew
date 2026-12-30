@@ -1853,12 +1853,12 @@ int ahm_SearchAndSet(SRC* src, TGT* tgt)
 }
 
 /* ADDRESS: SERVERDE 0x1000b680 */
-int ahm_ClampFloatValue(float* arg1, float* arg2)
+int ahm_ClampFloatValue(float* delta, float* state)
 {
 	float sum;
 	float clamp;
 
-	sum = arg1[4] + arg2[1];
+	sum = delta[4] + state[1];
 #if defined(REBREW_SERVERDE)
 	if (sum > g_const_0_0 && !(sum < 1.0f)) {
 		goto clamp_one;
@@ -1866,11 +1866,11 @@ int ahm_ClampFloatValue(float* arg1, float* arg2)
 	if (!(sum > g_const_0_0)) {
 		clamp = g_const_0_0;
 		/* MSVC folds the two stores after scheduling the return value. */
-		if ((unsigned int) arg2 & 3) {
-			*(float*) ((char*) arg2 + sizeof(float)) = clamp;
+		if ((unsigned int) state & 3) {
+			*(float*) ((char*) state + sizeof(float)) = clamp;
 		}
 		else {
-			arg2[1] = clamp;
+			state[1] = clamp;
 		}
 		return 1;
 	}
@@ -1879,11 +1879,11 @@ int ahm_ClampFloatValue(float* arg1, float* arg2)
 	clamp_one:
 		clamp = 1.0f;
 	}
-	arg2[1] = clamp;
+	state[1] = clamp;
 	return 1;
 #endif
 	if (sum > g_const_0_0 && sum < 1.0f) {
-		arg2[1] = sum;
+		state[1] = sum;
 		return 1;
 	}
 	if (sum <= g_const_0_0) {
@@ -1892,7 +1892,7 @@ int ahm_ClampFloatValue(float* arg1, float* arg2)
 	else {
 		clamp = 1.0f;
 	}
-	arg2[1] = clamp;
+	state[1] = clamp;
 	return 1;
 }
 
