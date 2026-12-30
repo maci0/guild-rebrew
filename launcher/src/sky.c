@@ -48,54 +48,55 @@ static float wisp(float x, float y, int seed)
 	return sum;
 }
 
-void sky_open(void)
+/* How thick the clouds are at a place in units, 0 to 1. */
+static float veil_at(float ux, float uy)
 {
-	u32 state = 77;
-	int i;
+	/* The wind blows up to the right and curls the ends. */
+	float bend = 60 * noise2(ux / 330, uy / 190, 5);
+	float along = ux + uy * 0.55f;
+	float across = uy - ux * 0.16f + bend;
+	float patch = noise2(along / 430, across / 150, 9) * 0.62f + noise2(along / 190, across / 70, 10) * 0.38f;
+	/* Most of the show is right of the charter. */
+	float show = (float) exp(-(ux - 950) * (ux - 950) / 84000 - (uy - 230) * (uy - 230) / 17000);
+	float v = wisp(along / 210, across / 27, 20) * clampf((patch - 0.42f + 0.15f * show) * 3.4f, 0, 1);
+	float low = clampf((uy - 300) / 160, 0, 1);
+
+	/* Near the horizon the clouds lie in long flat bars. */
+	v = clampf((v - 0.36f) * 1.9f, 0, 1) * (1 - low) +
+		low * clampf((wisp(ux / 330 + 40, uy / 13, 40) - 0.52f) * 2.6f, 0, 1) * 0.8f;
+	/* The corner with the buttons stays clear, or they would be hard to read. */
+	v *= 1 - 0.94f * smooth(clampf((ux - 975) / 60, 0, 1)) * smooth(clampf((84 - uy) / 34, 0, 1));
+	return smooth(v);
+}
+
+/* The milky way, 0 to 1. */
+static float band_at(float ux, float uy)
+{
+	float d = (ux - 1144 + uy * 0.86f) / 92;
+	float a = 0;
+
+	if (d > -1.6f && d < 1.6f) {
+		a = (float) exp(-d * d * 2.2f) * (0.35f + 1.0f * noise2(ux / 34, uy / 30, 61) * noise2(ux / 11, uy / 12, 62) +
+										  0.25f * noise2(ux / 4, uy / 4, 64));
+		a *= clampf(1.2f - uy / 400, 0, 1);
+		/* A dark rift runs along the middle. */
+		a *= 1 - 0.75f * (float) exp(-(d - 0.12f) * (d - 0.12f) * 34) * smooth(noise2(ux / 20, uy / 16, 63) * 1.3f);
+	}
+	return clampf(a, 0, 1);
+}
+
+static void weave(void)
+{
 	int x;
 	int y;
 
-	if (sky.veil) {
-		return;
-	}
-	sky.veil = (u8*) gfx_alloc(COLS * ROWS);
-	sky.edge = (u8*) gfx_alloc(COLS * ROWS);
-	sky.band = (u8*) gfx_alloc(COLS * ROWS);
 	for (y = 0; y < ROWS; y++) {
 		for (x = 0; x < COLS; x++) {
 			float ux = (float) (x * CELL);
 			float uy = (float) (y * CELL);
-			/* The wind blows up to the right and curls the ends. */
-			float bend = 60 * noise2(ux / 330, uy / 190, 5);
-			float along = ux + uy * 0.55f;
-			float across = uy - ux * 0.16f + bend;
-			float patch = noise2(along / 430, across / 150, 9) * 0.62f + noise2(along / 190, across / 70, 10) * 0.38f;
-			/* Most of the show is right of the charter. */
-			float show = (float) exp(-(ux - 950) * (ux - 950) / 84000 - (uy - 230) * (uy - 230) / 17000);
-			float v = wisp(along / 210, across / 27, 20) * clampf((patch - 0.42f + 0.15f * show) * 3.4f, 0, 1);
-			float low = clampf((uy - 300) / 160, 0, 1);
 
-			/* Near the horizon the clouds lie in long flat bars. */
-			v = clampf((v - 0.36f) * 1.9f, 0, 1) * (1 - low) +
-				low * clampf((wisp(ux / 330 + 40, uy / 13, 40) - 0.52f) * 2.6f, 0, 1) * 0.8f;
-			/* The corner with the buttons stays clear, or they would be hard to read. */
-			v *= 1 - 0.94f * smooth(clampf((ux - 975) / 60, 0, 1)) * smooth(clampf((84 - uy) / 34, 0, 1));
-			sky.veil[y * COLS + x] = (u8) (255 * smooth(v));
-			{
-				float d = (ux - 1144 + uy * 0.86f) / 92;
-				float a = 0;
-
-				if (d > -1.6f && d < 1.6f) {
-					a = (float) exp(-d * d * 2.2f) *
-						(0.35f + 1.0f * noise2(ux / 34, uy / 30, 61) * noise2(ux / 11, uy / 12, 62) +
-						 0.25f * noise2(ux / 4, uy / 4, 64));
-					a *= clampf(1.2f - uy / 400, 0, 1);
-					/* A dark rift runs along the middle. */
-					a *= 1 - 0.75f * (float) exp(-(d - 0.12f) * (d - 0.12f) * 34) *
-								 smooth(noise2(ux / 20, uy / 16, 63) * 1.3f);
-				}
-				sky.band[y * COLS + x] = (u8) (255 * clampf(a, 0, 1));
-			}
+			sky.veil[y * COLS + x] = (u8) (255 * veil_at(ux, uy));
+			sky.band[y * COLS + x] = (u8) (255 * band_at(ux, uy));
 		}
 	}
 	for (y = 0; y < ROWS; y++) {
@@ -106,6 +107,13 @@ void sky_open(void)
 			sky.edge[y * COLS + x] = (u8) clampf((float) (128 + (here - below)), 0, 255);
 		}
 	}
+}
+
+static void scatter_stars(void)
+{
+	u32 state = 77;
+	int i;
+
 	for (i = 0; i < STARS; i++) {
 		Star* s = sky.star + i;
 		float y2 = rnd_float(&state, 0, 1);
@@ -118,6 +126,12 @@ void sky_open(void)
 		s->bright = 0.25f + 0.75f * size * size;
 		s->tint = (int) (rnd(&state) % 5);
 	}
+}
+
+static void spread_glow(void)
+{
+	int i;
+
 	for (i = 0; i < NEAR; i++) {
 		float d = (float) sqrt((float) i * 64); /* units */
 
@@ -125,6 +139,19 @@ void sky_open(void)
 		d = (float) i * 0.5f;
 		sky.along[i] = (int) (256 * (float) exp(-d / 330));
 	}
+}
+
+void sky_open(void)
+{
+	if (sky.veil) {
+		return;
+	}
+	sky.veil = (u8*) gfx_alloc(COLS * ROWS);
+	sky.edge = (u8*) gfx_alloc(COLS * ROWS);
+	sky.band = (u8*) gfx_alloc(COLS * ROWS);
+	weave();
+	scatter_stars();
+	spread_glow();
 }
 
 int sky_light(const Sky* now, float zoom)
@@ -185,6 +212,7 @@ static void stars(Image* to, int y0, int y1)
 	}
 }
 
+/* The row setup stays in here: arrays filled by another function make every pixel slower with VC6. */
 void sky_rows(Image* to, int y0, int y1)
 {
 	static const float at[4] = {0, 190, 380, 540};
@@ -215,15 +243,16 @@ void sky_rows(Image* to, int y0, int y1)
 		u32 a = s->stops[stop];
 		u32 b = s->stops[stop + 1];
 		float dy = uy - s->y;
-		/* The glow hugs the horizon, whatever the height of the sun. */
-		int band = (int) (256 * s->band * (float) exp(-(uy - 400) * (uy - 400) / 21000));
 		int cy = (int) (uy / CELL * 256);
 		int cell_y = cy >> 8;
 		int frac_y = cy & 255;
+		/* The glow hugs the horizon, whatever the height of the sun. */
+		int band = (int) (256 * s->band * (float) exp(-(uy - 400) * (uy - 400) / 21000));
+		/* The clouds end above the river. */
+		int fade = (int) (256 * clampf((520 - uy) / 90, 0, 1));
 		int base[3];
 		int veil[3];
 		u32 v = color_mix(s->veil_high, s->veil_low, smooth(clampf((uy - 40) / 360, 0, 1)));
-		int fade = (int) (256 * clampf((520 - uy) / 90, 0, 1));
 		int noise = (y * 7 + 3) & 15;
 		int px;
 

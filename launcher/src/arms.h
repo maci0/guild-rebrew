@@ -77,13 +77,11 @@ u32 tincture_color(int tincture);
 
 /* The shield stands with its top left corner at x, y and is `w` wide and w * SHIELD_TALL high. */
 #define SHIELD_TALL 1.2f
-/* `light` colors the cloth or the wood they are painted on. */
-/* `bulge` is 0 for a wooden shield, else how far the cloth below it swings out, in units. */
+/* `light` colors the cloth or the wood they are painted on.
+ * `bulge` is 0 for a wooden shield, else how far the cloth below it swings out, in units. */
 void arms_draw(Gfx* g, ArmsPaint* paint, float x, float y, float w, u32 light, float bulge);
+/* A small flag in the wind: the arms without their extras. */
 void arms_banner(Gfx* g, ArmsPaint* paint, float x, float y, float w, float h, float wave, u32 light);
 /* Masks for a relief: `high` stands out, `line` is engraved. The tinctures become their hatchings. */
 void arms_relief(Gfx* g, const Arms* arms, float x, float y, float w, u8* high, u8* line, int mw, int mh);
-void shield_path(Gfx* g, float x, float y, float w);
-void charge_path(Gfx* g, int charge, float cx, float cy, float r);
-
 #endif

@@ -1,5 +1,6 @@
 #include "fireworks.h"
 
+#include "arms_shapes.h"
 #include "sound.h"
 #include "sparks.h"
 

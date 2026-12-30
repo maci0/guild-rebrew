@@ -283,6 +283,40 @@ static void block4(const int* c, u8* out, int pitch)
 	}
 }
 
+/* Gives each part room for its pixels. */
+static int make_parts(Jpeg* j, int columns, int rows)
+{
+	int i;
+
+	for (i = 0; i < j->parts; i++) {
+		Part* p = j->part + i;
+
+		p->w = columns * p->across * p->step;
+		p->h = rows * p->down * p->step;
+		p->px = (u8*) malloc((size_t) p->w * (size_t) p->h);
+		if (!p->px) {
+			return 0;
+		}
+	}
+	return 1;
+}
+
+/* Goes on behind the next restart mark, where the counting begins again. */
+static void restart(Jpeg* j)
+{
+	int i;
+
+	j->bits = 0;
+	j->have = 0;
+	while (j->at + 1 < j->end && !(j->at[0] == 0xff && j->at[1] >= 0xd0 && j->at[1] <= 0xd7)) {
+		j->at++;
+	}
+	j->at += j->at + 1 < j->end ? 2 : 0;
+	for (i = 0; i < j->parts; i++) {
+		j->part[i].last = 0;
+	}
+}
+
 static int scan(Jpeg* j)
 {
 	int most_across = 1;
@@ -304,15 +338,8 @@ static int scan(Jpeg* j)
 	}
 	columns = (j->w + 8 * most_across - 1) / (8 * most_across);
 	rows = (j->h + 8 * most_down - 1) / (8 * most_down);
-	for (i = 0; i < j->parts; i++) {
-		Part* p = j->part + i;
-
-		p->w = columns * p->across * p->step;
-		p->h = rows * p->down * p->step;
-		p->px = (u8*) malloc((size_t) p->w * (size_t) p->h);
-		if (!p->px) {
-			return 0;
-		}
+	if (!make_parts(j, columns, rows)) {
+		return 0;
 	}
 	for (y = 0; y < rows; y++) {
 		for (x = 0; x < columns; x++) {
@@ -340,117 +367,163 @@ static int scan(Jpeg* j)
 			}
 			if (j->restart && !--left) {
 				left = j->restart;
-				j->bits = 0;
-				j->have = 0;
-				while (j->at + 1 < j->end && !(j->at[0] == 0xff && j->at[1] >= 0xd0 && j->at[1] <= 0xd7)) {
-					j->at++;
-				}
-				j->at += j->at + 1 < j->end ? 2 : 0;
-				for (i = 0; i < j->parts; i++) {
-					j->part[i].last = 0;
-				}
+				restart(j);
 			}
 		}
 	}
 	return 1;
 }
 
+/* The marks after 0xff that begin a segment. */
+enum {
+	FRAME = 0xc0,
+	HUFFMAN = 0xc4,
+	START = 0xd8,
+	SCAN = 0xda,
+	QUANT = 0xdb,
+	RESTART = 0xdd
+};
+
+/* These read one segment of the header from `p` to `stop`. They return 0 if it is damaged. */
+
+static int read_quant(Jpeg* j, const u8* p, const u8* stop)
+{
+	int i;
+
+	while (stop - p >= 65) {
+		if (p[0] > 3) {
+			return 0;
+		}
+		for (i = 0; i < 64; i++) {
+			j->quant[p[0]][i] = p[1 + i];
+		}
+		p += 65;
+	}
+	return 1;
+}
+
+static int read_huffman(Jpeg* j, const u8* p, const u8* stop)
+{
+	int i;
+
+	while (stop - p >= 17) {
+		int total = 0;
+
+		for (i = 0; i < 16; i++) {
+			total += p[1 + i];
+		}
+		if ((p[0] & 0xef) > 3 || total > 256 || stop - p < 17 + total ||
+			!build(&j->huff[p[0] >> 4][p[0] & 3], p + 1, p + 17, total)) {
+			return 0;
+		}
+		p += 17 + total;
+	}
+	return 1;
+}
+
+static int read_restart(Jpeg* j, const u8* p, const u8* stop)
+{
+	if (stop - p < 2) {
+		return 0;
+	}
+	j->restart = p[0] << 8 | p[1];
+	return 1;
+}
+
+static int read_frame(Jpeg* j, const u8* p, const u8* stop)
+{
+	int i;
+
+	if (stop - p < 6 || p[0] != 8) {
+		return 0;
+	}
+	j->h = p[1] << 8 | p[2];
+	j->w = p[3] << 8 | p[4];
+	j->parts = p[5];
+	if ((j->parts != 1 && j->parts != 3) || !j->w || !j->h || j->w > 8192 || j->h > 8192 ||
+		stop - p < 6 + 3 * j->parts) {
+		return 0;
+	}
+	for (i = 0; i < j->parts; i++) {
+		int most = i ? 1 : 2;
+
+		j->part[i].id = p[6 + 3 * i];
+		j->part[i].across = p[7 + 3 * i] >> 4;
+		j->part[i].down = p[7 + 3 * i] & 15;
+		j->part[i].quant = p[8 + 3 * i] & 3;
+		if (j->part[i].across < 1 || j->part[i].across > most || j->part[i].down != j->part[i].across) {
+			return 0;
+		}
+	}
+	if (j->parts == 1) {
+		j->part[0].across = j->part[0].down = 1;
+	}
+	return 1;
+}
+
+static int read_scan(Jpeg* j, const u8* p, const u8* stop)
+{
+	int i;
+
+	if (!j->parts || stop - p < 1 + 2 * j->parts || p[0] != j->parts) {
+		return 0;
+	}
+	for (i = 0; i < j->parts; i++) {
+		if (p[1 + 2 * i] != j->part[i].id) {
+			return 0;
+		}
+		j->part[i].dc = p[2 + 2 * i] >> 4 & 3;
+		j->part[i].ac = p[2 + 2 * i] & 3;
+	}
+	return 1;
+}
+
+/* Reads everything before the first block of pixels. */
 static int header(Jpeg* j)
 {
-	if (j->end - j->at < 4 || j->at[0] != 0xff || j->at[1] != 0xd8) {
+	if (j->end - j->at < 4 || j->at[0] != 0xff || j->at[1] != START) {
 		return 0;
 	}
 	j->at += 2;
 	for (;;) {
-		const u8* p;
+		const u8* p = j->at + 4;
 		const u8* stop;
 		int mark;
 		int size;
-		int i;
-		int k;
+		int ok = 1;
 
 		if (j->end - j->at < 4 || j->at[0] != 0xff) {
 			return 0;
 		}
 		mark = j->at[1];
 		size = j->at[2] << 8 | j->at[3];
-		p = j->at + 4;
 		if (size < 2 || size + 2 > j->end - j->at) {
 			return 0;
 		}
 		stop = j->at + 2 + size;
 		j->at = stop;
-		if (mark == 0xdb) {
-			while (stop - p >= 65) {
-				if (p[0] > 3) {
-					return 0;
-				}
-				for (i = 0; i < 64; i++) {
-					j->quant[p[0]][i] = p[1 + i];
-				}
-				p += 65;
-			}
+		switch (mark) {
+		case QUANT:
+			ok = read_quant(j, p, stop);
+			break;
+		case HUFFMAN:
+			ok = read_huffman(j, p, stop);
+			break;
+		case RESTART:
+			ok = read_restart(j, p, stop);
+			break;
+		case FRAME:
+			ok = read_frame(j, p, stop);
+			break;
+		case SCAN:
+			return read_scan(j, p, stop);
+		default:
+			/* Other frames are progressive or stranger. */
+			ok = mark <= 0xc0 || mark >= 0xd0 || mark == 0xc8 || mark == 0xcc;
+			break;
 		}
-		else if (mark == 0xc4) {
-			while (stop - p >= 17) {
-				int total = 0;
-
-				for (i = 0; i < 16; i++) {
-					total += p[1 + i];
-				}
-				if ((p[0] & 0xef) > 3 || total > 256 || stop - p < 17 + total ||
-					!build(&j->huff[p[0] >> 4][p[0] & 3], p + 1, p + 17, total)) {
-					return 0;
-				}
-				p += 17 + total;
-			}
-		}
-		else if (mark == 0xdd) {
-			if (stop - p < 2) {
-				return 0;
-			}
-			j->restart = p[0] << 8 | p[1];
-		}
-		else if (mark == 0xc0) {
-			if (stop - p < 6 || p[0] != 8) {
-				return 0;
-			}
-			j->h = p[1] << 8 | p[2];
-			j->w = p[3] << 8 | p[4];
-			j->parts = p[5];
-			if ((j->parts != 1 && j->parts != 3) || !j->w || !j->h || j->w > 8192 || j->h > 8192 ||
-				stop - p < 6 + 3 * j->parts) {
-				return 0;
-			}
-			for (i = 0; i < j->parts; i++) {
-				j->part[i].id = p[6 + 3 * i];
-				j->part[i].across = p[7 + 3 * i] >> 4;
-				j->part[i].down = p[7 + 3 * i] & 15;
-				j->part[i].quant = p[8 + 3 * i] & 3;
-				k = i ? 1 : 2;
-				if (j->part[i].across < 1 || j->part[i].across > k || j->part[i].down != j->part[i].across) {
-					return 0;
-				}
-			}
-			if (j->parts == 1) {
-				j->part[0].across = j->part[0].down = 1;
-			}
-		}
-		else if (mark == 0xda) {
-			if (!j->parts || stop - p < 1 + 2 * j->parts || p[0] != j->parts) {
-				return 0;
-			}
-			for (i = 0; i < j->parts; i++) {
-				if (p[1 + 2 * i] != j->part[i].id) {
-					return 0;
-				}
-				j->part[i].dc = p[2 + 2 * i] >> 4 & 3;
-				j->part[i].ac = p[2 + 2 * i] & 3;
-			}
-			return 1;
-		}
-		else if (mark > 0xc0 && mark < 0xd0 && mark != 0xc8 && mark != 0xcc) {
-			return 0; /* progressive and other forms */
+		if (!ok) {
+			return 0;
 		}
 	}
 }
