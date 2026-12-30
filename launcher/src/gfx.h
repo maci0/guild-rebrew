@@ -84,6 +84,8 @@ Box box_cut(Box a, Box b);
 Box box_join(Box a, Box b);
 int box_empty(const Box* b);
 
+/* Prepares ellipse vertices before any drawing jobs start. */
+void gfx_prepare(void);
 void gfx_begin(Gfx* g, Image* im, float zoom);
 /* Begins a draw with the buffers of an initialized or zeroed context. */
 void gfx_reuse(Gfx* g, Image* im, float zoom);

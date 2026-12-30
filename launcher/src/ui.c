@@ -2175,6 +2175,7 @@ void ui_init(void)
 {
 	int i;
 
+	gfx_prepare();
 	memset(&ui, 0, sizeof(ui));
 	memset(&u, 0, sizeof(u));
 	ui.motion = 1;

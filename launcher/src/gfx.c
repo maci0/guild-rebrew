@@ -486,12 +486,14 @@ void gfx_line(Gfx* g, float x, float y)
 	g->at.y = y;
 }
 
+#define CURVE_PIECES 64
+
 /* Enough straight pieces that the error stays below a tenth of a pixel. */
 static int pieces(const Gfx* g, float deviation)
 {
 	int n = (int) (sqrt((double) (deviation * gfx_zoom(g))) * 1.6) + 1;
 
-	return n > 64 ? 64 : n;
+	return n > CURVE_PIECES ? CURVE_PIECES : n;
 }
 
 void gfx_quad(Gfx* g, float cx, float cy, float x, float y)
@@ -573,28 +575,65 @@ void gfx_round(Gfx* g, float x, float y, float w, float h, float r)
 	gfx_arc(g, x + r, y + r, r, PI, PI * 3 / 2);
 }
 
-static void ellipse(Gfx* g, float cx, float cy, float rx, float ry, float turn)
+static Point circle[CURVE_PIECES][(CURVE_PIECES + 1) * 4];
+static int circle_ready;
+
+void gfx_prepare(void)
 {
-	int n = pieces(g, rx > ry ? rx * 2 : ry * 2) * 4 + 4;
+	int divisions;
+
+	if (circle_ready) {
+		return;
+	}
+	for (divisions = 1; divisions <= CURVE_PIECES; divisions++) {
+		int n = (divisions + 1) * 4;
+		int i;
+
+		for (i = 1; i < n; i++) {
+			float t = 2 * PI * (float) i / (float) n;
+
+			circle[divisions - 1][i].x = (float) cos(t);
+			circle[divisions - 1][i].y = (float) sin(t);
+		}
+	}
+	circle_ready = 1;
+}
+
+static void ellipse(Gfx* g, float cx, float cy, float rx, float ry, int reverse)
+{
+	int divisions = pieces(g, rx > ry ? rx * 2 : ry * 2);
+	int n = (divisions + 1) * 4;
 	int i;
 
 	gfx_move(g, cx + rx, cy);
-	for (i = 1; i < n; i++) {
-		float t = turn * (float) i / (float) n;
+	if (circle_ready) {
+		const Point* unit = circle[divisions - 1];
+		float height = reverse ? -ry : ry;
 
-		gfx_line(g, cx + rx * (float) cos(t), cy + ry * (float) sin(t));
+		for (i = 1; i < n; i++) {
+			gfx_line(g, cx + rx * unit[i].x, cy + height * unit[i].y);
+		}
+	}
+	else {
+		float turn = reverse ? -2 * PI : 2 * PI;
+
+		for (i = 1; i < n; i++) {
+			float t = turn * (float) i / (float) n;
+
+			gfx_line(g, cx + rx * (float) cos(t), cy + ry * (float) sin(t));
+		}
 	}
 }
 
 void gfx_ellipse(Gfx* g, float cx, float cy, float rx, float ry)
 {
-	ellipse(g, cx, cy, rx, ry, 2 * PI);
+	ellipse(g, cx, cy, rx, ry, 0);
 }
 
 /* Runs the other way round, so it cuts a hole into the shape it lies in. */
 void gfx_hole(Gfx* g, float cx, float cy, float rx, float ry)
 {
-	ellipse(g, cx, cy, rx, ry, -2 * PI);
+	ellipse(g, cx, cy, rx, ry, 1);
 }
 
 void gfx_poly(Gfx* g, const float* xy, int count)
