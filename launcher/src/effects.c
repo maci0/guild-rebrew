@@ -750,15 +750,17 @@ static void fog(Gfx* g, float from, float to, float power)
 		a = noise2((float) x / sc.zoom / 88 + sc.seconds * 0.06f, uy / 15 - sc.seconds * 0.02f, 71);
 		for (; x < g->clip.x1; x += step) {
 			float b = noise2((float) (x + step) / sc.zoom / 88 + sc.seconds * 0.06f, uy / 15 - sc.seconds * 0.02f, 71);
+			int first = x < g->clip.x0 ? g->clip.x0 - x : 0;
+			int end = x + step > g->clip.x1 ? g->clip.x1 - x : step;
 			int i;
 
-			for (i = 0; i < step; i++) {
-				if (x + i >= g->clip.x0 && x + i < g->clip.x1) {
-					o[x + i] = color_mix(
-						o[x + i],
-						c,
-						k * clampf(((a + (b - a) * (float) i / (float) step) - 0.24f) * 1.7f, 0, 1)
-					);
+			if (a > 0.24f || b > 0.24f) {
+				for (i = first; i < end; i++) {
+					float opacity = k * clampf(((a + (b - a) * (float) i / (float) step) - 0.24f) * 1.7f, 0, 1);
+
+					if (opacity > 0) {
+						o[x + i] = color_mix(o[x + i], c, opacity);
+					}
 				}
 			}
 			a = b;
