@@ -4,6 +4,7 @@
  *   probe blend              the fast mixing of rows against its formula
  *   probe jpeg FILE half     the size of the picture and its samples, or "damaged"
  *   probe sound              level of each sound, of silence and of all together
+ *   probe clock              advances the town clock with 10-microsecond steps
  *   probe frames COUNT HOUR [SEASON]  CPU time for animated 1200 by 720 frames
  *
  * The linker sends the calls of the text functions through __wrap_ versions, which note where text stands. */
@@ -12,6 +13,7 @@
 #include "../src/scene.h"
 #include "../src/sound.h"
 #include "../src/text.h"
+#include "../src/town.h"
 #include "../src/ui.h"
 
 #include <stdio.h>
@@ -381,6 +383,23 @@ static int frames(int count, float hour, int season)
 	return 0;
 }
 
+static int animation_clock(void)
+{
+	int i;
+	float start;
+	float advanced;
+
+	for (i = 0; i < 8192; i++) {
+		scene_step(0.0625f, 0);
+	}
+	start = sc.seconds;
+	for (i = 0; i < 200; i++) {
+		scene_step(0.00001f, 0);
+	}
+	advanced = sc.seconds - start;
+	return start == 512 && advanced > 0.0019f && advanced < 0.0021f ? 0 : 2;
+}
+
 int main(int argc, char** argv)
 {
 	const char* what = argc > 1 ? argv[1] : "";
@@ -397,11 +416,14 @@ int main(int argc, char** argv)
 	else if (!strcmp(what, "sound")) {
 		sound();
 	}
+	else if (!strcmp(what, "clock")) {
+		return animation_clock();
+	}
 	else if (!strcmp(what, "frames") && (argc == 4 || argc == 5)) {
 		return frames(atoi(argv[2]), (float) atof(argv[3]), argc == 5 ? atoi(argv[4]) : SUMMER);
 	}
 	else {
-		fprintf(stderr, "usage: probe layout | blend | jpeg FILE 0|1 | sound | frames COUNT HOUR [SEASON]\n");
+		fprintf(stderr, "usage: probe layout | blend | jpeg FILE 0|1 | sound | clock | frames COUNT HOUR [SEASON]\n");
 		return 2;
 	}
 	return 0;

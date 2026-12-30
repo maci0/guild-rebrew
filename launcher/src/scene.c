@@ -11,6 +11,7 @@
 #define SLICES_A_FRAME 40
 
 static float hour_to;
+static double elapsed;
 static float loud;
 static int hole_closed;
 
@@ -91,7 +92,9 @@ void scene_step(float step, const Point* mouse)
 	float lean = mouse ? clampf((mouse->x - 600) / 600, -1, 1) : 0.25f * (float) sin(sc.seconds * 0.13f);
 	int i;
 
-	sc.seconds += step;
+	/* Small steps can be less than one float interval in a long session. */
+	elapsed += step;
+	sc.seconds = (float) elapsed;
 	for (i = 1; i < LAYERS; i++) {
 		sc.off[i] += (-lean * depth[i] - sc.off[i]) * clampf(step * 4, 0, 1);
 	}

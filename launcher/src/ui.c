@@ -89,6 +89,7 @@ static struct {
 	float turn;
 	float melt;
 	float press;
+	double elapsed;
 	float seconds;
 	float blink;
 	float scroll;
@@ -120,7 +121,7 @@ static struct {
 	float shake;
 	float embers;
 	float card_hour; /* of the light on the card */
-	float heard;     /* when the last hover sounded */
+	double heard;    /* when the last hover sounded */
 } u;
 
 static const char* tr(int s)
@@ -1511,7 +1512,8 @@ int ui_tick(float seconds)
 		u.hover = find(u.mouse.x, u.mouse.y);
 	}
 	if (ui.motion) {
-		u.seconds += seconds;
+		u.elapsed += seconds;
+		u.seconds = (float) u.elapsed;
 		scene_step(seconds, u.inside ? &u.mouse : 0);
 		scene_sound(ui.state == STATE_IDLE ? 1.0f : 0.5f);
 		if (u.fall >= 0) {
@@ -1678,9 +1680,9 @@ void ui_mouse(float x, float y)
 		return;
 	}
 	i = find(x, y);
-	if (i != u.hover && i && u.seconds - u.heard > 0.05f) {
+	if (i != u.hover && i && u.elapsed - u.heard > 0.05) {
 		sound_play(SOUND_HOVER, i == ID_PLAY ? 0.9f : 0.55f, sound_pan(x));
-		u.heard = u.seconds;
+		u.heard = u.elapsed;
 	}
 	u.hover = i;
 }
