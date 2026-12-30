@@ -546,22 +546,26 @@ typedef struct {
 	Image stage;
 	Image copy;
 	Box clip[2];
-	int next[2];
+	u8 copied[2][SCENE_H];
 } Bands;
 
-/* The portable runner executes jobs in index order. */
+/* Every row must finish exactly once, in any job order. */
 static void copy_band(void* data, Box rows)
 {
 	Bands* b = (Bands*) data;
 	int k = rows.x0 == b->clip[0].x0 ? 0 : 1;
 	const Box* clip = b->clip + k;
+	int y;
 
-	if (rows.x0 != clip->x0 || rows.x1 != clip->x1 || rows.y0 != b->next[k] || rows.y1 <= rows.y0 ||
-		rows.y1 > clip->y1) {
+	if (rows.x0 != clip->x0 || rows.x1 != clip->x1 || rows.y0 < clip->y0 || rows.y1 <= rows.y0 || rows.y1 > clip->y1) {
 		exit(1);
 	}
+	for (y = rows.y0; y < rows.y1; y++) {
+		if (b->copied[k][y]++) {
+			exit(1);
+		}
+	}
 	image_copy(&b->copy, &b->stage, &rows);
-	b->next[k] = rows.y1;
 }
 
 static int bands(void)
@@ -580,6 +584,8 @@ static int bands(void)
 	scene_step(0, 0);
 	gfx_begin(&g, &b.stage, 1);
 	for (i = 0; i < 4; i++) {
+		int k;
+
 		/* A full frame, two tall clips, then a water-only clip paired with sky. */
 		if (i == 1) {
 			g.clip = box_make(616, 0, 1200, 720);
@@ -596,10 +602,18 @@ static int bands(void)
 		}
 		scene_step(i == 3 ? 1.0f : 0.02f, 0);
 		b.clip[0] = g.clip;
-		b.next[0] = b.clip[0].y0;
-		b.next[1] = b.clip[1].y0;
+		memset(b.copied, 0, sizeof(b.copied));
 		scene_live(&g, i ? &b.clip[1] : 0, &arms, 1, copy_band, &b);
-		if (b.next[0] != b.clip[0].y1 || b.next[1] != b.clip[1].y1 || memcmp(&g.clip, &b.clip[0], sizeof(Box)) != 0 ||
+		for (k = 0; k < 2; k++) {
+			int y;
+
+			for (y = b.clip[k].y0; y < b.clip[k].y1; y++) {
+				if (!b.copied[k][y]) {
+					return 1;
+				}
+			}
+		}
+		if (memcmp(&g.clip, &b.clip[0], sizeof(Box)) != 0 ||
 			memcmp(b.stage.px, b.copy.px, b.stage.w * b.stage.h * sizeof(u32)) != 0) {
 			return 1;
 		}

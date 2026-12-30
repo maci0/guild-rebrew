@@ -219,6 +219,11 @@ static void draw_band(void* data, int i)
 		}
 		i--;
 	}
+	/* Start the busy quay and river bands first so other workers can take
+	 * the lighter sky rows while the boats and birds are still drawing. */
+	if (i < p->split && (p->draw == draw_river || p->draw == draw_land)) {
+		i = p->split - 1 - i;
+	}
 	/* Each clip starts at its own top. Keep the cache index unique across both. */
 	rows = p->rows[i >= p->split];
 	index = i >= p->split ? i - p->split : i;
