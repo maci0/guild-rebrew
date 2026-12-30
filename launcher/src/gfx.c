@@ -255,6 +255,108 @@ static void translated_row(u32* out, const Image* from, int n, int u, int v, u32
 	}
 }
 
+/* Interpolate eight channels. The result fits in 16 bits before the shift,
+ * including when the difference wraps during multiplication. */
+static PIXEL_INLINE __m128i between(__m128i a, __m128i b, __m128i weight)
+{
+	__m128i change = _mm_mullo_epi16(_mm_sub_epi16(b, a), weight);
+
+	return _mm_srli_epi16(_mm_add_epi16(_mm_slli_epi16(a, 8), change), 8);
+}
+
+static PIXEL_INLINE __m128i fractions(int start, int step)
+{
+	__m128i offsets = _mm_set_epi32(3 * step, 2 * step, step, 0);
+	__m128i coords = _mm_add_epi32(_mm_set1_epi32(start), offsets);
+	__m128i part = _mm_and_si128(_mm_srli_epi32(coords, 8), _mm_set1_epi32(255));
+
+	return _mm_or_si128(part, _mm_slli_epi32(part, 16));
+}
+
+/* Four adjacent samples share two source rows. Round after each axis
+ * just as in blend4, including the alpha channel. */
+static PIXEL_INLINE void picture_four(u32* out, const u32* p, int stride, int u, int v, int dx, int dy)
+{
+	const __m128i zero = _mm_setzero_si128();
+	__m128i a = _mm_loadu_si128((const __m128i*) p);
+	__m128i b = _mm_loadu_si128((const __m128i*) (p + 1));
+	__m128i c = _mm_loadu_si128((const __m128i*) (p + stride));
+	__m128i d = _mm_loadu_si128((const __m128i*) (p + stride + 1));
+	__m128i any = _mm_or_si128(_mm_or_si128(a, b), _mm_or_si128(c, d));
+	__m128i fx, fy, left, right, low, high, colors;
+	__m128i alpha, opaque, keep, to;
+
+	if (_mm_movemask_epi8(_mm_cmpeq_epi32(any, zero)) == 0xffff) {
+		return;
+	}
+	fx = fractions(u, dx);
+	fy = fractions(v, dy);
+	left = _mm_unpacklo_epi32(fx, fx);
+	right = _mm_unpackhi_epi32(fx, fx);
+	low = between(
+		between(_mm_unpacklo_epi8(a, zero), _mm_unpacklo_epi8(b, zero), left),
+		between(_mm_unpacklo_epi8(c, zero), _mm_unpacklo_epi8(d, zero), left),
+		_mm_unpacklo_epi32(fy, fy)
+	);
+	high = between(
+		between(_mm_unpackhi_epi8(a, zero), _mm_unpackhi_epi8(b, zero), right),
+		between(_mm_unpackhi_epi8(c, zero), _mm_unpackhi_epi8(d, zero), right),
+		_mm_unpackhi_epi32(fy, fy)
+	);
+	colors = _mm_packus_epi16(low, high);
+	/* picture_over treats both 254 and 255 as opaque. */
+	alpha = _mm_srli_epi32(colors, 24);
+	opaque = _mm_cmpgt_epi32(alpha, _mm_set1_epi32(253));
+	colors = _mm_or_si128(_mm_andnot_si128(_mm_cmpeq_epi32(alpha, zero), colors), _mm_slli_epi32(opaque, 24));
+	if (_mm_movemask_epi8(opaque) != 0xffff) {
+		keep = _mm_andnot_si128(opaque, _mm_sub_epi32(_mm_set1_epi32(256), alpha));
+		keep = _mm_or_si128(keep, _mm_slli_epi32(keep, 16));
+		to = _mm_loadu_si128((const __m128i*) out);
+		low = _mm_mullo_epi16(_mm_unpacklo_epi8(to, zero), _mm_unpacklo_epi32(keep, keep));
+		high = _mm_mullo_epi16(_mm_unpackhi_epi8(to, zero), _mm_unpackhi_epi32(keep, keep));
+		colors = _mm_add_epi32(colors, _mm_packus_epi16(_mm_srli_epi16(low, 8), _mm_srli_epi16(high, 8)));
+	}
+	_mm_storeu_si128((__m128i*) out, colors);
+}
+
+static PIXEL_INLINE void picture_one(u32* out, const u32* p, int stride, int u, int v, u32 fade)
+{
+	u32 c;
+
+	if (!(p[0] | p[1] | p[stride] | p[stride + 1])) {
+		return;
+	}
+	c = blend4(p, p + stride, (u32) (u >> 8 & 255), (u32) (v >> 8 & 255));
+	*out = picture_over(*out, c, fade);
+}
+
+static void adjacent_row(u32* o, const Image* from, int width, int u, int v, int step_x, int step_y)
+{
+	int px;
+
+	for (px = 0; px < width; px++, o++, u += step_x, v += step_y) {
+		int ix = u >> 16;
+		int iy = v >> 16;
+
+		if (ix < 0 || iy < 0 || ix >= from->w - 1 || iy >= from->h - 1) {
+			continue;
+		}
+		/* Relative to a one-pixel step the drift is linear. If both
+		 * ends stay in their cells, so do the middle samples. */
+		if (px + 4 <= width && ix + 4 < from->w && (unsigned int) ((u & 65535) + 3 * (step_x - 65536)) < 65536 &&
+			(unsigned int) ((v & 65535) + 3 * step_y) < 65536) {
+			picture_four(o, from->px + iy * from->w + ix, from->w, u, v, step_x, step_y);
+			px += 3;
+			o += 3;
+			u += 3 * step_x;
+			v += 3 * step_y;
+			continue;
+		}
+
+		picture_one(o, from->px + iy * from->w + ix, from->w, u, v, 256);
+	}
+}
+
 void gfx_picture(Gfx* g, const Image* from, float x, float y)
 {
 	Matrix m = g->m;
@@ -268,6 +370,7 @@ void gfx_picture(Gfx* g, const Image* from, float x, float y)
 	float oy;
 	int step_x;
 	int step_y;
+	int adjacent;
 	u32 fade;
 	Box b;
 	int i;
@@ -299,41 +402,43 @@ void gfx_picture(Gfx* g, const Image* from, float x, float y)
 	fade = (u32) (256 * clampf(g->alpha, 0, 1));
 	step_x = (int) (m.d / det * 65536);
 	step_y = (int) (-m.b / det * 65536);
+	/* Four samples can stay adjacent only if three steps drift less
+	 * than one pixel on both axes. Coordinates are 16.16 fixed point. */
+	adjacent = fade == 256 && from->px != g->im->px && step_x >= 65536 - 65536 / 3 && step_x <= 65536 + 65536 / 3 &&
+			   step_y >= -65536 / 3 && step_y <= 65536 / 3;
 	for (py = b.y0; py < b.y1; py++) {
 		float dx = (float) b.x0 + 0.5f - m.e;
 		float dy = (float) py + 0.5f - m.f;
+#ifdef _MSC_VER
+		/* Keep the original x87 precision of the vertical origin even
+		 * when the sampler makes the compiler spill this product. */
+		double tilt = (double) m.b * dx;
+#else
+		float tilt = m.b * dx;
+#endif
 		u32* o = g->im->px + py * g->im->w + b.x0;
 		int u;
 		int v;
 
 		ox = (m.d * dx - m.c * dy) / det - 0.5f;
-		oy = (m.a * dy - m.b * dx) / det - 0.5f;
+		oy = (float) (m.a * dy - tilt) / det - 0.5f;
 		u = (int) (ox * 65536);
 		v = (int) (oy * 65536);
 		if (step_x == 65536 && !step_y && (!(u & 0xff00) || !(v & 0xff00))) {
 			translated_row(o, from, b.x1 - b.x0, u, v, fade);
 			continue;
 		}
+
+		if (adjacent) {
+			adjacent_row(o, from, b.x1 - b.x0, u, v, step_x, step_y);
+			continue;
+		}
 		for (px = b.x0; px < b.x1; px++, o++, u += step_x, v += step_y) {
 			int ix = u >> 16;
 			int iy = v >> 16;
-			u32 c;
-
-			if (ix < 0 || iy < 0 || ix >= from->w - 1 || iy >= from->h - 1) {
-				continue;
+			if (ix >= 0 && iy >= 0 && ix < from->w - 1 && iy < from->h - 1) {
+				picture_one(o, from->px + iy * from->w + ix, from->w, u, v, fade);
 			}
-			c = from->px[iy * from->w + ix];
-			if (!(c | from->px[(iy + 1) * from->w + ix + 1] | from->px[iy * from->w + ix + 1] |
-				  from->px[(iy + 1) * from->w + ix])) {
-				continue;
-			}
-			c = blend4(
-				from->px + iy * from->w + ix,
-				from->px + (iy + 1) * from->w + ix,
-				(u32) (u >> 8 & 255),
-				(u32) (v >> 8 & 255)
-			);
-			*o = picture_over(*o, c, fade);
 		}
 	}
 }

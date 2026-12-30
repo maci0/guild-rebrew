@@ -803,6 +803,52 @@ static int edge_coverage(Gfx* g)
 	return 1;
 }
 
+/* One-column clips force scalar sampling. Use exact binary fractions and
+ * unit determinants so clipping cannot round the starting coordinates. */
+static int tiled_pictures(void)
+{
+	u32 pixels[29 * 17];
+	u32 whole[37 * 25];
+	u32 strips[37 * 25];
+	Image from = {29, 17, pixels};
+	Image to = {37, 25, whole};
+	u32 state = 1400;
+	Gfx g;
+	int round;
+	int i;
+
+	gfx_begin(&g, &to, 1);
+	for (round = 0; round < 32; round++) {
+		for (i = 0; i < from.w * from.h; i++) {
+			u32 a = i < 58 ? 0 : i < 145 ? 254 : i < 232 ? 255 : rnd(&state) & 255;
+
+			pixels[i] = mixed(0, rnd(&state) | 0xff000000u, a + (a != 0));
+		}
+		for (i = 0; i < to.w * to.h; i++) {
+			strips[i] = whole[i] = rnd(&state) | 0xff000000u;
+		}
+		to.px = whole;
+		gfx_reuse(&g, &to, 1);
+		g.m.e = 2.25f;
+		g.m.f = 3.125f;
+		g.m.b = (float) (round % 8 - 4) / 16;
+		g.m.c = (float) (round / 8 - 2) / 4;
+		g.m.d = 1 + g.m.b * g.m.c;
+		gfx_picture(&g, &from, 0, 0);
+		to.px = strips;
+		for (i = 0; i < to.w; i++) {
+			g.clip = box_make(i, 0, i + 1, to.h);
+			gfx_picture(&g, &from, 0, 0);
+		}
+		if (memcmp(whole, strips, sizeof(whole)) != 0) {
+			gfx_end(&g);
+			return 0;
+		}
+	}
+	gfx_end(&g);
+	return 1;
+}
+
 /* A stroke or gradient spanning two jobs must match a single drawing. */
 static int tiled_paths(void)
 {
@@ -1185,7 +1231,7 @@ static int bands(void)
 	}
 	image_free(&b.stage);
 	image_free(&b.copy);
-	return !tiled_paths() || !radial_bands();
+	return !tiled_paths() || !tiled_pictures() || !radial_bands();
 }
 
 static int frames(int count, float hour, int season)
