@@ -55,19 +55,25 @@ static struct {
 	Job job;
 	void* data;
 	int count;
-	LONG next;
-	LONG busy;
+	LONG available;
+	LONG remaining;
+	LONG awake;
 } pool;
 
-static void work(void)
+/* Only a successful claim lets a worker read the current pass. A late
+ * wakeup can take work from the next pass or go straight back to sleep. */
+static int work(void)
 {
-	for (;;) {
-		LONG i = InterlockedIncrement(&pool.next) - 1;
+	int finished = 0;
 
-		if (i >= pool.count) {
-			return;
+	for (;;) {
+		LONG left = InterlockedDecrement(&pool.available);
+
+		if (left < 0) {
+			return finished;
 		}
-		pool.job(pool.data, (int) i);
+		pool.job(pool.data, pool.count - 1 - (int) left);
+		finished++;
 	}
 }
 
@@ -75,9 +81,12 @@ static DWORD WINAPI worker(void* unused)
 {
 	(void) unused;
 	for (;;) {
+		int finished;
+
 		WaitForSingleObject(pool.go, INFINITE);
-		work();
-		if (!InterlockedDecrement(&pool.busy)) {
+		finished = work();
+		InterlockedDecrement(&pool.awake);
+		if (finished && InterlockedExchangeAdd(&pool.remaining, -finished) == finished) {
 			SetEvent(pool.done);
 		}
 	}
@@ -89,6 +98,7 @@ static void dispatch(Job job, void* data, int count, int first)
 {
 	int jobs = first ? count : count - 1;
 	int n = jobs < pool.workers ? jobs : pool.workers;
+	int finished;
 
 	if (n < 1) {
 		if (count == 1) {
@@ -99,14 +109,24 @@ static void dispatch(Job job, void* data, int count, int first)
 	pool.job = job;
 	pool.data = data;
 	pool.count = count;
-	pool.next = 0;
-	pool.busy = n;
-	ReleaseSemaphore(pool.go, n, 0);
+	/* The window thread holds one extra count until it is ready to wait.
+	 * Publish the jobs only after the pass and its counter are set up. */
+	pool.remaining = count + 1;
+	InterlockedExchange(&pool.available, count);
+	/* The window thread alone adds permits. Count outstanding wakeups
+	 * as well as workers already running to bound the semaphore. */
+	n -= InterlockedExchangeAdd(&pool.awake, 0);
+	if (n > 0) {
+		InterlockedExchangeAdd(&pool.awake, n);
+		ReleaseSemaphore(pool.go, n, 0);
+	}
 	if (first) {
 		present();
 	}
-	work();
-	WaitForSingleObject(pool.done, INFINITE);
+	finished = work() + 1;
+	if (InterlockedExchangeAdd(&pool.remaining, -finished) != finished) {
+		WaitForSingleObject(pool.done, INFINITE);
+	}
 }
 
 static void share(Job job, void* data, int count)
