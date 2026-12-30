@@ -68,6 +68,13 @@ def test_winter_night_aurora_stays_in_bounds(probe: Path) -> None:
     run(probe, "frames", "2", "23", "3")
 
 
+def test_weather_tracks_season_parallax_time_and_rain(probe: Path) -> None:
+    clear, snow, shifted, later, storm, dry, summer = run(probe, "weather").splitlines()
+    assert len({clear, snow, shifted, later, storm}) == 5
+    assert dry == later
+    assert summer == clear
+
+
 # ---- Layout ----
 
 

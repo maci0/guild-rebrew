@@ -5,10 +5,12 @@
  *   probe jpeg FILE half     the size of the picture and its samples, or "damaged"
  *   probe sound              level of each sound, of silence and of all together
  *   probe clock              advances the town clock with 10-microsecond steps
+ *   probe weather            weather checksums as individual scene inputs change
  *   probe frames COUNT HOUR [SEASON]  CPU time for animated 1200 by 720 frames
  *
  * The linker sends the calls of the text functions through __wrap_ versions, which note where text stands. */
 #include "../src/art.h"
+#include "../src/effects.h"
 #include "../src/jpeg.h"
 #include "../src/scene.h"
 #include "../src/sound.h"
@@ -340,6 +342,17 @@ static void sound(void)
 	free(data);
 }
 
+static u32 checksum(const Image* frame)
+{
+	u32 pixels = 2166136261u;
+	int i;
+
+	for (i = 0; i < frame->w * frame->h; i++) {
+		pixels = (pixels ^ frame->px[i]) * 16777619u;
+	}
+	return pixels;
+}
+
 static int frames(int count, float hour, int season)
 {
 	Image frame = {0, 0, 0};
@@ -348,7 +361,6 @@ static int frames(int count, float hour, int season)
 	u8* town;
 	clock_t start;
 	double seconds;
-	u32 pixels = 2166136261u;
 	int i;
 
 	ui_init();
@@ -370,15 +382,12 @@ static int frames(int count, float hour, int season)
 		ui_paint(&frame);
 	}
 	seconds = (double) (clock() - start) / CLOCKS_PER_SEC;
-	for (i = 0; i < frame.w * frame.h; i++) {
-		pixels = (pixels ^ frame.px[i]) * 16777619u;
-	}
 	printf(
 		"%d frames, %.6f CPU seconds, %.2f us/frame, pixels %08lx\n",
 		count,
 		seconds,
 		1e6 * seconds / count,
-		(unsigned long) pixels
+		(unsigned long) checksum(&frame)
 	);
 	return 0;
 }
@@ -400,6 +409,43 @@ static int animation_clock(void)
 	return start == 512 && advanced > 0.0019f && advanced < 0.0021f ? 0 : 2;
 }
 
+static void weather(void)
+{
+	static const struct {
+		int season;
+		float seconds, offset, rain;
+	} steps[] = {
+		{SUMMER, 0, 0, 0},
+		{WINTER, 0, 0, 0},
+		{WINTER, 0, 6, 0},
+		{WINTER, 1, 6, 0},
+		{WINTER, 1, 6, 1},
+		{WINTER, 1, 6, 0},
+		{SUMMER, 1, 6, 0}
+	};
+	Image frame = {0, 0, 0};
+	Gfx g;
+	int i;
+
+	gfx_prepare();
+	sc.zoom = 1;
+	sc.now.light = HEX(0xffffff);
+	image_new(&frame, SCENE_W, SCENE_H);
+	gfx_begin(&g, &frame, sc.zoom);
+	for (i = 0; i < (int) (sizeof(steps) / sizeof(steps[0])); i++) {
+		sc.season = steps[i].season;
+		sc.seconds = steps[i].seconds;
+		sc.off[LAYER_FRONT] = steps[i].offset;
+		sc.rain = steps[i].rain;
+		image_clear(&frame, HEX(0x000000));
+		fx_ready(frame.w);
+		fx_weather(&g);
+		printf("%08lx\n", (unsigned long) checksum(&frame));
+	}
+	gfx_end(&g);
+	image_free(&frame);
+}
+
 int main(int argc, char** argv)
 {
 	const char* what = argc > 1 ? argv[1] : "";
@@ -419,11 +465,17 @@ int main(int argc, char** argv)
 	else if (!strcmp(what, "clock")) {
 		return animation_clock();
 	}
+	else if (!strcmp(what, "weather")) {
+		weather();
+	}
 	else if (!strcmp(what, "frames") && (argc == 4 || argc == 5)) {
 		return frames(atoi(argv[2]), (float) atof(argv[3]), argc == 5 ? atoi(argv[4]) : SUMMER);
 	}
 	else {
-		fprintf(stderr, "usage: probe layout | blend | jpeg FILE 0|1 | sound | clock | frames COUNT HOUR [SEASON]\n");
+		fprintf(
+			stderr,
+			"usage: probe layout | blend | jpeg FILE 0|1 | sound | clock | weather | frames COUNT HOUR [SEASON]\n"
+		);
 		return 2;
 	}
 	return 0;

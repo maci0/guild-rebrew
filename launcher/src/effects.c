@@ -11,6 +11,7 @@
 #define SPARKS 1500
 #define WAVE_STEP 0.02f
 #define DROPS 520
+#define FLAKES 190
 #define FINALE 2.3f      /* seconds before the end of the show */
 #define SHOW_END (-1.6f) /* the last sparks fade in the dark */
 #define LAMP_ROOM 150    /* from the moon to the middle of a burst */
@@ -670,6 +671,8 @@ static void water_bounds(int width)
 	fx.water_bounds_dirty = 0;
 }
 
+static void weather_ready(void);
+
 void fx_ready(int width)
 {
 	static float zoom;
@@ -677,6 +680,7 @@ void fx_ready(int width)
 	int i;
 
 	sparks_ready();
+	weather_ready();
 	if (zoom == sc.zoom && width == last_width) {
 		if (fx.water_bounds_dirty) {
 			water_bounds(width);
@@ -1344,13 +1348,29 @@ void fx_sky(Gfx* g)
 
 /* ---- Weather ---- */
 
-static void falling(Gfx* g, float seconds)
+typedef struct {
+	float x, y;
+	float size, phase, tone;
+} Flake;
+
+typedef struct {
+	float x, y;
+	float start_x, start_y;
+	float thick, power;
+} Drop;
+
+static Flake flakes[FLAKES];
+static Drop drops[DROPS];
+static int flake_count;
+static int drop_count;
+
+static void place_flakes(float seconds)
 {
 	u32 state = 4242;
 	int i;
-	int n = sc.season == WINTER ? 190 : sc.season == AUTUMN ? 26 : sc.season == SPRING ? 20 : 0;
 
-	for (i = 0; i < n; i++) {
+	flake_count = sc.season == WINTER ? FLAKES : sc.season == AUTUMN ? 26 : sc.season == SPRING ? 20 : 0;
+	for (i = 0; i < flake_count; i++) {
 		float x0 = rnd_float(&state, 0, SCENE_W + 60);
 		float y0 = rnd_float(&state, 0, SCENE_H);
 		float size = rnd_float(&state, 0.7f, 2.1f);
@@ -1370,6 +1390,24 @@ static void falling(Gfx* g, float seconds)
 				SCENE_W + 20
 			) -
 			10;
+		flakes[i].x = x;
+		flakes[i].y = y;
+		flakes[i].size = size;
+		flakes[i].phase = phase;
+		flakes[i].tone = tone;
+	}
+}
+
+static void falling(Gfx* g, float seconds)
+{
+	int i;
+
+	for (i = 0; i < flake_count; i++) {
+		const Flake* f = flakes + i;
+		float x = f->x;
+		float y = f->y;
+		float size = f->size;
+
 		if (!seen(g, x - 5, y - 5, 10, 10)) {
 			continue;
 		}
@@ -1381,10 +1419,10 @@ static void falling(Gfx* g, float seconds)
 			);
 		}
 		else {
-			float turn = seconds * (1 + size) + phase;
+			float turn = seconds * (1 + size) + f->phase;
 			float wide = (float) fabs(cos(turn)) * 2.6f + 0.6f;
 			Matrix keep = g->m;
-			u32 c = sc.season == AUTUMN ? color_mix(HEX(0xc9622a), HEX(0xe0a63a), tone) : HEX(0xf6cfd6);
+			u32 c = sc.season == AUTUMN ? color_mix(HEX(0xc9622a), HEX(0xe0a63a), f->tone) : HEX(0xf6cfd6);
 
 			gfx_translate(g, x, y);
 			gfx_rotate(g, 0.7f * (float) sin(turn * 0.7f));
@@ -1395,15 +1433,16 @@ static void falling(Gfx* g, float seconds)
 	}
 }
 
-static void rain(Gfx* g, float seconds)
+static void place_drops(float seconds)
 {
 	u32 state = 77;
 	int i;
 
+	drop_count = 0;
 	if (sc.rain < 0.03f) {
 		return;
 	}
-	for (i = 0; i < DROPS; i++) {
+	for (i = 0; i < DROPS && (float) i <= DROPS * sc.rain; i++) {
 		/* Far drops are many, short, slow and faint. Few fall close by. */
 		int near_ = i % 13 == 0;
 		int middle = !near_ && i % 4 == 0;
@@ -1416,12 +1455,55 @@ static void rain(Gfx* g, float seconds)
 		float power = (near_ ? 0.42f : middle ? 0.40f : 0.26f) * rnd_float(&state, 0.7f, 1.2f);
 		float thick = near_ ? 1.3f : middle ? 0.9f : 0.6f;
 
-		if ((float) i > DROPS * sc.rain || !seen(g, x - 8, y - 30, 16, 34)) {
+		drops[i].x = x;
+		drops[i].y = y;
+		drops[i].start_x = x + len * lean;
+		drops[i].start_y = y - len;
+		drops[i].thick = thick;
+		drops[i].power = power;
+	}
+	drop_count = i;
+}
+
+/* All bands and dirty rectangles in a frame share the same weather. */
+static void weather_ready(void)
+{
+	static int season = -1;
+	static float seconds;
+	static float offset;
+	static float amount;
+
+	if (season != sc.season || seconds != sc.seconds || offset != sc.off[LAYER_FRONT]) {
+		place_flakes(sc.seconds);
+		season = sc.season;
+		offset = sc.off[LAYER_FRONT];
+	}
+	if (seconds != sc.seconds || amount != sc.rain) {
+		place_drops(sc.seconds);
+		amount = sc.rain;
+	}
+	seconds = sc.seconds;
+}
+
+static void rain(Gfx* g)
+{
+	int i;
+
+	for (i = 0; i < drop_count; i++) {
+		const Drop* d = drops + i;
+
+		if (!seen(g, d->x - 8, d->y - 30, 16, 34)) {
 			continue;
 		}
-		gfx_move(g, x + len * lean, y - len);
-		gfx_line(g, x, y);
-		gfx_pen(g, 0.2f, thick * 0.7f, thick, color_alpha(color_mix(HEX(0xe6eef4), sc.now.light, 0.35f), power));
+		gfx_move(g, d->start_x, d->start_y);
+		gfx_line(g, d->x, d->y);
+		gfx_pen(
+			g,
+			0.2f,
+			d->thick * 0.7f,
+			d->thick,
+			color_alpha(color_mix(HEX(0xe6eef4), sc.now.light, 0.35f), d->power)
+		);
 	}
 }
 
@@ -1447,7 +1529,7 @@ void fx_weather(Gfx* g)
 {
 	draw_sparks(g, SPARK_RAIN_LAYER);
 	falling(g, sc.seconds);
-	rain(g, sc.seconds);
+	rain(g);
 	fireflies(g, sc.seconds);
 }
 
