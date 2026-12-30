@@ -704,6 +704,40 @@ static int reflected_rows(Image* whole, Image* strips)
 	return ok;
 }
 
+/* Compare an unbroken night sky with odd-height strips. The aurora must
+ * also turn off and come back at the same zoom and window size. */
+static int northern_lights(Image* whole, Image* strips)
+{
+	Box sky = box_make(17, 3, 401, 317);
+	Gfx g;
+	int y;
+	int ok;
+
+	sc.season = WINTER;
+	sc.now.night = 1;
+	sc.rain = 0;
+	image_clear(whole, HEX(0x182038));
+	image_clear(strips, HEX(0x182038));
+	fx_ready(whole->w);
+	gfx_begin(&g, whole, 1);
+	g.clip = sky;
+	fx_sky(&g);
+	g.im = strips;
+	sc.season = SUMMER;
+	fx_ready(strips->w);
+	fx_sky(&g);
+	ok = checksum(whole) != checksum(strips);
+	sc.season = WINTER;
+	fx_ready(strips->w);
+	image_clear(strips, HEX(0x182038));
+	for (y = sky.y0; y < sky.y1; y += 17) {
+		g.clip = box_cut(sky, box_make(sky.x0, y, sky.x1, y + 17));
+		fx_sky(&g);
+	}
+	gfx_end(&g);
+	return ok && !memcmp(whole->px, strips->px, whole->w * whole->h * sizeof(u32));
+}
+
 static int bands(void)
 {
 	static Bands b;
@@ -771,7 +805,7 @@ static int bands(void)
 		return 1;
 	}
 	gfx_end(&g);
-	if (!reflected_rows(&b.stage, &b.copy)) {
+	if (!reflected_rows(&b.stage, &b.copy) || !northern_lights(&b.stage, &b.copy)) {
 		return 1;
 	}
 	image_free(&b.stage);

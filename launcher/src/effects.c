@@ -677,6 +677,7 @@ static void water_bounds(int width)
 	fx.water_bounds_dirty = 0;
 }
 
+static void place_aurora(int width);
 static void place_flakes(float seconds);
 static void place_drops(float seconds);
 
@@ -687,6 +688,7 @@ void fx_ready(int width)
 	int i;
 
 	sparks_ready();
+	place_aurora(width);
 	place_flakes(sc.seconds);
 	place_drops(sc.seconds);
 	if (zoom == sc.zoom && width == last_width) {
@@ -1133,43 +1135,140 @@ static void rays(Gfx* g)
 	gfx_fill_radial(g, sc.lamp_x, sc.lamp_y, r, color_alpha(c, power * 2.4f), color_alpha(c, 0));
 }
 
+/* Each vertical fold crosses several drawing bands. Sample the moving
+ * curtains once per column before those bands start drawing. */
+#define FOLD_WIDTH 4096
+#define FOLD_JOB 128
+
+typedef struct {
+	float low, tall, light;
+	int y0, y1;
+} Fold;
+
+static Fold folds[2][FOLD_WIDTH];
+static float aurora_power;
+
+/* VC6 used a rounded reciprocal for both axes in the original inner loop. */
+#ifdef _MSC_VER
+static float aurora_unit;
+#define SKY_UNIT(pixel) ((pixel) * aurora_unit)
+#else
+#define SKY_UNIT(pixel) ((pixel) / sc.zoom)
+#endif
+
+static void sample_fold(Fold* f, float ux, int band)
+{
+	float z = sc.zoom;
+	float t = sc.seconds * 0.11f + (float) band * 40;
+	float low = 286 - (float) band * 52 + 26 * (float) sin(ux * 0.011f + t * 0.8f) +
+				34 * (noise1(ux / 90 + t * 0.5f, 81 + band) - 0.5f);
+	float tall = 150 + 70 * noise1(ux / 40 - t, 83 + band);
+	float light = noise1(ux / 70 - t * 0.7f, 85 + band);
+
+	f->low = low;
+	f->tall = tall;
+	f->light =
+		light * light * (0.45f + 0.75f * noise1(ux / 6 + t * 2.2f, 87 + band)) * aurora_power * (band ? 0.75f : 1.0f);
+	f->y0 = (int) ((low - tall) * z);
+	f->y1 = f->light < 0.02f ? 0 : (int) (low * z);
+}
+
+static void sample_folds(void* data, int job)
+{
+	int width = *(const int*) data;
+	int band = job & 1;
+	int first = job / 2 * FOLD_JOB;
+	int x;
+
+	for (x = first; x < first + FOLD_JOB && x < width; x++) {
+		sample_fold(&folds[band][x], SKY_UNIT(x), band);
+	}
+}
+
+static void place_aurora(int width)
+{
+	aurora_power = sc.season == WINTER ? clampf((sc.now.night - 0.75f) * 4, 0, 1) * (1 - sc.rain) : 0;
+	if (aurora_power >= 0.02f) {
+#ifdef _MSC_VER
+		aurora_unit = 1 / sc.zoom;
+#endif
+		width = width > FOLD_WIDTH ? FOLD_WIDTH : width;
+		gfx_each(sample_folds, &width, 2 * ((width + FOLD_JOB - 1) / FOLD_JOB));
+	}
+}
+
+#ifdef _MSC_VER
+/* Match the color ramps of the Windows renderer with double precision. Work
+ * down two pixels at a time, truncating only at the table and RGB lookups. */
+static __forceinline void light_fold(const Fold* f, u32* pixel, int stride, int y, int end)
+{
+	__m128d row = _mm_cvtepi32_pd(_mm_set_epi32(0, 0, y + 1, y));
+	__m128d low = _mm_cvtps_pd(_mm_set1_ps(f->low));
+	__m128d tall = _mm_cvtps_pd(_mm_set1_ps(f->tall));
+	__m128d light = _mm_cvtps_pd(_mm_set1_ps(f->light));
+	__m128d unit = _mm_cvtps_pd(_mm_set1_ps(aurora_unit));
+
+	for (; y + 1 < end; y += 2) {
+		__m128d up = _mm_div_pd(_mm_sub_pd(low, _mm_mul_pd(row, unit)), tall);
+		__m128i index = _mm_cvttpd_epi32(_mm_mul_pd(up, _mm_set1_pd(255)));
+		__m128d a;
+		__m128i r, g, b, add, current;
+		int i, j;
+
+		row = _mm_add_pd(row, _mm_set1_pd(2));
+		index = _mm_min_epi16(_mm_max_epi16(index, _mm_setzero_si128()), _mm_set1_epi16(255));
+		i = _mm_cvtsi128_si32(index);
+		j = _mm_cvtsi128_si32(_mm_srli_si128(index, 4));
+		a = _mm_mul_pd(light, _mm_cvtepi32_pd(_mm_set_epi32(0, 0, curtain[j], curtain[i])));
+		r = _mm_cvttpd_epi32(_mm_mul_pd(a, _mm_add_pd(_mm_set1_pd(0.1f), _mm_mul_pd(_mm_set1_pd(0.62f), up))));
+		g = _mm_cvttpd_epi32(_mm_mul_pd(a, _mm_sub_pd(_mm_set1_pd(0.92f), _mm_mul_pd(_mm_set1_pd(0.6f), up))));
+		b = _mm_cvttpd_epi32(_mm_mul_pd(a, _mm_add_pd(_mm_set1_pd(0.42f), _mm_mul_pd(_mm_set1_pd(0.36f), up))));
+		add = _mm_unpacklo_epi32(_mm_or_si128(b, _mm_slli_epi32(g, 16)), r);
+		current = _mm_set_epi32(0, 0, (int) pixel[stride], (int) pixel[0]);
+		add = _mm_adds_epu8(current, _mm_packus_epi16(add, add));
+		pixel[0] = (u32) _mm_cvtsi128_si32(add);
+		pixel[stride] = (u32) _mm_cvtsi128_si32(_mm_srli_si128(add, 4));
+		if (y + 3 < end) {
+			pixel += stride * 2;
+		}
+	}
+}
+#endif
+
 static void aurora(Gfx* g)
 {
-	/* Curtains of northern light stand over winter nights. */
-	float power = sc.season == WINTER ? clampf((sc.now.night - 0.75f) * 4, 0, 1) * (1 - sc.rain) : 0;
 	int band;
 
-	if (power < 0.02f || g->clip.y0 > (int) (330 * sc.zoom)) {
+	if (aurora_power < 0.02f || g->clip.y0 > (int) (330 * sc.zoom)) {
 		return;
 	}
 	for (band = 0; band < 2; band++) {
-		float z = sc.zoom;
 		int x;
 
 		for (x = g->clip.x0; x < g->clip.x1; x++) {
-			float ux = (float) x / z;
-			float t = sc.seconds * 0.11f + (float) band * 40;
-			float low = 286 - (float) band * 52 + 26 * (float) sin(ux * 0.011f + t * 0.8f) +
-						34 * (noise1(ux / 90 + t * 0.5f, 81 + band) - 0.5f);
-			float tall = 150 + 70 * noise1(ux / 40 - t, 83 + band);
-			float light = noise1(ux / 70 - t * 0.7f, 85 + band);
-			int y0;
-			int y1;
-			int y;
+			Fold extra;
+			const Fold* f;
+			int y, end;
 
-			/* Fine folds run along the curtain. */
-			light =
-				light * light * (0.45f + 0.75f * noise1(ux / 6 + t * 2.2f, 87 + band)) * power * (band ? 0.75f : 1.0f);
-			if (light < 0.02f) {
-				continue;
+			if (x < FOLD_WIDTH) {
+				f = &folds[band][x];
 			}
-			y0 = (int) ((low - tall) * z);
-			y1 = (int) (low * z);
-			y0 = y0 < g->clip.y0 ? g->clip.y0 : y0;
-			for (y = y0; y < y1 && y < g->clip.y1; y++) {
-				float up = (low - (float) y / z) / tall;
+			else {
+				sample_fold(&extra, SKY_UNIT(x), band);
+				f = &extra;
+			}
+			end = f->y1 < g->clip.y1 ? f->y1 : g->clip.y1;
+			y = f->y0 < g->clip.y0 ? g->clip.y0 : f->y0;
+#ifdef _MSC_VER
+			if (y + 1 < end) {
+				light_fold(f, g->im->px + y * g->im->w + x, g->im->w, y, end);
+				y = end - ((end - y) & 1);
+			}
+#endif
+			for (; y < end; y++) {
+				float up = (f->low - SKY_UNIT(y)) / f->tall;
 				int index = (int) (up * 255);
-				float a = (float) curtain[index < 0 ? 0 : index > 255 ? 255 : index] * light;
+				float a = (float) curtain[index < 0 ? 0 : index > 255 ? 255 : index] * f->light;
 				u32* o = g->im->px + y * g->im->w + x;
 
 				*o = brighter(
