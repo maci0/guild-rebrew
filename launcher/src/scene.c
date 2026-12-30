@@ -137,7 +137,10 @@ static void layer(Gfx* g, int i)
 	image_blend(g->im, i ? sc.picture + i - 1 : &sc.sky, below((sc.off[i] - MARGIN) * sc.zoom + 0.5f), 0, &b, 1);
 }
 
-/* The town is drawn in bands of rows, several at once. */
+/* Each band owns its path and coverage buffers until the pass joins. */
+#define CACHED_BANDS 32
+static Gfx band_gfx[CACHED_BANDS];
+
 typedef struct {
 	const Gfx* g;
 	const Arms* arms;
@@ -177,17 +180,27 @@ static void draw_river(Gfx* g, const Arms* arms)
 static void draw_band(void* data, int i)
 {
 	const Pass* p = (const Pass*) data;
-	Gfx g;
+	Gfx local;
+	Gfx* g;
 
-	gfx_begin(&g, p->g->im, sc.zoom);
-	g.clip = p->g->clip;
-	g.clip.y0 = p->top + i * p->band;
-	g.clip.y1 = g.clip.y0 + p->band < p->low ? g.clip.y0 + p->band : p->low;
-	p->draw(&g, p->arms);
-	gfx_end(&g);
+	if (i < CACHED_BANDS) {
+		g = band_gfx + i;
+		gfx_reuse(g, p->g->im, sc.zoom);
+	}
+	else {
+		g = &local;
+		gfx_begin(g, p->g->im, sc.zoom);
+	}
+	g->clip = p->g->clip;
+	g->clip.y0 = p->top + i * p->band;
+	g->clip.y1 = g->clip.y0 + p->band < p->low ? g->clip.y0 + p->band : p->low;
+	p->draw(g, p->arms);
+	if (g == &local) {
+		gfx_end(g);
+	}
 }
 
-static void pass(const Gfx* g, const Arms* arms, int top, int low, void (*draw)(Gfx* g, const Arms* arms))
+static void pass(const Gfx* g, const Arms* arms, int top, int low, int units, void (*draw)(Gfx* g, const Arms* arms))
 {
 	Pass p;
 
@@ -195,7 +208,7 @@ static void pass(const Gfx* g, const Arms* arms, int top, int low, void (*draw)(
 	p.arms = arms;
 	p.top = top > g->clip.y0 ? top : g->clip.y0;
 	p.low = low < g->clip.y1 ? low : g->clip.y1;
-	p.band = (int) (24 * sc.zoom);
+	p.band = (int) (units * sc.zoom);
 	p.draw = draw;
 	if (p.low > p.top && g->clip.x1 > g->clip.x0) {
 		gfx_each(draw_band, &p, (p.low - p.top + p.band - 1) / p.band);
@@ -210,9 +223,10 @@ void scene_live(Gfx* g, const Arms* arms)
 	life_ready(arms);
 	heavens_ready();
 	/* The water mirrors the finished land, and what floats covers both. */
-	pass(g, arms, 0, shore, draw_land);
-	pass(g, arms, shore, g->im->h, draw_water);
-	pass(g, arms, 0, g->im->h, draw_river);
+	pass(g, arms, 0, shore, 24, draw_land);
+	pass(g, arms, shore, g->im->h, 24, draw_water);
+	/* Wider bands repeat less work for moving objects spanning several rows. */
+	pass(g, arms, 0, g->im->h, 48, draw_river);
 	heavens_lens(g);
 }
 
@@ -319,6 +333,11 @@ float scene_flash(void)
 
 void scene_free(void)
 {
+	int i;
+
+	for (i = 0; i < CACHED_BANDS; i++) {
+		gfx_end(band_gfx + i);
+	}
 	town_free();
 	life_free();
 	heavens_free();

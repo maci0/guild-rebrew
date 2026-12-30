@@ -83,6 +83,7 @@ static u32 over(u32 d, u32 s, u32 a)
 static void blend_row(u32* d, const u32* s, int n, u32 a)
 {
 	const __m128i zero = _mm_setzero_si128();
+	const __m128i ones = _mm_cmpeq_epi8(zero, zero);
 	const __m128i whole = _mm_set1_epi16(256);
 	const __m128i share = _mm_set1_epi16((short) a);
 	int i;
@@ -95,11 +96,11 @@ static void blend_row(u32* d, const u32* s, int n, u32 a)
 		__m128i keep_low;
 		__m128i keep_high;
 
-		if (!(s[i] | s[i + 1] | s[i + 2] | s[i + 3])) {
+		if (a == 256 && (_mm_movemask_epi8(_mm_cmpeq_epi8(c, ones)) & 0x8888) == 0x8888) {
+			_mm_storeu_si128((__m128i*) (d + i), c);
 			continue;
 		}
-		if (a == 256 && (s[i] & s[i + 1] & s[i + 2] & s[i + 3]) >= 0xff000000u) {
-			_mm_storeu_si128((__m128i*) (d + i), c);
+		if (_mm_movemask_epi8(_mm_cmpeq_epi32(c, zero)) == 0xffff) {
 			continue;
 		}
 		if (a != 256) {
@@ -181,6 +182,61 @@ static u32 blend4(const u32* a, const u32* b, u32 fx, u32 fy)
 	return ((rb0 * (256 - fy) + rb1 * fy) >> 8 & 0x00ff00ffu) | ((ag0 * (256 - fy) + ag1 * fy) & 0xff00ff00u);
 }
 
+static u32 picture_over(u32 to, u32 color, u32 fade)
+{
+	u32 a;
+
+	if (fade < 256) {
+		color = ((color & 0x00ff00ffu) * fade >> 8 & 0x00ff00ffu) | ((color >> 8 & 0x00ff00ffu) * fade & 0xff00ff00u);
+	}
+	a = color >> 24;
+	if (a >= 254) {
+		return color | 0xff000000u;
+	}
+	if (a) {
+		u32 keep = 256 - a;
+
+		return color +
+			   (((to & 0x00ff00ffu) * keep >> 8 & 0x00ff00ffu) | ((to >> 8 & 0x00ff00ffu) * keep & 0xff00ff00u));
+	}
+	return to;
+}
+
+/* A translated row with one axis already aligned needs at most two samples per pixel. */
+static void translated_row(u32* out, const Image* from, int n, int u, int v, u32 fade)
+{
+	int x = u >> 16;
+	int y = v >> 16;
+	int first = x < 0 ? -x : 0;
+	int end = from->w - 1 - x;
+	u32 fx = (u32) (u >> 8 & 255);
+	u32 fy = (u32) (v >> 8 & 255);
+	u32 mix = fx | fy;
+	int offset = fx ? 1 : from->w;
+	int i;
+
+	if (y < 0 || y >= from->h - 1) {
+		return;
+	}
+	if (end > n) {
+		end = n;
+	}
+	for (i = first; i < end; i++) {
+		const u32* p = from->px + y * from->w + (x + i);
+		u32 color = p[0];
+
+		if (mix) {
+			u32 other = p[offset];
+			u32 keep = 256 - mix;
+			u32 rb = ((color & 0x00ff00ffu) * keep + (other & 0x00ff00ffu) * mix) >> 8 & 0x00ff00ffu;
+			u32 ag = ((color >> 8 & 0x00ff00ffu) * keep + (other >> 8 & 0x00ff00ffu) * mix) & 0xff00ff00u;
+
+			color = rb | ag;
+		}
+		out[i] = picture_over(out[i], color, fade);
+	}
+}
+
 void gfx_picture(Gfx* g, const Image* from, float x, float y)
 {
 	Matrix m = g->m;
@@ -236,11 +292,14 @@ void gfx_picture(Gfx* g, const Image* from, float x, float y)
 		oy = (m.a * dy - m.b * dx) / det - 0.5f;
 		u = (int) (ox * 65536);
 		v = (int) (oy * 65536);
+		if (step_x == 65536 && !step_y && (!(u & 0xff00) || !(v & 0xff00))) {
+			translated_row(o, from, b.x1 - b.x0, u, v, fade);
+			continue;
+		}
 		for (px = b.x0; px < b.x1; px++, o++, u += step_x, v += step_y) {
 			int ix = u >> 16;
 			int iy = v >> 16;
 			u32 c;
-			u32 a;
 
 			if (ix < 0 || iy < 0 || ix >= from->w - 1 || iy >= from->h - 1) {
 				continue;
@@ -256,36 +315,25 @@ void gfx_picture(Gfx* g, const Image* from, float x, float y)
 				(u32) (u >> 8 & 255),
 				(u32) (v >> 8 & 255)
 			);
-			if (fade < 256) {
-				c = ((c & 0x00ff00ffu) * fade >> 8 & 0x00ff00ffu) | ((c >> 8 & 0x00ff00ffu) * fade & 0xff00ff00u);
-			}
-			a = c >> 24;
-			if (a >= 254) {
-				*o = c | 0xff000000u;
-			}
-			else if (a) {
-				u32 keep = 256 - a;
-
-				*o = c +
-					 (((*o & 0x00ff00ffu) * keep >> 8 & 0x00ff00ffu) | ((*o >> 8 & 0x00ff00ffu) * keep & 0xff00ff00u));
-			}
+			*o = picture_over(*o, c, fade);
 		}
 	}
 }
 
 u32 color_mix(u32 a, u32 b, float t)
 {
+	const __m128i zero = _mm_setzero_si128();
 	int k = (int) (clampf(t, 0, 1) * 256 + 0.5f);
-	int i;
-	u32 out = 0;
+	__m128i p = _mm_unpacklo_epi8(_mm_cvtsi32_si128((int) a), zero);
+	__m128i q = _mm_unpacklo_epi8(_mm_cvtsi32_si128((int) b), zero);
+	__m128i delta = _mm_unpacklo_epi16(_mm_sub_epi16(q, p), zero);
+	__m128i n = _mm_add_epi32(_mm_madd_epi16(delta, _mm_set1_epi32(k)), _mm_set1_epi32(128));
+	__m128i bias = _mm_and_si128(_mm_srai_epi32(n, 31), _mm_set1_epi32(255));
+	__m128i mixed = _mm_add_epi32(_mm_unpacklo_epi16(p, zero), _mm_srai_epi32(_mm_add_epi32(n, bias), 8));
 
-	for (i = 0; i < 32; i += 8) {
-		int p = (int) (a >> i & 255);
-		int q = (int) (b >> i & 255);
-
-		out |= (u32) (p + ((q - p) * k + 128) / 256) << i;
-	}
-	return out;
+	/* Signed division rounds toward zero; an arithmetic shift rounds down. */
+	mixed = _mm_packs_epi32(mixed, mixed);
+	return (u32) _mm_cvtsi128_si32(_mm_packus_epi16(mixed, mixed));
 }
 
 u32 color_mul(u32 a, u32 b)
@@ -367,10 +415,22 @@ Box box_join(Box a, Box b)
 void gfx_begin(Gfx* g, Image* im, float zoom)
 {
 	memset(g, 0, sizeof(*g));
+	gfx_reuse(g, im, zoom);
+}
+
+void gfx_reuse(Gfx* g, Image* im, float zoom)
+{
+	Matrix m = {0, 0, 0, 0, 0, 0};
+
 	g->im = im;
 	g->clip = box_make(0, 0, im->w, im->h);
-	g->m.a = zoom;
-	g->m.d = zoom;
+	m.a = zoom;
+	m.d = zoom;
+	g->m = m;
+	g->points = 0;
+	g->contours = 0;
+	g->at.x = 0;
+	g->at.y = 0;
 	g->zoom = zoom;
 	g->alpha = 1;
 }
@@ -379,6 +439,8 @@ void gfx_end(Gfx* g)
 {
 	free(g->pt);
 	free(g->first);
+	free(g->spare_pt);
+	free(g->spare_first);
 	free(g->cells);
 	memset(g, 0, sizeof(*g));
 }
@@ -471,12 +533,14 @@ void gfx_line(Gfx* g, float x, float y)
 	g->at.y = y;
 }
 
+#define CURVE_PIECES 64
+
 /* Enough straight pieces that the error stays below a tenth of a pixel. */
 static int pieces(const Gfx* g, float deviation)
 {
 	int n = (int) (sqrt((double) (deviation * gfx_zoom(g))) * 1.6) + 1;
 
-	return n > 64 ? 64 : n;
+	return n > CURVE_PIECES ? CURVE_PIECES : n;
 }
 
 void gfx_quad(Gfx* g, float cx, float cy, float x, float y)
@@ -558,28 +622,65 @@ void gfx_round(Gfx* g, float x, float y, float w, float h, float r)
 	gfx_arc(g, x + r, y + r, r, PI, PI * 3 / 2);
 }
 
-static void ellipse(Gfx* g, float cx, float cy, float rx, float ry, float turn)
+static Point circle[CURVE_PIECES][(CURVE_PIECES + 1) * 4];
+static int circle_ready;
+
+void gfx_prepare(void)
 {
-	int n = pieces(g, rx > ry ? rx * 2 : ry * 2) * 4 + 4;
+	int divisions;
+
+	if (circle_ready) {
+		return;
+	}
+	for (divisions = 1; divisions <= CURVE_PIECES; divisions++) {
+		int n = (divisions + 1) * 4;
+		int i;
+
+		for (i = 1; i < n; i++) {
+			float t = 2 * PI * (float) i / (float) n;
+
+			circle[divisions - 1][i].x = (float) cos(t);
+			circle[divisions - 1][i].y = (float) sin(t);
+		}
+	}
+	circle_ready = 1;
+}
+
+static void ellipse(Gfx* g, float cx, float cy, float rx, float ry, int reverse)
+{
+	int divisions = pieces(g, rx > ry ? rx * 2 : ry * 2);
+	int n = (divisions + 1) * 4;
 	int i;
 
 	gfx_move(g, cx + rx, cy);
-	for (i = 1; i < n; i++) {
-		float t = turn * (float) i / (float) n;
+	if (circle_ready) {
+		const Point* unit = circle[divisions - 1];
+		float height = reverse ? -ry : ry;
 
-		gfx_line(g, cx + rx * (float) cos(t), cy + ry * (float) sin(t));
+		for (i = 1; i < n; i++) {
+			gfx_line(g, cx + rx * unit[i].x, cy + height * unit[i].y);
+		}
+	}
+	else {
+		float turn = reverse ? -2 * PI : 2 * PI;
+
+		for (i = 1; i < n; i++) {
+			float t = turn * (float) i / (float) n;
+
+			gfx_line(g, cx + rx * (float) cos(t), cy + ry * (float) sin(t));
+		}
 	}
 }
 
 void gfx_ellipse(Gfx* g, float cx, float cy, float rx, float ry)
 {
-	ellipse(g, cx, cy, rx, ry, 2 * PI);
+	ellipse(g, cx, cy, rx, ry, 0);
 }
 
 /* Runs the other way round, so it cuts a hole into the shape it lies in. */
 void gfx_hole(Gfx* g, float cx, float cy, float rx, float ry)
 {
-	ellipse(g, cx, cy, rx, ry, -2 * PI);
+	ellipse(g, cx, cy, rx, ry, 1);
 }
 
 void gfx_poly(Gfx* g, const float* xy, int count)
@@ -600,6 +701,35 @@ static void cell_add(float* row, int w, int x, float v)
 {
 	if (x < w) {
 		row[x < 0 ? 0 : x] += v;
+	}
+}
+
+static void vertical_edge(float* acc, int w, int h, float x, float py, float qy, float dir)
+{
+	int column;
+	int last;
+	int y;
+	float share;
+
+	if (x >= (float) w) {
+		return;
+	}
+	column = x > 0 ? (int) x : 0;
+	share = x > 0 ? x - (float) column : 0;
+	py = py < 0 ? 0 : py;
+	last = qy >= (float) h ? h - 1 : (int) qy;
+	for (y = (int) py; y <= last; y++) {
+		float top = (float) y > py ? (float) y : py;
+		float bottom = (float) (y + 1) < qy ? (float) (y + 1) : qy;
+		float d = (bottom - top) * dir;
+		float* at = acc + y * w + column;
+
+		if (bottom > top) {
+			*at += d - d * share;
+			if (column + 1 < w) {
+				at[1] += d * share;
+			}
+		}
 	}
 }
 
@@ -625,6 +755,11 @@ static void edge(float* acc, int w, int h, float px, float py, float qx, float q
 		dir = -1;
 	}
 	if (qy <= 0 || py >= (float) h) {
+		return;
+	}
+	/* A vertical edge uses the same columns and weights on every row. */
+	if (px == qx) {
+		vertical_edge(acc, w, h, px, py, qy, dir);
 		return;
 	}
 	slope = (qx - px) / (qy - py);
@@ -694,30 +829,43 @@ static void edge(float* acc, int w, int h, float px, float py, float qx, float q
 /* Fills `cells` for the part of the path inside `b`, which is reduced to the path's own extent. */
 static int cover(Gfx* g, Box* b)
 {
-	float x0 = 1e9f;
-	float y0 = 1e9f;
-	float x1 = -1e9f;
-	float y1 = -1e9f;
+	__m128 lo = _mm_set1_ps(1e9f);
+	__m128 hi = _mm_set1_ps(-1e9f);
+	float low[4];
+	float high[4];
+	float x0;
+	float y0;
+	float x1;
+	float y1;
 	int i;
 	int c;
 	int w;
 	int h;
 
-	for (i = 0; i < g->points; i++) {
-		if (g->pt[i].x < x0) {
-			x0 = g->pt[i].x;
-		}
-		if (g->pt[i].x > x1) {
-			x1 = g->pt[i].x;
-		}
-		if (g->pt[i].y < y0) {
-			y0 = g->pt[i].y;
-		}
-		if (g->pt[i].y > y1) {
-			y1 = g->pt[i].y;
-		}
+	if (g->points < 3) {
+		return 0;
 	}
-	if (g->points < 3 || x1 < (float) b->x0 || y1 < (float) b->y0 || x0 > (float) b->x1 || y0 > (float) b->y1) {
+	for (i = 0; i + 1 < g->points; i += 2) {
+		__m128 pair = _mm_loadu_ps(&g->pt[i].x);
+
+		lo = _mm_min_ps(pair, lo);
+		hi = _mm_max_ps(pair, hi);
+	}
+	_mm_storeu_ps(low, _mm_min_ps(lo, _mm_movehl_ps(lo, lo)));
+	_mm_storeu_ps(high, _mm_max_ps(hi, _mm_movehl_ps(hi, hi)));
+	x0 = low[0];
+	y0 = low[1];
+	x1 = high[0];
+	y1 = high[1];
+	if (i < g->points) {
+		Point last = g->pt[i];
+
+		x0 = last.x < x0 ? last.x : x0;
+		y0 = last.y < y0 ? last.y : y0;
+		x1 = last.x > x1 ? last.x : x1;
+		y1 = last.y > y1 ? last.y : y1;
+	}
+	if (x1 < (float) b->x0 || y1 < (float) b->y0 || x0 > (float) b->x1 || y0 > (float) b->y1) {
 		return 0;
 	}
 	x0 = clampf(x0, -1e6f, 1e6f);
@@ -817,20 +965,25 @@ static const u8 bayer[8][8] = {
 	{63, 31, 55, 23, 61, 29, 53, 21}
 };
 
-static u32 mix_dither(u32 a, u32 b, float t, int x, int y)
+static __m128i dither_colors(u32 a, u32 b)
+{
+	const __m128i zero = _mm_setzero_si128();
+	__m128i first = _mm_unpacklo_epi8(_mm_cvtsi32_si128((int) a), zero);
+	__m128i last = _mm_unpacklo_epi8(_mm_cvtsi32_si128((int) b), zero);
+
+	return _mm_unpacklo_epi16(first, last);
+}
+
+static u32 mix_dither(__m128i colors, float t, int x, int y)
 {
 	int k = (int) (t * 4096);
 	int noise = bayer[y & 7][x & 7] * 64;
-	int i;
-	u32 out = 0;
+	__m128i weights = _mm_set1_epi32((k << 16) | (4096 - k));
+	__m128i channels = _mm_madd_epi16(colors, weights);
 
-	for (i = 0; i < 32; i += 8) {
-		int p = (int) (a >> i & 255);
-		int q = (int) (b >> i & 255);
-
-		out |= (u32) ((p * 4096 + (q - p) * k + noise) >> 12) << i;
-	}
-	return out;
+	channels = _mm_srli_epi32(_mm_add_epi32(channels, _mm_set1_epi32(noise)), 12);
+	channels = _mm_packs_epi32(channels, channels);
+	return (u32) _mm_cvtsi128_si32(_mm_packus_epi16(channels, channels));
 }
 
 /* t of a pixel is linear in x and y, or the distance from the center. */
@@ -842,6 +995,7 @@ static void fill_gradient(Gfx* g, int radial, float ox, float oy, float ux, floa
 
 	if (cover(g, &b)) {
 		int w = b.x1 - b.x0;
+		__m128i colors = dither_colors(c0, c1);
 
 		for (y = b.y0; y < b.y1; y++) {
 			const float* row = g->cells + (y - b.y0) * w;
@@ -857,12 +1011,14 @@ static void fill_gradient(Gfx* g, int radial, float ox, float oy, float ux, floa
 				if (v > 0.002f) {
 					float dx = (float) (b.x0 + x) + 0.5f - ox;
 					float t = radial ? (float) sqrt(dx * dx + dy * dy) * ux : dx * ux + dy * uy;
-					u32 s = mix_dither(c0, c1, clampf(t, 0, 1), b.x0 + x, y);
+					u32 s = mix_dither(colors, clampf(t, 0, 1), b.x0 + x, y);
 
 					if (g->alpha < 1) {
 						s = color_alpha(s, g->alpha);
 					}
-					d[x] = over(d[x], premultiply(s), v >= 0.998f ? 256 : (u32) (v * 256 + 0.5f));
+					d[x] = v >= 0.998f && s >> 24 == 255
+							   ? s
+							   : over(d[x], premultiply(s), v >= 0.998f ? 256 : (u32) (v * 256 + 0.5f));
 				}
 			}
 		}
@@ -940,17 +1096,23 @@ static void outline(Gfx* g, float w0, float w1, float w2)
 	int* first = g->first;
 	int points = g->points;
 	int contours = g->contours;
+	int point_cap = g->point_cap;
+	int contour_cap = g->contour_cap;
 	Matrix keep = g->m;
 	float zoom = gfx_zoom(g);
 	int c;
 	int i;
 
-	g->pt = 0;
+	g->pt = g->spare_pt;
+	g->spare_pt = pt;
 	g->points = 0;
-	g->point_cap = 0;
-	g->first = 0;
+	g->point_cap = g->spare_point_cap;
+	g->spare_point_cap = point_cap;
+	g->first = g->spare_first;
+	g->spare_first = first;
 	g->contours = 0;
-	g->contour_cap = 0;
+	g->contour_cap = g->spare_contour_cap;
+	g->spare_contour_cap = contour_cap;
 	memset(&g->m, 0, sizeof(g->m));
 	g->m.a = 1;
 	g->m.d = 1;
@@ -998,8 +1160,6 @@ static void outline(Gfx* g, float w0, float w1, float w2)
 			}
 		}
 	}
-	free(pt);
-	free(first);
 	g->m = keep;
 }
 
@@ -1033,13 +1193,15 @@ void gfx_sky(Gfx* g, const float* y, const u32* color, int count, const Box* are
 		float at = ((float) j + 0.5f - g->m.f) / g->m.d;
 		int k = 0;
 		u32* d = g->im->px + j * g->im->w;
+		__m128i colors;
 
 		while (k + 2 < count && at > y[k + 1]) {
 			k++;
 		}
+		colors = dither_colors(color[k], color[k + 1]);
 		at = clampf((at - y[k]) / (y[k + 1] - y[k]), 0, 1);
 		for (i = b.x0; i < b.x1; i++) {
-			d[i] = mix_dither(color[k], color[k + 1], at, i, j);
+			d[i] = mix_dither(colors, at, i, j);
 		}
 	}
 }

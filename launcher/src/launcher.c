@@ -5,6 +5,7 @@
 #include "text.h"
 #include "win.h"
 
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -37,6 +38,7 @@ static struct {
 	int quiet;     /* nobody looks: do not draw */
 	DWORD touched; /* the last time the player did something */
 	DWORD took;    /* milliseconds for a picture, on average */
+	int measuring;
 } app;
 
 /* Threads that share the drawing. */
@@ -80,21 +82,23 @@ static void share(Job job, void* data, int count)
 {
 	int n = count - 1 < pool.workers ? count - 1 : pool.workers;
 
+	if (count < 2) {
+		if (count == 1) {
+			job(data, 0);
+		}
+		return;
+	}
 	pool.job = job;
 	pool.data = data;
 	pool.count = count;
 	pool.next = 0;
 	pool.busy = n;
-	if (n > 0) {
-		ReleaseSemaphore(pool.go, n, 0);
-	}
+	ReleaseSemaphore(pool.go, n, 0);
 	work();
-	if (n > 0) {
-		WaitForSingleObject(pool.done, INFINITE);
-	}
+	WaitForSingleObject(pool.done, INFINITE);
 }
 
-static void pool_open(void)
+static void pool_open(int limit)
 {
 	SYSTEM_INFO info;
 	DWORD id;
@@ -106,7 +110,7 @@ static void pool_open(void)
 	if (!pool.go || !pool.done) {
 		return;
 	}
-	for (i = 1; i < (int) info.dwNumberOfProcessors && i <= WORKERS_MAX; i++) {
+	for (i = 1; i < (int) info.dwNumberOfProcessors && i <= limit; i++) {
 		HANDLE thread = CreateThread(0, 0, worker, 0, 0, &id);
 
 		if (!thread) {
@@ -250,12 +254,17 @@ static int resize(float zoom)
 	return 1;
 }
 
-static void show(void)
+static BOOL show(void)
 {
 	HDC dc = GetDC(app.window);
+	BOOL ok;
 
-	BitBlt(dc, 0, 0, app.frame.w, app.frame.h, app.memory, 0, 0, SRCCOPY);
+	if (!dc) {
+		return FALSE;
+	}
+	ok = BitBlt(dc, 0, 0, app.frame.w, app.frame.h, app.memory, 0, 0, SRCCOPY);
 	ReleaseDC(app.window, dc);
+	return ok;
 }
 
 /* What the calendar and the clock say. */
@@ -623,6 +632,10 @@ static LRESULT CALLBACK handle(HWND window, UINT message, WPARAM w, LPARAM l)
 	float y = (float) (short) HIWORD(l) / (app.zoom > 0 ? app.zoom : 1);
 	PAINTSTRUCT paint;
 
+	if (app.measuring && ((message >= WM_MOUSEFIRST && message <= WM_MOUSELAST) ||
+						  (message >= WM_KEYFIRST && message <= WM_KEYLAST) || message == WM_MOUSELEAVE)) {
+		return 0;
+	}
 	switch (message) {
 	case WM_PAINT:
 		BeginPaint(window, &paint);
@@ -700,15 +713,17 @@ static LRESULT CALLBACK handle(HWND window, UINT message, WPARAM w, LPARAM l)
 		return 0;
 	case WM_DISPLAYCHANGE:
 	case 0x02e0: /* WM_DPICHANGED */
-		if (app.zoom > 0 && best_zoom() != app.zoom && !IsIconic(window)) {
+		if (!app.measuring && app.zoom > 0 && best_zoom() != app.zoom && !IsIconic(window)) {
 			resize(best_zoom());
 		}
 		return 0;
 	case WM_CLOSE:
-		if (app.dirty) {
-			save();
+		if (!app.measuring) {
+			if (app.dirty) {
+				save();
+			}
+			config_save();
 		}
-		config_save();
 		DestroyWindow(window);
 		return 0;
 	case WM_DESTROY:
@@ -764,13 +779,8 @@ static int make_window(void)
 	return app.window != 0;
 }
 
-/* One picture. Returns the time it took in milliseconds. */
-static void turn(DWORD* last)
+static void draw_frame(float seconds, DWORD now)
 {
-	DWORD now = timeGetTime();
-	float seconds = (float) (now - *last) / 1000;
-
-	*last = now;
 	if (ui_tick(seconds) || ui.motion || ui_stale()) {
 		ui_paint(&app.frame);
 		show();
@@ -793,11 +803,15 @@ static DWORD pace(void)
 	return app.took * 3 > least ? app.took * 3 : least;
 }
 
-static int run(void)
+static int run(int uncapped)
 {
 	DWORD last = timeGetTime();
 	DWORD minute = GetTickCount();
 	DWORD watched = 0;
+	LARGE_INTEGER frequency;
+	LARGE_INTEGER frame_at;
+	int fast = uncapped && QueryPerformanceFrequency(&frequency);
+	int was_fast = 0;
 	MSG message;
 
 	app.touched = last;
@@ -829,13 +843,36 @@ static int run(void)
 		}
 		hidden = IsIconic(app.window) || ui.state == STATE_RUNNING;
 		sound_rest(hidden);
+		if (fast && !hidden && ui.motion && GetForegroundWindow() == app.window) {
+			LARGE_INTEGER now;
+
+			if (!QueryPerformanceCounter(&now)) {
+				fast = 0;
+			}
+			else {
+				DWORD tick = timeGetTime();
+				float seconds =
+					was_fast ? (float) ((double) (now.QuadPart - frame_at.QuadPart) / (double) frequency.QuadPart)
+							 : (float) (tick - last) / 1000;
+
+				frame_at = now;
+				was_fast = 1;
+				last = tick;
+				draw_frame(seconds, tick);
+				continue;
+			}
+		}
+		was_fast = 0;
 		if (!hidden) {
 			/* Input arrives more often than pictures are due. */
 			DWORD due = last + pace();
 			DWORD now = timeGetTime();
 
 			if ((int) (due - now) <= 0) {
-				turn(&last);
+				float seconds = (float) (now - last) / 1000;
+
+				last = now;
+				draw_frame(seconds, now);
 				due = last + pace();
 				now = timeGetTime();
 			}
@@ -856,32 +893,112 @@ static int fail(const char* english, const char* german)
 	return 1;
 }
 
+static int benchmark(void)
+{
+	enum {
+		WARMUP = 120,
+		FRAMES = 300
+	};
+	LARGE_INTEGER frequency;
+	LARGE_INTEGER start;
+	LARGE_INTEGER drawn;
+	LARGE_INTEGER blitted;
+	double draw = 0;
+	double present = 0;
+	u32 pixels = 2166136261u;
+	int i;
+
+	if (!QueryPerformanceFrequency(&frequency)) {
+		return 2;
+	}
+	for (i = -WARMUP; i < FRAMES; i++) {
+		MSG message;
+
+		while (PeekMessageA(&message, 0, 0, 0, PM_REMOVE)) {
+			if (message.message == WM_QUIT) {
+				return 2;
+			}
+			DispatchMessageA(&message);
+		}
+		QueryPerformanceCounter(&start);
+		ui_tick(1.0f / 60);
+		ui_paint(&app.frame);
+		QueryPerformanceCounter(&drawn);
+		if (!show() || !GdiFlush()) {
+			return 2;
+		}
+		QueryPerformanceCounter(&blitted);
+		if (i >= 0) {
+			draw += (double) (drawn.QuadPart - start.QuadPart);
+			present += (double) (blitted.QuadPart - drawn.QuadPart);
+		}
+	}
+	for (i = 0; i < app.frame.w * app.frame.h; i++) {
+		pixels = (pixels ^ app.frame.px[i]) * 16777619u;
+	}
+	printf(
+		"%d x %d, %d render thread(s), %d frames: %.2f us draw, %.2f us blit, %.2f frames/s, pixels %08lx\n",
+		app.frame.w,
+		app.frame.h,
+		pool.workers + 1,
+		FRAMES,
+		draw * 1e6 / ((double) frequency.QuadPart * FRAMES),
+		present * 1e6 / ((double) frequency.QuadPart * FRAMES),
+		(double) frequency.QuadPart * FRAMES / (draw + present),
+		(unsigned long) pixels
+	);
+	return 0;
+}
+
 int WINAPI WinMain(HINSTANCE instance, HINSTANCE before, LPSTR command, int how)
 {
 	const void* data;
 	DWORD size;
 	BOOL animate = TRUE;
 	HWND other = FindWindowA(class_name, 0);
+	int measure = !strncmp(command, "--benchmark", 11) && (command[11] == ' ' || !command[11]);
+	int limit = WORKERS_MAX;
 	int code;
 
 	(void) instance;
 	(void) before;
-	(void) command;
 	(void) how;
+	app.measuring = measure;
+	if (measure && command[11]) {
+		char* end;
+		long threads = strtol(command + 12, &end, 10);
+
+		if (*end || threads < 1 || threads > WORKERS_MAX + 1) {
+			return 2;
+		}
+		limit = (int) threads - 1;
+	}
 	if (other) {
+		if (measure) {
+			fprintf(stderr, "Close the running launcher before benchmarking.\n");
+			return 2;
+		}
 		ShowWindow(other, SW_RESTORE);
 		SetForegroundWindow(other);
 		return 0;
 	}
 	CoInitialize(0);
 	timeBeginPeriod(1);
-	pool_open();
+	pool_open(limit);
 	ui_init();
 	if (SystemParametersInfoA(0x1042, 0, &animate, 0)) { /* SPI_GETCLIENTAREAANIMATION */
 		ui.motion = animate != 0;
 	}
-	config_load();
-	read_time();
+	if (measure) {
+		ui.motion = 1;
+		ui.hour = 14;
+		ui.minute = 0;
+		ui.season = WINTER;
+	}
+	else {
+		config_load();
+		read_time();
+	}
 	data = resource(RES_FONTS, &size);
 	if (!data || !text_load(data, size)) {
 		return fail("The launcher is damaged.", "Der Starter ist besch\344digt.");
@@ -891,23 +1008,25 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE before, LPSTR command, int how)
 		return fail("The launcher is damaged.", "Der Starter ist besch\344digt.");
 	}
 	data = resource(RES_SOUNDS, &size);
-	if (data && sound_load(data, size)) {
+	if (!measure && data && sound_load(data, size)) {
 		sound_on(ui.sound);
 		sound_open();
 	}
-	if (!make_window() || !resize(best_zoom())) {
+	if (!make_window() || !resize(measure ? 1.0f : best_zoom())) {
 		return fail(
 			"There is not enough memory for the launcher.",
 			"Der Speicher reicht f\374r den Starter nicht aus."
 		);
 	}
 	ui.searching = 0;
-	find_games();
+	if (!measure) {
+		find_games();
+	}
 	ui_tick(0);
 	ui_paint(&app.frame);
 	ShowWindow(app.window, SW_SHOW);
 	SetForegroundWindow(app.window);
-	code = run();
+	code = measure ? benchmark() : run(!strcmp(command, "--uncapped"));
 	sound_close();
 	timeEndPeriod(1);
 	return code;

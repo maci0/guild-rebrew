@@ -28,6 +28,14 @@ enum {
 	SPARK_EMBER
 };
 
+enum {
+	SPARK_SKY_LAYER,
+	SPARK_CHARTER_LAYER,
+	SPARK_RAIN_LAYER,
+	SPARK_EMBER_LAYER,
+	SPARK_LAYERS
+};
+
 typedef struct {
 	float x, y;
 	float vx, vy;
@@ -41,6 +49,11 @@ typedef struct {
 static struct {
 	Spark spark[SPARKS];
 	int next;
+	u16 visible[SPARK_LAYERS][SPARKS];
+	int visible_count[SPARK_LAYERS];
+	int charter_sparks;
+	int sparks_changed;
+	int sparks_alive;
 	u32 dice;
 	float pool[2][POOL_H][POOL_W];
 	int front;
@@ -103,6 +116,10 @@ static void light_up(Gfx* g, float x, float y, float r, u32 color, float power, 
 	float cb = (float) (color & 255) * power;
 	float k;
 	__m128 light;
+	const __m128 zero = _mm_setzero_ps();
+	const __m128 one = _mm_set1_ps(1);
+	const __m128 half = _mm_set1_ps(0.5f);
+	const __m128i empty = _mm_setzero_si128();
 	int i;
 	int j;
 
@@ -114,8 +131,36 @@ static void light_up(Gfx* g, float x, float y, float r, u32 color, float power, 
 	for (j = b.y0; j < b.y1; j++) {
 		u32* o = g->im->px + j * g->im->w;
 		float dy = (float) j + 0.5f - py;
+		__m128 yy = _mm_set1_ps(dy * dy);
 
-		for (i = b.x0; i < b.x1; i++) {
+		for (i = b.x0; i + 4 <= b.x1; i += 4) {
+			__m128 xx = _mm_cvtepi32_ps(_mm_set_epi32(i + 3, i + 2, i + 1, i));
+			__m128 f;
+			__m128i blue;
+			__m128i green;
+			__m128i red;
+			__m128i bg;
+			__m128i ra;
+			__m128i add;
+			__m128i current;
+
+			xx = _mm_sub_ps(_mm_add_ps(xx, half), _mm_set1_ps(px));
+			f = _mm_sub_ps(one, _mm_mul_ps(_mm_add_ps(_mm_mul_ps(xx, xx), yy), _mm_set1_ps(k)));
+			if (!_mm_movemask_ps(_mm_cmpgt_ps(f, zero))) {
+				continue;
+			}
+			f = _mm_max_ps(f, zero);
+			f = _mm_mul_ps(f, f);
+			blue = _mm_cvttps_epi32(_mm_mul_ps(_mm_set1_ps(cb), f));
+			green = _mm_cvttps_epi32(_mm_mul_ps(_mm_set1_ps(cg), f));
+			red = _mm_cvttps_epi32(_mm_mul_ps(_mm_set1_ps(cr), f));
+			bg = _mm_unpacklo_epi16(_mm_packs_epi32(blue, blue), _mm_packs_epi32(green, green));
+			ra = _mm_unpacklo_epi16(_mm_packs_epi32(red, red), empty);
+			add = _mm_packus_epi16(_mm_unpacklo_epi32(bg, ra), _mm_unpackhi_epi32(bg, ra));
+			current = _mm_loadu_si128((const __m128i*) (o + i));
+			_mm_storeu_si128((__m128i*) (o + i), keep ? _mm_max_epu8(add, current) : _mm_adds_epu8(add, current));
+		}
+		for (; i < b.x1; i++) {
 			float dx = (float) i + 0.5f - px;
 			float f = 1 - (dx * dx + dy * dy) * k;
 
@@ -143,6 +188,8 @@ static Spark* spark(int kind, float x, float y, float vx, float vy, float span, 
 {
 	Spark* s = fx.spark + fx.next;
 
+	fx.sparks_changed = 1;
+	fx.sparks_alive = 1;
 	fx.next = (fx.next + 1) % SPARKS;
 	s->kind = kind;
 	s->x = x;
@@ -377,6 +424,10 @@ static void move_sparks(float step)
 {
 	int i;
 
+	if (!fx.sparks_alive) {
+		return;
+	}
+	fx.sparks_changed = 1;
 	for (i = 0; i < SPARKS; i++) {
 		Spark* s = fx.spark + i;
 		float drag;
@@ -484,18 +535,51 @@ static void fire(Gfx* g, const Spark* s, float power)
 	);
 }
 
-static void draw_sparks(Gfx* g, int first, int last)
+static void sparks_ready(void)
 {
+	static const u8 layer[] = {
+		SPARK_SKY_LAYER,
+		SPARK_SKY_LAYER,
+		SPARK_SKY_LAYER,
+		SPARK_CHARTER_LAYER,
+		SPARK_CHARTER_LAYER,
+		SPARK_RAIN_LAYER,
+		SPARK_EMBER_LAYER
+	};
 	int i;
 
+	if (!fx.sparks_changed) {
+		return;
+	}
+	fx.sparks_changed = 0;
+	memset(fx.visible_count, 0, sizeof(fx.visible_count));
+	fx.charter_sparks = 0;
+	fx.sparks_alive = 0;
 	for (i = 0; i < SPARKS; i++) {
+		const Spark* s = fx.spark + i;
+
+		if (s->age < s->span) {
+			fx.sparks_alive = 1;
+			fx.charter_sparks |= over_charter(s->kind);
+			if (s->age >= 0) {
+				int group = layer[s->kind];
+
+				fx.visible[group][fx.visible_count[group]++] = (u16) i;
+			}
+		}
+	}
+}
+
+static void draw_sparks(Gfx* g, int layer)
+{
+	int j;
+
+	for (j = 0; j < fx.visible_count[layer]; j++) {
+		int i = fx.visible[layer][j];
 		const Spark* s = fx.spark + i;
 		float left;
 		float power;
 
-		if (s->age >= s->span || s->age < 0 || s->kind < first || s->kind > last) {
-			continue;
-		}
 		left = 1 - s->age / s->span;
 		power = left > 0.4f ? 1 : left / 0.4f;
 		if (s->kind == SPARK_BALL || s->kind == SPARK_SHAPE) {
@@ -511,20 +595,15 @@ static void draw_sparks(Gfx* g, int first, int last)
 
 void fx_over(Gfx* g)
 {
-	draw_sparks(g, SPARK_GOLD, SPARK_STREAM);
-	draw_sparks(g, SPARK_EMBER, SPARK_EMBER);
+	sparks_ready();
+	draw_sparks(g, SPARK_CHARTER_LAYER);
+	draw_sparks(g, SPARK_EMBER_LAYER);
 }
 
 int fx_over_alive(void)
 {
-	int i;
-
-	for (i = 0; i < SPARKS; i++) {
-		if (fx.spark[i].age < fx.spark[i].span && over_charter(fx.spark[i].kind)) {
-			return 1;
-		}
-	}
-	return 0;
+	sparks_ready();
+	return fx.charter_sparks;
 }
 
 /* ---- The river ---- */
@@ -538,6 +617,7 @@ void fx_ready(int width)
 	static float zoom;
 	int i;
 
+	sparks_ready();
 	if (zoom == sc.zoom) {
 		return;
 	}
@@ -607,18 +687,35 @@ static void move_water(void)
 	/* The wave equation on a grid: each cell follows the mean of its neighbors. */
 	float (*now)[POOL_W] = fx.pool[fx.front];
 	float (*old)[POOL_W] = fx.pool[!fx.front];
+	const __m128 zero = _mm_setzero_ps();
+	const __m128 half = _mm_set1_ps(0.5f);
+	const __m128 drag = _mm_set1_ps(0.978f);
+	const __m128 quiet = _mm_set1_ps(0.0008f);
+	const __m128 negative = _mm_set1_ps(-0.0008f);
 	unsigned char next[POOL_H];
 	int x;
 	int y;
 
 	memset(next, 0, sizeof(next));
 	for (y = 1; y < POOL_H - 1; y++) {
-		float most = 0;
+		int stirred = 0;
 
 		if (!fx.stirred[y] && !fx.stirred[y - 1] && !fx.stirred[y + 1]) {
 			continue;
 		}
-		for (x = 1; x < POOL_W - 1; x++) {
+		for (x = 1; x + 4 <= POOL_W - 1; x += 4) {
+			__m128 left = _mm_loadu_ps(now[y] + x - 1);
+			__m128 right = _mm_loadu_ps(now[y] + x + 1);
+			__m128 above = _mm_loadu_ps(now[y - 1] + x);
+			__m128 below = _mm_loadu_ps(now[y + 1] + x);
+			__m128 sum = _mm_add_ps(_mm_add_ps(_mm_add_ps(left, right), above), below);
+			__m128 v = _mm_mul_ps(_mm_sub_ps(_mm_mul_ps(sum, half), _mm_loadu_ps(old[y] + x)), drag);
+
+			v = _mm_andnot_ps(_mm_and_ps(_mm_cmplt_ps(v, quiet), _mm_cmpgt_ps(v, negative)), v);
+			stirred |= _mm_movemask_ps(_mm_cmpneq_ps(v, zero));
+			_mm_storeu_ps(old[y] + x, v);
+		}
+		for (; x < POOL_W - 1; x++) {
 			float v = (now[y][x - 1] + now[y][x + 1] + now[y - 1][x] + now[y + 1][x]) * 0.5f - old[y][x];
 
 			v *= 0.978f;
@@ -626,14 +723,9 @@ static void move_water(void)
 				v = 0;
 			}
 			old[y][x] = v;
-			if (v > most) {
-				most = v;
-			}
-			else if (-v > most) {
-				most = -v;
-			}
+			stirred |= v != 0;
 		}
-		next[y] = (u8) (most > 0);
+		next[y] = (u8) (stirred != 0);
 	}
 	memcpy(fx.stirred, next, sizeof(next));
 	fx.front = !fx.front;
@@ -670,15 +762,17 @@ static void fog(Gfx* g, float from, float to, float power)
 		a = noise2((float) x / sc.zoom / 88 + sc.seconds * 0.06f, uy / 15 - sc.seconds * 0.02f, 71);
 		for (; x < g->clip.x1; x += step) {
 			float b = noise2((float) (x + step) / sc.zoom / 88 + sc.seconds * 0.06f, uy / 15 - sc.seconds * 0.02f, 71);
+			int first = x < g->clip.x0 ? g->clip.x0 - x : 0;
+			int end = x + step > g->clip.x1 ? g->clip.x1 - x : step;
 			int i;
 
-			for (i = 0; i < step; i++) {
-				if (x + i >= g->clip.x0 && x + i < g->clip.x1) {
-					o[x + i] = color_mix(
-						o[x + i],
-						c,
-						k * clampf(((a + (b - a) * (float) i / (float) step) - 0.24f) * 1.7f, 0, 1)
-					);
+			if (a > 0.24f || b > 0.24f) {
+				for (i = first; i < end; i++) {
+					float opacity = k * clampf(((a + (b - a) * (float) i / (float) step) - 0.24f) * 1.7f, 0, 1);
+
+					if (opacity > 0) {
+						o[x + i] = color_mix(o[x + i], c, opacity);
+					}
 				}
 			}
 			a = b;
@@ -718,6 +812,48 @@ static void glints(Gfx* g, float seconds)
 			gfx_ellipse(g, x, WATER_Y + y, w, 0.5f + y * 0.006f);
 			gfx_fill(g, color_alpha(c, a * (i < 46 ? 0.62f : 0.3f) * (1 - sc.rain * 0.8f)));
 		}
+	}
+}
+
+static __m128i water_mean(__m128i a, __m128i b, __m128i one)
+{
+	/* SSE2 averages round up. The reflection rounds down. */
+	return _mm_sub_epi8(_mm_avg_epu8(a, b), _mm_and_si128(_mm_xor_si128(a, b), one));
+}
+
+static __m128i water_tint(__m128i color, __m128i keep, __m128i add)
+{
+	return _mm_srli_epi16(_mm_add_epi16(_mm_mullo_epi16(color, keep), add), 8);
+}
+
+/* The source columns in calm water advance one pixel at a time. */
+static void calm_water(u32* out, const u32* const* rows, int count, u32 deep, int tint, u32 shine, int crest)
+{
+	const __m128i zero = _mm_setzero_si128();
+	const __m128i one = _mm_set1_epi8(1);
+	const __m128i opaque = _mm_set1_epi32((int) 0xff000000u);
+	const __m128i keep = _mm_set1_epi16((short) (256 - tint));
+	const __m128i highlight = _mm_set1_epi16((short) (256 - crest));
+	const __m128i tint_add =
+		_mm_mullo_epi16(_mm_unpacklo_epi8(_mm_set1_epi32((int) deep), zero), _mm_set1_epi16((short) tint));
+	const __m128i shine_add =
+		_mm_mullo_epi16(_mm_unpacklo_epi8(_mm_set1_epi32((int) shine), zero), _mm_set1_epi16((short) crest));
+	int x;
+
+	for (x = 0; x < count; x += 4) {
+		__m128i a = _mm_loadu_si128((const __m128i*) (rows[0] + x));
+		__m128i b = _mm_loadu_si128((const __m128i*) (rows[1] + x));
+		__m128i c = _mm_loadu_si128((const __m128i*) (rows[2] + x));
+		__m128i d = _mm_loadu_si128((const __m128i*) (rows[3] + x));
+		__m128i color = water_mean(water_mean(a, b, one), water_mean(c, d, one), one);
+		__m128i low = water_tint(_mm_unpacklo_epi8(color, zero), keep, tint_add);
+		__m128i high = water_tint(_mm_unpackhi_epi8(color, zero), keep, tint_add);
+
+		if (crest) {
+			low = water_tint(low, highlight, shine_add);
+			high = water_tint(high, highlight, shine_add);
+		}
+		_mm_storeu_si128((__m128i*) (out + x), _mm_or_si128(opaque, _mm_packus_epi16(low, high)));
 	}
 }
 
@@ -761,6 +897,8 @@ void fx_water(Gfx* g)
 		u32 tgg;
 		u32 keep = 256 - (u32) tint;
 		int lowest = top - 1;
+		int calm_start = g->clip.x1;
+		int calm_end = g->clip.x1;
 
 		cy = cy > POOL_H - 2 ? POOL_H - 2 : cy;
 		live = fx.stirred[cy];
@@ -772,13 +910,35 @@ void fx_water(Gfx* g)
 		a1 = (from + apart < 0 ? 0 : from + apart > lowest ? lowest : from + apart) * w;
 		a2 = (from + 2 * apart < 0 ? 0 : from + 2 * apart > lowest ? lowest : from + 2 * apart) * w;
 		a3 = (from + 3 * apart < 0 ? 0 : from + 3 * apart > lowest ? lowest : from + 3 * apart) * w;
+		if (!live) {
+			int first = 1 - shift > g->clip.x0 ? 1 - shift : g->clip.x0;
+			int last = w - 1 - shift < g->clip.x1 ? w - 1 - shift : g->clip.x1;
+
+			if (last - first >= 4) {
+				int sx = first + shift;
+				const u32* rows[4];
+
+				calm_start = first;
+				calm_end = first + ((last - first) & ~3);
+				rows[0] = im->px + a0 + sx;
+				rows[1] = im->px + a1 + sx + 1;
+				rows[2] = im->px + a2 + sx - 1;
+				rows[3] = im->px + a3 + sx;
+				calm_water(o + first, rows, calm_end - first, deep, tint, shine, band);
+			}
+		}
 		for (x = g->clip.x0; x < g->clip.x1; x++) {
-			int sx = x + shift;
+			int sx;
 			int light = band;
 			u32 c;
 			u32 rb;
 			u32 gg;
 
+			if (x == calm_start) {
+				x = calm_end - 1;
+				continue;
+			}
+			sx = x + shift;
 			if (live) {
 				const float* p = row + cell[x < 4096 ? x : 4095];
 				float dx = p[1] - p[-1];
@@ -1075,7 +1235,7 @@ void fx_sky(Gfx* g)
 	if (fx.flash > 0.02f) {
 		fx_glow(g, fx.flash_at.x, fx.flash_at.y, 190, fx.flash_color, 0.34f * fx.flash);
 	}
-	draw_sparks(g, SPARK_BALL, SPARK_ROCKET);
+	draw_sparks(g, SPARK_SKY_LAYER);
 }
 
 /* ---- Weather ---- */
@@ -1181,7 +1341,7 @@ static void fireflies(Gfx* g, float seconds)
 
 void fx_weather(Gfx* g)
 {
-	draw_sparks(g, SPARK_DROP, SPARK_DROP);
+	draw_sparks(g, SPARK_RAIN_LAYER);
 	falling(g, sc.seconds);
 	rain(g, sc.seconds);
 	fireflies(g, sc.seconds);

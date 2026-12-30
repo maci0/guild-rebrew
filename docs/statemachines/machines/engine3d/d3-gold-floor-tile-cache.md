@@ -53,7 +53,7 @@ stateDiagram-v2
 | 2 | All entries hold textures | request | `hit` | All entries hold textures | The same patch was built before; its entry gets the current tick and its texture is returned. |  |  | `0x0043fbf2` |
 | 3 | Empty entries left | request |  | Entry filled | Miss: the first entry without a texture is stamped, gets the patch, key and position, and a new texture named after the extent. | `filled++` | `fltx_CacheGetFree` `ts_Alloc` | `fltx_CacheGetFree:16` |
 | 4 | All entries hold textures | request | `older` | All entries hold textures | Miss on a full cache: the entry with the oldest tick is taken, its texture's +0x58 is cleared and the texture is renamed and refilled for the new patch. |  | `fltx_CacheGetFree` | `fltx_CacheGetFree:25` |
-| 5 | All entries hold textures | request |  | All entries hold textures | Every entry was used in this tick, so no texture is returned for the tile. | returns `0` |  | `fltx_CacheGet:60` |
+| 5 | All entries hold textures | request |  | All entries hold textures | Every entry was used in this tick, so no texture is returned for the tile. | returns `0` |  | `fltx_CacheGet:67` |
 | 6 | Entry filled | automatic | `filled >= capacity` | All entries hold textures | The last empty entry was filled. |  |  | `fltx_CacheGetFree:16` |
 | 7 | Entry filled | automatic |  | Empty entries left | Empty entries remain. |  |  | `fltx_CacheGetFree:16` |
 | 8 | Empty entries left | reset |  | Empty entries left | Every * texture is released until unreferenced, every entry is cleared, and all floors are marked dirty so tiles are requested again. | `filled = 0` | `ts_Delete` `d3fl_ForceRedraw` | `fltx_CacheInvalidate:10` |
@@ -90,5 +90,5 @@ stateDiagram-v2
 
 - Entry layout: +0 texture, +4 last use tick, +8 extent, +0xc key, +0x10 arg6, +0x14 x, +0x18 y, +0x1c texture size, +0x20 extent, +0x24 5x5 patch, +0x40 built flag (cleared on fill).
 - The key is bio_crc32 of the patch plus d3_CurrentContextIndex (0x633444), so the same patch in another scene context gets its own entry.
-- An entry's texture records its entry at texture+0x4c (fltx_CacheGet:56).
+- An entry's texture records its entry at texture+0x4c (fltx_CacheGet:63).
 - fltx_Init and fltx_CacheFind were read from native code (0x0043f180, 0x0043fb00); both follow the C bodies. Native init stores the 16-bit row blitter 0x43ed70 and replaces it with 0x43eab0 when byte 0x631220 is 0.

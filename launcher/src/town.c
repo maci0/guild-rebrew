@@ -361,6 +361,9 @@ static void air_at(Air* out, float hour)
 typedef struct {
 	short picture; /* -1 for the sky */
 	short y;
+	int dirty;
+	Box shade_cells;
+	u32 shade_checked;
 } Slice;
 
 static Slice slice[SLICES];
@@ -368,7 +371,42 @@ static int slices;
 static int turn;  /* the next slice to refresh */
 static int fresh; /* slices that have the present light */
 static u8 shade[ART_CELLS_X * ART_CELLS_Y];
+static u32 shade_changed[ART_CELLS_X * ART_CELLS_Y];
+static u32 shade_revision;
 static float shaded_at;
+
+/* Include the neighboring samples read by the bilinear lookup. */
+static Box shade_region(int picture, int y, int tall)
+{
+	const ArtFrame* f = art_frame(picture);
+	int last = y + SLICE < tall ? y + SLICE - 1 : tall - 1;
+	float next = f->x + 16 + (float) f->w / sc.zoom;
+	float top = f->y + (float) y / sc.zoom;
+	float bottom = f->y + (float) last / sc.zoom;
+
+	return box_make(
+		(int) clampf((f->x + 16) / ART_CELL - 1, 0, ART_CELLS_X - 2),
+		(int) clampf(top / ART_CELL - 1, 0, ART_CELLS_Y - 2),
+		(int) clampf(next / ART_CELL + 3, 2, ART_CELLS_X),
+		(int) clampf(bottom / ART_CELL + 3, 2, ART_CELLS_Y)
+	);
+}
+
+static int shade_stale(const Slice* s)
+{
+	const Box* b = &s->shade_cells;
+	int x;
+	int y;
+
+	for (y = b->y0; y < b->y1; y++) {
+		for (x = b->x0; x < b->x1; x++) {
+			if (shade_changed[y * ART_CELLS_X + x] > s->shade_checked) {
+				return 1;
+			}
+		}
+	}
+	return 0;
+}
 
 static void add_slices(int picture, int tall)
 {
@@ -376,15 +414,21 @@ static void add_slices(int picture, int tall)
 
 	for (y = 0; y < tall && slices < SLICES; y += SLICE) {
 		slice[slices].picture = (short) picture;
-		slice[slices++].y = (short) y;
+		slice[slices].y = (short) y;
+		slice[slices].dirty = 1;
+		slice[slices].shade_checked = 0;
+		if (picture >= 0) {
+			slice[slices].shade_cells = shade_region(picture, y, tall);
+		}
+		slices++;
 	}
 }
 
 static void paint_slice(void* data, int i)
 {
-	const Slice* s = slice + (turn + i) % slices;
+	Slice* s = ((Slice**) data)[i];
 
-	(void) data;
+	s->dirty = 0;
 	if (s->picture < 0) {
 		sky_rows(&sc.sky, s->y, s->y + SLICE);
 	}
@@ -405,15 +449,28 @@ static void cast_shade(float power)
 	int x;
 	int y;
 
+	if (++shade_revision == 0) {
+		memset(shade_changed, 0, sizeof(shade_changed));
+		shade_revision = 1;
+		for (x = 0; x < slices; x++) {
+			slice[x].dirty = 1;
+		}
+	}
 	for (y = 0; y < ART_CELLS_Y; y++) {
 		for (x = 0; x < ART_CELLS_X; x++) {
 			/* The pattern lies on the ground, so it is flatter near the horizon. */
 			float ux = (float) x * ART_CELL - sc.seconds * 15;
 			float uy = (float) y * ART_CELL + sc.seconds * 1.5f;
 			float v = noise2(ux / 300, uy / 150, 91) * 0.72f + noise2(ux / 115, uy / 62, 92) * 0.28f;
+			int at = y * ART_CELLS_X + x;
+			u8 next;
 
 			v = smooth(clampf((v - 0.44f) * 5.0f, 0, 1));
-			shade[y * ART_CELLS_X + x] = (u8) (255 * (1 - power * v));
+			next = (u8) (255 * (1 - power * v));
+			if (next != shade[at]) {
+				shade[at] = next;
+				shade_changed[at] = shade_revision;
+			}
 		}
 	}
 	shaded_at = sc.seconds;
@@ -431,6 +488,7 @@ static void set_lights(void)
 	float storm = sc.rain;
 	int i;
 	int k;
+	int changed;
 
 	light_at(&sc.now, h);
 	/* People, flags and boats darken with the town and flare up with a burst. */
@@ -458,12 +516,12 @@ static void set_lights(void)
 	light.lamps += (1 - light.lamps) * (sc.dim > storm * 0.4f ? sc.dim : storm * 0.4f);
 	light.mist += 1.4f * storm;
 	light.grey = 0.62f * (sc.dim > sc.now.night ? sc.dim : sc.now.night);
-	art_light(SET_TOWN, &light);
+	changed = art_light(SET_TOWN, &light);
 	memset(&disc, 0, sizeof(disc));
 	for (k = 0; k < 3; k++) {
 		disc.light[ART_SKY][k] = air.disc[k] / 1.2f * (1 - 0.6f * sc.dim) * (1 - 0.7f * storm);
 	}
-	art_light(SET_DISC, &disc);
+	changed |= art_light(SET_DISC, &disc);
 	/* Clouds are whiter than anything below them, and light passes through them. */
 	for (k = 0; k < 3; k++) {
 		float day = (1 - sc.now.night) * (1 - 0.7f * storm);
@@ -473,7 +531,7 @@ static void set_lights(void)
 		}
 		light.light[ART_SKY][k] += light.haze[k] * 0.40f * day + light.light[ART_BEHIND][k] * 0.12f;
 	}
-	art_light(SET_CLOUD, &light);
+	changed |= art_light(SET_CLOUD, &light);
 	/* Thunderclouds keep the light out: lead gray below, a pale rim above, and white inside at a flash. */
 	for (k = 0; k < 3; k++) {
 		static const float lead[3] = {0.34f, 0.40f, 0.52f};
@@ -482,7 +540,7 @@ static void set_lights(void)
 			light.light[ART_SKY][k] * (1 - (1 - lead[k]) * storm * (1 - sc.now.night)) + 0.7f * sc.flash[k];
 		light.light[ART_BEHIND][k] += 1.2f * sc.flash[k];
 	}
-	art_light(SET_STORM, &light);
+	changed |= art_light(SET_STORM, &light);
 	for (i = 0; i < 4; i++) {
 		sky.stops[i] = color_mix(sc.now.sky[i], HEX(0x3d4757), storm * 0.62f * (1 - sc.now.night));
 		/* For the fireworks night falls early. */
@@ -500,20 +558,33 @@ static void set_lights(void)
 	sky.veil = air.veil * (1 - 0.7f * sc.dim);
 	sky.stars = clampf(((sc.dim > sc.now.night ? sc.dim : sc.now.night) - 0.4f) / 0.6f, 0, 1) * (1 - storm);
 	sky.dim = 0;
-	sky_light(&sky, sc.zoom);
+	if (sky_light(&sky, sc.zoom)) {
+		for (i = 0; i < slices && slice[i].picture < 0; i++) {
+			slice[i].dirty = 1;
+		}
+	}
 	{
 		float sun = (1 - sc.now.night) * (1 - storm);
 
 		if (sun > 0.05f && sc.moving) {
 			if (sc.seconds < shaded_at || sc.seconds > shaded_at + 0.2f || !art_shading) {
 				cast_shade(0.74f * sun);
+				changed |= !art_shading;
 			}
 			art_shading = 1;
 		}
 		else {
+			changed |= art_shading;
 			art_shading = 0;
 		}
 		art_shade(art_shading ? shade : 0);
+	}
+	if (changed) {
+		for (i = 0; i < slices; i++) {
+			if (slice[i].picture >= 0) {
+				slice[i].dirty = 1;
+			}
+		}
 	}
 }
 
@@ -578,8 +649,11 @@ int town_fit(void)
 
 void town_light(int most)
 {
+	Slice* pending[SLICES];
 	int all = jumped();
 	int n;
+	int count = 0;
+	int i;
 
 	if (!slices) {
 		return;
@@ -605,7 +679,20 @@ void town_light(int most)
 	if (n < 1) {
 		return;
 	}
-	gfx_each(paint_slice, 0, n);
+	for (i = 0; i < n; i++) {
+		Slice* s = slice + (turn + i) % slices;
+
+		if (art_shading && s->picture >= 0 && s->shade_checked != shade_revision) {
+			s->dirty = s->dirty || shade_stale(s);
+			s->shade_checked = shade_revision;
+		}
+		if (s->dirty) {
+			pending[count++] = s;
+		}
+	}
+	if (count) {
+		gfx_each(paint_slice, pending, count);
+	}
 	turn = (turn + n) % slices;
 	fresh += n;
 	if (fresh > slices) {

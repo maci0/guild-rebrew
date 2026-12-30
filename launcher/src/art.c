@@ -34,6 +34,8 @@ typedef struct {
 } Planes;
 
 typedef struct {
+	ArtLight light;
+	int ready;
 	int table[ART_LIGHTS][3][256];
 	int active[ART_LIGHTS]; /* -1 for a light that is off */
 	int lamp[256];
@@ -314,13 +316,18 @@ int art_fit(int picture, float zoom, int season)
 	return ok;
 }
 
-void art_light(int set, const ArtLight* light)
+int art_light(int set, const ArtLight* light)
 {
 	static const float full[2] = {1.2f, 1.7f}; /* what the packer stored as 255 */
 	LightSet* s = art.set + set;
 	int i;
 	int k;
 
+	if (s->ready && memcmp(&s->light, light, sizeof(*light)) == 0) {
+		return 0;
+	}
+	s->light = *light;
+	s->ready = 1;
 	for (i = 0; i < ART_LIGHTS; i++) {
 		const float* c = light->light[i];
 
@@ -344,6 +351,7 @@ void art_light(int set, const ArtLight* light)
 	}
 	s->grey = (int) (light->grey * 256);
 	s->flat = light->flat;
+	return 1;
 }
 
 void art_shade(const u8* cells)
@@ -352,15 +360,12 @@ void art_shade(const u8* cells)
 }
 
 /* The sun that arrives at a pixel, 0 to 256. */
-static int shade_at(const Planes* p, int x, int y)
+static int shade_at(const Planes* p, const u8* row, float fy, int x)
 {
 	float cx = clampf(((float) x / p->zoom + p->frame.x + 16) / ART_CELL, 0, ART_CELLS_X - 1.01f);
-	float cy = clampf(((float) y / p->zoom + p->frame.y) / ART_CELL, 0, ART_CELLS_Y - 1.01f);
 	int ix = (int) cx;
-	int iy = (int) cy;
-	const u8* c = art.shade + iy * ART_CELLS_X + ix;
+	const u8* c = row + ix;
 	float fx = cx - (float) ix;
-	float fy = cy - (float) iy;
 
 	return (int) (((float) c[0] * (1 - fx) + (float) c[1] * fx) * (1 - fy) +
 				  ((float) c[ART_CELLS_X] * (1 - fx) + (float) c[ART_CELLS_X + 1] * fx) * fy) +
@@ -378,8 +383,12 @@ static void light_span(const Planes* p, const LightSet* s, u32* o, int at, int n
 	for (i = ART_LIGHTS - 1; i >= 0; i--) {
 		if (s->active[i] && !p->light[i]) {
 			/* Things that shine by themselves are as bright as the light of the sky says. */
-			for (x = 0; x < n * 3 && i == ART_SKY; x++) {
-				sum[x] += s->table[i][x % 3][255];
+			if (i == ART_SKY) {
+				for (x = 0; x < n; x++) {
+					sum[3 * x] += s->table[i][0][255];
+					sum[3 * x + 1] += s->table[i][1][255];
+					sum[3 * x + 2] += s->table[i][2][255];
+				}
 			}
 		}
 		else if (s->active[i]) {
@@ -398,12 +407,25 @@ static void light_span(const Planes* p, const LightSet* s, u32* o, int at, int n
 		}
 		/* Clouds hold back every light but that of the sky itself. */
 		if (i == ART_SKY + 1 && (sun0 & sun1) != 256) {
-			for (x = 0; x < n; x++) {
-				int sun = sun0 + (sun1 - sun0) * x / n;
+			int delta = sun1 - sun0;
+			int direction = delta < 0 ? -1 : 1;
+			int distance = delta * direction;
+			int whole = distance / n;
+			int remainder = distance - whole * n;
+			int sun = sun0;
+			int error = 0;
 
+			/* Carry the remainder to reproduce division that truncates toward zero. */
+			for (x = 0; x < n; x++) {
 				sum[3 * x] = sum[3 * x] * sun >> 8;
 				sum[3 * x + 1] = sum[3 * x + 1] * sun >> 8;
 				sum[3 * x + 2] = sum[3 * x + 2] * sun >> 8;
+				sun += direction * whole;
+				error += remainder;
+				if (error >= n) {
+					sun += direction;
+					error -= n;
+				}
 			}
 		}
 	}
@@ -462,13 +484,23 @@ void art_rows(Image* to, int picture, int set, int y0, int y1)
 		int x = p->from[2 * y];
 		int end = p->from[2 * y + 1];
 		u32* o = to->px + y * w;
-		int sun = art.shade && x < end ? shade_at(p, x, y) : 256;
+		int sun = 256;
+		const u8* shade_row = 0;
+		float fy = 0;
 
+		if (art.shade && x < end) {
+			float cy = clampf(((float) y / p->zoom + p->frame.y) / ART_CELL, 0, ART_CELLS_Y - 1.01f);
+			int iy = (int) cy;
+
+			fy = cy - (float) iy;
+			shade_row = art.shade + iy * ART_CELLS_X;
+			sun = shade_at(p, shade_row, fy, x);
+		}
 		memset(o, 0, (size_t) x * 4);
 		memset(o + end, 0, (size_t) (w - end) * 4);
 		while (x < end) {
 			int n = end - x < SPAN ? end - x : SPAN;
-			int next = art.shade ? shade_at(p, x + n, y) : 256;
+			int next = shade_row ? shade_at(p, shade_row, fy, x + n) : 256;
 
 			light_span(p, art.set + set, o + x, y * w + x, n, sun, next);
 			sun = next;

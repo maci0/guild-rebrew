@@ -22,7 +22,7 @@ typedef struct {
 
 /* Weaves clouds and stars. Slow, so call it once. */
 void sky_open(void);
-void sky_light(const Sky* sky, float zoom);
+int sky_light(const Sky* sky, float zoom);
 /* Paints some rows. Different rows may be painted at the same time. */
 void sky_rows(Image* to, int y0, int y1);
 void sky_free(void);

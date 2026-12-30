@@ -44,6 +44,10 @@ typedef struct {
 	int* first;
 	int contours;
 	int contour_cap;
+	Point* spare_pt;
+	int spare_point_cap;
+	int* spare_first;
+	int spare_contour_cap;
 	Point at;
 	float alpha;
 	float zoom; /* pixels in a unit before any transform */
@@ -80,7 +84,11 @@ Box box_cut(Box a, Box b);
 Box box_join(Box a, Box b);
 int box_empty(const Box* b);
 
+/* Prepares ellipse vertices before any drawing jobs start. */
+void gfx_prepare(void);
 void gfx_begin(Gfx* g, Image* im, float zoom);
+/* Begins a draw with the buffers of an initialized or zeroed context. */
+void gfx_reuse(Gfx* g, Image* im, float zoom);
 void gfx_end(Gfx* g);
 void gfx_clip(Gfx* g, float x, float y, float w, float h);
 void gfx_translate(Gfx* g, float x, float y);
