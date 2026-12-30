@@ -4,6 +4,7 @@
  *   probe blend              the fast mixing of rows against its formula
  *   probe jpeg FILE half     the size of the picture and its samples, or "damaged"
  *   probe sound              level of each sound, of silence and of all together
+ *   probe frames COUNT       CPU time to step and draw COUNT animated frames at 1200 by 720
  *
  * The linker sends the calls of the text functions through __wrap_ versions, which note where text stands. */
 #include "../src/art.h"
@@ -15,6 +16,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 static int noting;
 
@@ -335,6 +337,48 @@ static void sound(void)
 	free(data);
 }
 
+static int frames(int count)
+{
+	Image frame = {0, 0, 0};
+	u32 size;
+	u8* fonts = load("res/fonts.bin", &size);
+	u8* town;
+	clock_t start;
+	double seconds;
+	u32 pixels = 2166136261u;
+	int i;
+
+	ui_init();
+	if (count < 1 || !text_load(fonts, size) || !image_new(&frame, 1200, 720)) {
+		return 2;
+	}
+	town = load("res/town.bin", &size);
+	if (!art_open(town, size) || !ui_zoom(1)) {
+		return 2;
+	}
+	ui.motion = 1;
+	ui.hour = 14;
+	set_games(1);
+	settle(&frame);
+	start = clock();
+	for (i = 0; i < count; i++) {
+		ui_tick(1.0f / 60);
+		ui_paint(&frame);
+	}
+	seconds = (double) (clock() - start) / CLOCKS_PER_SEC;
+	for (i = 0; i < frame.w * frame.h; i++) {
+		pixels = (pixels ^ frame.px[i]) * 16777619u;
+	}
+	printf(
+		"%d frames, %.6f CPU seconds, %.2f us/frame, pixels %08lx\n",
+		count,
+		seconds,
+		1e6 * seconds / count,
+		(unsigned long) pixels
+	);
+	return 0;
+}
+
 int main(int argc, char** argv)
 {
 	const char* what = argc > 1 ? argv[1] : "";
@@ -351,8 +395,11 @@ int main(int argc, char** argv)
 	else if (!strcmp(what, "sound")) {
 		sound();
 	}
+	else if (!strcmp(what, "frames") && argc == 3) {
+		return frames(atoi(argv[2]));
+	}
 	else {
-		fprintf(stderr, "usage: probe layout | blend | jpeg FILE 0|1 | sound\n");
+		fprintf(stderr, "usage: probe layout | blend | jpeg FILE 0|1 | sound | frames COUNT\n");
 		return 2;
 	}
 	return 0;

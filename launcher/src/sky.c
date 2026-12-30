@@ -118,14 +118,6 @@ void sky_open(void)
 		s->bright = 0.25f + 0.75f * size * size;
 		s->tint = (int) (rnd(&state) % 5);
 	}
-}
-
-void sky_light(const Sky* now, float zoom)
-{
-	int i;
-
-	sky.now = *now;
-	sky.zoom = zoom;
 	for (i = 0; i < NEAR; i++) {
 		float d = (float) sqrt((float) i * 64); /* units */
 
@@ -133,6 +125,15 @@ void sky_light(const Sky* now, float zoom)
 		d = (float) i * 0.5f;
 		sky.along[i] = (int) (256 * (float) exp(-d / 330));
 	}
+}
+
+int sky_light(const Sky* now, float zoom)
+{
+	int changed = sky.zoom != zoom || memcmp(&sky.now, now, sizeof(*now)) != 0;
+
+	sky.now = *now;
+	sky.zoom = zoom;
+	return changed;
 }
 
 static int sample(const u8* map, int cx, int cy, int fx, int fy)
@@ -217,6 +218,8 @@ void sky_rows(Image* to, int y0, int y1)
 		/* The glow hugs the horizon, whatever the height of the sun. */
 		int band = (int) (256 * s->band * (float) exp(-(uy - 400) * (uy - 400) / 21000));
 		int cy = (int) (uy / CELL * 256);
+		int cell_y = cy >> 8;
+		int frac_y = cy & 255;
 		int base[3];
 		int veil[3];
 		u32 v = color_mix(s->veil_high, s->veil_low, smooth(clampf((uy - 40) / 360, 0, 1)));
@@ -243,31 +246,32 @@ void sky_rows(Image* to, int y0, int y1)
 				sky.round[far_ < NEAR ? far_ : NEAR - 1] + (sky.along[side < NEAR ? side : NEAR - 1] * band >> 8);
 			int alpha;
 			int rim;
+			int milk;
+			int grain = ((noise * 37 + x * 11 + (x >> 3) * 5) & 15) << 4;
 			u32 out = 0xff000000u;
 
 			if (cx > COLS - 2) {
 				cx = COLS - 2;
 			}
-			alpha = sample(sky.veil, cx, cy >> 8, fx, cy & 255) * thick >> 8;
+			alpha = sample(sky.veil, cx, cell_y, fx, frac_y) * thick >> 8;
 			alpha = alpha * fade >> 8;
-			rim = sample(sky.edge, cx, cy >> 8, fx, cy & 255) - 128;
+			rim = (sample(sky.edge, cx, cell_y, fx, frac_y) - 128) * 90;
+			milk = milky ? sample(sky.band, cx, cell_y, fx, frac_y) * milky : 0;
 			for (k = 0; k < 3; k++) {
 				int c = base[k];
 				int shine = glow[k] * light >> 8;
 				int w;
 
-				if (milky) {
-					c += sample(sky.band, cx, cy >> 8, fx, cy & 255) * milky * (k == 0 ? 170 : k == 1 ? 178 : 232) >> 8;
-				}
+				c += milk * (k == 0 ? 170 : k == 1 ? 178 : 232) >> 8;
 				/* Screen, so the glow never burns out. */
 				c += (65280 - c) * (shine > 256 ? 256 : shine) >> 8;
-				w = veil[k] + (rim * 90) + ((65280 - veil[k]) * (shine > 256 ? 256 : shine) >> 9);
+				w = veil[k] + rim + ((65280 - veil[k]) * (shine > 256 ? 256 : shine) >> 9);
 				w = w < 0 ? 0 : w > 65280 ? 65280 : w;
 				c += (w - c) * alpha >> 8;
 				c = c * keep >> 8;
 				c += (65280 - c) * flash[k] >> 8;
 				/* A little grain hides the steps of the gradient. */
-				c = (c + (((noise * 37 + x * 11 + (x >> 3) * 5) & 15) << 4)) >> 8;
+				c = (c + grain) >> 8;
 				out |= (u32) (c > 255 ? 255 : c) << (16 - 8 * k);
 			}
 			o[x] = out;

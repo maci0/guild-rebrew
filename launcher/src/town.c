@@ -361,6 +361,7 @@ static void air_at(Air* out, float hour)
 typedef struct {
 	short picture; /* -1 for the sky */
 	short y;
+	int dirty_sky;
 } Slice;
 
 static Slice slice[SLICES];
@@ -376,17 +377,21 @@ static void add_slices(int picture, int tall)
 
 	for (y = 0; y < tall && slices < SLICES; y += SLICE) {
 		slice[slices].picture = (short) picture;
-		slice[slices++].y = (short) y;
+		slice[slices].y = (short) y;
+		slice[slices++].dirty_sky = picture < 0;
 	}
 }
 
 static void paint_slice(void* data, int i)
 {
-	const Slice* s = slice + (turn + i) % slices;
+	Slice* s = slice + (turn + i) % slices;
 
 	(void) data;
 	if (s->picture < 0) {
-		sky_rows(&sc.sky, s->y, s->y + SLICE);
+		if (s->dirty_sky) {
+			sky_rows(&sc.sky, s->y, s->y + SLICE);
+			s->dirty_sky = 0;
+		}
 	}
 	else {
 		int set = s->picture >= ART_SUN     ? SET_DISC
@@ -500,7 +505,11 @@ static void set_lights(void)
 	sky.veil = air.veil * (1 - 0.7f * sc.dim);
 	sky.stars = clampf(((sc.dim > sc.now.night ? sc.dim : sc.now.night) - 0.4f) / 0.6f, 0, 1) * (1 - storm);
 	sky.dim = 0;
-	sky_light(&sky, sc.zoom);
+	if (sky_light(&sky, sc.zoom)) {
+		for (i = 0; i < slices && slice[i].picture < 0; i++) {
+			slice[i].dirty_sky = 1;
+		}
+	}
 	{
 		float sun = (1 - sc.now.night) * (1 - storm);
 
