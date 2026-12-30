@@ -26,12 +26,11 @@ def test_no_phantom_m_pool_free_declaration() -> None:
     assert "m_pool_alloc(void* head, int size, int max_items)" in text
 
 
-def test_pool_iterators_declared_once_in_both_headers() -> None:
+def test_pool_iterators_declared_once_in_m_alloc_h() -> None:
     alloc = _read(MALLOC_H)
-    pool = _read(MPOOL_H)
+    assert not MPOOL_H.exists()
     for sig in ("m_pool_ff(struct M_POOL_BLOCK* head, int* it)", "m_pool_fn(int* it)"):
-        assert sig in alloc
-        assert sig in pool
+        assert alloc.count(sig) == 1
 
 
 def test_scoped_pool_head_extents() -> None:
