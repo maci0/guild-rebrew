@@ -3398,7 +3398,7 @@ void d3_SetZEnableMode(char on)
 {
 	if (((void**) d3_Direct3DDevice8) != 0 && (d3d_DeviceCaps.RasterCaps & 0x40000) != 0 &&
 		on != (*(char*) &d3_WBufferEnabled)) {
-		((Fn3) ((void**) *((void**) d3_Direct3DDevice8))[0xc8 / 4])(((void**) d3_Direct3DDevice8), 7, (on != 0) + 1);
+		((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 7, (on != 0) + 1);
 		(*(char*) &d3_WBufferEnabled) = on;
 	}
 }
@@ -3535,7 +3535,7 @@ void d3_BeginScenePass(unsigned char fog, int color, char light)
 /* ADDRESS: GOLDDETL 0x00430770 */
 void d3_EndScenePass(void)
 {
-	((Fn3) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl)[0xc8 / 4])(((void**) d3_Direct3DDevice8), 0x1c, 0);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x1c, 0);
 	(*(char*) &d3_ScenePassFogActive) = 0;
 	((Fn3) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl)[0xf4 / 4])(((void**) d3_Direct3DDevice8), 0, 0);
 	((Fn3) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl)[0x154 / 4])(((void**) d3_Direct3DDevice8), 0, 0);

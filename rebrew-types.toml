@@ -654,9 +654,9 @@ symbol = "DD_DRIVER"
 size = 532
 native_size = 532
 extent = "stride"
-evidence = "Reviewed current DD_DRIVER after renaming header arg_* parameters and produktion.c entity_id; layout unchanged."
+evidence = "Native DirectDraw driver array has 0x214-byte stride. Typing the separate clip rectangle leaves DD_DRIVER intact."
 cflags = "/O2 /Gd"
-source_hash = "4086bf7d7ca031f5e03d3f0686f7815b4b6f2ee48fb3f2a5c87bf2124aa98a05"
+source_hash = "da35dbdc83a4a3b4d9c7b83a7c80a7544f35ec71758e76557e538b0f1efe300a"
 headers_hash = "e65ee4078e817cc26d3196865ba1f6a996f1f87aea770b63146388f9adfb5fa0"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
@@ -1204,9 +1204,9 @@ symbol = "D3_FLIGHT_KEYFRAME"
 size = 88
 native_size = 88
 extent = "stride"
-evidence = "Reviewed current D3_FLIGHT_KEYFRAME after renaming header arg_* parameters and produktion.c entity_id; layout unchanged."
+evidence = "Native flight keyframe traversal uses an 88-byte stride. Consolidating the terrain scanline view leaves the keyframe declaration intact."
 cflags = "/O2 /Gd"
-source_hash = "b6572896e30fd7ceff4660c28da707130158df2c21827391d07461606a71ff30"
+source_hash = "0488d6ea28c502ac886822b11f27a6feaec2e92fe0d8e73fa3a69915ef68b770"
 headers_hash = "714f9cb39818f202b3bb4942b117585c4c5b2bffbb6abb56b8d923d14a851d91"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
@@ -1616,6 +1616,38 @@ binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
 [types."audio.sound_voice".GOLDDETL.offsets]
 
+
+[types."movie.directshow_client".GOLDTL]
+file = "src/Develop/Units/movie/movie.c"
+symbol = "MovieClient"
+size = 328
+native_size = 328
+extent = "allocation"
+evidence = "AllocVideoListNode allocates and clears 0x148 bytes. The DirectShow graph pointer starts the COM interface members at 0x11c."
+cflags = "/O2 /Gd"
+source_hash = "fb8690bca9f7cf5c269d6e307fa353f65c7e1da883b589d4006eb92068bc2f7f"
+headers_hash = "e196d0d98ace02e0bdbf203e6a9b073610c4a9658583cd6ddd61f669e69598d4"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types."movie.directshow_client".GOLDTL.offsets]
+interfaces = 284
+
+[types."movie.overlay_client".GOLDDETL]
+file = "src/Develop/Units/movie/movie.c"
+symbol = "VideoClient"
+size = 328
+native_size = 328
+extent = "allocation"
+evidence = "AllocVideoListNode at 0x0041c950 allocates 0x148 bytes. DirectShow and DirectDraw interface pointers occupy 0x11c through 0x144."
+cflags = "/O2 /Gd"
+source_hash = "fb8690bca9f7cf5c269d6e307fa353f65c7e1da883b589d4006eb92068bc2f7f"
+headers_hash = "e196d0d98ace02e0bdbf203e6a9b073610c4a9658583cd6ddd61f669e69598d4"
+context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types."movie.overlay_client".GOLDDETL.offsets]
+interfaces = 284
 
 [types."trace.context_entry".GOLDTL]
 file = "src/Develop/Units/trace/trace.c"

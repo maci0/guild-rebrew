@@ -49,11 +49,6 @@ typedef struct D3SND_VEC4 {
 	float w;
 } D3SND_VEC4;
 
-typedef struct D3SND_VOICE_VIEW {
-	char pad[0x34];
-	char* handle;
-} D3SND_VOICE_VIEW;
-
 typedef struct D3SND_TARGET_ENTRY {
 	int id;
 	int volume;
@@ -915,7 +910,7 @@ void d3sndw_WaterUpdate(void)
 	float matrix[4][4];
 	D3SND_VEC4 rel;
 	float sum;
-	D3SND_VOICE_VIEW* voice;
+	SOUND_SOURCE* water_sample;
 
 	if (((int*) d3_CurrentFloor) == 0 || d3snd_ProbeSinTable == 0 || d3_ActiveCamera == 0 ||
 		d3snd_AmbientEnabled == 0) {
@@ -1108,14 +1103,14 @@ void d3sndw_WaterUpdate(void)
 				}
 				return;
 			case 1:
-				voice = (D3SND_VOICE_VIEW*) d3sndw_GetHandleForWaterSound(entries[0].id, &which);
-				if (voice != 0) {
-					if (voice->handle != 0) {
-						sb_SetVolume(voice->handle, entries[0].volume);
-						sb_SetPan((int*) voice->handle, entries[0].pan);
+				water_sample = (SOUND_SOURCE*) d3sndw_GetHandleForWaterSound(entries[0].id, &which);
+				if (water_sample != 0) {
+					if (water_sample->voice != 0) {
+						sb_SetVolume(water_sample->voice, entries[0].volume);
+						sb_SetPan((int*) water_sample->voice, entries[0].pan);
 					}
-					if (d3snd_GetObjectVoiceStatus((char*) voice) == 0) {
-						d3snd_Play((char*) voice, 0, 0, 0);
+					if (d3snd_GetObjectVoiceStatus((char*) water_sample) == 0) {
+						d3snd_Play((char*) water_sample, 0, 0, 0);
 					}
 				}
 				id = ((D3SND_AMBIENT_SLOT*) &d3snd_AmbientVoiceSlotA)[which == 0].id;
@@ -1125,14 +1120,14 @@ void d3sndw_WaterUpdate(void)
 			case 2:
 				which = -1;
 				for (slot_or_entry_index = 0; slot_or_entry_index < count; slot_or_entry_index++) {
-					voice = (D3SND_VOICE_VIEW*) d3sndw_GetHandleForWaterSound(entries[slot_or_entry_index].id, &which);
-					if (voice != 0) {
-						if (voice->handle != 0) {
-							sb_SetVolume(voice->handle, entries[slot_or_entry_index].volume);
-							sb_SetPan((int*) voice->handle, entries[slot_or_entry_index].pan);
+					water_sample = (SOUND_SOURCE*) d3sndw_GetHandleForWaterSound(entries[slot_or_entry_index].id, &which);
+					if (water_sample != 0) {
+						if (water_sample->voice != 0) {
+							sb_SetVolume(water_sample->voice, entries[slot_or_entry_index].volume);
+							sb_SetPan((int*) water_sample->voice, entries[slot_or_entry_index].pan);
 						}
-						if (d3snd_GetObjectVoiceStatus((char*) voice) == 0) {
-							d3snd_Play((char*) voice, 0, 0, 0);
+						if (d3snd_GetObjectVoiceStatus((char*) water_sample) == 0) {
+							d3snd_Play((char*) water_sample, 0, 0, 0);
 						}
 					}
 				}

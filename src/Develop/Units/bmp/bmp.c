@@ -61,7 +61,7 @@ char bmp_GetSize(const char* name, int* width, int* height, int* bpp)
 	f = vfs_Tfopen(name, "rb", vfs_RootDir);
 	if (f != 0) {
 		vfs_fseek(f, 0xe, 0);
-		vfs_fread((char*) &bih, 1, 0x28, f);
+		vfs_fread((char*) &bih, 1, sizeof(bih), f);
 		vfs_fclose(f);
 		if (bih.biPlanes == 1 && (bih.biBitCount == 8 || bih.biBitCount == 0x18) &&
 			(bih.biCompression == 1 || bih.biCompression == 0)) {
@@ -179,7 +179,7 @@ char bmp_GetData(const char* name, char* buf, char* palbuf, int flags)
 		goto fail;
 	}
 	vfs_fseek(f, 0xe, 0);
-	vfs_fread((char*) &bih, 1, 0x28, f);
+	vfs_fread((char*) &bih, 1, sizeof(bih), f);
 	if (buf == 0) {
 		flags &= ~1;
 	}
