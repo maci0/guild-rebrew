@@ -30,6 +30,7 @@
 #include "Develop/DieGildeAddOn/game/aemter.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/d2_gui_window.h"
+#include "Develop/Units/d2.v1/d2_window_scrollbar.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -450,7 +451,6 @@ typedef struct {
 } D2_BUILDING_LIST_STATE;
 
 int d2_GetFormWindow(int, int);
-void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 /* ADDRESS: GOLDTL 0x005c9850 */
 void d2_ShowGebaeudeList(void)
 {

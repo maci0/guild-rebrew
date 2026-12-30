@@ -738,10 +738,10 @@ symbol = "D2_TEXT_WINDOW"
 size = 972
 native_size = 972
 extent = "allocation"
-evidence = "Reviewed current D2_TEXT_WINDOW after renaming header arg_* parameters and produktion.c entity_id; layout unchanged."
+evidence = "Existing 0x3cc Gold T&L window allocation and stride. The declaration cleanup and use of D2_WIN for rendering and paintbox access preserve this record definition and its extent."
 cflags = "/O2 /Gd"
-source_hash = "3711cb02815732b79bcc4a3cde81c191222dce9635e9f8269c6bc7a69eec2513"
-headers_hash = "0499bcd7fd3ba95b8e33c68174220f4fae6838d18717252242506933c3f00761"
+source_hash = "6097effc20352d7afd4fb6ec30051de868fe838f6e4ddd0e7520aff24e56bd4c"
+headers_hash = "efdaec34cc3814cb90272a0da09ba55badc4e1e07f1b08bd7177353447124eb9"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 

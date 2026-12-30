@@ -1091,125 +1091,22 @@ void d2_UpdateDealSummaryLog(char* w)
 	d2_DealSummaryDirty = 0;
 }
 
+/* Both clients read offset 0x0c. Gold reads a signed short from the
+ * window flags, while T&L reads the int width. */
 #if defined(REBREW_GOLD)
+typedef short CANNON_DIALOG_EXTENT_VALUE;
+#define CANNON_DIALOG_WINDOW_STRIDE 0x3c4
+#else
+typedef int CANNON_DIALOG_EXTENT_VALUE;
+#define CANNON_DIALOG_WINDOW_STRIDE 0x3cc
+#endif
+#define CANNON_DIALOG_EXTENT \
+	(*(CANNON_DIALOG_EXTENT_VALUE*) ((char*) d2_FramePool.d2_Windows + \
+		d2_CurrentWindowId * CANNON_DIALOG_WINDOW_STRIDE + 0x0c))
+
 /* Updates the artillery UI gauges, barrel-mode buttons, and cost/treasury text. */
 /* ADDRESS: GOLD 0x0057fb50 */
 /* ADDRESS: GOLDDE 0x0057f890 */
-void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
-{
-	int level;
-	int percent;
-	int max;
-	int rec;
-	int show;
-	unsigned int ap_cost;
-	unsigned int gold_cost;
-	float f;
-	char text[64];
-
-	level = d2_GetControlValue(panel->ammo_gauge_id);
-	percent = d2_GetControlValue(panel->powder_gauge_id);
-	f = gm_CalcArtilleryVolleyCost(level, percent, 1);
-	gm_GetArtilleryLimits(obj, (int*) (((char*) panel) + 0xdc), (int*) (((char*) panel) + 0xe0));
-	max = panel->max_ammo_level;
-	if (max < level) {
-		level = max;
-	}
-	d2_SetElementValue(panel->ammo_gauge_id, 0, max, level);
-	d2_SetElementEnabled(panel->double_barrel_btn_id, 1 <= panel->max_barrel_mode);
-	d2_SetElementEnabled(panel->triple_barrel_btn_id, 2 <= panel->max_barrel_mode);
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->single_barrel_btn_id].highlighted = panel->barrel_mode == 0;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->double_barrel_btn_id].highlighted = panel->barrel_mode == 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->triple_barrel_btn_id].highlighted = panel->barrel_mode == 2;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->single_barrel_btn_id].focused = panel->barrel_mode == 0;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->double_barrel_btn_id].focused = panel->barrel_mode == 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->triple_barrel_btn_id].focused = panel->barrel_mode == 2;
-	rec = gm_CanFireCannonShot(
-		(char*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable))),
-		level,
-		percent,
-		panel->barrel_mode + 1,
-		(int*) &ap_cost,
-		(int*) &gold_cost
-	);
-	show = panel->zoom_factor <= 0.01f && rec != 0 && *(float*) (cannon + 8 + panel->barrel_mode * 4) >= f &&
-		   (*(unsigned char*) (cannon + 4) & 2) == 0;
-	d2_SetElementEnabled(panel->fire_button_id, show);
-	d2_SetElementEnabled(panel->close_button_id, (~*(unsigned int*) (cannon + 4) >> 1) & 1);
-	d2_SetElementValue(panel->wind_gauge_id, 0, 100, (int) (gm_GetNormalizedWeatherStrength() * 100.0f), 1);
-	d2_SetElementValue(panel->elevation_gauge_id, 0, 100, (int) (d2_CalcKanoneProgress((float*) panel) * 100.0f), 1);
-	d2_SetElementValue(
-		panel->reload_gauge_id,
-		0,
-		100,
-		(int) (*(float*) (cannon + 8 + panel->barrel_mode * 4) * 100.0f),
-		1
-	);
-	d2_SetForm(panel->top_form_id, 2);
-	io_Text((char*) ((int) &str_dollar_C));
-	rec = d2_ShowTxt(0, 0xf, txt_TextTable.txt_TextEntries[16488], *&d2_CurrentWindowId);
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
-		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
-				   (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
-		2;
-	d2_SetElementFont(rec, 0x54);
-	io_sprintf(text, "%T %a", gold_cost, ap_cost);
-	rec = d2_ShowTxt(0, 0x23, text, *&d2_CurrentWindowId);
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
-		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
-				   (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
-		2;
-	d2_SetElementFont(rec, 0x54);
-	rec = d2_ShowTxt(
-		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
-				   (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
-			2,
-		0xf,
-		txt_TextTable.txt_TextEntries[16489],
-		*&d2_CurrentWindowId
-	);
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
-		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
-				   (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
-		2;
-	d2_SetElementFont(rec, 0x54);
-	io_sprintf(
-		text,
-		"%T %a",
-		gm_GetSeasonTreasury(
-			(char*) (*&gm_LocalPlayerSlot * 0x21c +
-					 (unsigned long) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable))),
-			*&gm_ActiveTownIndex
-		),
-		*(int*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) +
-				 0x194)
-	);
-	rec = d2_ShowTxt(
-		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
-				   (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
-			2,
-		0x23,
-		text,
-		*&d2_CurrentWindowId
-	);
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
-		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
-				   (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
-		2;
-	d2_SetElementFont(rec, 0x54);
-	d2_ActiveCannonUiState[5] = level;
-	d2_ActiveCannonUiState[6] = percent;
-	d2_ActiveCannonUiState[7] = panel->barrel_mode;
-	d2_ActiveCannonUiState[2] = panel->pitch.s32;
-	d2_ActiveCannonUiState[3] = panel->yaw.s32;
-	d2_ActiveCannonUiState[4] = panel->roll.s32;
-}
-#else
-/* Updates the artillery UI gauges, barrel-mode buttons, and cost/treasury text. */
 /* ADDRESS: GOLDTL 0x00588200 */
 /* ADDRESS: GOLDDETL 0x0056dec0 */
 void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
@@ -1267,31 +1164,23 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	rec = d2_ShowTxt(0, 0xf, txt_TextTable.txt_TextEntries[16488], *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
-		*(int*) (*&d2_CurrentWindowId * 0x3cc +
-				 (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
-		2;
+		CANNON_DIALOG_EXTENT / 2;
 	d2_SetElementFont(rec, 0x54);
 	io_sprintf(text, "%T %a", gold_cost, ap_cost);
 	rec = d2_ShowTxt(0, 0x23, text, *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
-		*(int*) (*&d2_CurrentWindowId * 0x3cc +
-				 (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
-		2;
+		CANNON_DIALOG_EXTENT / 2;
 	d2_SetElementFont(rec, 0x54);
 	rec = d2_ShowTxt(
-		*(int*) (*&d2_CurrentWindowId * 0x3cc +
-				 (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
-			2,
+		CANNON_DIALOG_EXTENT / 2,
 		0xf,
 		txt_TextTable.txt_TextEntries[16489],
 		*&d2_CurrentWindowId
 	);
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
-		*(int*) (*&d2_CurrentWindowId * 0x3cc +
-				 (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
-		2;
+		CANNON_DIALOG_EXTENT / 2;
 	d2_SetElementFont(rec, 0x54);
 	io_sprintf(
 		text,
@@ -1305,18 +1194,14 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 				 0x194)
 	);
 	rec = d2_ShowTxt(
-		*(int*) (*&d2_CurrentWindowId * 0x3cc +
-				 (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
-			2,
+		CANNON_DIALOG_EXTENT / 2,
 		0x23,
 		text,
 		*&d2_CurrentWindowId
 	);
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
-		*(int*) (*&d2_CurrentWindowId * 0x3cc +
-				 (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
-		2;
+		CANNON_DIALOG_EXTENT / 2;
 	d2_SetElementFont(rec, 0x54);
 	d2_ActiveCannonUiState[5] = level;
 	d2_ActiveCannonUiState[6] = percent;
@@ -1325,7 +1210,9 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	d2_ActiveCannonUiState[3] = panel->yaw.s32;
 	d2_ActiveCannonUiState[4] = panel->roll.s32;
 }
-#endif
+
+#undef CANNON_DIALOG_EXTENT
+#undef CANNON_DIALOG_WINDOW_STRIDE
 
 /* Position of the cannon pitch between its limits, 0 to 1. */
 
