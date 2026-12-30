@@ -2387,13 +2387,13 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/Units/Msx/msx.c"
 name = "msx_trackCache"
 kind = "GLOBAL"
-type = "Chan_14cc460[10]"
+type = "MSX_TRACK_CHANNEL[10]"
 size = 2960
 section = ".bss"
 storage_kind = "object"
 note = "Native accessed track view. Ten-record table extent follows native296-byte stride and bound; dummy record extent follows native acquisition pointer and296-byte clear. Backing allocation and original storage owner remain unresolved. Declaration only; no new storage or data verdict."
-updated_by = "rename"
-updated_at = "2026-12-28T12:40:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:13:27+00:00"
 
 ["GOLD.0x006325d0".verification]
 status = "DISPLACED"
@@ -4863,13 +4863,13 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/Units/Msx/msx.c"
 name = "msx_DummyTrack"
 kind = "GLOBAL"
-type = "Chan_14cc460"
+type = "MSX_TRACK_CHANNEL"
 size = 296
 section = ".bss"
 storage_kind = "object"
 note = "Native accessed track view. Ten-record table extent follows native296-byte stride and bound; dummy record extent follows native acquisition pointer and296-byte clear. Backing allocation and original storage owner remain unresolved. Declaration only; no new storage or data verdict."
-updated_by = "rename"
-updated_at = "2026-12-28T12:40:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:13:27+00:00"
 
 ["GOLD.0x014612a0".verification]
 status = "DISPLACED"
@@ -7326,14 +7326,13 @@ measured_at = "2026-12-27T09:46:26+00:00"
 file = "src/Develop/Units/Msx/msx.c"
 name = "msx_trackCache"
 kind = "GLOBAL"
-type = "Chan_14cc460[10]"
+type = "MSX_TRACK_CHANNEL[10]"
 size = 2960
 section = ".bss"
 storage_kind = "object"
 note = "Native accessed track view. Ten-record table extent follows native 296-byte stride and bound; ends at nt_WsaInitialized (0x6b7d40). Backing allocation and original storage owner remain unresolved. Declaration only; no new storage or data verdict."
-updated_by = "verify"
-updated_at = "2026-12-28T12:42:10+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-30T05:12:59+00:00"
 
 ["GOLDTL.0x006b71b0".verification]
 status = "EXACT"
@@ -33070,13 +33069,12 @@ measured_at = "2026-12-27T09:46:26+00:00"
 kind = "GLOBAL"
 name = "msx_DummyTrack"
 size = 296
-type = "Chan_14cc460"
+type = "MSX_TRACK_CHANNEL"
 section = ".bss"
 storage_kind = "object"
 file = "src/Develop/Units/Msx/msx.c"
-updated_by = "verify"
-updated_at = "2026-12-28T12:42:10+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-30T05:12:59+00:00"
 
 ["GOLDTL.0x014cc460".verification]
 status = "EXACT"
@@ -186021,13 +186019,13 @@ file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x006325d0"]
 name = "msx_trackCache"
-type = "Chan_14cc460[10]"
+type = "MSX_TRACK_CHANNEL[10]"
 size = 2960
 section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
-updated_by = "rename"
-updated_at = "2026-12-28T12:40:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:14:12+00:00"
 file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x006326d4"]
@@ -193973,13 +193971,13 @@ file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x014612a0"]
 name = "msx_DummyTrack"
-type = "Chan_14cc460"
+type = "MSX_TRACK_CHANNEL"
 size = 296
 section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
-updated_by = "rename"
-updated_at = "2026-12-28T12:40:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:14:12+00:00"
 file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x014613e0"]

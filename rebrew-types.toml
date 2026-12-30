@@ -1617,6 +1617,82 @@ binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 [types."audio.sound_voice".GOLDDETL.offsets]
 
 
+[types.sbs_set_record.GOLDTL]
+file = "src/Develop/Units/Msx/sbs_set_record.h"
+symbol = "SBS_SET_RECORD"
+size = 64
+native_size = 64
+extent = "allocation"
+evidence = "sbs_CreateSet and sbs_LoadSampleBanks allocate 0x40-byte records. sbs_GetLastSet follows the link at +0x3c; sample iteration follows the head at +0x38."
+cflags = "/O2 /Gd"
+source_hash = "191b0a7b69c4f48ec8108439289ac1ad230ad35e17c95f4dabe38880d23c9e6f"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types.sbs_set_record.GOLDTL.offsets]
+set_name = 0
+total_sample_file_bytes = 52
+first_sample = 56
+next_set = 60
+
+[types.sbs_set_record.GOLD]
+file = "src/Develop/Units/Msx/sbs_set_record.h"
+symbol = "SBS_SET_RECORD"
+size = 64
+native_size = 64
+extent = "allocation"
+evidence = "sbs_CreateSet and sbs_LoadSampleBanks allocate 0x40-byte records. sbs_GetLastSet follows the link at +0x3c; sample iteration follows the head at +0x38."
+cflags = "/O2 /Gd"
+source_hash = "191b0a7b69c4f48ec8108439289ac1ad230ad35e17c95f4dabe38880d23c9e6f"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types.sbs_set_record.GOLD.offsets]
+set_name = 0
+total_sample_file_bytes = 52
+first_sample = 56
+next_set = 60
+
+[types.sbs_set_record.GOLDDETL]
+file = "src/Develop/Units/Msx/sbs_set_record.h"
+symbol = "SBS_SET_RECORD"
+size = 64
+native_size = 64
+extent = "allocation"
+evidence = "sbs_CreateSet and sbs_LoadSampleBanks allocate 0x40-byte records. sbs_GetLastSet follows the link at +0x3c; sample iteration follows the head at +0x38."
+cflags = "/O2 /Gd"
+source_hash = "191b0a7b69c4f48ec8108439289ac1ad230ad35e17c95f4dabe38880d23c9e6f"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types.sbs_set_record.GOLDDETL.offsets]
+set_name = 0
+total_sample_file_bytes = 52
+first_sample = 56
+next_set = 60
+
+[types.sbs_set_record.GOLDDE]
+file = "src/Develop/Units/Msx/sbs_set_record.h"
+symbol = "SBS_SET_RECORD"
+size = 64
+native_size = 64
+extent = "allocation"
+evidence = "sbs_CreateSet and sbs_LoadSampleBanks allocate 0x40-byte records. sbs_GetLastSet follows the link at +0x3c; sample iteration follows the head at +0x38."
+cflags = "/O2 /Gd"
+source_hash = "191b0a7b69c4f48ec8108439289ac1ad230ad35e17c95f4dabe38880d23c9e6f"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "e0d310fe796f00e27ec299ada7c0b5267822c71cb59c91e3ff2d8ba3dac5a4a2"
+binary_hash = "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074"
+
+[types.sbs_set_record.GOLDDE.offsets]
+set_name = 0
+total_sample_file_bytes = 52
+first_sample = 56
+next_set = 60
+
 [types."pf.search_node".GOLDTL]
 file = "src/Develop/Units/pathfind/pathfind.c"
 symbol = "PF_NODE"
