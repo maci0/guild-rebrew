@@ -23,6 +23,8 @@ static const char class_name[] = "GuildLauncher";
 static struct {
 	HWND window;
 	HDC memory;
+	HDC screen;
+	int clipped;
 	HBITMAP bitmap;
 	Image frame;
 	Retained keep;
@@ -297,25 +299,40 @@ static int resize(float zoom)
 	return 1;
 }
 
+/* The private window DC keeps the paper clip between partial frames.
+ * Restore it before Windows repaints an exposed area or the frame changes size. */
+static void full_window(void)
+{
+	if (app.clipped) {
+		SelectClipRgn(app.screen, 0);
+		app.clipped = 0;
+	}
+}
+
 static BOOL show(void)
 {
-	HDC dc = GetDC(app.window);
+	HDC dc = app.screen;
 	BOOL ok;
 
 	if (!dc) {
-		app.shown = 0;
-		return FALSE;
+		app.screen = dc = GetDC(app.window);
+		if (!dc) {
+			app.shown = 0;
+			return FALSE;
+		}
 	}
-	/* This common DC is released after one copy. WM_PAINT still restores any exposed area. */
-	if (app.shown && !box_empty(&app.keep.paper)) {
+	if (!app.shown || box_empty(&app.keep.paper)) {
+		full_window();
+	}
+	else if (!app.clipped) {
 		const Box* a = &app.keep.paper;
 		const Box* b = &app.keep.above_seal;
 
 		ExcludeClipRect(dc, a->x0, a->y0, a->x1, a->y1);
 		ExcludeClipRect(dc, b->x0, b->y0, b->x1, b->y1);
+		app.clipped = 1;
 	}
 	ok = BitBlt(dc, 0, 0, app.frame.w, app.frame.h, app.memory, 0, 0, SRCCOPY);
-	ReleaseDC(app.window, dc);
 	app.shown = ok;
 	return ok;
 }
@@ -724,6 +741,7 @@ static LRESULT CALLBACK handle(HWND window, UINT message, WPARAM w, LPARAM l)
 	}
 	switch (message) {
 	case WM_PAINT:
+		full_window();
 		BeginPaint(window, &paint);
 		BitBlt(paint.hdc, 0, 0, app.frame.w, app.frame.h, app.memory, 0, 0, SRCCOPY);
 		EndPaint(window, &paint);
@@ -829,13 +847,13 @@ static int make_window(void)
 	int round = 2;
 
 	memset(&kind, 0, sizeof(kind));
-	kind.style = 0x00020000; /* CS_DROPSHADOW, unknown before Windows XP */
+	kind.style = CS_OWNDC | 0x00020000; /* CS_DROPSHADOW, unknown before Windows XP */
 	kind.lpfnWndProc = handle;
 	kind.hInstance = GetModuleHandleA(0);
 	kind.hIcon = LoadIconA(kind.hInstance, MAKEINTRESOURCE(RES_ICON));
 	kind.lpszClassName = class_name;
 	if (!RegisterClassA(&kind)) {
-		kind.style = 0;
+		kind.style = CS_OWNDC;
 		if (!RegisterClassA(&kind)) {
 			return 0;
 		}
