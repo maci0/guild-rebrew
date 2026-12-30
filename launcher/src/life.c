@@ -1519,11 +1519,14 @@ static void reeds(Gfx* g, float seconds)
 	int y;
 	int x0 = (int) (left * sc.zoom);
 	int y0 = (int) (up * sc.zoom);
+	int ground = im->h * 2 / 3;
 
 	if (!im->px || !seen(g, left - 6, up, 320, 140)) {
 		return;
 	}
-	heron(g, 1003, 686, seconds);
+	if (seen(g, 952, 620, 80, 74)) {
+		heron(g, 1003, 686, seconds);
+	}
 	b.y0 = b.y0 > y0 ? b.y0 : y0;
 	for (y = b.y0; y < b.y1 && y - y0 < im->h; y++) {
 		float tall = clampf((float) (0.66f * (float) im->h - (float) (y - y0)) / sc.zoom, 0, 90);
@@ -1535,25 +1538,35 @@ static void reeds(Gfx* g, float seconds)
 		Box row = b;
 
 		row.y0 = y;
-		row.y1 = y + 1;
+		/* The ground below the reeds stands still. Draw it in one pass. */
+		row.y1 = tall > 0 ? y + 1 : b.y1;
 		/* Two shares of the row stand for a shift by a part of a pixel. */
 		image_blend(g->im, im, whole, y0, &row, 1);
 		if (part > 0.06f) {
 			image_blend(g->im, im, whole + 1, y0, &row, part);
 		}
+		if (tall <= 0) {
+			break;
+		}
 	}
-	/* The picture ends above the lower edge of the window: the grass goes on, darker. */
+	/* Only the bottom third can extend the grass to the window edge. */
+	if (b.y1 <= y0 + ground + 1) {
+		return;
+	}
 	for (x = g->clip.x0 > x0 ? g->clip.x0 : x0; x < g->clip.x1 && x < x0 + im->w; x++) {
 		const u32* column = im->px + x - x0;
 		int foot = im->h - 1;
 
-		while (foot > 0 && column[foot * im->w] >> 24 < 250) {
+		while (foot > ground && column[foot * im->w] >> 24 < 250) {
 			foot--;
+		}
+		if (foot <= ground) {
+			continue;
 		}
 		for (y = b.y0 > y0 + foot ? b.y0 : y0 + foot; y < b.y1; y++) {
 			int from = 2 * foot - (y - y0) - 2;
 
-			if (foot * 3 > im->h * 2 && from > 0) {
+			if (from > 0) {
 				g->im->px[y * g->im->w + x] =
 					0xff000000u | (color_mul(column[from * im->w], HEX(0xc4c4c4)) & 0xffffffu);
 			}
@@ -1570,6 +1583,13 @@ void life_bank(Gfx* g, float seconds)
 }
 
 /* ---- On the river ---- */
+
+/* The body and its reflection overlap near the waterline. Outside
+ * that strip only one of them can reach the current drawing band. */
+static int water_side(const Gfx* g, float y, float overlap, int reflection)
+{
+	return reflection ? (y - overlap) * sc.zoom < g->clip.y1 : (y + overlap) * sc.zoom > g->clip.y0;
+}
 
 /* The mallard keeps to the open water in front of the swans. */
 #define DUCK_Y 698.0f
@@ -1593,6 +1613,9 @@ static void mallard(Gfx* g)
 	int flip;
 
 	for (flip = 1; flip >= 0; flip--) {
+		if (!water_side(g, DUCK_Y, 6, flip)) {
+			continue;
+		}
 		gfx_translate(g, x, DUCK_Y + (flip ? 1 : 0));
 		gfx_scale(g, dir, flip ? -0.76f : 1);
 		g->alpha = flip ? 0.24f : 1;
@@ -1685,6 +1708,9 @@ static void swan(Gfx* g, float x, float y, float s, float call, float seconds, i
 		/* The mirrored bird sways with the waves. */
 		float sway = flip ? 0.7f * (float) sin(seconds * 2.3f + x * 0.2f) : 0;
 
+		if (!water_side(g, y, 3, flip)) {
+			continue;
+		}
 		gfx_translate(g, x, y + (flip ? 0.6f : bob));
 		gfx_scale(g, s, flip ? -s : s);
 		g->alpha = flip ? 0.23f : 1;
@@ -1777,6 +1803,7 @@ static void rowing_boat(Gfx* g, float seconds)
 	float x = boat_x(seconds);
 	float y = BOAT_Y + 0.6f * (float) sin(seconds * 1.3f);
 	float stroke = (seconds + play.lead) * 2.2f;
+	float ox, oy, pose;
 	int flip;
 	static const Look ferryman = {HEX(0x4c5f7c), HEX(0x5a4636), HAT_BRIM, 0, ITEM_NONE, 104};
 	static const Look traveler = {HEX(0x8c3a34), HEX(0x5a4636), HAT_HOOD, 1, ITEM_NONE, 88};
@@ -1785,16 +1812,21 @@ static void rowing_boat(Gfx* g, float seconds)
 	if (!seen(g, x - 48, y - 40, 88, 80)) {
 		return;
 	}
+	/* Keep the oar and ferryman in the same pose on both sides. */
+	ox = 17 + 5 * (float) cos(stroke);
+	oy = 2 - 3 * (float) sin(stroke);
+	pose = 0.5f + 0.4f * (float) sin(stroke);
 	for (flip = 1; flip >= 0; flip--) {
-		float ox = 17 + 5 * (float) cos(stroke);
-		float oy = 2 - 3 * (float) sin(stroke);
-
+		/* The tip of the oar dips below the hull. */
+		if (!water_side(g, y, 9, flip)) {
+			continue;
+		}
 		gfx_translate(g, x, y + (flip ? 3.0f : 0));
 		if (flip) {
 			gfx_scale(g, 1, -1);
 		}
 		g->alpha = flip ? 0.3f : 1;
-		person(g, 9, -1, -1, 0.5f + 0.4f * (float) sin(stroke), &ferryman, 0);
+		person(g, 9, -1, -1, pose, &ferryman, 0);
 		person(g, -9, 2.4f, -1, 0, &traveler, 0);
 		beam(g, 5.6f, -9.6f, ox, oy, 1, lit(HEX(0x8a6440), 0, 0));
 		gfx_ellipse(g, ox, oy, 1.6f, 2.4f);
@@ -2148,11 +2180,16 @@ void life_river(Gfx* g)
 	ship(g, SHIP_X, WATER_Y + 20, sc.seconds);
 	life_pier(g, sc.seconds);
 	fish(g);
+	/* The ferry lantern is the highest point of the remaining draws. */
+	if (g->clip.y1 <= (BOAT_Y - 41) * sc.zoom) {
+		return;
+	}
 	for (i = 0; i < 5; i++) {
 		float x = swan_x(i, sc.seconds);
 		float y = swan_y(i, sc.seconds);
+		float reach = i < 2 ? 28.0f : play.honk[i] > 0 ? 15.0f : 9.0f;
 
-		if (seen(g, x - 17, y - 28, 40, 56)) {
+		if (seen(g, x - 17, y - reach, 40, 2 * reach)) {
 			swan(g, x, y, i == 0 ? 1.28f : i == 1 ? 1.12f : 0.62f, play.honk[i], sc.seconds, i > 1);
 		}
 	}

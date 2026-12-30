@@ -1102,6 +1102,47 @@ static int radial_bands(void)
 	return ok;
 }
 
+/* A row can cut through a bird, the oar or their reflections. Keep
+ * the same starting row for the path rasterizer on both draws. */
+static int river_rows(Image* whole, Image* strips)
+{
+	Gfx g;
+	int i;
+	int ok = 1;
+
+	gfx_begin(&g, whole, 1);
+	for (i = 0; i < 3 && ok; i++) {
+		int top = 586;
+		int y;
+
+		sc.seconds = (float) i * 16;
+		if (i == 1) {
+			life_click(ON_DUCK, 810, 698);
+			life_click(ON_HERON, 1003, 686);
+			life_click(ON_SWAN, 678, 661);
+			life_stir(0.25f);
+		}
+		image_clear(whole, HEX(0x163746));
+		image_clear(strips, HEX(0x163746));
+		g.im = whole;
+		g.clip = box_make(570, top, SCENE_W, SCENE_H);
+		g.rows_above = 0;
+		life_river(&g);
+		life_bank(&g, sc.seconds);
+		g.im = strips;
+		for (y = top; y < SCENE_H; y++) {
+			g.clip.y0 = y;
+			g.clip.y1 = y + 1;
+			g.rows_above = y - top;
+			life_river(&g);
+			life_bank(&g, sc.seconds);
+		}
+		ok = !memcmp(whole->px, strips->px, whole->w * whole->h * sizeof(u32));
+	}
+	gfx_end(&g);
+	return ok;
+}
+
 /* One to three pixels force scalar reflection samples. Compare with the
  * vector path below the last glint, including both clamped edges. */
 static int reflected_rows(Image* whole, Image* strips)
@@ -1456,8 +1497,8 @@ static int bands(void)
 		return 1;
 	}
 	gfx_end(&g);
-	if (!reflected_rows(&b.stage, &b.copy) || !northern_lights(&b.stage, &b.copy) || !changing_sky(&b.stage, &b.copy) ||
-		!mist_rows(&b.stage, &b.copy)) {
+	if (!river_rows(&b.stage, &b.copy) || !reflected_rows(&b.stage, &b.copy) || !northern_lights(&b.stage, &b.copy) ||
+		!changing_sky(&b.stage, &b.copy) || !mist_rows(&b.stage, &b.copy)) {
 		return 1;
 	}
 	image_free(&b.stage);
