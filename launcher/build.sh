@@ -46,7 +46,8 @@ compile() {
 jobs=
 # /W4 rejects the nameless unions in the headers of Windows.
 compile windows /W3 launcher games config patch speaker & jobs="$jobs $!"
-compile pages /W4 ui strings fix_table charter seal arms & jobs="$jobs $!"
+compile pages /W4 ui ui_controls ui_input ui_paint ui_sheet ui_tick page_play page_fixes page_settings page_games & jobs="$jobs $!"
+compile charter /W4 charter candle seal arms strings fix_table & jobs="$jobs $!"
 compile town /W4 scene town town_map heavens & jobs="$jobs $!"
 compile life /W4 life people birds windows street ship waterfowl ferry fish rings bank & jobs="$jobs $!"
 compile effects /W4 effects light sparks fireworks river weather aurora celestial & jobs="$jobs $!"

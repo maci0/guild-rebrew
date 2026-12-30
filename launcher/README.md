@@ -35,7 +35,7 @@ Needs [build guide](../docs/build.md) env + PP image:
 ```sh
 launcher/build.sh   # -> build/launcher/Guild Launcher.exe
 # Portable GCC renderer preview:
-(cd launcher && gcc -O2 tools/preview.c $(ls src/*.c | grep -vE 'launcher|games|config|patch|speaker|ftol') -lm -o /tmp/preview &&
+(cd launcher && gcc -O2 tools/preview.c $(ls src/*.c | grep -vE '/(launcher|games|config|patch|speaker|ftol)\.c') -lm -o /tmp/preview &&
   /tmp/preview res/fonts.bin /tmp/night.ppm zoom=2 hour=22.5 season=3 wait=9)
 # Tests (1: sanitizers, touching text, damaged JPEGs; 2: your four EXEs emulated with/without each fix, skipped without GUILD_ORIGINALS):
 uv run --no-project --with pytest --with pillow pytest launcher/tests/test_portable.py
@@ -48,6 +48,6 @@ Use `"Guild Launcher.exe" --uncapped` to run the animated foreground window with
 
 ## Files and credits
 
-`src/{launcher,games,config,patch,speaker}.c` (Win32/discovery/ini/patching/audio), `src/{ui,charter,seal,arms}.c` (UI/heraldry), `src/{scene,town,heavens}.c` (town/sky), `src/{life,people,birds,windows,street,ship,waterfowl,ferry,fish,rings,bank}.c` (what moves and answers clicks), `src/{effects,light,sparks,fireworks,river,weather,aurora,celestial}.c` (light/water/weather), `src/{art,jpeg,gfx,text,sound}.c` (pictures and their light/JPEG/shapes/letters/mixer), `fixes/fixes.toml` -> `tools/make_fixes.py` -> `src/fix_table.c`, `res/` (`{town,sounds,fonts}.bin`, icon, manifest), [`art/`](art/README.md) (Blender scripts).
+`src/{launcher,games,config,patch,speaker}.c` (Win32/discovery/ini/patching/audio), `src/{ui,ui_*,page_*}.c` (state/input/animation/drawing, `view.h` is what they share), `src/{charter,candle,seal,arms}.c` (parchment/heraldry), `src/{scene,town,heavens}.c` (town/sky), `src/{life,people,birds,windows,street,ship,waterfowl,ferry,fish,rings,bank}.c` (what moves and answers clicks), `src/{effects,light,sparks,fireworks,river,weather,aurora,celestial}.c` (light/water/weather), `src/{art,jpeg,gfx,text,sound}.c` (pictures and their light/JPEG/shapes/letters/mixer), `fixes/fixes.toml` -> `tools/make_fixes.py` -> `src/fix_table.c`, `res/` (`{town,sounds,fonts}.bin`, icon, manifest), [`art/`](art/README.md) (Blender scripts).
 
 Textures/models: [Poly Haven](https://polyhaven.com) (CC0). Fonts: Grenze Gotisch & Alegreya (SIL OFL 1.1, in `res/`). Sounds generated for launcher. Unaffiliated with the rights holders.
