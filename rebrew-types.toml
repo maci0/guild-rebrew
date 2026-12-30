@@ -1617,6 +1617,74 @@ binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 [types."audio.sound_voice".GOLDDETL.offsets]
 
 
+[types."d3.supermap-cell".GOLD]
+file = "src/Develop/Units/d3/d3_supermap.c"
+symbol = "D3SM_CELL"
+size = 28
+native_size = 28
+extent = "stride"
+evidence = "d3sm_CrossSubstitute at 0x45e550 indexes the map table at +0x24 with (8 * index - index) * 4, advances by 0x1c and compares and stores surface type at cell offset 0."
+cflags = "/O2 /Gd"
+source_hash = "bc36ebd4f7b9188c8f671d47ab5af94193ddd9292235bba85d3d7a269951b8a4"
+headers_hash = "66cba4948f6135f6e0546d6183a4dd55c3cc05a0382c4e7505843550db59859c"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types."d3.supermap-cell".GOLD.offsets]
+surface_type = 0
+unknown_04 = 4
+
+[types."d3.supermap-cell".GOLDDE]
+file = "src/Develop/Units/d3/d3_supermap.c"
+symbol = "D3SM_CELL"
+size = 28
+native_size = 28
+extent = "stride"
+evidence = "d3sm_CrossSubstitute at 0x45e560 indexes the map table at +0x24 with (8 * index - index) * 4, advances by 0x1c and compares and stores surface type at cell offset 0."
+cflags = "/O2 /Gd"
+source_hash = "bc36ebd4f7b9188c8f671d47ab5af94193ddd9292235bba85d3d7a269951b8a4"
+headers_hash = "66cba4948f6135f6e0546d6183a4dd55c3cc05a0382c4e7505843550db59859c"
+context_hash = "e0d310fe796f00e27ec299ada7c0b5267822c71cb59c91e3ff2d8ba3dac5a4a2"
+binary_hash = "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074"
+
+[types."d3.supermap-cell".GOLDDE.offsets]
+surface_type = 0
+unknown_04 = 4
+
+[types."d3.supermap-cell".GOLDTL]
+file = "src/Develop/Units/d3/d3_supermap.c"
+symbol = "D3SM_CELL"
+size = 28
+native_size = 28
+extent = "stride"
+evidence = "d3sm_CrossSubstitute at 0x45b1d0 indexes the map table at +0x24 with (8 * index - index) * 4, advances by 0x1c and compares and stores surface type at cell offset 0."
+cflags = "/O2 /Gd"
+source_hash = "bc36ebd4f7b9188c8f671d47ab5af94193ddd9292235bba85d3d7a269951b8a4"
+headers_hash = "66cba4948f6135f6e0546d6183a4dd55c3cc05a0382c4e7505843550db59859c"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types."d3.supermap-cell".GOLDTL.offsets]
+surface_type = 0
+unknown_04 = 4
+
+[types."d3.supermap-cell".GOLDDETL]
+file = "src/Develop/Units/d3/d3_supermap.c"
+symbol = "D3SM_CELL"
+size = 28
+native_size = 28
+extent = "stride"
+evidence = "d3sm_CrossSubstitute at 0x450290 indexes the map table at +0x24 with (8 * index - index) * 4, advances by 0x1c and compares and stores surface type at cell offset 0."
+cflags = "/O2 /Gd"
+source_hash = "bc36ebd4f7b9188c8f671d47ab5af94193ddd9292235bba85d3d7a269951b8a4"
+headers_hash = "66cba4948f6135f6e0546d6183a4dd55c3cc05a0382c4e7505843550db59859c"
+context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types."d3.supermap-cell".GOLDDETL.offsets]
+surface_type = 0
+unknown_04 = 4
+
 [types."d3.floor_cache_slot".GOLD]
 file = "src/Develop/Units/d3/d3_floor.c"
 symbol = "D3_FLOOR_CACHE_SLOT"

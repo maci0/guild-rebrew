@@ -1411642,12 +1411642,12 @@ source_hash = "206733667c46cf8d3e7b18e0b1e9aba56bc73b725097cb382ea49d1cfce887b9"
 evidence = "Native Europa1400Gold.exe has reachable INT3 at 0x0048d06f on the failing guard paths and resumes in the function. MSVC 6.0 SP5 Processor Pack /O2 /Gd /Oi emits an external transfer for __debugbreak and an import transfer for DebugBreak, unlike these one-byte in-body instructions (docs/handwritten-asm.md, int 3 checks)."
 
 [source.definitions."src/Develop/Units/d3/d3_mirror.c".CreateOutlineFromPoints.GOLD]
-source_hash = "a2f2e54f94bf20d7c26175c11f7da1fa6bf4f50f8f76f6a86f6b078c3d010654"
-evidence = "Original Gold at 0x45490e and 0x454b3c uses LEA ECX,[EDI+EDI*2], AND ECX,3, and SUB EBX,ECX before its byte, dword and byte REP STOS runs. These fixed-EBX cores remain intact in both source assembly blocks after the 2026-12-28 math renames."
+source_hash = "41946836d344e02dec3f5a4b40fabaf600b873e48472e7faca39eed0cb93ae25"
+evidence = "Native Europa1400Gold.exe uses LEA ECX,[EDI+EDI*2], AND ECX,3, and SUB EBX,ECX before the byte, dword and byte REP STOS runs at 0x45490e and 0x454b3c. The fixed-EBX fill sequences are unchanged by the local renames."
 
 [source.definitions."src/Develop/Units/d3/d3_mirror.c".CreateOutlineFromPoints.GOLDDE]
-source_hash = "a2f2e54f94bf20d7c26175c11f7da1fa6bf4f50f8f76f6a86f6b078c3d010654"
-evidence = "Original GildeGold at 0x45491e and 0x454b4c uses LEA ECX,[EDI+EDI*2], AND ECX,3, and SUB EBX,ECX before its byte, dword and byte REP STOS runs. These fixed-EBX cores remain intact in both source assembly blocks after the 2026-12-28 math renames."
+source_hash = "41946836d344e02dec3f5a4b40fabaf600b873e48472e7faca39eed0cb93ae25"
+evidence = "Native GildeGold.exe uses LEA ECX,[EDI+EDI*2], AND ECX,3, and SUB EBX,ECX before the byte, dword and byte REP STOS runs at 0x45491e and 0x454b4c. The fixed-EBX fill sequences are unchanged by the local renames."
 
 [source.definitions."src/Develop/Units/d3/d3_mirror.c".CreateClippingPlanes4Texture.GOLD]
 source_hash = "92bc6a93590b7b052d54cabf60e1ad9a35669add34db0b7a6677e004ebdc07af"

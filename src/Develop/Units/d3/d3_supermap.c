@@ -7,10 +7,8 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3sm_map_record.h"
 
-#if defined(REBREW_GOLD)
 #include "Develop/Units/d3/d3_floor.h"
-#else
-#include "Develop/Units/d3/d3_floor.h"
+#if !defined(REBREW_GOLD)
 #include "Develop/Units/d3/d3_camera.h"
 #endif
 #include "Develop/Units/d3/d3_triangle_neighbors.h"
@@ -130,10 +128,10 @@ typedef struct {
 
 #endif
 /* SIZE 0x1c */
-typedef struct Cell {
-	int v;
-	int pad[6];
-} Cell;
+typedef struct D3SM_CELL {
+	int surface_type;
+	int unknown_04[6];
+} D3SM_CELL;
 
 typedef struct {
 	float mn[4];
@@ -164,20 +162,6 @@ typedef struct {
 } D3SM_ENTRY;
 
 #endif
-typedef struct D3_TERRAIN_HEIGHT_GRID {
-	float worldOriginX;
-	float worldOriginY;
-	float worldOriginZ;
-	int pad0c;
-	float xStep;
-	float heightScale;
-	float zStep;
-	int pad1c;
-	int gridWidth;
-	int pad24;
-	unsigned char* heightSamples;
-} D3_TERRAIN_HEIGHT_GRID;
-
 typedef struct {
 	float x;
 	float y;
@@ -190,15 +174,6 @@ extern int* d3_PolyListWritePtr;
 extern int d3_PolyListCount;
 #else
 void d3_UpdateObjectMatrices(char* obj, char* cam, int flag);
-void d3_RasterizeHeightTriangle(
-	float* uvs,
-	unsigned char* depths,
-	int base,
-	int width,
-	unsigned char flags,
-	int grid,
-	int steps
-);
 #endif
 
 #if defined(REBREW_GOLD)
@@ -212,16 +187,16 @@ void d3_SetObjectPosition(char* node, float* position);
 void d3_SetObjectAngle(char* node, float* rotation);
 void d3_FillCameCoord(void);
 void SortPolys(int count, int short_keys);
+#endif
 void d3_RasterizeHeightTriangle(
 	float* uvs,
 	unsigned char* depths,
-	int heights,
+	int base,
 	int width,
 	unsigned char flags,
-	int cells,
+	int grid,
 	int steps
 );
-#endif
 void d3sm_Update(int* map, unsigned char* floor);
 
 #if !defined(REBREW_GOLD)
@@ -990,19 +965,22 @@ char SuperMapDrawPolysHelper(D3SM_MESH_OBJ* object, D3SM_VIEWPORT_CTX* map)
 #endif
 /* ADDRESS: GOLDDETL 0x00450290 */
 /* ADDRESS: GOLDDE 0x0045e560 */
-void d3sm_CrossSubstitute(char* g, int from, int to)
+void d3sm_CrossSubstitute(char* map_data, int old_type, int new_type)
 {
-	int j;
-	int i;
-	Cell* c;
+	int row;
+	int column;
+	D3SM_CELL* cell;
+	D3SM_MAP_RECORD* map = (D3SM_MAP_RECORD*) map_data;
 
-	for (j = 1; j < *(int*) (g + 0x20) - 1; j++) {
-		c = &(*(Cell**) (g + 0x24))[*(int*) (g + 0x20) * j + 1];
-		for (i = 1; i < *(int*) (g + 0x20) - 1; i++, c++) {
-			if (c->v == from && (c[-*(int*) (g + 0x20)].v == from || c[-*(int*) (g + 0x20)].v == to) &&
-				(c[*(int*) (g + 0x20)].v == from || c[*(int*) (g + 0x20)].v == to) &&
-				(c[-1].v == from || c[-1].v == to) && (c[1].v == from || c[1].v == to)) {
-				c->v = to;
+	for (row = 1; row < map->grid_size - 1; row++) {
+		cell = &((D3SM_CELL*) map->entries.vp)[map->grid_size * row + 1];
+		for (column = 1; column < map->grid_size - 1; column++, cell++) {
+			if (cell->surface_type == old_type &&
+				(cell[-map->grid_size].surface_type == old_type || cell[-map->grid_size].surface_type == new_type) &&
+				(cell[map->grid_size].surface_type == old_type || cell[map->grid_size].surface_type == new_type) &&
+				(cell[-1].surface_type == old_type || cell[-1].surface_type == new_type) &&
+				(cell[1].surface_type == old_type || cell[1].surface_type == new_type)) {
+				cell->surface_type = new_type;
 			}
 		}
 	}
@@ -1642,23 +1620,21 @@ char d3sm_FindUnblocked(int grid, int startCol, int startRow, int* outCol, int* 
 	return 0;
 }
 
-/* SIZE 0x2c */
 /* ADDRESS: GOLDDETL 0x004509e0 */
 /* ADDRESS: GOLDDE 0x0045f100 */
-char d3sm_SuperMap23D(D3_TERRAIN_HEIGHT_GRID* g, int x, int z, float* out)
+char d3sm_SuperMap23D(D3SM_MAP_RECORD* map, int x, int z, float* out)
 {
-	if (g != 0 && x >= 0 && x < g->gridWidth && z >= 0 && z < g->gridWidth) {
-		out[0] = x * g->xStep + g->worldOriginX;
-		out[1] = g->heightSamples[g->gridWidth * z + x] * g->heightScale + g->worldOriginY;
-		out[2] = z * g->zStep + g->worldOriginZ;
+	if (map != 0 && x >= 0 && x < map->grid_size && z >= 0 && z < map->grid_size) {
+		out[0] = x * map->step_x + map->origin_x;
+		out[1] = map->heights.up[map->grid_size * z + x] * map->height_scale + map->origin_y;
+		out[2] = z * map->step_z + map->origin_z;
 		return 1;
 	}
 	return 0;
 }
 
-/* Bilinear sample of a byte texture: returns 0 for a sample outside the
- * texture or a missing coordinate output, else the interpolated height
- * through *out.  tex[8] is the edge length, tex[10] the byte plane. */
+/* Interpolate from the current height sample and its positive X and Z
+ * neighbors. Return 0 outside the grid or without both grid outputs. */
 /* ADDRESS: GOLDTL 0x0045b990 */
 /* ADDRESS: GOLDDETL 0x00450a50 */
 /* ADDRESS: GOLD 0x0045f160 */
@@ -1672,29 +1648,26 @@ char d3sm_3D2SuperMap(float* tex, float* pt, int* outx, int* outy, float* out)
 	float fy;
 	float t10;
 	float t01;
+	D3SM_MAP_RECORD* map = (D3SM_MAP_RECORD*) tex;
 
-	if (tex == 0) {
+	if (map == 0) {
 		return 0;
 	}
-	x = ((pt[0] - tex[0]) / tex[4]);
-	y = ((pt[2] - tex[2]) / tex[6]);
-	if (x < 0 || x >= *(int*) (tex + 8) || y < 0 || y >= *(int*) (tex + 8) || outx == 0 || outy == 0) {
+	x = ((pt[0] - map->origin_x) / map->step_x);
+	y = ((pt[2] - map->origin_z) / map->step_z);
+	if (x < 0 || x >= map->grid_size || y < 0 || y >= map->grid_size || outx == 0 || outy == 0) {
 		return 0;
 	}
 	*outx = x;
 	*outy = y;
 	if (out != 0) {
-		s = ((float) (*(unsigned char**) (tex + 10))[*(int*) (tex + 8) * y + x] + 0.5f) * tex[5] + tex[1];
-		fy = (pt[2] - (y * tex[6] + tex[2])) / tex[6];
-		t10 = ((float) (*(unsigned char**) (tex + 10))[*(int*) (tex + 8) * ((y + 1) & (*(int*) (tex + 8) - 1)) + x] +
-			   0.5f) *
-				  tex[5] +
-			  tex[1];
-		fx = (pt[0] - (x * tex[4] + tex[0])) / tex[4];
-		t01 = ((float) (*(unsigned char**) (tex + 10))[*(int*) (tex + 8) * y + ((x + 1) & (*(int*) (tex + 8) - 1))] +
-			   0.5f) *
-				  tex[5] +
-			  tex[1];
+		s = ((float) map->heights.up[map->grid_size * y + x] + 0.5f) * map->height_scale + map->origin_y;
+		fy = (pt[2] - (y * map->step_z + map->origin_z)) / map->step_z;
+		t10 = ((float) map->heights.up[map->grid_size * ((y + 1) & (map->grid_size - 1)) + x] + 0.5f) *
+				  map->height_scale + map->origin_y;
+		fx = (pt[0] - (x * map->step_x + map->origin_x)) / map->step_x;
+		t01 = ((float) map->heights.up[map->grid_size * y + ((x + 1) & (map->grid_size - 1))] + 0.5f) *
+				  map->height_scale + map->origin_y;
 		*out = (t01 - s) * fx + (t10 - s) * fy + s;
 	}
 	return 1;
