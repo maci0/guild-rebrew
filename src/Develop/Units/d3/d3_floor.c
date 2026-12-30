@@ -5373,7 +5373,7 @@ void d3_ReloadFloorTextureSlots(void* o_ptr)
 /* Load one terrain patch: derive the two file names under boden/, read the
  * height and texture maps, clone or load the water maps and build the patch
  * object the renderer indexes. */
-__inline static void copy_43fa10(void* dst, const void* src, int size)
+__inline static void copy_patch_bytes(void* dst, const void* src, int size)
 {
 	void* d;
 	const void* s;
@@ -5456,7 +5456,7 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 		*floor_patch = n;
 		dst = m_alloc(n * n, "d3_fl:Height");
 		floor_patch[4] = (int) dst;
-		copy_43fa10(dst, ((D3_FLOOR_SPEC*) floorSpecArg)->height_map_data, *floor_patch * *floor_patch);
+		copy_patch_bytes(dst, ((D3_FLOOR_SPEC*) floorSpecArg)->height_map_data, *floor_patch * *floor_patch);
 	}
 	else {
 		vfs_TGetDirName((int) d3_ObjectBasePathDir, (int) vfs_RootDir, path);
@@ -5486,7 +5486,7 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 		if (((D3_FLOOR_SPEC*) floorSpecArg)->water_height_map_data && ((D3_FLOOR_SPEC*) floorSpecArg)->grid_size > 0) {
 			dst = m_alloc(*floor_patch * *floor_patch, "d3_fl:Water(height)");
 			floor_patch[6] = (int) dst;
-			copy_43fa10(dst, ((D3_FLOOR_SPEC*) floorSpecArg)->water_height_map_data, *floor_patch * *floor_patch);
+			copy_patch_bytes(dst, ((D3_FLOOR_SPEC*) floorSpecArg)->water_height_map_data, *floor_patch * *floor_patch);
 		}
 		else {
 			{
@@ -5509,7 +5509,7 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 		*(unsigned char*) (raw + 0x8035) = ((D3_FLOOR_SPEC*) floorSpecArg)->water_record_count.u8;
 		dst = m_alloc((unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158, (char*) "d3_fl:Water(regions)");
 		floor_patch[0x1f68] = (int) dst;
-		copy_43fa10(
+		copy_patch_bytes(
 			dst,
 			((D3_FLOOR_SPEC*) floorSpecArg)->water_records,
 			(unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158
@@ -5518,7 +5518,7 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 	if (((D3_FLOOR_SPEC*) floorSpecArg)->texture_map_data && ((D3_FLOOR_SPEC*) floorSpecArg)->grid_size > 0) {
 		dst = m_alloc(*floor_patch * *floor_patch, "d3_fl:Texture");
 		floor_patch[5] = (int) dst;
-		copy_43fa10(dst, ((D3_FLOOR_SPEC*) floorSpecArg)->texture_map_data, *floor_patch * *floor_patch);
+		copy_patch_bytes(dst, ((D3_FLOOR_SPEC*) floorSpecArg)->texture_map_data, *floor_patch * *floor_patch);
 	}
 	else {
 		{

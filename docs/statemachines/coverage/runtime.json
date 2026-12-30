@@ -237,7 +237,7 @@
       "tr_log",
       "PopErrorContext",
       "PushErrorContext",
-      "fill0_42e180"
+      "trace_zero_fill"
     ],
     "verdict": "machine",
     "machine": "runtime-err-context-stack"

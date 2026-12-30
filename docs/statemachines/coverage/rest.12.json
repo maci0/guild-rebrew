@@ -181,7 +181,7 @@
     "reason": "Writes the floor name, water regions with their flag bits, patch and texture names to a scene stream; a serializer with no state of its own."
   },
   {
-    "functions": ["copy_43fa10", "d3_InitFloorGrid", "d3_LoadFloorPatch", "fill0_d3_InitFloorGrid"],
+    "functions": ["copy_patch_bytes", "d3_InitFloorGrid", "d3_LoadFloorPatch", "fill0_d3_InitFloorGrid"],
     "verdict": "part-of",
     "machine": "d3-floor-detail-level",
     "reason": "d3_InitFloorGrid sets render flag bit 0 and fills the UV grid; d3_LoadFloorPatch loads the height, water and texture maps and clears render flag bits 1 to 4 (and 0xe1), confirmed in native GOLDTL 0x0043ffe0."

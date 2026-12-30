@@ -686,7 +686,7 @@ int ob_act_Kroetenschleim(char* cmd, char* action)
 	return 1;
 }
 
-__inline static void fill0_5dc5e0(char* dst, int size)
+__inline static void useobj_zero_fill(char* dst, int size)
 {
 	char* d;
 	int n;
@@ -758,7 +758,7 @@ int ob_act_Unkendunk(char* entity, int* target)
 		if (pkt != 0) {
 			Msg msg;
 
-			fill0_5dc5e0((char*) &msg, sizeof(msg));
+			useobj_zero_fill((char*) &msg, sizeof(msg));
 			msg.id = *(int*) (entity + 4);
 			msg.y28 = (*(int*) &gm_ClockTimestampNow);
 			msg.y2c = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
@@ -770,7 +770,7 @@ int ob_act_Unkendunk(char* entity, int* target)
 			msg.i58 = ((BUILDING_RECORD*) pkt)->entity_id.s32;
 			msg.s6e = 0x178;
 			cm_SendCopyEntityData((char*) &msg);
-			fill0_5dc5e0((char*) &msg, sizeof(msg));
+			useobj_zero_fill((char*) &msg, sizeof(msg));
 			msg.id = *(int*) (entity + 4);
 			msg.y28 = (*(int*) &gm_ClockTimestampNow);
 			msg.y2c = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
@@ -809,7 +809,7 @@ int ob_act_Unkendunk(char* entity, int* target)
 		if (pkt != 0) {
 			Msg msg;
 
-			fill0_5dc5e0((char*) &msg, sizeof(msg));
+			useobj_zero_fill((char*) &msg, sizeof(msg));
 			msg.id = *(int*) (entity + 4);
 			msg.y28 = (*(int*) &gm_ClockTimestampNow);
 			msg.y2c = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
@@ -821,7 +821,7 @@ int ob_act_Unkendunk(char* entity, int* target)
 			msg.i58 = ((BUILDING_RECORD*) pkt)->entity_id.s32;
 			msg.s6e = 0x178;
 			cm_SendCopyEntityData((char*) &msg);
-			fill0_5dc5e0((char*) &msg, sizeof(msg));
+			useobj_zero_fill((char*) &msg, sizeof(msg));
 			msg.id = *(int*) (entity + 4);
 			msg.y28 = (*(int*) &gm_ClockTimestampNow);
 			msg.y2c = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));

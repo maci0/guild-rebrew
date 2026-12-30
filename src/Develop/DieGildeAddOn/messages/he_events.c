@@ -8354,11 +8354,6 @@ void he_RunSimEinwanderung(char* p)
 	}
 }
 
-static int filler_556170(char* e)
-{
-	return *(int*) (e + 4);
-}
-
 /* ADDRESS: GOLDTL 0x00556a20 */
 /* ADDRESS: GOLDDETL 0x0053cdd0 */
 /* ADDRESS: GOLD 0x0054e9c0 */

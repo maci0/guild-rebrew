@@ -635,7 +635,7 @@
     "reason": "Effect handler: picks a target and posts message 0x82 that lowers stat 3 by 0.35 (stat 5 named), messaging a dynasty target and showing the object text to the player."
   },
   {
-    "functions": ["fill0_5dc5e0", "ob_act_Unkendunk"],
+    "functions": ["useobj_zero_fill", "ob_act_Unkendunk"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler: picks a building, posts messages 0x76 (object 0x178) and 0x77 for it, stores it in the use record, sets bit 0x20 at building +0x5a and tells a dynasty owner."

@@ -578,7 +578,7 @@
     "reason": "Dispatch handler of kind 0x5d; read from native GoldTL 0x005513d0."
   },
   {
-    "functions": ["filler_556170", "he_RunSimEinwanderung"],
+    "functions": ["he_RunSimEinwanderung"],
     "verdict": "machine",
     "machine": "action-city-population-event",
     "reason": "Dispatch handler of action 0x6d; switch on action_state, verified against GOLDTL native 0x00556170."

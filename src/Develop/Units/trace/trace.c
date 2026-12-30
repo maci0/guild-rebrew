@@ -202,7 +202,7 @@ void PushErrorContext(char* msg, char* module, int line)
 	err_TraceStackTop = err_TraceStackTop + 0x84;
 }
 
-__inline static void fill0_42e180(char* dst, int size)
+__inline static void trace_zero_fill(char* dst, int size)
 {
 	char* d;
 	int n;
@@ -251,8 +251,8 @@ void PopErrorContext(void)
 {
 	if (err_TraceStackTop != 0 && err_TraceStackTop > err_TraceStackBase) {
 		err_TraceStackTop -= 0x84;
-		fill0_42e180(err_TraceStackTop + 0xe, 0x30);
-		fill0_42e180(err_TraceStackTop + 0x3e, 0x30);
+		trace_zero_fill(err_TraceStackTop + 0xe, 0x30);
+		trace_zero_fill(err_TraceStackTop + 0x3e, 0x30);
 		*(int*) (err_TraceStackTop + 0x70) = 0;
 	}
 	else {

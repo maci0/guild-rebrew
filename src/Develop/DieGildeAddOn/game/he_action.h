@@ -7,21 +7,21 @@ void he_AssignActionSlot(struct BUILDING_RECORD* activeRec, char* sceneObj, int 
 /* Native action stride is 0x14c. */
 typedef struct HE_ACTION {
 	unsigned char kind;
-	char unk_01[3];
+	char pad_01[3];
 	int serial;
 	unsigned short house;
-	char unk_0a[2];
+	char pad_0a[2];
 	int owner;
 	int target_entity_id;
 	int request_params[12];
 	char position[0x0e];
 	char due_time[0x0e];
 	char last_update_time[0x0e];
-	char unk_6e[2];
+	char pad_6e[2];
 	int action_state;
 	void* slot;
 	unsigned char flags;
-	char unk_79[3];
+	char pad_79[3];
 	void* data;
 	int data_size;
 	int pending_command_id;
