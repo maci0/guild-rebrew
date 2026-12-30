@@ -382,7 +382,7 @@ static void gold_plate(Gfx* g, float x, float y, float s, float h, float r, floa
 	}
 }
 
-void charter_initial(Gfx* g, float x, float y, float s, const char* letter, float sheen)
+static void initial_vines(Gfx* g, float x, float y, float s)
 {
 	/* Curves with the width at both ends, buds with a direction, all in parts of the side. */
 	static const float vine[][10] = {
@@ -397,19 +397,9 @@ void charter_initial(Gfx* g, float x, float y, float s, const char* letter, floa
 	static const float bud[][3] =
 		{{0.23f, 0.82f, 3.3f}, {0.22f, 0.23f, 2.9f}, {0.5f, 0.12f, -0.3f}, {0.44f, 0.9f, 0.3f}};
 	static const float dot[][2] = {{0.31f, 0.7f}, {0.3f, 0.34f}, {0.12f, 0.56f}};
-	float in = s * 0.085f;
-	float size = s * 0.98f;
 	int i;
 	int k;
-	Box keep = g->clip;
 
-	gold_plate(g, x, y, s, s, s * 0.03f, sheen, in + s * 0.02f + 2);
-	gfx_round(g, x + in, y + in, s - 2 * in, s - 2 * in, s * 0.02f);
-	gfx_fill(g, INK_);
-	gfx_round(g, x + in + 0.9f, y + in + 0.9f, s - 2 * in - 1.8f, s - 2 * in - 1.8f, s * 0.02f);
-	gfx_fill_linear(g, x, y, HEX(0x2b659a), x + s, y + s, HEX(0x173a60));
-	/* White vines run through the blue ground, the same again when the page is turned over. */
-	gfx_clip(g, x + in + 1, y + in + 1, s - 2 * in - 2, s - 2 * in - 2);
 	for (k = 0; k < 2; k++) {
 		float d = k ? -s : s;
 		float ox = k ? x + s : x;
@@ -456,6 +446,67 @@ void charter_initial(Gfx* g, float x, float y, float s, const char* letter, floa
 			gfx_fill(g, i == 0 ? HEX(0xd9584a) : i == 1 ? HEX(0xe7b53c) : HEX(0x7fb069));
 		}
 	}
+}
+
+/* The blue field can pick up the moving gold at its rounded corners.
+ * Keep the original and decorated rows side by side so even a one-pixel
+ * change repaints the vines. Always draw the translucent page turns. */
+static void decorate_initial(Gfx* g, float x, float y, float s, Image* cache)
+{
+	int w = g->clip.x1 - g->clip.x0;
+	int h = g->clip.y1 - g->clip.y0;
+	u32* base;
+	size_t bytes;
+	int i;
+
+	if (box_empty(&g->clip)) {
+		return;
+	}
+	if (!cache || g->alpha != 1) {
+		initial_vines(g, x, y, s);
+		return;
+	}
+	base = g->im->px + g->clip.y0 * g->im->w + g->clip.x0;
+	bytes = (size_t) w * sizeof(u32);
+	if (cache->w != 2 * w || cache->h != h) {
+		image_new(cache, 2 * w, h);
+	}
+	else {
+		for (i = 0; i < h; i++) {
+			if (memcmp(cache->px + i * cache->w, base + i * g->im->w, bytes) != 0) {
+				break;
+			}
+		}
+		if (i == h) {
+			for (i = 0; i < h; i++) {
+				memcpy(base + i * g->im->w, cache->px + i * cache->w + w, bytes);
+			}
+			return;
+		}
+	}
+	for (i = 0; i < h; i++) {
+		memcpy(cache->px + i * cache->w, base + i * g->im->w, bytes);
+	}
+	initial_vines(g, x, y, s);
+	for (i = 0; i < h; i++) {
+		memcpy(cache->px + i * cache->w + w, base + i * g->im->w, bytes);
+	}
+}
+
+void charter_initial(Gfx* g, float x, float y, float s, const char* letter, float sheen, Image* cache)
+{
+	float in = s * 0.085f;
+	float size = s * 0.98f;
+	Box keep = g->clip;
+
+	gold_plate(g, x, y, s, s, s * 0.03f, sheen, in + s * 0.02f + 2);
+	gfx_round(g, x + in, y + in, s - 2 * in, s - 2 * in, s * 0.02f);
+	gfx_fill(g, INK_);
+	gfx_round(g, x + in + 0.9f, y + in + 0.9f, s - 2 * in - 1.8f, s - 2 * in - 1.8f, s * 0.02f);
+	gfx_fill_linear(g, x, y, HEX(0x2b659a), x + s, y + s, HEX(0x173a60));
+	/* White vines run through the blue ground, the same again when the page is turned over. */
+	gfx_clip(g, x + in + 1, y + in + 1, s - 2 * in - 2, s - 2 * in - 2);
+	decorate_initial(g, x, y, s, cache);
 	g->clip = keep;
 	{
 		float w = text_width(g, FACE_TITLE, size, letter);

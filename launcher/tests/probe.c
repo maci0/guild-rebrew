@@ -18,6 +18,7 @@
  *
  * The linker sends the calls of the text functions through __wrap_ versions, which note where text stands. */
 #include "../src/art.h"
+#include "../src/charter.h"
 #include "../src/effects.h"
 #include "../src/jpeg.h"
 #include "../src/life.h"
@@ -692,6 +693,44 @@ static int unchanged(const Image* old, const Image* now, Box box)
 	return 1;
 }
 
+/* Sweep the shine across both initials, including a translucent page turn.
+ * A fresh draw must match the reused vines down to the rounded corners. */
+static int initials(void)
+{
+	Image cache = {0, 0, 0};
+	Image a = {0, 0, 0};
+	Image b = {0, 0, 0};
+	Gfx g;
+	int ok = 1;
+	int i, j;
+
+	image_new(&a, 200, 200);
+	image_new(&b, 200, 200);
+	gfx_begin(&g, &a, 1);
+	for (i = 4; i <= 16 && ok; i++) {
+		float z = (float) i / 8;
+
+		for (j = 0; j <= 16 && ok; j++) {
+			const char* letter = j & 1 ? "B" : "K";
+			float sheen = (float) j / 16;
+
+			image_clear(&a, HEX(0xe8c382));
+			image_clear(&b, HEX(0xe8c382));
+			gfx_reuse(&g, &a, z);
+			g.alpha = j == 8 ? 0.65f : 1;
+			charter_initial(&g, 8, 8, 76, letter, sheen, &cache);
+			g.im = &b;
+			charter_initial(&g, 8, 8, 76, letter, sheen, 0);
+			ok = cache.px && !memcmp(a.px, b.px, a.w * a.h * sizeof(u32));
+		}
+		image_free(&cache);
+	}
+	gfx_end(&g);
+	image_free(&b);
+	image_free(&a);
+	return ok;
+}
+
 /* Moving vertically or beyond the right end of the gold keeps the
  * lettering. Compare each frame with a forced redraw in normal order. */
 static int play_sheet(Image* frame, Image* copy)
@@ -815,7 +854,7 @@ static int present(void)
 			return 1;
 		}
 	}
-	ok = play_sheet(&previous, &old) && wax_shadows(&previous, &old);
+	ok = play_sheet(&previous, &old) && initials() && wax_shadows(&previous, &old);
 	image_free(&old);
 	return !ok;
 }

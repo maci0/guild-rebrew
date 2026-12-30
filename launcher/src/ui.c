@@ -88,6 +88,7 @@ static struct {
 	Box sky_cover;
 	int cover_old;
 	Image vine;
+	Image initial;
 	float painted_growth[FIXES_MAX];
 	Image title[2]; /* in dark and in light ink */
 	Arms arms;
@@ -463,7 +464,7 @@ static void play_art(void* data, int part)
 	g->m = page->m;
 	g->alpha = page->alpha;
 	if (part == PLAY_INITIAL) {
-		charter_initial(g, L, 122, 76, tr(S_INITIAL), u.sheen);
+		charter_initial(g, L, 122, 76, tr(S_INITIAL), u.sheen, &u.initial);
 		return;
 	}
 	if (part == PLAY_BADGE) {
@@ -2426,6 +2427,7 @@ void ui_init(void)
 int ui_zoom(float zoom)
 {
 	image_free(&u.vine);
+	image_free(&u.initial);
 	u.zoom = zoom;
 	u.still_old = 1;
 	u.sheet_old = 1;
@@ -2451,6 +2453,7 @@ void ui_free(void)
 	gfx_end(&u.controls);
 	gfx_end(&u.overlay);
 	image_free(&u.vine);
+	image_free(&u.initial);
 	image_free(&u.stage);
 	scene_free();
 	image_free(&u.paper);

@@ -23,8 +23,9 @@ Point charter_leaf(int leaf, int leaves);
 void charter_roll(Gfx* g, float y, float r);
 /* The vine in the margin with one leaf for each fix. `grown` holds 0 to 1 for each leaf. */
 void charter_vine(Gfx* g, const float* grown, int leaves);
-/* An illuminated initial in a square of size `s`. `sheen` from 0 to 1 moves the shine across the gold. */
-void charter_initial(Gfx* g, float x, float y, float s, const char* letter, float sheen);
+/* An illuminated initial in a square of size `s`. `sheen` from 0 to 1 moves the shine across the gold.
+ * Pass a zeroed image to reuse the vines. Free it when the geometry or clip changes. */
+void charter_initial(Gfx* g, float x, float y, float s, const char* letter, float sheen, Image* cache);
 /* A tick by hand, drawn as far as `t` says, in its ruled box. */
 void charter_tick(Gfx* g, float x, float y, float s, float t, float hover);
 /* The frame of a miniature, gilded as far as `t` says. Paint the picture after it. */
