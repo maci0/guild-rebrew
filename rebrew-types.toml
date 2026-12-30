@@ -1617,6 +1617,48 @@ binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 [types."audio.sound_voice".GOLDDETL.offsets]
 
 
+[types."d3.floor_cache_slot".GOLD]
+file = "src/Develop/Units/d3/d3_floor.c"
+symbol = "D3_FLOOR_CACHE_SLOT"
+size = 68
+native_size = 68
+extent = "stride"
+evidence = "fltx_Init at 0x0043f180 allocates count * 0x44. fltx_CacheInvalidate at 0x0043f990 walks that stride, clears the byte at +0x40 and fills the 25 bytes at +0x24."
+cflags = "/O2 /Gd"
+source_hash = "878586172cf351aba0acc1661bba044ba1148988fe993f5e0679de9f45c0ba35"
+headers_hash = "eac0278c711e5a914750a8584c0d29bdd67f0bbdf243fbec7f05ac8497ce4926"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types."d3.floor_cache_slot".GOLD.offsets]
+texture = 0
+last_used_tick = 4
+extent = 8
+checksum = 12
+patches = 36
+unknown_flag_40 = 64
+
+[types."d3.floor_cache_slot".GOLDDE]
+file = "src/Develop/Units/d3/d3_floor.c"
+symbol = "D3_FLOOR_CACHE_SLOT"
+size = 68
+native_size = 68
+extent = "stride"
+evidence = "fltx_Init at 0x0043f180 allocates count * 0x44. fltx_CacheInvalidate at 0x0043f990 walks that stride, clears the byte at +0x40 and fills the 25 bytes at +0x24."
+cflags = "/O2 /Gd"
+source_hash = "878586172cf351aba0acc1661bba044ba1148988fe993f5e0679de9f45c0ba35"
+headers_hash = "eac0278c711e5a914750a8584c0d29bdd67f0bbdf243fbec7f05ac8497ce4926"
+context_hash = "e0d310fe796f00e27ec299ada7c0b5267822c71cb59c91e3ff2d8ba3dac5a4a2"
+binary_hash = "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074"
+
+[types."d3.floor_cache_slot".GOLDDE.offsets]
+texture = 0
+last_used_tick = 4
+extent = 8
+checksum = 12
+patches = 36
+unknown_flag_40 = 64
+
 [types."d3.shadow.texture_cache_slot".GOLDTL]
 file = "src/Develop/Units/d3/d3_shadow.c"
 symbol = "D3_SHADOW_TEX_CACHE_SLOT"

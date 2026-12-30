@@ -1410650,20 +1410650,20 @@ source_hash = "7ed47e912a0c29fe1b88717c810c8d5c10916f4ee56804efd99606b4389a0897"
 evidence = "Base v1.01 gilde.dbg attests fltx_MMXCreateTile in Units/d3/soft/d3_s_fill.asm at 0x5ee3f2. Corrected native 0x5ee272 is installed by fltx_Init on the MMX branch and has the four-source unpack and PMADDWD kernel reproduced at Gold 0x43ed70."
 
 [source.definitions."src/Develop/Units/d3/d3_floor.c".fltx_Init.GOLD]
-source_hash = "604199c4b986b974218a431ea64b4a9db75d1444f0a94d397aaa9a252703735b"
-evidence = "Gold native 0x43f1fb computes the alignment head with lea ecx,[edi+edi*2], and ecx,3 and sub ebx,ecx, then executes rep stosb/stosd/stosb with the short-fill branch. The destination-alignment prelude differs from the MSVC 6 fill sequences in docs/handwritten-asm.md. The current d3_floor.c block preserves the prelude and all three fill phases."
+source_hash = "9d6ccaf1648bc4ac5bd4799bc723787d1eb34b396fa0a7a8aeba69eb512dda20"
+evidence = "Native block fill loads the destination and byte count from stack slots, computes 3*edi & 3, then uses rep stosb, rep stosd and a byte tail. The fill preserves the original stack-homed operands and ebx/edi clobbers. See docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/d3/d3_floor.c".fltx_Init.GOLDDE]
-source_hash = "604199c4b986b974218a431ea64b4a9db75d1444f0a94d397aaa9a252703735b"
-evidence = "Gold native 0x43f1fb computes the alignment head with lea ecx,[edi+edi*2], and ecx,3 and sub ebx,ecx, then executes rep stosb/stosd/stosb with the short-fill branch. The destination-alignment prelude differs from the MSVC 6 fill sequences in docs/handwritten-asm.md. The current d3_floor.c block preserves the prelude and all three fill phases."
+source_hash = "9d6ccaf1648bc4ac5bd4799bc723787d1eb34b396fa0a7a8aeba69eb512dda20"
+evidence = "Native block fill loads the destination and byte count from stack slots, computes 3*edi & 3, then uses rep stosb, rep stosd and a byte tail. The fill preserves the original stack-homed operands and ebx/edi clobbers. See docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/d3/d3_floor.c".fltx_CacheFind.GOLD]
-source_hash = "56e6e3cc19f71833f2190723ed9ffed16c75f9528ec1b180d0a64716de500894"
-evidence = "Gold native 0x43fb2a computes the alignment head with lea ecx,[edi+edi*2], and ecx,3 and sub ebx,ecx, then executes rep stosb/stosd/stosb with the short-fill branch. The destination-alignment prelude differs from the MSVC 6 fill sequences in docs/handwritten-asm.md. The current d3_floor.c block preserves the prelude and all three fill phases."
+source_hash = "e6515237126113ac782d0cccfdd13445bd2755b47b4f125aca713195e776073f"
+evidence = "Native block fill loads the destination and byte count from stack slots, computes 3*edi & 3, then uses rep stosb, rep stosd and a byte tail. The fill preserves the original stack-homed operands and ebx/edi clobbers. See docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/d3/d3_floor.c".fltx_CacheFind.GOLDDE]
-source_hash = "56e6e3cc19f71833f2190723ed9ffed16c75f9528ec1b180d0a64716de500894"
-evidence = "Gold native 0x43fb2a computes the alignment head with lea ecx,[edi+edi*2], and ecx,3 and sub ebx,ecx, then executes rep stosb/stosd/stosb with the short-fill branch. The destination-alignment prelude differs from the MSVC 6 fill sequences in docs/handwritten-asm.md. The current d3_floor.c block preserves the prelude and all three fill phases."
+source_hash = "e6515237126113ac782d0cccfdd13445bd2755b47b4f125aca713195e776073f"
+evidence = "Native block fill loads the destination and byte count from stack slots, computes 3*edi & 3, then uses rep stosb, rep stosd and a byte tail. The fill preserves the original stack-homed operands and ebx/edi clobbers. See docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/d3/d3_floor.c".PrepFloorAlloc.GOLD]
 source_hash = "8ab42cb2ce0338792e4bd3e706ac6a5b9d25c16d1f09781d594d98bef329ef51"
@@ -1410685,11 +1410685,11 @@ evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, t
 source_hash = "abf90065421338d9f5156a9b0317f8d2347e114b42d10e096f4b80c2bd36df63"
 evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00434809 (movsb/movsd/movsb), 0x004348a6 (movsb/movsd/movsb), 0x00434901 (movsb/movsd/movsb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 [source.definitions."src/Develop/Units/d3/d3_floor.c".fltx_CacheInvalidate.GOLD]
-source_hash = "9219e77466525384765618afce67b4ad45cc141243f4b0aa76944206991c4a4e"
+source_hash = "ce4d5aaebba7b9aeec481f39a7d47a1b0b1ee2bd859a03002e9f69da8c0bfe54"
 evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x0043fa20 (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_floor.c".fltx_CacheInvalidate.GOLDDE]
-source_hash = "9219e77466525384765618afce67b4ad45cc141243f4b0aa76944206991c4a4e"
+source_hash = "ce4d5aaebba7b9aeec481f39a7d47a1b0b1ee2bd859a03002e9f69da8c0bfe54"
 evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x0043fa20 (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_floor.c".copy_patch_bytes.GOLDTL]

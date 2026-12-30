@@ -222228,15 +222228,19 @@ name = "d3_FloorCacheCapacity"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:40+00:00"
+updated_at = "2026-12-30T05:07:06+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_floor.c"
 
 ["GOLD.0x0063374c"]
-type = "int"
+type = "struct D3_FLOOR_CACHE_SLOT*"
 name = "d3_FloorCacheSlots"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:44+00:00"
+updated_at = "2026-12-30T04:55:20+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_floor.c"
 
 ["GOLD.0x00633dc0"]
 type = "int"
@@ -223212,15 +223216,19 @@ name = "d3_FloorCacheCapacity"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:43+00:00"
+updated_at = "2026-12-30T05:10:26+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_floor.c"
 
 ["GOLDDE.0x0063374c"]
-type = "int"
+type = "struct D3_FLOOR_CACHE_SLOT*"
 name = "d3_FloorCacheSlots"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:48+00:00"
+updated_at = "2026-12-30T05:10:26+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_floor.c"
 
 ["GOLDDE.0x00633dc0"]
 type = "int"
