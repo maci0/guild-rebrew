@@ -1102,7 +1102,7 @@ static void shade_water(u32* o, int x, int limit, u32 shine, int light)
 	}
 }
 
-void fx_water(Gfx* g)
+void fx_water_from(Gfx* g, u32* const* rows)
 {
 	const Image* im = g->im;
 	int top = (int) (WATER_Y * sc.zoom);
@@ -1157,14 +1157,14 @@ void fx_water(Gfx* g)
 		trb = (deep & 0x00ff00ffu) * (u32) tint;
 		tgg = (deep >> 8 & 0xffu) * (u32) tint;
 		from -= reach;
-		a0 = (from < 0 ? 0 : from > lowest ? lowest : from) * w;
-		a1 = (from + apart < 0 ? 0 : from + apart > lowest ? lowest : from + apart) * w;
-		a2 = (from + 2 * apart < 0 ? 0 : from + 2 * apart > lowest ? lowest : from + 2 * apart) * w;
-		a3 = (from + 3 * apart < 0 ? 0 : from + 3 * apart > lowest ? lowest : from + 3 * apart) * w;
-		source[0] = im->px + a0;
-		source[1] = im->px + a1;
-		source[2] = im->px + a2;
-		source[3] = im->px + a3;
+		a0 = from < 0 ? 0 : from > lowest ? lowest : from;
+		a1 = from + apart < 0 ? 0 : from + apart > lowest ? lowest : from + apart;
+		a2 = from + 2 * apart < 0 ? 0 : from + 2 * apart > lowest ? lowest : from + 2 * apart;
+		a3 = from + 3 * apart < 0 ? 0 : from + 3 * apart > lowest ? lowest : from + 3 * apart;
+		source[0] = rows ? rows[a0] : im->px + a0 * w;
+		source[1] = rows ? rows[a1] : im->px + a1 * w;
+		source[2] = rows ? rows[a2] : im->px + a2 * w;
+		source[3] = rows ? rows[a3] : im->px + a3 * w;
 		if (live) {
 			int left = fx.water_left[cy] < last ? fx.water_left[cy] : last;
 
@@ -1241,7 +1241,7 @@ void fx_water(Gfx* g)
 					u32 gg;
 
 					sx = sx < 1 ? 1 : sx >= w - 1 ? w - 2 : sx;
-					c = mean(mean(im->px[a0 + sx], im->px[a1 + sx + 1]), mean(im->px[a2 + sx - 1], im->px[a3 + sx]));
+					c = mean(mean(source[0][sx], source[1][sx + 1]), mean(source[2][sx - 1], source[3][sx]));
 					rb = ((c & 0x00ff00ffu) * keep + trb) >> 8 & 0x00ff00ffu;
 					gg = ((c >> 8 & 0xffu) * keep + tgg) >> 8 & 0xffu;
 
@@ -1256,6 +1256,11 @@ void fx_water(Gfx* g)
 	}
 	glints(g, sc.seconds);
 	fog(g, WATER_Y, 624, fog_power());
+}
+
+void fx_water(Gfx* g)
+{
+	fx_water_from(g, 0);
 }
 
 /* ---- Sky ---- */

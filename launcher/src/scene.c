@@ -183,6 +183,7 @@ typedef struct {
 	int pairs; /* river bands shared by two jobs */
 	int bank;
 	int ship;
+	int save_land;
 	void (*prior)(void*);
 	SceneFinish finish;
 	void* data;
@@ -230,6 +231,19 @@ static void draw_river(Gfx* g, ArmsPaint* paint)
 	fx_weather(g);
 }
 
+/* The seal strip and the top edge occupy disjoint rows. Keep their land
+ * for the reflection while the foreground replaces those same pixels. */
+static Image saved_land;
+static u32* reflected[SCENE_H * 3];
+
+static void draw_reflection(Gfx* g, ArmsPaint* paint)
+{
+	if (g->clip.y1 > (int) (WATER_Y * sc.zoom)) {
+		fx_water_from(g, reflected);
+	}
+	draw_river(g, paint);
+}
+
 static void draw_surface(Gfx* g, ArmsPaint* paint)
 {
 	fx_water(g);
@@ -266,7 +280,7 @@ static void draw_band(void* data, int i)
 	band = i < 2 * p->pairs ? i / 2 : i - p->pairs;
 	rows = p->rows[band >= p->split];
 	index = band >= p->split ? band - p->split : band;
-	if (band < p->split && (p->draw == draw_river || p->draw == draw_land)) {
+	if (band < p->split && (p->draw == draw_river || p->draw == draw_reflection || p->draw == draw_land)) {
 		index = p->split - 1 - band;
 	}
 	if (band < p->pairs) {
@@ -302,6 +316,10 @@ static void draw_band(void* data, int i)
 		}
 		paint->design = p->arms;
 		p->draw(g, paint);
+		if (p->save_land && p->draw == draw_land) {
+			int w = g->im->w;
+			memcpy(reflected[rows.y0], g->im->px + rows.y0 * w, (size_t) (rows.y1 - rows.y0) * w * sizeof(u32));
+		}
 		if (g == &local) {
 			gfx_end(g);
 			arms_end(paint);
@@ -377,6 +395,21 @@ void scene_live(
 		fx_ready(g->im->w);
 		heavens_ready();
 	}
+	p.save_land = !first && prior && side && !lens && shore <= (int) (sizeof(reflected) / sizeof(reflected[0])) &&
+				  !box_empty(side) && !box_empty(&g->clip) && side->y1 <= g->clip.y0 && g->clip.y0 < shore &&
+				  g->clip.y1 > shore && g->clip.x1 <= (int) (BANK_X * sc.zoom);
+	if (p.save_land) {
+		int y;
+		int w = g->im->w;
+		int count = side->y1 - side->y0 + shore - g->clip.y0;
+		int used = 0;
+
+		image_fit(&saved_land, w, count);
+		for (y = 0; y < shore; y++) {
+			reflected[y] =
+				((y >= side->y0 && y < side->y1) || y >= g->clip.y0) ? saved_land.px + used++ * w : g->im->px + y * w;
+		}
+	}
 	p.g = g;
 	p.side = side;
 	p.arms = arms;
@@ -395,6 +428,11 @@ void scene_live(
 	}
 	/* The ship has its own buffer. Paint it alongside the land before drawing its reflection. */
 	pass(&p, 0, shore, BAND_HEIGHT, first, draw_land);
+	if (p.save_land) {
+		p.finish = finish;
+		pass(&p, 0, g->im->h, 2 * BAND_HEIGHT, 0, draw_reflection);
+		return;
+	}
 	/* The water mirrors the finished land, and what floats covers both. */
 	pass(&p, shore, g->im->h, BAND_HEIGHT, 0, draw_water);
 	/* Finish each band as soon as its weather is drawn, unless the lens still needs the whole picture. */
@@ -574,6 +612,7 @@ void scene_free(void)
 		gfx_end(band_gfx + i);
 		arms_end(band_paint + i);
 	}
+	image_free(&saved_land);
 	town_free();
 	life_free();
 	heavens_free();
