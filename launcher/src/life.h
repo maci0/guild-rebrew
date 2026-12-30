@@ -19,6 +19,7 @@ void life_stir(float step);
 void life_doves(void);
 void life_free(void);
 int life_at(float x, float y);
+int life_window_at(float x, float y);
 void life_click(int what, float x, float y);
 
 #endif

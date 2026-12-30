@@ -418,6 +418,9 @@ int scene_at(float x, float y)
 	if (x > 878 && x < 992 && y > 190 && y < 400) {
 		return ON_CHURCH;
 	}
+	if (y >= 330 && sc.now.night > 0.3f && life_window_at(x, y)) {
+		return ON_WINDOW;
+	}
 	return y > 176 && y < 330 ? ON_CLOUD : ON_NOTHING;
 }
 

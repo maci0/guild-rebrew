@@ -35,7 +35,9 @@ enum {
 	ON_GATE,
 	ON_REEDS,
 	ON_COMET,
-	ON_DRAGON
+	ON_DRAGON,
+	ON_WINDOW,
+	ON_FISH
 };
 
 /* Paints everything that stands still. `hour` runs from 0 to 24. */

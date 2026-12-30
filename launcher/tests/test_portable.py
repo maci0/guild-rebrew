@@ -74,6 +74,13 @@ def test_comet_crown_and_dragon_breath(probe: Path) -> None:
     assert all(a != b for a, b in zip(idle, clicked, strict=True))
 
 
+def test_neighboring_candles_and_golden_fish(probe: Path) -> None:
+    idle = run(probe, "secrets", "0").splitlines()
+    clicked = run(probe, "secrets", "1").splitlines()
+    assert len(idle) == len(clicked) == 2
+    assert all(a != b for a, b in zip(idle, clicked, strict=True))
+
+
 def test_subframe_steps_advance_the_town_clock(probe: Path) -> None:
     run(probe, "clock")
 

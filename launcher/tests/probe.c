@@ -6,6 +6,7 @@
  *   probe sound              level of each sound, of silence and of all together
  *   probe town 0|1          compare idle scenery with town clicks
  *   probe sky 0|1           compare a summer night with and without sky clicks
+ *   probe secrets 0|1       catch a jumping fish and wake the neighbors
  *   probe clock              advances the town clock with 10-microsecond steps
  *   probe wakes HZ RAIN      one second of water, a zero step and a click
  *   probe weather            weather checksums as individual scene inputs change
@@ -382,6 +383,21 @@ static int open_frame(Image* frame, float hour, int season)
 	return 1;
 }
 
+static int try_click(float x, float y, int what, int press)
+{
+	ui_mouse(x, y);
+	if (scene_at(x, y) != what || !ui_hot()) {
+		fprintf(stderr, "expected %d at %.1f %.1f, got %d\n", what, x, y, scene_at(x, y));
+		return 0;
+	}
+	ui.motion = 0;
+	if (ui_hot() || ui_press() != CMD_DRAG || ui_release() != CMD_NONE) {
+		return 0;
+	}
+	ui.motion = 1;
+	return !press || (ui_press() == CMD_NONE && ui_release() == CMD_NONE);
+}
+
 /* Same clock and pointer path in both runs. Only the button presses differ. */
 static int town_clicks(int press)
 {
@@ -419,17 +435,7 @@ static int town_clicks(int press)
 		float x = (float) target[i].x;
 		float y = (float) target[i].y;
 
-		ui_mouse(x, y);
-		if (scene_at(x, y) != target[i].what || !ui_hot()) {
-			fprintf(stderr, "missed target %d\n", i);
-			return 1;
-		}
-		ui.motion = 0;
-		if (ui_hot() || ui_press() != CMD_DRAG || ui_release() != CMD_NONE) {
-			return 1;
-		}
-		ui.motion = 1;
-		if (press && (ui_press() != CMD_NONE || ui_release() != CMD_NONE)) {
+		if (!try_click(x, y, target[i].what, press)) {
 			return 1;
 		}
 	}
@@ -530,6 +536,50 @@ static int sky_clicks(int press)
 		printf("%u\n", pixels);
 	}
 	return ui.state != STATE_IDLE || scene_at(1070, 224) == ON_DRAGON;
+}
+
+static int secrets(int press)
+{
+	Image frame = {0, 0, 0};
+	int i;
+
+	if (!open_frame(&frame, 1, SUMMER)) {
+		return 2;
+	}
+	ui_tick(0.001f);
+	ui_key(KEY_ESCAPE);
+	ui_paint(&frame);
+	settle(&frame);
+	if (!try_click(823 + sc.off[LAYER_FRONT], 421, ON_WINDOW, press) || !try_click(994, 637, ON_HERON, 1)) {
+		return 1;
+	}
+	for (i = 0; i < 4; i++) {
+		ui_tick(0.1f);
+	}
+	if (!try_click(951, 626, ON_FISH, press) || (press && scene_at(951, 626) == ON_FISH)) {
+		return 1;
+	}
+	for (i = 0; i < 3; i++) {
+		ui_tick(0.1f);
+	}
+	ui_paint(&frame);
+	/* Sample the neighboring house and the extra height of the golden jump. */
+	for (i = 0; i < 2; i++) {
+		int x = i ? 928 : 840 + (int) sc.off[LAYER_FRONT];
+		int y = i ? 587 : 413;
+		int j;
+		u32 pixels = 0;
+
+		for (j = 0; j < 16; j++) {
+			Image row = {24, 1, frame.px + (y + j) * frame.w + x};
+			pixels ^= checksum(&row);
+		}
+		printf("%u\n", pixels);
+	}
+	for (i = 0; i < 7; i++) {
+		ui_tick(0.1f);
+	}
+	return ui.state != STATE_IDLE || scene_at(927, 640) != ON_WATER;
 }
 
 static Image previous;
@@ -1283,6 +1333,9 @@ int main(int argc, char** argv)
 	else if (!strcmp(what, "sky") && argc == 3) {
 		return sky_clicks(atoi(argv[2]));
 	}
+	else if (!strcmp(what, "secrets") && argc == 3) {
+		return secrets(atoi(argv[2]));
+	}
 	else if (!strcmp(what, "clock")) {
 		return animation_clock();
 	}
@@ -1310,8 +1363,8 @@ int main(int argc, char** argv)
 	else {
 		fprintf(
 			stderr,
-			"usage: probe layout | blend | jpeg FILE 0|1 | sound | town 0|1 | clock | wakes HZ RAIN | weather "
-			"| shadows | sail | present | bands | frames COUNT HOUR [SEASON]\n"
+			"usage: probe layout | blend | jpeg FILE 0|1 | sound | town 0|1 | sky 0|1 | secrets 0|1 "
+			"| clock | wakes HZ RAIN | weather | shadows | sail | present | bands | frames COUNT HOUR [SEASON]\n"
 		);
 		return 2;
 	}

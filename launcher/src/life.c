@@ -19,6 +19,9 @@ static struct {
 	float leap;
 	float coins;
 	float clock;
+	float knock;
+	Point door;
+	float gold;
 	float flock;
 	Point nest;
 	float heart[SMOKES];
@@ -915,6 +918,21 @@ static void birds(Gfx* g, float seconds)
 }
 
 /* People light a candle, and put it out when they go to bed. 0 to 1. */
+int life_window_at(float x, float y)
+{
+	int i;
+
+	for (i = 0; i < sc.lamps; i++) {
+		const Lamp* l = sc.lamp + i;
+		float dx = x - sc.off[l->layer] - l->x;
+
+		if (dx > -3 && dx < l->w + 3 && y > l->y - 3 && y < l->y + l->h + 3) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
 static float window_light(const Lamp* l, int i, float seconds)
 {
 	float late = clampf((sc.hour > 12 ? sc.hour - 21 : sc.hour + 3) / 5, 0, 1); /* 9 to 2 o'clock */
@@ -934,12 +952,13 @@ static float window_light(const Lamp* l, int i, float seconds)
 
 static void lamps(Gfx* g, int layer, float seconds)
 {
+	const LampRange* range = sc.windows + layer;
 	int i;
 
-	if (sc.now.night == 0) {
+	if (sc.now.night == 0 || g->clip.y1 <= range->top || g->clip.y0 >= range->bottom) {
 		return;
 	}
-	for (i = 0; i < sc.lamps; i++) {
+	for (i = range->first; i < range->end; i++) {
 		const Lamp* l = sc.lamp + i;
 		float power;
 		float r = l->w * 2.6f;
@@ -950,6 +969,17 @@ static void lamps(Gfx* g, int layer, float seconds)
 			continue;
 		}
 		power = window_light(l, i, seconds);
+		/* A wave of candles travels down the street, then fades back to the usual lights. */
+		if (play.knock > 0) {
+			float dx = l->x + l->w / 2 + sc.off[l->layer] - play.door.x;
+			float dy = l->y + l->h / 2 - play.door.y;
+			float distance = (float) sqrt(dx * dx + dy * dy);
+			float age = 4 - play.knock - distance / 110;
+			float glow = smooth(clampf(age * 5, 0, 1)) * smooth(clampf(2.2f - age, 0, 1));
+
+			glow *= clampf((198 - distance) / 60, 0, 1);
+			power += (1 - power) * glow;
+		}
 		if (power <= 0) {
 			continue;
 		}
@@ -1795,24 +1825,38 @@ static float fish_at = 5; /* seconds until the next leap */
 static float fish_x = 960;
 static float fish_dir = 1;
 
+static Point fish_position(float t)
+{
+	Point p;
+
+	p.x = fish_x + fish_dir * (t - 0.45f) * 34;
+	p.y = 640 - 72 * t * (0.9f - t) * 1.4f;
+	/* The extra arc starts at the catch and lands at the original splash. */
+	if (play.gold > 0) {
+		p.y -= 220 * fish_at * (play.gold - fish_at);
+	}
+	return p;
+}
+
 static void fish(Gfx* g)
 {
 	float t = 0.9f - fish_at;
-	float x;
-	float y;
+	Point p;
 	float a;
 	Matrix keep = g->m;
 
 	if (t < 0 || t > 0.9f) {
 		return;
 	}
-	x = fish_x + fish_dir * (t - 0.45f) * 34;
-	y = 640 - 72 * t * (0.9f - t) * 1.4f;
-	if (!seen(g, x - 10, y - 10, 20, 20)) {
+	p = fish_position(t);
+	if (play.gold > 0) {
+		fx_glow(g, p.x, p.y, 18, HEX(0xffbd32), 0.66f);
+	}
+	if (!seen(g, p.x - 10, p.y - 10, 20, 20)) {
 		return;
 	}
 	a = (t - 0.45f) * 2.6f;
-	gfx_translate(g, x, y);
+	gfx_translate(g, p.x, p.y);
 	gfx_scale(g, fish_dir, 1);
 	gfx_rotate(g, a);
 	gfx_move(g, 6, 0);
@@ -1821,7 +1865,12 @@ static void fish(Gfx* g)
 	gfx_line(g, -7.4f, 2.6f);
 	gfx_line(g, -5, 0.6f);
 	gfx_quad(g, 0, 3, 6, 0);
-	gfx_fill_linear(g, 0, -2, lit(HEX(0x6c8a96), 0, 0), 0, 2, lit(HEX(0xe9eef0), 0, 0));
+	if (play.gold > 0) {
+		gfx_fill_linear(g, 0, -2, HEX(0xf58616), 0, 2, HEX(0xfff5ac));
+	}
+	else {
+		gfx_fill_linear(g, 0, -2, lit(HEX(0x6c8a96), 0, 0), 0, 2, lit(HEX(0xe9eef0), 0, 0));
+	}
 	g->m = keep;
 }
 
@@ -1892,6 +1941,13 @@ int life_at(float x, float y)
 	if (y > 635 && y < 683 && swan_at(x, y) >= 0) {
 		return ON_SWAN;
 	}
+	if (fish_at > 0 && fish_at <= 0.9f && play.gold == 0) {
+		Point p = fish_position(0.9f - fish_at);
+
+		if (fabs(x - p.x) < 13 && fabs(y - p.y) < 11) {
+			return ON_FISH;
+		}
+	}
 	if (y < 578 && fabs(x - PIER_X) < 49) {
 		return ON_NOTHING;
 	}
@@ -1903,6 +1959,17 @@ void life_click(int what, float x, float y)
 	int i;
 
 	switch (what) {
+	case ON_FISH:
+		play.gold = fish_at;
+		fx_gold(x, y, 18, 52);
+		sound_play(SOUND_STAR, 0.48f, sound_pan(x));
+		break;
+	case ON_WINDOW:
+		play.knock = 4;
+		play.door.x = x;
+		play.door.y = y;
+		sound_play(SOUND_CHIME, 0.42f, sound_pan(x));
+		break;
 	case ON_SHIP:
 		play.raised = !play.raised;
 		sound_play(play.raised ? SOUND_CRANE : SOUND_UNROLL, 0.52f, sound_pan(x));
@@ -1995,6 +2062,7 @@ static void reactions(float step)
 	play.leap = clampf(play.leap - step, 0, 1);
 	play.coins = clampf(play.coins - step, 0, 2);
 	play.clock = clampf(play.clock - step, 0, 2.5f);
+	play.knock = clampf(play.knock - step, 0, 4);
 	play.flock = clampf(play.flock - step, 0, 3);
 	for (i = 0; i < sc.smokes; i++) {
 		play.heart[i] = clampf(play.heart[i] - step, 0, 2.5f);
@@ -2012,6 +2080,7 @@ static void reactions(float step)
 	if (play.strike > 0) {
 		play.strike -= step;
 		if (play.strike <= 0.73f && play.strike + step > 0.73f) {
+			play.gold = 0;
 			fish_x = 942;
 			fish_at = 0.9f;
 			fish_dir = -1;
@@ -2054,7 +2123,14 @@ void life_stir(float step)
 		fx_splash(fish_x - 15, 640);
 	}
 	if (fish_at < 0) {
-		fx_splash(fish_x + fish_dir * 15, 640);
+		float landing = fish_x + fish_dir * 15;
+
+		fx_splash(landing, 640);
+		if (play.gold > 0) {
+			play.gold = 0;
+			ripple(landing, 640);
+			fx_gold(landing, 640, 30, 86);
+		}
 		fish_dir = 1;
 		fish_at = 7 + (float) fmod(sc.seconds * 3.7f, 9);
 	}

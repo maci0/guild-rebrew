@@ -22,6 +22,8 @@ With motion enabled, look for the hand cursor. Trace a wake through the river or
 
 Click the merchant ship to gather its striped sail against the yard. Click again to let it down. The reeds hide butterflies by day and fireflies by night.
 
+Watch the water just left of the heron. Catch the fish in midair and it turns gold, jumps higher and scatters sparks as it dives. After dark, click a house window and watch the neighbors light their candles down the street.
+
 Try the cat on the red roof, a smoking chimney, the clock face or the distant castle. The church bells scatter the doves. The gate spills coins, while its banner and the flag above it set off fireworks in your coat of arms' colors.
 
 Click the castle to summon a dragon, then catch it in flight to make it breathe frost. On clear nights outside winter, click the bright head of the comet. Seven stars fly out and form a crown.

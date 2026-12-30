@@ -279,8 +279,11 @@ static void place_things(void)
 	int i;
 
 	sc.lamps = 0;
+	memset(sc.windows, 0, sizeof(sc.windows));
 	for (i = 0; i < DARK_WINDOWS_COUNT && i < (int) (sizeof(sc.lamp) / sizeof(sc.lamp[0])); i++) {
 		Lamp* l = sc.lamp + sc.lamps++;
+		LampRange* range = sc.windows + dark_windows[i].layer;
+		float center, radius;
 
 		l->x = dark_windows[i].x;
 		l->y = dark_windows[i].y;
@@ -288,6 +291,19 @@ static void place_things(void)
 		l->h = dark_windows[i].h;
 		l->layer = dark_windows[i].layer;
 		l->phase = (float) (i * 37 % 101);
+		/* Skip bands outside the candle halos. Keep the original indices for flicker. */
+		center = l->y + l->h / 2;
+		radius = l->w * 2.6f;
+		if (!range->end) {
+			range->first = i;
+		}
+		if (!range->end || (center - radius) * sc.zoom < range->top) {
+			range->top = (center - radius) * sc.zoom;
+		}
+		if (!range->end || (center + radius) * sc.zoom > range->bottom) {
+			range->bottom = (center + radius) * sc.zoom;
+		}
+		range->end = i + 1;
 	}
 	sc.smokes = 0;
 	for (i = 0; i < CHIMNEYS_COUNT && sc.smokes < SMOKES; i++) {

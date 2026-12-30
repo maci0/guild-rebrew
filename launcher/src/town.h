@@ -46,6 +46,11 @@ typedef struct {
 } Lamp;
 
 typedef struct {
+	int first, end;
+	float top, bottom;
+} LampRange;
+
+typedef struct {
 	Hour now;
 	int season;
 	float zoom;
@@ -60,6 +65,7 @@ typedef struct {
 	int painted_minute;
 	float off[LAYERS]; /* how far the mouse shifts each layer, in units */
 	Lamp lamp[400];
+	LampRange windows[LAYERS];
 	int lamps;
 	Point smoke[SMOKES];
 	int smoke_layer[SMOKES];
