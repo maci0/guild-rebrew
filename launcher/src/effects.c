@@ -721,6 +721,48 @@ static void glints(Gfx* g, float seconds)
 	}
 }
 
+static __m128i water_mean(__m128i a, __m128i b, __m128i one)
+{
+	/* SSE2 averages round up. The reflection rounds down. */
+	return _mm_sub_epi8(_mm_avg_epu8(a, b), _mm_and_si128(_mm_xor_si128(a, b), one));
+}
+
+static __m128i water_tint(__m128i color, __m128i keep, __m128i add)
+{
+	return _mm_srli_epi16(_mm_add_epi16(_mm_mullo_epi16(color, keep), add), 8);
+}
+
+/* The source columns in calm water advance one pixel at a time. */
+static void calm_water(u32* out, const u32* const* rows, int count, u32 deep, int tint, u32 shine, int crest)
+{
+	const __m128i zero = _mm_setzero_si128();
+	const __m128i one = _mm_set1_epi8(1);
+	const __m128i opaque = _mm_set1_epi32((int) 0xff000000u);
+	const __m128i keep = _mm_set1_epi16((short) (256 - tint));
+	const __m128i highlight = _mm_set1_epi16((short) (256 - crest));
+	const __m128i tint_add =
+		_mm_mullo_epi16(_mm_unpacklo_epi8(_mm_set1_epi32((int) deep), zero), _mm_set1_epi16((short) tint));
+	const __m128i shine_add =
+		_mm_mullo_epi16(_mm_unpacklo_epi8(_mm_set1_epi32((int) shine), zero), _mm_set1_epi16((short) crest));
+	int x;
+
+	for (x = 0; x < count; x += 4) {
+		__m128i a = _mm_loadu_si128((const __m128i*) (rows[0] + x));
+		__m128i b = _mm_loadu_si128((const __m128i*) (rows[1] + x));
+		__m128i c = _mm_loadu_si128((const __m128i*) (rows[2] + x));
+		__m128i d = _mm_loadu_si128((const __m128i*) (rows[3] + x));
+		__m128i color = water_mean(water_mean(a, b, one), water_mean(c, d, one), one);
+		__m128i low = water_tint(_mm_unpacklo_epi8(color, zero), keep, tint_add);
+		__m128i high = water_tint(_mm_unpackhi_epi8(color, zero), keep, tint_add);
+
+		if (crest) {
+			low = water_tint(low, highlight, shine_add);
+			high = water_tint(high, highlight, shine_add);
+		}
+		_mm_storeu_si128((__m128i*) (out + x), _mm_or_si128(opaque, _mm_packus_epi16(low, high)));
+	}
+}
+
 void fx_water(Gfx* g)
 {
 	const Image* im = g->im;
@@ -761,6 +803,8 @@ void fx_water(Gfx* g)
 		u32 tgg;
 		u32 keep = 256 - (u32) tint;
 		int lowest = top - 1;
+		int calm_start = g->clip.x1;
+		int calm_end = g->clip.x1;
 
 		cy = cy > POOL_H - 2 ? POOL_H - 2 : cy;
 		live = fx.stirred[cy];
@@ -772,13 +816,35 @@ void fx_water(Gfx* g)
 		a1 = (from + apart < 0 ? 0 : from + apart > lowest ? lowest : from + apart) * w;
 		a2 = (from + 2 * apart < 0 ? 0 : from + 2 * apart > lowest ? lowest : from + 2 * apart) * w;
 		a3 = (from + 3 * apart < 0 ? 0 : from + 3 * apart > lowest ? lowest : from + 3 * apart) * w;
+		if (!live) {
+			int first = 1 - shift > g->clip.x0 ? 1 - shift : g->clip.x0;
+			int last = w - 1 - shift < g->clip.x1 ? w - 1 - shift : g->clip.x1;
+
+			if (last - first >= 4) {
+				int sx = first + shift;
+				const u32* rows[4];
+
+				calm_start = first;
+				calm_end = first + ((last - first) & ~3);
+				rows[0] = im->px + a0 + sx;
+				rows[1] = im->px + a1 + sx + 1;
+				rows[2] = im->px + a2 + sx - 1;
+				rows[3] = im->px + a3 + sx;
+				calm_water(o + first, rows, calm_end - first, deep, tint, shine, band);
+			}
+		}
 		for (x = g->clip.x0; x < g->clip.x1; x++) {
-			int sx = x + shift;
+			int sx;
 			int light = band;
 			u32 c;
 			u32 rb;
 			u32 gg;
 
+			if (x == calm_start) {
+				x = calm_end - 1;
+				continue;
+			}
+			sx = x + shift;
 			if (live) {
 				const float* p = row + cell[x < 4096 ? x : 4095];
 				float dx = p[1] - p[-1];
