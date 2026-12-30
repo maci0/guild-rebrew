@@ -15,7 +15,7 @@ if command -v clang >/dev/null; then
     flags="$flags /D_MMINTRIN_H_INCLUDED /D_INCLUDED_MM2 /D_INCLUDED_EMM"
     flags="$flags /FI$sse2/mmintrin.h /FI$sse2/xmmintrin.h /FI$sse2/emmintrin.h"
     separator='['
-    for source in launcher/src/*.c launcher/tools/*.c launcher/tests/*.c; do
+    for source in launcher/src/*.c launcher/src/win32/*.c launcher/tools/*.c launcher/tests/*.c; do
         printf '%s{"directory": "%s", "file": "%s", "command": "cl %s"}\n' "$separator" "$PWD" "$source" "$flags"
         separator=,
     done >"$out/compile_commands.json"
@@ -45,13 +45,14 @@ compile() {
 
 jobs=
 # /W4 rejects the nameless unions in the headers of Windows.
-compile windows /W3 launcher games config patch speaker & jobs="$jobs $!"
+compile win32 /W3 win32/launcher win32/errands win32/display win32/pool win32/desktop win32/benchmark win32/games win32/config \
+    win32/patch win32/speaker win32/win win32/ftol & jobs="$jobs $!"
 compile pages /W4 ui ui_controls ui_input ui_paint ui_sheet ui_tick page_play page_fixes page_settings page_games & jobs="$jobs $!"
 compile charter /W4 charter candle seal arms strings fix_table & jobs="$jobs $!"
 compile town /W4 scene town town_map heavens & jobs="$jobs $!"
-compile life /W4 life people birds windows street ship waterfowl ferry fish rings bank & jobs="$jobs $!"
+compile life /W4 life people birds house_windows street ship waterfowl ferry fish rings bank & jobs="$jobs $!"
 compile effects /W4 effects light sparks fireworks river weather aurora celestial & jobs="$jobs $!"
-compile base /W4 gfx text art jpeg sky sound ftol & jobs="$jobs $!"
+compile base /W4 gfx text art jpeg sky sound & jobs="$jobs $!"
 # RC.EXE aborts under wibo, the other runner.
 REBREW_RUNNER=wine run rc resources /i launcher/res /fo "$out/launcher.res" $s/launcher.rc & jobs="$jobs $!"
 failed=0
@@ -61,7 +62,7 @@ done
 [ "$failed" = 0 ] || exit 1
 
 set -- "$out/launcher.res"
-for source in "$s"/*.c; do
+for source in "$s"/*.c "$s"/win32/*.c; do
     set -- "$@" "$out/$(basename "$source" .c).obj"
 done
 run link linked /nologo /MACHINE:IX86 /SUBSYSTEM:WINDOWS,4.0 /OPT:REF /OPT:ICF /RELEASE "/OUT:$out/launcher.exe" "$@" \

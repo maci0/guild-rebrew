@@ -1,6 +1,6 @@
 /* Candles in the windows of the town. */
-#ifndef LAUNCHER_WINDOWS_H
-#define LAUNCHER_WINDOWS_H
+#ifndef LAUNCHER_HOUSE_WINDOWS_H
+#define LAUNCHER_HOUSE_WINDOWS_H
 
 #include "town.h"
 

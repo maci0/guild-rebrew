@@ -1,9 +1,12 @@
-#include "win.h"
+#include "patch.h"
+
+#include "config.h"
 
 #include <stdio.h>
 #include <string.h>
 
-int game_running(void)
+/* Whether a game holds the mutex that keeps it from starting twice. */
+static int game_running(void)
 {
 	HANDLE mutex = OpenMutexA(SYNCHRONIZE, FALSE, "Die Gilde");
 

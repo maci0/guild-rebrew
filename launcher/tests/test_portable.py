@@ -18,7 +18,6 @@ import pytest
 from PIL import Image, ImageDraw
 
 LAUNCHER = Path(__file__).resolve().parent.parent
-WINDOWS = {"launcher.c", "games.c", "config.c", "patch.c", "speaker.c", "ftol.c"}
 WRAPPED = ("text_draw", "text_draw_fit", "text_block", "image_hides_back")
 SEAL = (604.0, 602.0, 84.0)
 SHEET = (112.0, 606.0)  # where text may stand on the charter
@@ -32,7 +31,7 @@ def probe(tmp_path_factory: pytest.TempPathFactory) -> Path:
     if compiler is None:
         pytest.skip("no C compiler")
     out = tmp_path_factory.mktemp("probe") / "probe"
-    sources = [p for p in sorted((LAUNCHER / "src").glob("*.c")) if p.name not in WINDOWS]
+    sources = sorted((LAUNCHER / "src").glob("*.c"))
     wrap = ",".join(f"--wrap={name}" for name in WRAPPED)
     subprocess.run(
         [

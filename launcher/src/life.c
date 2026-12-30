@@ -4,6 +4,7 @@
 #include "birds.h"
 #include "ferry.h"
 #include "fish.h"
+#include "house_windows.h"
 #include "people.h"
 #include "rings.h"
 #include "river.h"
@@ -12,7 +13,6 @@
 #include "sparks.h"
 #include "street.h"
 #include "waterfowl.h"
-#include "windows.h"
 
 #include <math.h>
 

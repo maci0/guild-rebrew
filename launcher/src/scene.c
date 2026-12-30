@@ -4,13 +4,13 @@
 #include "effects.h"
 #include "fireworks.h"
 #include "heavens.h"
+#include "house_windows.h"
 #include "life.h"
 #include "river.h"
 #include "sound.h"
 #include "sparks.h"
 #include "town.h"
 #include "weather.h"
-#include "windows.h"
 
 #include <math.h>
 #include <string.h>

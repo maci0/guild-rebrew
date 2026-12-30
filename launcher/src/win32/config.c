@@ -1,4 +1,4 @@
-#include "win.h"
+#include "config.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -12,10 +12,10 @@
 typedef struct {
 	const char* section;
 	const char* key;
-} Key_;
+} IniKey;
 
 /* In the order of SET_MASTER and so on. The screen mode is a word, not a number. */
-static const Key_ set_keys[SETS] = {
+static const IniKey set_keys[SETS] = {
 	{"Sound", "master_vol"},
 	{"Sound", "msx_vol"},
 	{"Sound", "sfx_vol"},
@@ -72,7 +72,7 @@ static void own_write(const char* section, const char* key, int v)
 void config_load(void)
 {
 	char key[16];
-	int german = (GetUserDefaultLangID() & 0x3ff) == LANG_GERMAN;
+	int german = PRIMARYLANGID(GetUserDefaultLangID()) == LANG_GERMAN;
 	char* p = folders;
 	int i;
 
