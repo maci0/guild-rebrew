@@ -7,6 +7,8 @@
 #define SCENE_W 1200
 #define SCENE_H 720
 #define WATER_Y 566
+/* Even the deepest ripple samples less than 206 units above the quay. */
+#define REFLECTION_TOP 360
 
 enum {
 	SPRING,

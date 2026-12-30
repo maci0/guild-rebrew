@@ -183,7 +183,8 @@ typedef struct {
 	int pairs; /* river bands shared by two jobs */
 	int bank;
 	int ship;
-	int save_land;
+	int save_top;
+	int save_split;
 	void (*prior)(void*);
 	SceneFinish finish;
 	void* data;
@@ -231,10 +232,66 @@ static void draw_river(Gfx* g, ArmsPaint* paint)
 	fx_weather(g);
 }
 
-/* The seal strip and the top edge occupy disjoint rows. Keep their land
- * for the reflection while the foreground replaces those same pixels. */
+/* Reflections read land while the foreground paints over it. Save only
+ * the rows that can change and are within reach of the water. */
 static Image saved_land;
 static u32* reflected[SCENE_H * 3];
+
+static int prepare_land(const Gfx* g, const Box* side, int first, int shore)
+{
+	int high = (int) (REFLECTION_TOP * sc.zoom);
+	int w = g->im->w;
+	int top = g->clip.y0 > high ? g->clip.y0 : high;
+	int y;
+
+	if (!side || box_empty(side) || shore > (int) (sizeof(reflected) / sizeof(reflected[0])) ||
+		g->im->h > (int) (SCENE_H * sc.zoom) || box_empty(&g->clip) || top >= shore || g->clip.y1 <= shore) {
+		return -1;
+	}
+	if (first) {
+		/* Copying the wider bank only paid off with workers at native size or below. */
+		if (!gfx_pool || w > SCENE_W) {
+			return -1;
+		}
+		/* The left edge and the town cover the same heights. */
+		if (side->x0 || side->x1 > g->clip.x0 || side->y0 > high || side->y1 < shore || g->clip.y0 > high) {
+			return -1;
+		}
+	}
+	else if (side->y1 > high || side->y1 > g->clip.y0 || g->clip.x1 > (int) (BANK_X * sc.zoom)) {
+		return -1;
+	}
+	/* Retain the larger buffer when the seal follows the town. */
+	if (saved_land.w != w || saved_land.h < shore - top) {
+		image_fit(&saved_land, w, shore - top);
+	}
+	for (y = 0; y < shore; y++) {
+		reflected[y] = y < top ? g->im->px + y * w : saved_land.px + (y - top) * w;
+	}
+	return top;
+}
+
+static void save_land(const Pass* p, Box rows, int main_clip)
+{
+	const Image* im = p->g->im;
+	int y = rows.y0 > p->save_top ? rows.y0 : p->save_top;
+	int w = im->w;
+
+	if (y >= rows.y1) {
+		return;
+	}
+	if (!p->save_split) {
+		memcpy(reflected[y], im->px + y * w, (size_t) (rows.y1 - y) * w * sizeof(u32));
+	}
+	else {
+		/* The left job also copies the untouched gap between the clips. */
+		int x = main_clip ? p->save_split : 0;
+		int count = main_clip ? w - x : p->save_split;
+		for (; y < rows.y1; y++) {
+			memcpy(reflected[y] + x, im->px + y * w + x, (size_t) count * sizeof(u32));
+		}
+	}
+}
 
 static void draw_reflection(Gfx* g, ArmsPaint* paint)
 {
@@ -316,9 +373,8 @@ static void draw_band(void* data, int i)
 		}
 		paint->design = p->arms;
 		p->draw(g, paint);
-		if (p->save_land && p->draw == draw_land) {
-			int w = g->im->w;
-			memcpy(reflected[rows.y0], g->im->px + rows.y0 * w, (size_t) (rows.y1 - rows.y0) * w * sizeof(u32));
+		if (p->save_top >= 0 && p->draw == draw_land) {
+			save_land(p, rows, band < p->split);
 		}
 		if (g == &local) {
 			gfx_end(g);
@@ -357,7 +413,8 @@ static void pass(Pass* p, int top, int low, int units, int ship, void (*draw)(Gf
 	/* Separate the reeds and heron from the swans and merchant ship. */
 	p->pairs = 0;
 	p->bank = (int) (BANK_X * sc.zoom);
-	if (draw == draw_river && p->split && p->rows[0].y1 > shore && p->rows[0].x0 < p->bank && p->rows[0].x1 > p->bank) {
+	if ((draw == draw_river || draw == draw_reflection) && p->split && p->rows[0].y1 > shore &&
+		p->rows[0].x0 < p->bank && p->rows[0].x1 > p->bank) {
 		int land = shore - p->rows[0].y0;
 
 		p->pairs = p->split - (land > 0 ? land / p->band : 0);
@@ -395,21 +452,8 @@ void scene_live(
 		fx_ready(g->im->w);
 		heavens_ready();
 	}
-	p.save_land = !first && prior && side && !lens && shore <= (int) (sizeof(reflected) / sizeof(reflected[0])) &&
-				  !box_empty(side) && !box_empty(&g->clip) && side->y1 <= g->clip.y0 && g->clip.y0 < shore &&
-				  g->clip.y1 > shore && g->clip.x1 <= (int) (BANK_X * sc.zoom);
-	if (p.save_land) {
-		int y;
-		int w = g->im->w;
-		int count = side->y1 - side->y0 + shore - g->clip.y0;
-		int used = 0;
-
-		image_fit(&saved_land, w, count);
-		for (y = 0; y < shore; y++) {
-			reflected[y] =
-				((y >= side->y0 && y < side->y1) || y >= g->clip.y0) ? saved_land.px + used++ * w : g->im->px + y * w;
-		}
-	}
+	p.save_top = !lens && (first || prior) ? prepare_land(g, side, first, shore) : -1;
+	p.save_split = first ? g->clip.x0 : 0;
 	p.g = g;
 	p.side = side;
 	p.arms = arms;
@@ -428,7 +472,7 @@ void scene_live(
 	}
 	/* The ship has its own buffer. Paint it alongside the land before drawing its reflection. */
 	pass(&p, 0, shore, BAND_HEIGHT, first, draw_land);
-	if (p.save_land) {
+	if (p.save_top >= 0) {
 		p.finish = finish;
 		pass(&p, 0, g->im->h, 2 * BAND_HEIGHT, 0, draw_reflection);
 		return;

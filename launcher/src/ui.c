@@ -1095,7 +1095,7 @@ static void draw_sheet(void)
 static Box covered_sky(int ox, int oy)
 {
 	float z = u.zoom;
-	Box b = box_make((int) (48 * z), (int) (48 * z), (int) (616 * z), (int) (360 * z));
+	Box b = box_make((int) (48 * z), (int) (48 * z), (int) (616 * z), (int) (REFLECTION_TOP * z));
 	int y;
 
 	for (y = b.y0; y < b.y1; y++) {
