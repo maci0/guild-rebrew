@@ -687,18 +687,35 @@ static void move_water(void)
 	/* The wave equation on a grid: each cell follows the mean of its neighbors. */
 	float (*now)[POOL_W] = fx.pool[fx.front];
 	float (*old)[POOL_W] = fx.pool[!fx.front];
+	const __m128 zero = _mm_setzero_ps();
+	const __m128 half = _mm_set1_ps(0.5f);
+	const __m128 drag = _mm_set1_ps(0.978f);
+	const __m128 quiet = _mm_set1_ps(0.0008f);
+	const __m128 negative = _mm_set1_ps(-0.0008f);
 	unsigned char next[POOL_H];
 	int x;
 	int y;
 
 	memset(next, 0, sizeof(next));
 	for (y = 1; y < POOL_H - 1; y++) {
-		float most = 0;
+		int stirred = 0;
 
 		if (!fx.stirred[y] && !fx.stirred[y - 1] && !fx.stirred[y + 1]) {
 			continue;
 		}
-		for (x = 1; x < POOL_W - 1; x++) {
+		for (x = 1; x + 4 <= POOL_W - 1; x += 4) {
+			__m128 left = _mm_loadu_ps(now[y] + x - 1);
+			__m128 right = _mm_loadu_ps(now[y] + x + 1);
+			__m128 above = _mm_loadu_ps(now[y - 1] + x);
+			__m128 below = _mm_loadu_ps(now[y + 1] + x);
+			__m128 sum = _mm_add_ps(_mm_add_ps(_mm_add_ps(left, right), above), below);
+			__m128 v = _mm_mul_ps(_mm_sub_ps(_mm_mul_ps(sum, half), _mm_loadu_ps(old[y] + x)), drag);
+
+			v = _mm_andnot_ps(_mm_and_ps(_mm_cmplt_ps(v, quiet), _mm_cmpgt_ps(v, negative)), v);
+			stirred |= _mm_movemask_ps(_mm_cmpneq_ps(v, zero));
+			_mm_storeu_ps(old[y] + x, v);
+		}
+		for (; x < POOL_W - 1; x++) {
 			float v = (now[y][x - 1] + now[y][x + 1] + now[y - 1][x] + now[y + 1][x]) * 0.5f - old[y][x];
 
 			v *= 0.978f;
@@ -706,14 +723,9 @@ static void move_water(void)
 				v = 0;
 			}
 			old[y][x] = v;
-			if (v > most) {
-				most = v;
-			}
-			else if (-v > most) {
-				most = -v;
-			}
+			stirred |= v != 0;
 		}
-		next[y] = (u8) (most > 0);
+		next[y] = (u8) (stirred != 0);
 	}
 	memcpy(fx.stirred, next, sizeof(next));
 	fx.front = !fx.front;
