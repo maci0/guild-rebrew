@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw
 
 LAUNCHER = Path(__file__).resolve().parent.parent
 WINDOWS = {"launcher.c", "games.c", "config.c", "patch.c", "speaker.c", "ftol.c"}
-WRAPPED = ("text_draw", "text_draw_fit", "text_block")
+WRAPPED = ("text_draw", "text_draw_fit", "text_block", "image_hides_back")
 SEAL = (604.0, 602.0, 84.0)
 SHEET = (112.0, 606.0)  # where text may stand on the charter
 LANGUAGES = ("English", "German")
@@ -96,6 +96,10 @@ def test_wakes_follow_elapsed_time_and_splashes_are_immediate(probe: Path, rain:
 
 def test_previous_frame_survives_the_first_land_pass(probe: Path) -> None:
     run(probe, "present")
+
+
+def test_candle_matches_lighting_after_composition(probe: Path) -> None:
+    run(probe, "candle")
 
 
 def test_finished_bands_match_the_scene_with_and_without_the_lens(probe: Path) -> None:

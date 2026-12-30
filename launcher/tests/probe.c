@@ -13,6 +13,7 @@
  *   probe shadows            incremental cloud shadows against full relighting
  *   probe sail               ship checksums as the coat of arms changes at a fixed time
  *   probe present            previous image stays intact during the first land pass
+ *   probe candle             direct lighting against a fully composited night scene
  *   probe bands              tile coverage, gradients, ripples, ferry light and the black hole
  *   probe frames COUNT HOUR [SEASON]  CPU time for animated 1200 by 720 frames
  *
@@ -37,6 +38,16 @@
 
 static int noting;
 static int blocks;
+static int force_background;
+static int hidden;
+
+int __real_image_hides_back(const Image* im, Box b);
+
+int __wrap_image_hides_back(const Image* im, Box b)
+{
+	hidden = __real_image_hides_back(im, b);
+	return hidden && !force_background;
+}
 
 static void note(const Gfx* g, int kind, float x, float y, float w, float h, const char* s)
 {
@@ -291,6 +302,13 @@ static void blend(void)
 		for (i = 0; i < 256; i++) {
 			wrong += result[i] != mixed(white[i], ramp[i], 256);
 		}
+	}
+	/* Move one translucent pixel through both eight-pixel halves,
+	 * the scalar tail and the margins outside an unaligned box. */
+	for (i = 0; i < 40; i++) {
+		image_clear(&row, i & 1 ? 0xfe001234u : 0xff001234u);
+		ramp[i] = 0xfd001234u;
+		wrong += image_hides_back(&row, box_make(3, 0, 38, 1)) != (i < 3 || i >= 38);
 	}
 	image_new(&to, 61, 40);
 	image_new(&from, 53, 37);
@@ -808,6 +826,43 @@ static int wax_shadows(Image* frame, Image* copy)
 	}
 	gfx_end(&g);
 	return ok;
+}
+
+static int candle(void)
+{
+	Image frame = {0, 0, 0};
+	Image copy = {0, 0, 0};
+	int i;
+	int ok = 1;
+
+	if (!open_frame(&frame, 23, WINTER) || !image_new(&copy, frame.w, frame.h)) {
+		return 2;
+	}
+	/* Load the winter sky before advancing its clock. */
+	ui_paint(&frame);
+	for (i = 0; i < 120; i++) {
+		ui_tick(0.1f);
+	}
+	for (i = 0; i < 5 && ok; i++) {
+		ui_mouse(80 + (float) i * 145, 610 - (float) i * 140);
+		ui_tick(0.05f);
+		ui_changed();
+		hidden = 0;
+		ui_paint(&frame);
+		image_copy(&copy, &frame, 0);
+		ok = hidden;
+		/* Same clock and candle position. Force the town to be drawn
+		 * behind the whole sheet, then light the composited result. */
+		force_background = 1;
+		ui_changed();
+		ui_paint(&frame);
+		force_background = 0;
+		ok = ok && !memcmp(frame.px, copy.px, frame.w * frame.h * sizeof(u32));
+	}
+	image_free(&copy);
+	image_free(&frame);
+	ui_free();
+	return !ok;
 }
 
 static int present(void)
@@ -1896,6 +1951,9 @@ int main(int argc, char** argv)
 	else if (!strcmp(what, "present")) {
 		return present();
 	}
+	else if (!strcmp(what, "candle")) {
+		return candle();
+	}
 	else if (!strcmp(what, "bands")) {
 		return bands();
 	}
@@ -1906,7 +1964,8 @@ int main(int argc, char** argv)
 		fprintf(
 			stderr,
 			"usage: probe layout | blend | jpeg FILE 0|1 | sound | town 0|1 | sky 0|1 | secrets 0|1 "
-			"| clock | wakes HZ RAIN | weather | shadows | sail | present | bands | frames COUNT HOUR [SEASON]\n"
+			"| clock | wakes HZ RAIN | weather | shadows | sail | present | candle | bands | frames COUNT HOUR "
+			"[SEASON]\n"
 		);
 		return 2;
 	}

@@ -78,6 +78,9 @@ void image_clear(Image* im, u32 color);
 void image_copy(Image* to, const Image* from, const Box* area);
 void image_blend(Image* to, const Image* from, int x, int y, const Box* clip, float alpha);
 
+/* True if compositing this rectangle hides every background pixel. The box must fit im. */
+int image_hides_back(const Image* im, Box b);
+
 /* Composite over a separate background. The rows must fit both back and to. */
 void image_compose(Image* to, const Image* back, const Image* front, int x, int y, Box rows);
 

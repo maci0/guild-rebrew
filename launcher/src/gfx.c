@@ -156,6 +156,37 @@ void image_blend(Image* to, const Image* from, int x, int y, const Box* clip, fl
 	}
 }
 
+/* The inverse weight at alpha 254 is one. Even white contributes
+ * less than one channel unit after the shift in over(). */
+int image_hides_back(const Image* im, Box b)
+{
+	int y;
+
+	for (y = b.y0; y < b.y1; y++) {
+		const u32* row = im->px + y * im->w;
+		int x;
+
+		for (x = b.x0; x + 16 <= b.x1; x += 16) {
+			const u32* v = row + x;
+			__m128i first =
+				_mm_and_si128(_mm_loadu_si128((const __m128i*) v), _mm_loadu_si128((const __m128i*) (v + 4)));
+			__m128i last =
+				_mm_and_si128(_mm_loadu_si128((const __m128i*) (v + 8)), _mm_loadu_si128((const __m128i*) (v + 12)));
+			__m128i alpha = _mm_srli_epi32(_mm_and_si128(first, last), 24);
+
+			if (_mm_movemask_epi8(_mm_cmpgt_epi32(_mm_set1_epi32(254), alpha))) {
+				return 0;
+			}
+		}
+		for (; x < b.x1; x++) {
+			if ((row[x] >> 24) < 254) {
+				return 0;
+			}
+		}
+	}
+	return 1;
+}
+
 void image_compose(Image* to, const Image* back, const Image* front, int x, int y, Box rows)
 {
 	const __m128i zero = _mm_setzero_si128();

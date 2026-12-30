@@ -85,7 +85,7 @@ static struct {
 	int card_season;
 	Image paper;
 	Image sheet;
-	Box sky_cover;
+	Box paper_cover;
 	int cover_old;
 	Image vine;
 	Image initial;
@@ -1091,25 +1091,14 @@ static void draw_sheet(void)
 	u.focus = 0;
 }
 
-/* Stay above the rows reflected in the river. With the integer source-over
- * blend even alpha 254 leaves less than one unit of the background. */
-static Box covered_sky(int ox, int oy)
+/* Check the finished sheet once per redraw. */
+static Box covered_paper(int ox, int oy)
 {
 	float z = u.zoom;
-	Box b = box_make((int) (48 * z), (int) (48 * z), (int) (616 * z), (int) (REFLECTION_TOP * z));
-	int y;
+	Box b = box_make((int) (48 * z), (int) (48 * z), (int) (616 * z), (int) (682 * z));
+	Box paper = box_make(b.x0 - ox, b.y0 - oy, b.x1 - ox, b.y1 - oy);
 
-	for (y = b.y0; y < b.y1; y++) {
-		const u32* row = u.sheet.px + (y - oy) * u.sheet.w;
-		int x;
-
-		for (x = b.x0; x < b.x1; x++) {
-			if ((row[x - ox] >> 24) < 254) {
-				return box_make(0, 0, 0, 0);
-			}
-		}
-	}
-	return b;
+	return image_hides_back(&u.sheet, paper) ? b : box_make(0, 0, 0, 0);
 }
 
 /* ---- The window around the charter ---- */
@@ -1231,8 +1220,31 @@ static void draw_top(Gfx* g)
 	buttons(g, sky_ink(), 0);
 }
 
+#ifdef _MSC_VER
+#define LIGHT_INLINE __forceinline
+#else
+#define LIGHT_INLINE
+#endif
+
+static LIGHT_INLINE __m128i light_four(__m128i source, __m128i light, __m128i warm)
+{
+	const __m128i zero = _mm_setzero_si128();
+	const __m128i opaque = _mm_set1_epi32((int) 0xff000000u);
+	__m128i low, high;
+
+	/* Light fits in nine bits. Shift it by seven and warmth by
+	 * one so the high product gives (light * warmth) >> 8.
+	 * Unpack each source byte into the high byte for the same scale. */
+	light = _mm_or_si128(_mm_slli_epi32(light, 7), _mm_slli_epi32(light, 23));
+	low = _mm_mulhi_epu16(_mm_unpacklo_epi32(light, light), warm);
+	high = _mm_mulhi_epu16(_mm_unpackhi_epi32(light, light), warm);
+	low = _mm_mulhi_epu16(_mm_unpacklo_epi8(zero, source), low);
+	high = _mm_mulhi_epu16(_mm_unpackhi_epi8(zero, source), high);
+	return _mm_or_si128(_mm_packus_epi16(low, high), opaque);
+}
+
 /* By night a candle near the mouse lights the parchment. */
-static void candle(Image* frame, const Box* clip, int ox, int oy, float gloom)
+static void candle(Image* frame, const Box* clip, int ox, int oy, float gloom, const Box* direct)
 {
 	float flash = scene_flash() * gloom;
 	float z = u.zoom;
@@ -1258,14 +1270,12 @@ static void candle(Image* frame, const Box* clip, int ox, int oy, float gloom)
 		),
 		1
 	);
-	const __m128i zero = _mm_setzero_si128();
-	const __m128i opaque = _mm_set1_epi32((int) 0xff000000u);
 	const __m128i threshold = _mm_set1_epi32(199);
 	int x;
 	int y;
 
 	for (y = b.y0; y < b.y1; y++) {
-		const u32* s = u.sheet.px + (y - oy) * u.sheet.w - ox;
+		const u32* s = u.sheet.px + (y - oy) * u.sheet.w;
 		u32* o = frame->px + y * frame->w;
 		float dy = ((float) y / z - cy) / 230;
 		int from = 0;
@@ -1293,29 +1303,29 @@ static void candle(Image* frame, const Box* clip, int ox, int oy, float gloom)
 			base = 16 * from + (delta < 0 ? 15 : 0);
 			levels = _mm_set_epi32(base + 3 * delta, base + 2 * delta, base + delta, base);
 			step = _mm_set1_epi32(4 * delta);
+			if (direct && x >= direct->x0 && x < direct->x1) {
+				for (i = x; i < x + 16; i += 4) {
+					__m128i source = _mm_loadu_si128((const __m128i*) (s + (i - ox)));
+					__m128i lit = light_four(source, _mm_srli_epi32(levels, 12), warm);
+
+					_mm_storeu_si128((__m128i*) (o + i), lit);
+					levels = _mm_add_epi32(levels, step);
+				}
+				from = to;
+				continue;
+			}
 			for (i = x; i + 4 <= end; i += 4) {
-				__m128i cover = _mm_loadu_si128((const __m128i*) (s + i));
+				__m128i cover = _mm_loadu_si128((const __m128i*) (s + (i - ox)));
 				__m128i mask = _mm_cmpgt_epi32(_mm_srli_epi32(cover, 24), threshold);
 				__m128i light = _mm_srli_epi32(levels, 12);
-				__m128i low;
-				__m128i high;
-				__m128i source;
-				__m128i lit;
+				__m128i source, lit;
 
 				levels = _mm_add_epi32(levels, step);
 				if (!_mm_movemask_epi8(mask)) {
 					continue;
 				}
-				/* Light fits in nine bits. Shift it by seven and warmth by
-				 * one so the high product gives (light * warmth) >> 8.
-				 * Unpack each source byte into the high byte for the same scale. */
-				light = _mm_or_si128(_mm_slli_epi32(light, 7), _mm_slli_epi32(light, 23));
-				low = _mm_mulhi_epu16(_mm_unpacklo_epi32(light, light), warm);
-				high = _mm_mulhi_epu16(_mm_unpackhi_epi32(light, light), warm);
 				source = _mm_loadu_si128((const __m128i*) (o + i));
-				low = _mm_mulhi_epu16(_mm_unpacklo_epi8(zero, source), low);
-				high = _mm_mulhi_epu16(_mm_unpackhi_epi8(zero, source), high);
-				lit = _mm_or_si128(_mm_packus_epi16(low, high), opaque);
+				lit = light_four(source, light, warm);
 				_mm_storeu_si128(
 					(__m128i*) (o + i),
 					_mm_or_si128(_mm_and_si128(mask, lit), _mm_andnot_si128(mask, source))
@@ -1323,7 +1333,7 @@ static void candle(Image* frame, const Box* clip, int ox, int oy, float gloom)
 			}
 			for (; i < end; i++) {
 				u32 c = o[i];
-				u32 cover = s[i] >> 24;
+				u32 cover = s[i - ox] >> 24;
 				u32 l = (u32) (from + (to - from) * (i - x) / 16) >> 8;
 				u32 red;
 				u32 green;
@@ -1351,6 +1361,7 @@ typedef struct {
 	int controls;
 	float gloom;
 	Box previous;
+	Box direct;
 	int edge; /* the charter is not unrolled below */
 } Compose;
 
@@ -1358,14 +1369,30 @@ static void compose(void* data, Box rows)
 {
 	const Compose* c = (const Compose*) data;
 	Image sheet = u.sheet;
+	const Box* direct = &c->direct;
 
 	if (c->y + sheet.h > c->edge) {
 		sheet.h = c->edge - c->y;
 	}
-	image_compose(c->frame, &u.stage, &sheet, c->x, c->y, rows);
+	/* Only skip complete candle spans. At the torn edges the light
+	 * still needs the paper blended over the town. */
+	if (!box_empty(direct) && rows.y0 >= direct->y0 && rows.y1 <= direct->y1 && rows.x0 <= c->x &&
+		rows.x1 >= direct->x1) {
+		Box left = rows;
+		Box right = rows;
+
+		left.x1 = direct->x0;
+		right.x0 = direct->x1;
+		image_compose(c->frame, &u.stage, &sheet, c->x, c->y, left);
+		image_compose(c->frame, &u.stage, &sheet, c->x, c->y, right);
+	}
+	else {
+		direct = 0;
+		image_compose(c->frame, &u.stage, &sheet, c->x, c->y, rows);
+	}
 	rows.y1 = rows.y1 < c->edge ? rows.y1 : c->edge;
 	if (rows.y1 > rows.y0 && c->gloom >= 0.04f) {
-		candle(c->frame, &rows, c->x, c->y, c->gloom);
+		candle(c->frame, &rows, c->x, c->y, c->gloom, direct);
 	}
 	/* The first 48 units contain the entire button row, including the focus ring. */
 	if (c->controls && !rows.y0 && rows.x1 > 1000 * u.zoom) {
@@ -1498,6 +1525,7 @@ Retained ui_paint(Image* frame)
 		Gfx* g = &u.overlay;
 		Gfx s;
 		Compose c;
+		Box sky;
 
 		c.controls = !sparkles && !open;
 		c.frame = frame;
@@ -1507,12 +1535,22 @@ Retained ui_paint(Image* frame)
 		c.edge = (int) (edge_y * z);
 		gfx_begin(&s, &u.stage, z);
 		s.clip = box_cut(part[i], box_make(0, 0, u.stage.w, u.stage.h));
-		if (parts == 1 && ui.season == WINTER && c.gloom >= 0.04f && !open && !u.shake) {
+		c.direct = box_make(0, 0, 0, 0);
+		if (parts == 1 && c.gloom >= 0.04f && !open && !u.shake) {
 			if (u.cover_old) {
-				u.sky_cover = covered_sky(c.x, c.y);
+				u.paper_cover = covered_paper(c.x, c.y);
 				u.cover_old = 0;
 			}
-			s.covered = &u.sky_cover;
+			if (!box_empty(&u.paper_cover)) {
+				/* The candle interpolates in groups of 16 from the left edge of the sheet. */
+				c.direct = u.paper_cover;
+				c.direct.x0 = c.x + (c.direct.x0 - c.x + 15) / 16 * 16;
+				c.direct.x1 -= (c.direct.x1 - c.x) % 16;
+				/* Reflections still need the lower part of the town. */
+				sky = u.paper_cover;
+				sky.y1 = (int) (REFLECTION_TOP * z);
+				s.covered = &sky;
+			}
 		}
 		if (i) {
 			c.previous = part[i - 1];
