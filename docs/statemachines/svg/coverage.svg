@@ -5,15 +5,15 @@
 <text class="t" x="32" y="66">1430 machines, 7846 states, 16687 transitions</text>
 <text class="big" x="948" y="72" text-anchor="end">100.0%</text>
 <rect x="32" y="92" width="916" height="10" rx="5" fill="#1b2860"/>
-<rect x="32.0" y="92" width="392.0" height="10" fill="#e3b44b"/>
-<rect x="424.0" y="92" width="343.0" height="10" fill="#9a7a33"/>
-<rect x="767.0" y="92" width="17.3" height="10" fill="#3fbf68"/>
-<rect x="784.3" y="92" width="163.7" height="10" fill="#2f3b6e"/>
+<rect x="32.0" y="92" width="391.8" height="10" fill="#e3b44b"/>
+<rect x="423.8" y="92" width="342.8" height="10" fill="#9a7a33"/>
+<rect x="766.6" y="92" width="17.3" height="10" fill="#3fbf68"/>
+<rect x="783.9" y="92" width="164.1" height="10" fill="#2f3b6e"/>
 <rect x="32" y="116" width="10" height="10" rx="2" fill="#e3b44b"/><text class="s" x="48" y="125">machine 2445</text>
 <rect x="164" y="116" width="10" height="10" rx="2" fill="#9a7a33"/><text class="s" x="180" y="125">part-of 2139</text>
 <rect x="296" y="116" width="10" height="10" rx="2" fill="#4f7fd6"/><text class="s" x="312" y="125">twin 0</text>
 <rect x="428" y="116" width="10" height="10" rx="2" fill="#3fbf68"/><text class="s" x="444" y="125">lookup 108</text>
-<rect x="560" y="116" width="10" height="10" rx="2" fill="#2f3b6e"/><text class="s" x="576" y="125">stateless 1021</text>
+<rect x="560" y="116" width="10" height="10" rx="2" fill="#2f3b6e"/><text class="s" x="576" y="125">stateless 1024</text>
 <rect x="692" y="116" width="10" height="10" rx="2" fill="#5b6485"/><text class="s" x="708" y="125">library 0</text>
 <rect x="824" y="116" width="10" height="10" rx="2" fill="#d8463f"/><text class="s" x="840" y="125">unruled 0</text>
 <text class="s" x="32" y="159">actions</text>
@@ -637,7 +637,7 @@
 <rect x="502" y="320" width="9" height="9" rx="1.5" fill="#3fbf68"><title>cut_GetBuildingCombatType</title></rect>
 <rect x="513" y="320" width="9" height="9" rx="1.5" fill="#3fbf68"><title>cut_GetCombatActionWeights</title></rect>
 <text class="s" x="32" y="352">engine3d</text>
-<text class="n" x="948" y="352" text-anchor="end">804/804</text>
+<text class="n" x="948" y="352" text-anchor="end">807/807</text>
 <rect x="150" y="343" width="9" height="9" rx="1.5" fill="#e3b44b"><title>AddColor</title></rect>
 <rect x="161" y="343" width="9" height="9" rx="1.5" fill="#e3b44b"><title>CalculateShadow</title></rect>
 <rect x="172" y="343" width="9" height="9" rx="1.5" fill="#e3b44b"><title>ClipPoly2ArbPlanes</title></rect>
@@ -1424,24 +1424,27 @@
 <rect x="183" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>fltx_CreateTexture</title></rect>
 <rect x="194" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>fltx_CreateTile</title></rect>
 <rect x="205" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>fltx_MMXCreateTile</title></rect>
-<rect x="216" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>mirror_func</title></rect>
-<rect x="227" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>rd_floor</title></rect>
-<rect x="238" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vAngleSimplify</title></rect>
-<rect x="249" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vCmp</title></rect>
-<rect x="260" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vDir2Matrix</title></rect>
-<rect x="271" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vGetYAngleBetween</title></rect>
-<rect x="282" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vGetYAngleBetweenOneWay</title></rect>
-<rect x="293" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vInterpolate</title></rect>
-<rect x="304" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vMatCalculateRotation</title></rect>
-<rect x="315" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vMatConcenate</title></rect>
-<rect x="326" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vMatGetAngle</title></rect>
-<rect x="337" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vMatIdentity</title></rect>
-<rect x="348" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vMatInverse</title></rect>
-<rect x="359" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vMatInverseReal</title></rect>
-<rect x="370" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vNormal</title></rect>
-<rect x="381" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vNormalize</title></rect>
-<rect x="392" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vfs_SkipInt</title></rect>
-<rect x="403" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>wr_floor</title></rect>
+<rect x="216" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>idiv16</title></rect>
+<rect x="227" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>imul14</title></rect>
+<rect x="238" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>imul16</title></rect>
+<rect x="249" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>mirror_func</title></rect>
+<rect x="260" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>rd_floor</title></rect>
+<rect x="271" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vAngleSimplify</title></rect>
+<rect x="282" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vCmp</title></rect>
+<rect x="293" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vDir2Matrix</title></rect>
+<rect x="304" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vGetYAngleBetween</title></rect>
+<rect x="315" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vGetYAngleBetweenOneWay</title></rect>
+<rect x="326" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vInterpolate</title></rect>
+<rect x="337" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vMatCalculateRotation</title></rect>
+<rect x="348" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vMatConcenate</title></rect>
+<rect x="359" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vMatGetAngle</title></rect>
+<rect x="370" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vMatIdentity</title></rect>
+<rect x="381" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vMatInverse</title></rect>
+<rect x="392" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vMatInverseReal</title></rect>
+<rect x="403" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vNormal</title></rect>
+<rect x="414" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vNormalize</title></rect>
+<rect x="425" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vfs_SkipInt</title></rect>
+<rect x="436" y="453" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>wr_floor</title></rect>
 <text class="s" x="32" y="485">events</text>
 <text class="n" x="948" y="485" text-anchor="end">23/23</text>
 <rect x="150" y="476" width="9" height="9" rx="1.5" fill="#e3b44b"><title>hst_ParseDate</title></rect>
@@ -5767,5 +5770,5 @@
 <rect x="568" y="1279" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>sv_ChangeWappen</title></rect>
 <rect x="579" y="1279" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>sv_CompareSpielerWaehrung</title></rect>
 <rect x="590" y="1279" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>sv_ShowStatusText</title></rect>
-<text class="k" x="32" y="1334">5713 of 5713 functions ruled on</text>
+<text class="k" x="32" y="1334">5716 of 5716 functions ruled on</text>
 </svg>

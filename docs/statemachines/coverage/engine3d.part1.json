@@ -312,6 +312,11 @@
     "reason": "Triangle span rasterizer; numeric loops over edges and rows."
   },
   {
+    "functions": ["idiv16", "imul14", "imul16"],
+    "verdict": "stateless",
+    "reason": "Inline fixed-point multiply and divide helpers used by d3_scan.c; pure arithmetic."
+  },
+  {
     "functions": ["d3_ReadRegistryConfig"],
     "verdict": "machine",
     "machine": "d3-lod-mode"

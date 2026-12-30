@@ -1184,9 +1184,8 @@ void d3_KickScene(void)
 		((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].b.z = d3_SceneLightingVec.z;
 		d = (char*) ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal;
 		/*
-		 * TODO: replace this inline-asm copy with proper C once a spelling is
-		 * found; recorded C copy probes did not emit the prelude
-		 * (archived docs/codegen-walls.md section 6b).
+		 * Inline-asm copy preserved: recorded C copy probes do not emit the
+		 * native prelude (archived docs/codegen-walls.md section 6b).
 		 */
 #ifdef NOASM
 		{
@@ -1413,9 +1412,8 @@ char d3_InitUniverse(Level_d3_InitSceneLevel* lv)
 		lv->slots[i].b.z = lv->dir.z;
 		d = (char*) lv->slots[i].pal;
 		/*
-		 * TODO: replace this inline-asm copy with proper C once a spelling is
-		 * found; recorded C copy probes did not emit the prelude
-		 * (archived docs/codegen-walls.md section 6b).
+		 * Inline-asm copy preserved: recorded C copy probes do not emit the
+		 * native prelude (archived docs/codegen-walls.md section 6b).
 		 */
 #ifdef NOASM
 		{
@@ -3613,9 +3611,8 @@ void d3_SaveCurrentDataToFogSet(int idx)
 	n = 0x48;
 	dst = (char*) ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[idx].pal;
 	/*
-	 * TODO: replace this inline-asm copy with proper C once a spelling is
-	 * found; recorded C copy probes did not emit the prelude
-	 * (archived docs/codegen-walls.md section 6b).
+	 * Inline-asm copy preserved: recorded C copy probes do not emit the
+	 * native prelude (archived docs/codegen-walls.md section 6b).
 	 */
 #ifdef NOASM
 	{

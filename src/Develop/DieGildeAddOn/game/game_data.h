@@ -342,7 +342,7 @@ extern int gm_ObjectQueryIdFilter;
 extern int gm_ObjectQueryOwnerFilter;
 extern unsigned short gm_ObjectQueryTypeFilter;
 extern unsigned char gm_InitialStatProfiles[780];
-char* gm_AllocObjekt(int parent_id, int type, int param3);
+char* gm_AllocObjekt(int parent_id, int type, int amount);
 char* gm_AllocRaum(char* geb, int obj_id);
 float gm_BlendWeights(float a, float b);
 int gm_CheckStatLevel(int entity_idx, int stat_id);

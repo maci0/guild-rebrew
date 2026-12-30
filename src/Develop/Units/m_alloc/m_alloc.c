@@ -560,9 +560,8 @@ void m_init(int n)
 	 * operands are. Only reproducing it matches this region in pure C + this block
 	 * (docs/msvc6-allocator.md, Finding 19). */
 	/*
-	 * TODO: replace this inline-asm fill with proper C once a spelling is
-	 * found; no msvc6 C memset/memcpy form emits the prelude
-	 * (archived docs/msvc6-allocator.md Finding 19).
+	 * Inline-asm fill preserved: no msvc6 C memset/memcpy form emits the
+	 * native prelude (archived docs/msvc6-allocator.md Finding 19).
 	 */
 #ifdef NOASM
 	{

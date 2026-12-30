@@ -653,9 +653,8 @@ char* d3_GetStock(const char* name)
 
 #if !defined(REBREW_GOLD)
 /*
- * TODO: replace this inline-asm copy with proper C once a spelling is
- * found; recorded C copy probes did not emit the prelude
- * (archived docs/codegen-walls.md section 6b).
+ * Inline-asm copy preserved: recorded C copy probes do not emit the
+ * native prelude (archived docs/codegen-walls.md section 6b).
  */
 __inline static void copy0(void* dst, void* src, int size)
 {

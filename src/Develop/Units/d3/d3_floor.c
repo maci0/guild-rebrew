@@ -5225,9 +5225,8 @@ __inline static void fill0_d3_InitFloorGrid(char* dst, int size)
 	d = dst;
 	n = size;
 	/*
-	 * TODO: replace this inline-asm fill with proper C once a spelling is
-	 * found; no msvc6 C memset form emits the prelude
-	 * (archived docs/codegen-walls.md section 6b).
+	 * Inline-asm fill preserved: no msvc6 C memset form emits the
+	 * native prelude (archived docs/codegen-walls.md section 6b).
 	 */
 #ifdef NOASM
 	{

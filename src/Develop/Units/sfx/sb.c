@@ -2,7 +2,19 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Units/units_storage.h"
 #include "Develop/Units/Msx/msx.h"
-#include "Develop/Units/Msx/sb_bank_sample_slot.h"
+#include "Develop/Units/Msx/sb_sample_block_header.h"
+
+/* SIZE 0x40 */
+typedef struct SB_BANK_SAMPLE_SLOT {
+	unsigned int bank_file_offset;
+	char sample_name[0x32];
+	unsigned char sample_type;
+	char pad_37;
+	SB_SAMPLE_BLOCK_HEADER* loaded_payload;
+	int last_play_tick;
+} SB_BANK_SAMPLE_SLOT;
+
+typedef char SB_BANK_SAMPLE_SLOT_size_check[(sizeof(SB_BANK_SAMPLE_SLOT) == 0x40) ? 1 : -1];
 typedef struct SB_SAMPLE_BANK SB_SAMPLE_BANK;
 
 /* SIZE 0x144 */

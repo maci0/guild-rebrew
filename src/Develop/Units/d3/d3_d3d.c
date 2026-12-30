@@ -3669,9 +3669,8 @@ char d3_LoadDisplayConfigFromRegistry(D3_DISPLAY_CONFIG* cfg, const char* key, D
 	if (cfg != def) {
 		n = sizeof(D3_DISPLAY_CONFIG);
 		/*
-		 * TODO: replace this inline-asm copy with proper C once a spelling is
-		 * found; recorded C fill/copy probes did not emit the prelude
-		 * (archived docs/msvc6-allocator.md Finding 19).
+		 * Inline-asm copy preserved: recorded C fill/copy probes do not emit
+		 * the native prelude (archived docs/msvc6-allocator.md Finding 19).
 		 */
 #ifdef NOASM
 		{
