@@ -772,6 +772,37 @@ static void copy_band(void* data, Box rows)
 	image_copy(&b->copy, &b->stage, &rows);
 }
 
+/* Exact areas of one-row trapezoids, including edges at both clip limits. */
+static int edge_coverage(Gfx* g)
+{
+	static const struct {
+		float start, end;
+		u8 area[3];
+	} cases[] = {
+		{0.5f, 0.75f, {159, 0, 0}},
+		{0.5f, 1, {191, 0, 0}},
+		{0.5f, 1.5f, {223, 32, 0}},
+		{0.5f, 2.5f, {239, 128, 16}},
+		{-0.5f, 0.5f, {32, 0, 0}},
+		{2.5f, 3, {255, 255, 191}}
+	};
+	int i;
+
+	for (i = 0; i < (int) (sizeof(cases) / sizeof(cases[0])); i++) {
+		u8 mask[3] = {0};
+
+		gfx_move(g, -1, 0);
+		gfx_line(g, cases[i].start, 0);
+		gfx_line(g, cases[i].end, 1);
+		gfx_line(g, -1, 1);
+		gfx_mask(g, mask, 3, 1);
+		if (memcmp(mask, cases[i].area, sizeof(mask)) != 0) {
+			return 0;
+		}
+	}
+	return 1;
+}
+
 /* A stroke or gradient spanning two jobs must match a single drawing. */
 static int tiled_paths(void)
 {
@@ -779,11 +810,12 @@ static int tiled_paths(void)
 	Image tiles = {0, 0, 0};
 	Gfx g;
 	int i, j;
-	int ok = 1;
+	int ok;
 
 	image_new(&whole, 256, 72);
 	image_new(&tiles, 256, 72);
 	gfx_begin(&g, &whole, 1);
+	ok = edge_coverage(&g);
 	for (i = 0; i < 256 && ok; i++) {
 		float r = 36 + (float) (i / 2) * 0.079f;
 

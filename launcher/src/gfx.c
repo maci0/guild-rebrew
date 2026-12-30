@@ -740,6 +740,13 @@ static void cell_add(float* row, int w, int x, float v)
 	}
 }
 
+/* Raster coordinates fit in an int. Avoid the compiler's 64-bit conversion
+ * call per endpoint but preserve its double precision near pixel borders. */
+static int pixel_index(double v)
+{
+	return _mm_cvttsd_si32(_mm_load_sd(&v));
+}
+
 static void vertical_edge(float* acc, int w, int h, float x, float py, float qy, float dir)
 {
 	int column;
@@ -750,22 +757,22 @@ static void vertical_edge(float* acc, int w, int h, float x, float py, float qy,
 	if (x >= (float) w) {
 		return;
 	}
-	column = x > 0 ? (int) x : 0;
+	column = x > 0 ? pixel_index(x) : 0;
 	share = x > 0 ? x - (float) column : 0;
 	py = py < 0 ? 0 : py;
-	last = qy >= (float) h ? h - 1 : (int) qy;
-	for (y = (int) py; y <= last; y++) {
-		float top = (float) y > py ? (float) y : py;
+	last = qy >= (float) h ? h - 1 : pixel_index(qy);
+	for (y = pixel_index(py); y <= last; y++) {
 		float bottom = (float) (y + 1) < qy ? (float) (y + 1) : qy;
-		float d = (bottom - top) * dir;
+		float d = (bottom - py) * dir;
 		float* at = acc + y * w + column;
 
-		if (bottom > top) {
+		if (bottom > py) {
 			*at += d - d * share;
 			if (column + 1 < w) {
 				at[1] += d * share;
 			}
 		}
+		py = bottom;
 	}
 }
 
@@ -804,12 +811,11 @@ static void edge(float* acc, int w, int h, float px, float py, float qx, float q
 		x -= py * slope;
 		py = 0;
 	}
-	last = qy >= (float) h ? h - 1 : (int) qy;
-	for (y = (int) py; y <= last; y++) {
+	last = qy >= (float) h ? h - 1 : pixel_index(qy);
+	for (y = pixel_index(py); y <= last; y++) {
 		float* row = acc + y * w;
-		float top = (float) y > py ? (float) y : py;
 		float bottom = (float) (y + 1) < qy ? (float) (y + 1) : qy;
-		float dy = bottom - top;
+		float dy = bottom - py;
 		float next = x + slope * dy;
 		float d = dy * dir;
 		float a = x < next ? x : next;
@@ -823,16 +829,22 @@ static void edge(float* acc, int w, int h, float px, float py, float qx, float q
 				row[0] += d;
 			}
 			else {
-				int i0 = below(a);
-				int i1 = above(b);
+				int i0 = pixel_index(a);
 
-				if (i1 <= i0 + 1) {
+				i0 -= i0 > a;
+				if (b <= (float) (i0 + 1)) {
 					float mid = 0.5f * (a + b) - (float) i0;
 
-					cell_add(row, w, i0, d - d * mid);
-					cell_add(row, w, i0 + 1, d * mid);
+					/* The segment meets the clip in this one column.
+					 * Only its trailing weight can fall outside. */
+					row[i0] += d - d * mid;
+					if (i0 + 1 < w) {
+						row[i0 + 1] += d * mid;
+					}
 				}
 				else {
+					int end = pixel_index(b);
+					int i1 = end + (end < b);
 					float s = 1 / (b - a);
 					float f0 = a - (float) i0;
 					float a0 = 0.5f * s * (1 - f0) * (1 - f0);
@@ -859,6 +871,7 @@ static void edge(float* acc, int w, int h, float px, float py, float qx, float q
 			}
 		}
 		x = next;
+		py = bottom;
 	}
 }
 
