@@ -64,6 +64,8 @@ int art_light(int set, const ArtLight* light);
 void art_shade(const u8* cells);
 /* Lights some rows. Different rows may be lit at the same time. `to` must have the size of the frame. */
 void art_rows(Image* to, int picture, int set, int y0, int y1);
+/* Draws the lit image of a town layer with its horizontal parallax shift. */
+void art_blend_layer(Image* to, const Image* from, int picture, int x, const Box* clip);
 /* Lights the part of a picture whose corner is at `left`, `top` in pixels, without the shade. */
 void art_part(Image* to, int picture, int set, int left, int top);
 void art_free(void);

@@ -130,11 +130,17 @@ static void layer(Gfx* g, int i)
 	static const float top[LAYERS] = {0, 220, 170, 320};
 	Box b = g->clip;
 	int y = (int) (top[i] * sc.zoom);
+	int x = below((sc.off[i] - MARGIN) * sc.zoom + 0.5f);
 
 	if (b.y0 < y) {
 		b.y0 = y;
 	}
-	image_blend(g->im, i ? sc.picture + i - 1 : &sc.sky, below((sc.off[i] - MARGIN) * sc.zoom + 0.5f), 0, &b, 1);
+	if (i) {
+		art_blend_layer(g->im, sc.picture + i - 1, i - 1, x, &b);
+	}
+	else {
+		image_blend(g->im, &sc.sky, x, 0, &b, 1);
+	}
 }
 
 /* Each band owns its path and coverage buffers until the pass joins. */

@@ -144,6 +144,11 @@ void image_blend(Image* to, const Image* from, int x, int y, const Box* clip, fl
 	}
 }
 
+void image_over_span(u32* to, const u32* from, int width)
+{
+	blend_row(to, from, width, 256);
+}
+
 /* ---- Colors ---- */
 
 float clampf(float v, float low, float high)

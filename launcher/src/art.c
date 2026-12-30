@@ -21,6 +21,19 @@ enum {
 	KINDS = KIND_SEASON + 4
 };
 
+#define ALPHA_RUN_PIXELS 32
+
+enum {
+	CLEAR_RUN,
+	OPAQUE_RUN,
+	MIXED_RUN
+};
+
+typedef struct {
+	int end;
+	int kind;
+} AlphaRun;
+
 typedef struct {
 	ArtFrame frame;
 	float zoom;
@@ -31,6 +44,9 @@ typedef struct {
 	u8* depth;
 	u8* color[3];
 	int* from; /* first and last visible column of each row */
+	AlphaRun* runs;
+	u8* lit_rows;
+	int runs_per_row;
 } Planes;
 
 typedef struct {
@@ -221,6 +237,8 @@ static void free_planes(Planes* p)
 	free(p->alpha);
 	free(p->depth);
 	free(p->from);
+	free(p->runs);
+	free(p->lit_rows);
 	for (i = 0; i < 3; i++) {
 		free(p->lamps[i]);
 		free(p->color[i]);
@@ -272,6 +290,40 @@ static void find_edges(Planes* p)
 	}
 }
 
+static void find_runs(Planes* p)
+{
+	int y;
+	int width = p->frame.w;
+
+	p->runs_per_row = (width + ALPHA_RUN_PIXELS - 1) / ALPHA_RUN_PIXELS;
+	p->runs = (AlphaRun*) gfx_alloc((unsigned int) p->runs_per_row * p->frame.h * sizeof(AlphaRun));
+	p->lit_rows = (u8*) gfx_alloc(p->frame.h);
+	for (y = 0; y < p->frame.h; y++) {
+		const u8* alpha = p->alpha + y * width;
+		int x = p->from[2 * y];
+		int end = p->from[2 * y + 1];
+		AlphaRun* row = p->runs + y * p->runs_per_row;
+		int count = 0;
+
+		while (x < end) {
+			int next = end - x > ALPHA_RUN_PIXELS ? x + ALPHA_RUN_PIXELS : end;
+			int kind = alpha[x] == 255 ? OPAQUE_RUN : alpha[x] == 0 ? CLEAR_RUN : MIXED_RUN;
+			int i;
+
+			for (i = x + 1; i < next && kind != MIXED_RUN; i++) {
+				if (alpha[i] != alpha[x]) {
+					kind = MIXED_RUN;
+				}
+			}
+			if (count == 0 || row[count - 1].kind != kind) {
+				row[count++].kind = kind;
+			}
+			row[count - 1].end = next;
+			x = next;
+		}
+	}
+}
+
 int art_fit(int picture, float zoom, int season)
 {
 	Planes* p = art.picture + picture;
@@ -298,6 +350,9 @@ int art_fit(int picture, float zoom, int season)
 		}
 		if (ok) {
 			find_edges(p);
+			if (picture <= ART_FRONT) {
+				find_runs(p);
+			}
 		}
 	}
 	if (ok && season != p->season) {
@@ -505,6 +560,49 @@ void art_rows(Image* to, int picture, int set, int y0, int y1)
 			light_span(p, art.set + set, o + x, y * w + x, n, sun, next);
 			sun = next;
 			x += n;
+		}
+		if (p->lit_rows) {
+			p->lit_rows[y] = 1;
+		}
+	}
+}
+
+void art_blend_layer(Image* to, const Image* from, int picture, int x, const Box* clip)
+{
+	const Planes* p = art.picture + picture;
+	Box b = box_cut(box_make(x, 0, x + from->w, from->h), box_make(0, 0, to->w, to->h));
+	int y;
+
+	if (!p->runs || p->frame.w != from->w || p->frame.h != from->h) {
+		image_blend(to, from, x, 0, clip, 1);
+		return;
+	}
+	b = box_cut(b, *clip);
+	if (box_empty(&b)) {
+		return;
+	}
+	for (y = b.y0; y < b.y1; y++) {
+		const u32* src = from->px + y * from->w;
+		u32* dst = to->px + y * to->w;
+		const AlphaRun* run = p->runs + y * p->runs_per_row;
+		int start = p->from[2 * y];
+		int end = p->from[2 * y + 1];
+
+		if (!p->lit_rows[y]) {
+			image_over_span(dst + b.x0, src + b.x0 - x, b.x1 - b.x0);
+			continue;
+		}
+		for (; start < end && x + start < b.x1; run++) {
+			int first = x + start < b.x0 ? b.x0 : x + start;
+			int last = x + run->end > b.x1 ? b.x1 : x + run->end;
+
+			if (last > first && run->kind == OPAQUE_RUN) {
+				memcpy(dst + first, src + first - x, (size_t) (last - first) * sizeof(u32));
+			}
+			else if (last > first && run->kind == MIXED_RUN) {
+				image_over_span(dst + first, src + first - x, last - first);
+			}
+			start = run->end;
 		}
 	}
 }
