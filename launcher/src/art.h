@@ -62,8 +62,13 @@ const ArtFrame* art_frame(int picture);
 int art_light(int set, const ArtLight* light);
 /* How much of the sun arrives at each cell of the window, ART_CELLS_X in a row. 0 for a clear sky. */
 void art_shade(const u8* cells);
-/* Lights some rows. Different rows may be lit at the same time. `to` must have the size of the frame. */
-void art_rows(Image* to, int picture, int set, int y0, int y1);
+/* Lights rows of a frame-sized image. Different rows may be lit concurrently.
+ * Set shade_only when the previous pixels are intact and only cloud shadows have changed. */
+void art_rows(Image* to, int picture, int set, int y0, int y1, int shade_only);
+/* True when one lit layer hides everything behind this clip. */
+int art_covers(const Image* from, int picture, int x, const Box* clip);
+/* Draws the lit image of a town layer with its horizontal parallax shift. */
+void art_blend_layer(Image* to, const Image* from, int picture, int x, const Box* clip);
 /* Lights the part of a picture whose corner is at `left`, `top` in pixels, without the shade. */
 void art_part(Image* to, int picture, int set, int left, int top);
 void art_free(void);

@@ -18,8 +18,7 @@ import pytest
 from PIL import Image, ImageDraw
 
 LAUNCHER = Path(__file__).resolve().parent.parent
-WINDOWS = {"launcher.c", "games.c", "config.c", "patch.c", "speaker.c", "ftol.c"}
-WRAPPED = ("text_draw", "text_draw_fit", "text_block")
+WRAPPED = ("text_draw", "text_draw_fit", "text_block", "image_hides_back")
 SEAL = (604.0, 602.0, 84.0)
 SHEET = (112.0, 606.0)  # where text may stand on the charter
 LANGUAGES = ("English", "German")
@@ -32,7 +31,7 @@ def probe(tmp_path_factory: pytest.TempPathFactory) -> Path:
     if compiler is None:
         pytest.skip("no C compiler")
     out = tmp_path_factory.mktemp("probe") / "probe"
-    sources = [p for p in sorted((LAUNCHER / "src").glob("*.c")) if p.name not in WINDOWS]
+    sources = sorted((LAUNCHER / "src").glob("*.c"))
     wrap = ",".join(f"--wrap={name}" for name in WRAPPED)
     subprocess.run(
         [
@@ -58,6 +57,83 @@ def run(probe: Path, *args: str | Path) -> bytes:
         capture_output=True,
         timeout=120,
     ).stdout
+
+
+def test_town_clicks_change_each_target_without_starting_the_game(probe: Path) -> None:
+    idle = run(probe, "town", "0").splitlines()
+    clicked = run(probe, "town", "1").splitlines()
+    assert len(idle) == len(clicked) == 14
+    assert all(a != b for a, b in zip(idle, clicked, strict=True))
+
+
+def test_comet_crown_and_dragon_breath(probe: Path) -> None:
+    idle = run(probe, "sky", "0").splitlines()
+    clicked = run(probe, "sky", "1").splitlines()
+    assert len(idle) == len(clicked) == 2
+    assert all(a != b for a, b in zip(idle, clicked, strict=True))
+
+
+def test_neighboring_candles_and_golden_fish(probe: Path) -> None:
+    idle = run(probe, "secrets", "0").splitlines()
+    clicked = run(probe, "secrets", "1").splitlines()
+    assert len(idle) == len(clicked) == 2
+    assert all(a != b for a, b in zip(idle, clicked, strict=True))
+
+
+def test_subframe_steps_advance_the_town_clock(probe: Path) -> None:
+    run(probe, "clock")
+
+
+@pytest.mark.parametrize("rain", ["0", "1"])
+def test_wakes_follow_elapsed_time_and_splashes_are_immediate(probe: Path, rain: str) -> None:
+    reference = run(probe, "wakes", "60", rain)
+    first, paused, splash = reference.splitlines()
+    assert first == paused != splash
+    for rate in ("10", "30", "120", "500", "100000"):
+        assert run(probe, "wakes", rate, rain) == reference
+
+
+def test_previous_frame_survives_the_first_land_pass(probe: Path) -> None:
+    run(probe, "present")
+
+
+def test_candle_matches_lighting_after_composition(probe: Path) -> None:
+    run(probe, "candle")
+
+
+def test_finished_bands_match_the_scene_with_and_without_the_lens(probe: Path) -> None:
+    run(probe, "bands")
+
+
+def test_winter_night_aurora_stays_in_bounds(probe: Path) -> None:
+    run(probe, "frames", "2", "23", "3")
+
+
+def test_weather_tracks_season_parallax_time_and_rain(probe: Path) -> None:
+    frames = run(probe, "weather").splitlines()
+    clear, snow, shifted, later, storm, dry, summer = frames[:7]
+    petals, leaves, drizzle, storm_again, snow_again = frames[7:12]
+    assert len({clear, snow, shifted, later, storm, petals, leaves, drizzle}) == 8
+    assert dry == later
+    assert summer == clear
+    assert storm_again == storm
+    assert snow_again == snow
+    # The nearest float to 67/520 lies just below the next drop.
+    below, boundary, above = frames[12:]
+    assert below == boundary != above
+
+
+def test_moving_cloud_shadows_match_full_relighting(probe: Path) -> None:
+    run(probe, "shadows")
+
+
+def test_sail_tracks_the_seal_and_furls_reversibly(probe: Path) -> None:
+    original, changed, restored, rising, raised, falling, down = run(probe, "sail").splitlines()
+    assert len({original, rising, raised}) == 3
+    assert rising == falling
+    assert down == original
+    assert changed != original
+    assert restored == original
 
 
 # ---- Layout ----

@@ -57,7 +57,7 @@ static struct {
 	float level[SOUNDS - SOUND_BEDS];
 	float master;
 	u32 seed;
-} so;
+} mixer;
 
 static u32 word(const u8* p)
 {
@@ -84,30 +84,30 @@ int sound_load(const void* data, u32 size)
 			return 0;
 		}
 		while (sound < (int) of) {
-			so.first[++sound] = (int) i;
+			mixer.first[++sound] = (int) i;
 		}
-		so.take[i].data = p + at;
-		so.take[i].samples = samples;
+		mixer.take[i].data = p + at;
+		mixer.take[i].samples = samples;
 	}
 	while (sound < SOUNDS) {
-		so.first[++sound] = (int) count;
+		mixer.first[++sound] = (int) count;
 	}
-	so.seed = 77;
-	so.loaded = 1;
+	mixer.seed = 77;
+	mixer.loaded = 1;
 	return 1;
 }
 
 void sound_play(int sound, float volume, float pan)
 {
-	u32 head = so.head;
+	u32 head = mixer.head;
 
-	if (!so.loaded || !so.on || so.rest || head - so.tail >= WAITING) {
+	if (!mixer.loaded || !mixer.on || mixer.rest || head - mixer.tail >= WAITING) {
 		return;
 	}
-	so.order[head & (WAITING - 1)].sound = sound;
-	so.order[head & (WAITING - 1)].volume = volume;
-	so.order[head & (WAITING - 1)].pan = clampf(pan, -1, 1);
-	so.head = head + 1;
+	mixer.order[head & (WAITING - 1)].sound = sound;
+	mixer.order[head & (WAITING - 1)].volume = volume;
+	mixer.order[head & (WAITING - 1)].pan = clampf(pan, -1, 1);
+	mixer.head = head + 1;
 }
 
 float sound_pan(float x)
@@ -117,17 +117,17 @@ float sound_pan(float x)
 
 void sound_bed(int bed, float volume)
 {
-	so.want[bed] = volume;
+	mixer.want[bed] = volume;
 }
 
 void sound_on(int on)
 {
-	so.on = on;
+	mixer.on = on;
 }
 
 void sound_rest(int rest)
 {
-	so.rest = rest;
+	mixer.rest = rest;
 }
 
 static void rewind_voice(Voice* v)
@@ -194,81 +194,72 @@ static int add(Voice* v, float* sum, int frames, float from, float to, int loop)
 
 static void start(const Order* order)
 {
-	int first = so.first[order->sound];
-	int takes = so.first[order->sound + 1] - first;
-	Voice* v = so.voice;
+	int first = mixer.first[order->sound];
+	int takes = mixer.first[order->sound + 1] - first;
+	Voice* v = mixer.voice;
 	int i;
 
 	if (takes <= 0) {
 		return;
 	}
 	for (i = 0; i < VOICES; i++) {
-		if (!so.voice[i].take) {
-			v = so.voice + i;
+		if (!mixer.voice[i].take) {
+			v = mixer.voice + i;
 			break;
 		}
 		/* If all are busy, the one that started first gives way. */
-		if (so.voice[i].at > v->at) {
-			v = so.voice + i;
+		if (mixer.voice[i].at > v->at) {
+			v = mixer.voice + i;
 		}
 	}
 	rewind_voice(v);
-	v->take = so.take + first + (int) (rnd(&so.seed) % (u32) takes);
-	v->step = takes > 1 ? rnd_float(&so.seed, 0.96f, 1.05f) : 1;
+	v->take = mixer.take + first + (int) (rnd(&mixer.seed) % (u32) takes);
+	v->step = takes > 1 ? rnd_float(&mixer.seed, 0.96f, 1.05f) : 1;
 	v->left = order->volume * (float) sqrt((1 - order->pan) * 0.5f) * 1.2f;
 	v->right = order->volume * (float) sqrt((1 + order->pan) * 0.5f) * 1.2f;
 }
 
-void sound_mix(short* out, int frames)
+/* Adds the sounds that never end. Their volume follows sound_bed() slowly. */
+static void add_beds(float* sum, int frames)
 {
-	float sum[1024];
-	float to = so.on && !so.rest ? LOUD : 0;
 	int i;
 
-	if (!so.loaded || frames > 512) {
-		memset(out, 0, (size_t) frames * 4);
-		return;
-	}
-	for (i = 0; i < frames * 2; i++) {
-		sum[i] = 0;
-	}
-	while (so.tail != so.head) {
-		start(so.order + (so.tail & (WAITING - 1)));
-		so.tail++;
-	}
-	for (i = 0; i < VOICES; i++) {
-		if (so.voice[i].take && !add(so.voice + i, sum, frames, 1, 1, 0)) {
-			so.voice[i].take = 0;
-		}
-	}
 	for (i = 0; i < SOUNDS - SOUND_BEDS; i++) {
 		int bed = SOUND_BEDS + i;
-		float from = so.level[i];
+		float from = mixer.level[i];
 		float most = (float) frames / SOUND_RATE * 0.6f;
-		float level = from + clampf(so.want[bed] - from, -most, most);
+		float level = from + clampf(mixer.want[bed] - from, -most, most);
 
-		if (level <= 0 || so.first[bed] == so.first[bed + 1]) {
-			so.level[i] = 0;
-			so.bed[i].take = 0;
+		if (level <= 0 || mixer.first[bed] == mixer.first[bed + 1]) {
+			mixer.level[i] = 0;
+			mixer.bed[i].take = 0;
 			continue;
 		}
-		if (!so.bed[i].take) {
-			rewind_voice(so.bed + i);
-			so.bed[i].take = so.take + so.first[bed];
-			so.bed[i].step = 1;
-			so.bed[i].left = 1;
-			so.bed[i].right = 1;
+		if (!mixer.bed[i].take) {
+			rewind_voice(mixer.bed + i);
+			mixer.bed[i].take = mixer.take + mixer.first[bed];
+			mixer.bed[i].step = 1;
+			mixer.bed[i].left = 1;
+			mixer.bed[i].right = 1;
 		}
-		add(so.bed + i, sum, frames, from, level, 1);
-		so.level[i] = level;
+		add(mixer.bed + i, sum, frames, from, level, 1);
+		mixer.level[i] = level;
 	}
+}
+
+/* Writes the sum with the volume of the whole. */
+static void write_samples(short* out, const float* sum, int frames)
+{
+	float to = mixer.on && !mixer.rest ? LOUD : 0;
+	int i;
+
 	for (i = 0; i < frames; i++) {
 		int side;
 
-		so.master += clampf(to - so.master, -1.0f / 4000, 1.0f / 4000);
+		mixer.master += clampf(to - mixer.master, -1.0f / 4000, 1.0f / 4000);
 		for (side = 0; side < 2; side++) {
 			/* Bends what would clip. */
-			float s = sum[i * 2 + side] * so.master / 32768;
+			float s = sum[i * 2 + side] * mixer.master / 32768;
 
 			if (s > 0.6f || s < -0.6f) {
 				float over = (float) fabs(s) - 0.6f;
@@ -278,4 +269,29 @@ void sound_mix(short* out, int frames)
 			out[i * 2 + side] = (short) (s * 32700);
 		}
 	}
+}
+
+void sound_mix(short* out, int frames)
+{
+	float sum[1024];
+	int i;
+
+	if (!mixer.loaded || frames > 512) {
+		memset(out, 0, (size_t) frames * 4);
+		return;
+	}
+	for (i = 0; i < frames * 2; i++) {
+		sum[i] = 0;
+	}
+	while (mixer.tail != mixer.head) {
+		start(mixer.order + (mixer.tail & (WAITING - 1)));
+		mixer.tail++;
+	}
+	for (i = 0; i < VOICES; i++) {
+		if (mixer.voice[i].take && !add(mixer.voice + i, sum, frames, 1, 1, 0)) {
+			mixer.voice[i].take = 0;
+		}
+	}
+	add_beds(sum, frames);
+	write_samples(out, sum, frames);
 }

@@ -10,8 +10,9 @@
 int seal_shape(float zoom, const Arms* arms, const char* legend);
 /* A drop of molten wax that spreads as `t` runs from 0 to 1. The next seal_shape() stamps it. */
 void seal_pour(float t);
-/* `light` points from the seal to the lamp in units. `press` and `glow` run from 0 to 1. */
-void seal_draw(Gfx* g, float cx, float cy, Point light, float melt, float press, float glow);
+/* Light the wax before dispatching any draws. The lamp is relative to the seal in units. */
+void seal_light(Point light, float melt, float glow);
+void seal_draw(Gfx* g, float cx, float cy, float press);
 void seal_ribbon(Gfx* g, float cx, float cy, const Arms* arms, float seconds);
 int seal_hit(float dx, float dy);
 void seal_free(void);

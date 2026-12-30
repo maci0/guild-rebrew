@@ -1,9 +1,12 @@
-#include "win.h"
+#include "patch.h"
+
+#include "config.h"
 
 #include <stdio.h>
 #include <string.h>
 
-int game_running(void)
+/* Whether a game holds the mutex that keeps it from starting twice. */
+static int game_running(void)
 {
 	HANDLE mutex = OpenMutexA(SYNCHRONIZE, FALSE, "Die Gilde");
 
@@ -104,31 +107,14 @@ static void old_layers(HKEY root, const char* exe, char* layers, size_t size)
 	}
 }
 
-int game_start(HANDLE* process, DWORD* id)
+/* Creates the process of the game, stopped before its first instruction if `stopped`. */
+static int create_game(const char* exe, const char* folder, int stopped, PROCESS_INFORMATION* made)
 {
-	const Game* game = ui_game();
-	int module = ui_module();
-	char folder[MAX_PATH];
-	char exe[MAX_PATH];
 	char command[MAX_PATH + 128];
 	char layers[512];
 	STARTUPINFOA start;
-	PROCESS_INFORMATION made;
 	int fine;
 
-	if (!game || !game->exe[ui.edition][0]) {
-		return S_NO_EDITION;
-	}
-	if (game_running()) {
-		return S_E_ALREADY;
-	}
-	if (!config_repair(game) || !config_write_game()) {
-		return S_E_WRITE;
-	}
-	from_utf8(folder, MAX_PATH, game->folder, CP_ACP);
-	if (!path_join(exe, folder, game->exe[ui.edition])) {
-		return S_E_START;
-	}
 	sprintf(command, "\"%s\"", exe);
 	if (ui.join && ui.field[FIELD_ADDRESS][0]) {
 		sprintf(command + strlen(command), " IP=\"%s\" PORT=\"%s\"", ui.field[FIELD_ADDRESS], ui.field[FIELD_PORT]);
@@ -140,12 +126,34 @@ int game_start(HANDLE* process, DWORD* id)
 	SetEnvironmentVariableA("__COMPAT_LAYER", layers);
 	memset(&start, 0, sizeof(start));
 	start.cb = sizeof(start);
-	fine = CreateProcessA(exe, command, 0, 0, FALSE, module >= 0 ? CREATE_SUSPENDED : 0, 0, folder, &start, &made);
+	fine = CreateProcessA(exe, command, 0, 0, FALSE, stopped ? CREATE_SUSPENDED : 0, 0, folder, &start, made);
 	SetEnvironmentVariableA("__COMPAT_LAYER", 0);
-	if (!fine) {
+	return fine;
+}
+
+int game_start(HANDLE* process, DWORD* id)
+{
+	const Game* game = ui_game();
+	int module = ui_module();
+	int known = module >= 0;
+	char folder[MAX_PATH];
+	char exe[MAX_PATH];
+	PROCESS_INFORMATION made;
+
+	if (!game || !game->exe[ui.edition][0]) {
+		return S_NO_EDITION;
+	}
+	if (game_running()) {
+		return S_E_ALREADY;
+	}
+	if (!config_repair(game) || !config_write_game()) {
+		return S_E_WRITE;
+	}
+	from_utf8(folder, MAX_PATH, game->folder, CP_ACP);
+	if (!path_join(exe, folder, game->exe[ui.edition]) || !create_game(exe, folder, known, &made)) {
 		return S_E_START;
 	}
-	if (module >= 0) {
+	if (known) {
 		if (!write_fixes(made.hProcess, module)) {
 			TerminateProcess(made.hProcess, 1);
 			CloseHandle(made.hThread);

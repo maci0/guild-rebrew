@@ -2,13 +2,7 @@
 #ifndef LAUNCHER_GFX_H
 #define LAUNCHER_GFX_H
 
-#ifdef _MSC_VER
-#pragma warning(disable : 4514) /* unused inline functions in the header of the SSE2 instructions */
-#endif
-
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "numbers.h"
 
 /* Pixels are premultiplied 0xAARRGGBB, the memory order of a 32-bit DIB. */
 typedef struct {
@@ -33,39 +27,64 @@ typedef struct {
 	float a, b, c, d, e, f;
 } Matrix;
 
-/* The drawing state: target, clip in pixels, transform from units to pixels and the path under construction. */
+/* The colors of a radial gradient that stays where it is, 0 where nothing has needed one yet. */
 typedef struct {
-	Image* im;
-	Box clip;
-	Matrix m;
+	Image pixels;
+	int x, y; /* of its corner in the target */
+	float ox, oy, scale;
+	u32 inner, outer;
+} RadialBand;
+
+/* Points in pixels. Each contour runs from its first point to that of the next one. */
+typedef struct {
 	Point* pt;
 	int points;
 	int point_cap;
 	int* first;
 	int contours;
 	int contour_cap;
-	Point* spare_pt;
-	int spare_point_cap;
-	int* spare_first;
-	int spare_contour_cap;
+} Path;
+
+/* The drawing state: target, clip in pixels, transform from units to pixels and the path under construction. */
+typedef struct {
+	Image* im;
+	Box clip;
+	Matrix m;
+	Path path;
+	Path spare; /* the buffers for the outline of a stroke */
 	Point at;
 	float alpha;
 	float zoom; /* pixels in a unit before any transform */
 	float* cells;
 	int cell_cap;
+	int prefix;     /* pixels to the left in the same band, for paths crossing a tile boundary */
+	int rows_above; /* preceding rows of this band, for edge stepping */
+	RadialBand radial;
+	const Box* covered; /* optional area hidden by an opaque layer in the final image */
 } Gfx;
 
-#define RGB_(r, g, b) (0xff000000u | ((u32) (r) << 16) | ((u32) (g) << 8) | (u32) (b))
+#define PACK_RGB(r, g, b) (0xff000000u | ((u32) (r) << 16) | ((u32) (g) << 8) | (u32) (b))
 #define HEX(rgb) (0xff000000u | (u32) (rgb))
 
 void* gfx_alloc(unsigned int bytes);
 /* Frees the old pixels, so `im` must start zeroed. */
 int image_new(Image* im, int w, int h);
+/* Keeps the pixels if the size is right. */
+int image_fit(Image* im, int w, int h);
 void image_free(Image* im);
 void image_clear(Image* im, u32 color);
 /* An `area` or `clip` of 0 means everything. */
 void image_copy(Image* to, const Image* from, const Box* area);
 void image_blend(Image* to, const Image* from, int x, int y, const Box* clip, float alpha);
+
+/* True if compositing this rectangle hides every background pixel. The box must fit im. */
+int image_hides_back(const Image* im, Box b);
+
+/* Composite over a separate background. The rows must fit both back and to. */
+void image_compose(Image* to, const Image* back, const Image* front, int x, int y, Box rows);
+
+/* Blend premultiplied pixels into an already clipped span. */
+void image_over_span(u32* to, const u32* from, int width);
 
 /* Draws a picture that was made at the zoom of `g`, its corner at x, y in units, through the transform. */
 void gfx_picture(Gfx* g, const Image* from, float x, float y);
@@ -123,15 +142,5 @@ void gfx_sky(Gfx* g, const float* y, const u32* color, int count, const Box* are
 
 /* Three box blurs, close to a gaussian. */
 void mask_blur(u8* mask, int w, int h, int radius);
-
-float noise1(float x, int seed);
-float noise2(float x, float y, int seed);
-u32 rnd(u32* state);
-float rnd_float(u32* state, float low, float high);
-float clampf(float v, float low, float high);
-float smooth(float t);
-/* floor() and ceil() as integers. The library functions reload the state of the FPU each time. */
-int below(double v);
-int above(double v);
 
 #endif

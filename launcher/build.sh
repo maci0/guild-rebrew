@@ -4,6 +4,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 out=build/launcher
+s=launcher/src
 tools=/REBREW_TOOLCHAIN:msvc-6.0-sp5-pp
 mkdir -p "$out"
 
@@ -14,7 +15,7 @@ if command -v clang >/dev/null; then
     flags="$flags /D_MMINTRIN_H_INCLUDED /D_INCLUDED_MM2 /D_INCLUDED_EMM"
     flags="$flags /FI$sse2/mmintrin.h /FI$sse2/xmmintrin.h /FI$sse2/emmintrin.h"
     separator='['
-    for source in launcher/src/*.c launcher/tools/*.c launcher/tests/*.c; do
+    for source in launcher/src/*.c launcher/src/win32/*.c launcher/tools/*.c launcher/tests/*.c; do
         printf '%s{"directory": "%s", "file": "%s", "command": "cl %s"}\n' "$separator" "$PWD" "$source" "$flags"
         separator=,
     done >"$out/compile_commands.json"
@@ -29,21 +30,29 @@ run() {
         { grep -v '^wine:' "$log" >&2; return 1; }
 }
 
+# compile GROUP WARNING_LEVEL FILE...
 compile() {
     name=$1
     level=$2
     shift 2
+    for file; do
+        set -- "$@" "$s/$file.c"
+        shift
+    done
     run cl "$name" /nologo /c "$level" /WX /O2 /Ob2 /G6 /GF /Gy /MT /TC \
         /DWIN32 /DWINVER=0x0400 /D_WIN32_WINNT=0x0400 "/Fo$out/" "$@"
 }
 
-s=launcher/src
 jobs=
 # /W4 rejects the nameless unions in the headers of Windows.
-compile windows /W3 $s/launcher.c $s/games.c $s/config.c $s/patch.c $s/speaker.c & jobs="$jobs $!"
-compile pages /W4 $s/ui.c $s/strings.c $s/fix_table.c $s/charter.c $s/seal.c $s/arms.c & jobs="$jobs $!"
-compile town /W4 $s/scene.c $s/town.c $s/town_map.c $s/life.c $s/effects.c $s/heavens.c & jobs="$jobs $!"
-compile base /W4 $s/gfx.c $s/text.c $s/art.c $s/jpeg.c $s/sky.c $s/sound.c $s/ftol.c & jobs="$jobs $!"
+compile win32 /W3 win32/launcher win32/errands win32/display win32/pool win32/desktop win32/benchmark win32/games win32/config \
+    win32/patch win32/speaker win32/win win32/ftol & jobs="$jobs $!"
+compile pages /W4 ui ui_controls ui_input ui_paint ui_sheet ui_tick page_play page_fixes page_settings page_games & jobs="$jobs $!"
+compile charter /W4 charter vine initial candle seal seal_shadow arms arms_shapes arms_paint arms_relief strings fix_table & jobs="$jobs $!"
+compile town /W4 scene passes town town_map daylight cloud_shadows cards heavens dragon black_hole fall sky & jobs="$jobs $!"
+compile life /W4 life people cart procession birds house_windows street ship waterfowl ferry fish rings bank & jobs="$jobs $!"
+compile effects /W4 effects light sparks fireworks river ripples weather fog aurora celestial & jobs="$jobs $!"
+compile base /W4 gfx coverage fill picture image numbers text font art art_light jpeg sound & jobs="$jobs $!"
 # RC.EXE aborts under wibo, the other runner.
 REBREW_RUNNER=wine run rc resources /i launcher/res /fo "$out/launcher.res" $s/launcher.rc & jobs="$jobs $!"
 failed=0
@@ -53,7 +62,7 @@ done
 [ "$failed" = 0 ] || exit 1
 
 set -- "$out/launcher.res"
-for source in "$s"/*.c; do
+for source in "$s"/*.c "$s"/win32/*.c; do
     set -- "$@" "$out/$(basename "$source" .c).obj"
 done
 run link linked /nologo /MACHINE:IX86 /SUBSYSTEM:WINDOWS,4.0 /OPT:REF /OPT:ICF /RELEASE "/OUT:$out/launcher.exe" "$@" \

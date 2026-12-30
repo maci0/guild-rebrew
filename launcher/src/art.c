@@ -1,16 +1,16 @@
-#include "art.h"
-
+#include "art_planes.h"
 #include "jpeg.h"
 
-#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
-#define ONE 4096
-#define MOST 32768
-#define SPAN 64 /* pixels that are lit in one go */
+/* The file: "TOW2", the numbers of pictures and planes, the place and size of each picture as four floats, and for each
+ * plane its picture and kind, offset and length. */
 #define HEAD 12
-#define EXPOSURE 1.02
+#define PICTURE_BYTES 16
+#define PLANE_BYTES 12
+
+#define ALPHA_RUN_PIXELS 32
 
 enum {
 	KIND_ALPHA,
@@ -21,63 +21,16 @@ enum {
 	KINDS = KIND_SEASON + 4
 };
 
-typedef struct {
-	ArtFrame frame;
-	float zoom;
-	int season;
-	u8* alpha;
-	u8* light[ART_LIGHTS];
-	u8* lamps[3];
-	u8* depth;
-	u8* color[3];
-	int* from; /* first and last visible column of each row */
-} Planes;
-
-typedef struct {
-	ArtLight light;
-	int ready;
-	int table[ART_LIGHTS][3][256];
-	int active[ART_LIGHTS]; /* -1 for a light that is off */
-	int lamp[256];
-	int air[256];
-	int haze[3];
-	int grey;
-	int flat;
-} LightSet;
-
 static struct {
 	const u8* data;
-	u32 size;
 	Planes picture[ART_PICTURES];
-	LightSet set[ART_SETS];
-	const u8* shade;
-	u16 linear[256];
-	u8 screen[MOST];
 } art;
+
+/* ---- The file ---- */
 
 static u32 word(const u8* p)
 {
 	return (u32) p[0] | (u32) p[1] << 8 | (u32) p[2] << 16 | (u32) p[3] << 24;
-}
-
-static void make_tables(void)
-{
-	int i;
-
-	for (i = 0; i < 256; i++) {
-		double v = i / 255.0;
-
-		art.linear[i] = (u16) ((v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4)) * ONE + 0.5);
-	}
-	for (i = 0; i < MOST; i++) {
-		/* Shadows keep their depth, bright light rolls off instead of clipping. */
-		double x = (double) i / ONE * EXPOSURE;
-		double y = x * (x * 2.51 + 0.03) / (x * (x * 2.43 + 0.59) + 0.14);
-
-		y = y > 1 ? 1 : y;
-		y = y <= 0.0031308 ? y * 12.92 : 1.055 * pow(y, 1 / 2.4) - 0.055;
-		art.screen[i] = (u8) (y * 255 + 0.5);
-	}
 }
 
 static float number(const u8* p)
@@ -103,40 +56,39 @@ int art_open(const u8* data, u32 size)
 	}
 	pictures = word(data + 4);
 	n = word(data + 8);
-	if (pictures != ART_PICTURES || n > 1000 || size < HEAD + 16 * pictures + 12 * n) {
+	if (pictures != ART_PICTURES || n > 1000 || size < HEAD + PICTURE_BYTES * pictures + PLANE_BYTES * n) {
 		return 0;
 	}
 	for (i = 0; i < pictures; i++) {
-		float w = number(data + HEAD + 16 * i + 8);
-		float h = number(data + HEAD + 16 * i + 12);
+		float w = number(data + HEAD + PICTURE_BYTES * i + 8);
+		float h = number(data + HEAD + PICTURE_BYTES * i + 12);
 
 		if (!(w >= 1 && w < 4000 && h >= 1 && h < 4000)) {
 			return 0;
 		}
 	}
-	base = HEAD + 16 * pictures;
+	base = HEAD + PICTURE_BYTES * pictures;
 	for (i = 0; i < n; i++) {
-		u32 at = word(data + base + 12 * i + 4);
-		u32 length = word(data + base + 12 * i + 8);
+		u32 at = word(data + base + PLANE_BYTES * i + 4);
+		u32 length = word(data + base + PLANE_BYTES * i + 8);
 
 		if (at > size || length > size - at) {
 			return 0;
 		}
 	}
 	art.data = data;
-	art.size = size;
-	make_tables();
+	art_curves();
 	return 1;
 }
 
 /* 1 if the picture was read, 0 if it is damaged, -1 if there is none. */
 static int find(int picture, int kind, Picture* to, int wide)
 {
-	const u8* e = art.data + HEAD + 16 * ART_PICTURES;
+	const u8* e = art.data + HEAD + PICTURE_BYTES * ART_PICTURES;
 	u32 n = word(art.data + 8);
 	u32 i;
 
-	for (i = 0; i < n; i++, e += 12) {
+	for (i = 0; i < n; i++, e += PLANE_BYTES) {
 		if ((int) (word(e) & 0xffff) == picture && (int) (word(e) >> 16) == kind) {
 			const u8* p = art.data + word(e + 4);
 			u32 length = word(e + 8);
@@ -214,6 +166,8 @@ static int load(int picture, int kind, u8** to, int parts)
 	return found;
 }
 
+/* ---- Unpacking ---- */
+
 static void free_planes(Planes* p)
 {
 	int i;
@@ -221,6 +175,9 @@ static void free_planes(Planes* p)
 	free(p->alpha);
 	free(p->depth);
 	free(p->from);
+	free(p->sunlight);
+	free(p->runs);
+	free(p->lit_rows);
 	for (i = 0; i < 3; i++) {
 		free(p->lamps[i]);
 		free(p->color[i]);
@@ -245,6 +202,11 @@ const ArtFrame* art_frame(int picture)
 	return &art.picture[picture].frame;
 }
 
+const Planes* art_planes(int picture)
+{
+	return art.picture + picture;
+}
+
 static void find_edges(Planes* p)
 {
 	int w = p->frame.w;
@@ -252,6 +214,7 @@ static void find_edges(Planes* p)
 	int y;
 
 	p->from = (int*) gfx_alloc((unsigned int) p->frame.h * 2 * sizeof(int));
+	p->sunlight = (u32*) gfx_alloc((unsigned int) p->frame.h * ((w + SPAN - 1) / SPAN) * sizeof(u32));
 	for (y = 0; y < p->frame.h; y++) {
 		u8* a = p->alpha + y * w;
 		int x0 = 0;
@@ -272,6 +235,40 @@ static void find_edges(Planes* p)
 	}
 }
 
+static void find_runs(Planes* p)
+{
+	int y;
+	int width = p->frame.w;
+
+	p->runs_per_row = (width + ALPHA_RUN_PIXELS - 1) / ALPHA_RUN_PIXELS;
+	p->runs = (AlphaRun*) gfx_alloc((unsigned int) p->runs_per_row * p->frame.h * sizeof(AlphaRun));
+	p->lit_rows = (u8*) gfx_alloc(p->frame.h);
+	for (y = 0; y < p->frame.h; y++) {
+		const u8* alpha = p->alpha + y * width;
+		int x = p->from[2 * y];
+		int end = p->from[2 * y + 1];
+		AlphaRun* row = p->runs + y * p->runs_per_row;
+		int count = 0;
+
+		while (x < end) {
+			int next = end - x > ALPHA_RUN_PIXELS ? x + ALPHA_RUN_PIXELS : end;
+			int kind = alpha[x] == 255 ? OPAQUE_RUN : alpha[x] == 0 ? CLEAR_RUN : MIXED_RUN;
+			int i;
+
+			for (i = x + 1; i < next && kind != MIXED_RUN; i++) {
+				if (alpha[i] != alpha[x]) {
+					kind = MIXED_RUN;
+				}
+			}
+			if (count == 0 || row[count - 1].kind != kind) {
+				row[count++].kind = kind;
+			}
+			row[count - 1].end = next;
+			x = next;
+		}
+	}
+}
+
 int art_fit(int picture, float zoom, int season)
 {
 	Planes* p = art.picture + picture;
@@ -282,7 +279,7 @@ int art_fit(int picture, float zoom, int season)
 		return 0;
 	}
 	if (zoom != p->zoom) {
-		const u8* e = art.data + HEAD + 16 * picture;
+		const u8* e = art.data + HEAD + PICTURE_BYTES * picture;
 
 		free_planes(p);
 		p->zoom = zoom;
@@ -298,6 +295,9 @@ int art_fit(int picture, float zoom, int season)
 		}
 		if (ok) {
 			find_edges(p);
+			if (picture <= ART_FRONT) {
+				find_runs(p);
+			}
 		}
 	}
 	if (ok && season != p->season) {
@@ -314,216 +314,4 @@ int art_fit(int picture, float zoom, int season)
 		free_planes(p);
 	}
 	return ok;
-}
-
-int art_light(int set, const ArtLight* light)
-{
-	static const float full[2] = {1.2f, 1.7f}; /* what the packer stored as 255 */
-	LightSet* s = art.set + set;
-	int i;
-	int k;
-
-	if (s->ready && memcmp(&s->light, light, sizeof(*light)) == 0) {
-		return 0;
-	}
-	s->light = *light;
-	s->ready = 1;
-	for (i = 0; i < ART_LIGHTS; i++) {
-		const float* c = light->light[i];
-
-		s->active[i] = c[0] + c[1] + c[2] >= 0.002f;
-		for (k = 0; k < 256 && s->active[i]; k++) {
-			float v = (float) (k * k) / 65025 * full[i != ART_SKY] * ONE;
-
-			s->table[i][0][k] = (int) (v * c[0]);
-			s->table[i][1][k] = (int) (v * c[1]);
-			s->table[i][2][k] = (int) (v * c[2]);
-		}
-	}
-	for (k = 0; k < 256; k++) {
-		float far_ = 400 * ((float) pow(2, (float) k / 255 * 6) - 1);
-
-		s->lamp[k] = (int) ((float) (k * k) / 65025 * 2.5f * light->lamps * ONE);
-		s->air[k] = (int) (256 * (1 - (float) exp(-far_ * light->mist / 13000)));
-	}
-	for (k = 0; k < 3; k++) {
-		s->haze[k] = (int) (light->haze[k] * ONE);
-	}
-	s->grey = (int) (light->grey * 256);
-	s->flat = light->flat;
-	return 1;
-}
-
-void art_shade(const u8* cells)
-{
-	art.shade = cells;
-}
-
-/* The sun that arrives at a pixel, 0 to 256. */
-static int shade_at(const Planes* p, const u8* row, float fy, int x)
-{
-	float cx = clampf(((float) x / p->zoom + p->frame.x + 16) / ART_CELL, 0, ART_CELLS_X - 1.01f);
-	int ix = (int) cx;
-	const u8* c = row + ix;
-	float fx = cx - (float) ix;
-
-	return (int) (((float) c[0] * (1 - fx) + (float) c[1] * fx) * (1 - fy) +
-				  ((float) c[ART_CELLS_X] * (1 - fx) + (float) c[ART_CELLS_X + 1] * fx) * fy) +
-		   1;
-}
-
-static void light_span(const Planes* p, const LightSet* s, u32* o, int at, int n, int sun0, int sun1)
-{
-	int sum[SPAN * 3];
-	int i;
-	int k;
-	int x;
-
-	memset(sum, 0, (size_t) n * 3 * sizeof(int));
-	for (i = ART_LIGHTS - 1; i >= 0; i--) {
-		if (s->active[i] && !p->light[i]) {
-			/* Things that shine by themselves are as bright as the light of the sky says. */
-			if (i == ART_SKY) {
-				for (x = 0; x < n; x++) {
-					sum[3 * x] += s->table[i][0][255];
-					sum[3 * x + 1] += s->table[i][1][255];
-					sum[3 * x + 2] += s->table[i][2][255];
-				}
-			}
-		}
-		else if (s->active[i]) {
-			const u8* l = p->light[i] + at;
-			const int* r = s->table[i][0];
-			const int* g = s->table[i][1];
-			const int* b = s->table[i][2];
-
-			for (x = 0; x < n; x++) {
-				int v = l[x];
-
-				sum[3 * x] += r[v];
-				sum[3 * x + 1] += g[v];
-				sum[3 * x + 2] += b[v];
-			}
-		}
-		/* Clouds hold back every light but that of the sky itself. */
-		if (i == ART_SKY + 1 && (sun0 & sun1) != 256) {
-			int delta = sun1 - sun0;
-			int direction = delta < 0 ? -1 : 1;
-			int distance = delta * direction;
-			int whole = distance / n;
-			int remainder = distance - whole * n;
-			int sun = sun0;
-			int error = 0;
-
-			/* Carry the remainder to reproduce division that truncates toward zero. */
-			for (x = 0; x < n; x++) {
-				sum[3 * x] = sum[3 * x] * sun >> 8;
-				sum[3 * x + 1] = sum[3 * x + 1] * sun >> 8;
-				sum[3 * x + 2] = sum[3 * x + 2] * sun >> 8;
-				sun += direction * whole;
-				error += remainder;
-				if (error >= n) {
-					sun += direction;
-					error -= n;
-				}
-			}
-		}
-	}
-	for (x = 0; x < n; x++) {
-		u32 a = p->alpha[at + x];
-		int m;
-		int c[3];
-		int grey = 0;
-
-		if (!a) {
-			o[x] = 0;
-			continue;
-		}
-		m = p->depth && !s->flat ? s->air[p->depth[at + x]] : 0;
-		if (s->grey && p->color[0]) {
-			grey = (54 * art.linear[p->color[0][at + x]] + 183 * art.linear[p->color[1][at + x]] +
-					19 * art.linear[p->color[2][at + x]]) >>
-				   8;
-		}
-		for (k = 0; k < 3; k++) {
-			int v = sum[3 * x + k];
-
-			if (p->color[k]) {
-				int own = art.linear[p->color[k][at + x]];
-
-				v = v * (own + ((grey - own) * s->grey >> 8)) >> 12;
-			}
-			if (p->lamps[k] && !s->flat) {
-				v += s->lamp[p->lamps[k][at + x]];
-			}
-			v += (s->haze[k] - v) * m >> 8;
-			c[k] = art.screen[v < 0 ? 0 : v < MOST ? v : MOST - 1];
-		}
-		if (a == 255) {
-			o[x] = 0xff000000u | (u32) c[0] << 16 | (u32) c[1] << 8 | (u32) c[2];
-		}
-		else {
-			a += a >> 7;
-			o[x] = ((a - (a >> 8)) << 24) | ((u32) c[0] * a >> 8) << 16 | ((u32) c[1] * a >> 8) << 8 |
-				   ((u32) c[2] * a >> 8);
-		}
-	}
-}
-
-void art_rows(Image* to, int picture, int set, int y0, int y1)
-{
-	const Planes* p = art.picture + picture;
-	int w = p->frame.w;
-	int y;
-
-	if (!p->alpha || !p->from || to->w != w || to->h != p->frame.h) {
-		return;
-	}
-	y1 = y1 < to->h ? y1 : to->h;
-	for (y = y0; y < y1; y++) {
-		int x = p->from[2 * y];
-		int end = p->from[2 * y + 1];
-		u32* o = to->px + y * w;
-		int sun = 256;
-		const u8* shade_row = 0;
-		float fy = 0;
-
-		if (art.shade && x < end) {
-			float cy = clampf(((float) y / p->zoom + p->frame.y) / ART_CELL, 0, ART_CELLS_Y - 1.01f);
-			int iy = (int) cy;
-
-			fy = cy - (float) iy;
-			shade_row = art.shade + iy * ART_CELLS_X;
-			sun = shade_at(p, shade_row, fy, x);
-		}
-		memset(o, 0, (size_t) x * 4);
-		memset(o + end, 0, (size_t) (w - end) * 4);
-		while (x < end) {
-			int n = end - x < SPAN ? end - x : SPAN;
-			int next = shade_row ? shade_at(p, shade_row, fy, x + n) : 256;
-
-			light_span(p, art.set + set, o + x, y * w + x, n, sun, next);
-			sun = next;
-			x += n;
-		}
-	}
-}
-
-void art_part(Image* to, int picture, int set, int left, int top)
-{
-	const Planes* p = art.picture + picture;
-	int y;
-	int x;
-
-	image_clear(to, 0);
-	if (!p->alpha || left < 0 || top < 0 || left + to->w > p->frame.w || top + to->h > p->frame.h) {
-		return;
-	}
-	for (y = 0; y < to->h; y++) {
-		for (x = 0; x < to->w; x += SPAN) {
-			int n = to->w - x < SPAN ? to->w - x : SPAN;
-
-			light_span(p, art.set + set, to->px + y * to->w + x, (y + top) * p->frame.w + left + x, n, 256, 256);
-		}
-	}
 }

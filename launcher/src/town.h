@@ -3,6 +3,7 @@
 #define LAUNCHER_TOWN_H
 
 #include "art.h"
+#include "daylight.h"
 #include "scene.h"
 
 #define PI 3.14159265f
@@ -28,14 +29,6 @@ enum {
 };
 
 typedef struct {
-	float hour;
-	u32 sky[4]; /* zenith to horizon */
-	u32 haze;   /* what distance fades into */
-	u32 light;  /* multiplies every material */
-	float night;
-} Hour;
-
-typedef struct {
 	float x;
 	float y;
 	float w;
@@ -44,6 +37,11 @@ typedef struct {
 	u32 color;
 	int layer;
 } Lamp;
+
+typedef struct {
+	int first, end;
+	float top, bottom;
+} LampRange;
 
 typedef struct {
 	Hour now;
@@ -60,6 +58,7 @@ typedef struct {
 	int painted_minute;
 	float off[LAYERS]; /* how far the mouse shifts each layer, in units */
 	Lamp lamp[400];
+	LampRange windows[LAYERS];
 	int lamps;
 	Point smoke[SMOKES];
 	int smoke_layer[SMOKES];
@@ -76,23 +75,20 @@ typedef struct {
 	float ring; /* seconds that the bells still swing */
 	const Image* title;
 	Point title_at;
-	float ink; /* how light the letters on the sky are, 0 to 1 */
-	float dim; /* how dark the town is during the fireworks, 0 to 1 */
+	float ink;     /* how light the letters on the sky are, 0 to 1 */
+	float dim;     /* how dark the town is during the fireworks, 0 to 1 */
+	float curtain; /* how far the sun and the clouds have made room for them, 0 to 1 */
 } Town;
 
-extern Town sc;
+extern Town town;
 
 /* Unpacks what the zoom and the season need. Returns 0 if pictures are missing. */
 int town_fit(void);
 /* Brings up to `most` slices of the picture into the present light, or all of them after a jump. */
 void town_light(int most);
 void town_free(void);
-int image_fit(Image* im, int w, int h);
-/* A material in the present light, seen from a distance of 0 (near) to 1. */
-u32 lit(u32 base, float far_, float shade);
-u32 ink(float far_);
 void beam(Gfx* g, float x0, float y0, float x1, float y1, float w, u32 color);
-void merlons(Gfx* g, float x, float y, float w, float size, float far_, u32 color);
+void merlons(Gfx* g, float x, float y, float w, float size, float distance, u32 color);
 void barrel(Gfx* g, float x, float y, float s);
 /* Whether any of this rectangle, in units, can show. */
 int seen(const Gfx* g, float x, float y, float w, float h);
