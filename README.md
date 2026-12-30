@@ -7,16 +7,6 @@
 
 C89 source reconstruction of **Europa 1400: The Guild** (2002) Gold Edition 2.06, rebuilt with MSVC 6.0: learn a trade, run workshops, marry well, and bribe, sue and scheme into town offices. All six programs build from [one C89 tree](src/README.md) and stock SDK/CRT libs, without postlink patches or copied bytes ([goal.md](goal.md), [German targets](docs/de/README.md)).
 
-<p><a href="https://maci0.github.io/guild-rebrew/"><img src="docs/assets/open-atlas.svg" alt="Open the state machine atlas" width="330"></a></p>
-
-<p><a href="https://maci0.github.io/guild-rebrew/#/graph"><img src="docs/assets/atlas-graph.webp" alt="Atlas graph: state machines and C functions by game system" width="100%"></a></p>
-
-## State machine atlas
-
-The [interactive simulator](https://maci0.github.io/guild-rebrew/) draws the game's rules (weather, courtship, becoming a master) as runnable diagrams: set inputs, fire events, watch the state. Most steps cite a C line or native address ([all systems](https://maci0.github.io/guild-rebrew/#/m/game-systems), press `/` to search): [Markdown](docs/statemachines/README.md), [functions](docs/statemachines/functions.md), [glossary](docs/statemachines/GLOSSARY.md), [curiosities](docs/statemachines/curiosities.md) (bugs, exploits, dead code, with evidence), [open questions](docs/statemachines/open-questions.md) (unverified steps, C/original differences), [coverage](docs/statemachines/coverage.md) (reviewed functions, not verified steps).
-
-<p><a href="https://maci0.github.io/guild-rebrew/#/m/weather-day"><img src="docs/assets/atlas-machine.webp" alt="Daily weather simulator" width="100%"></a></p>
-
 ## Status
 
 Identical: `server.dll` (EN), `server_de.dll` (DE), `Europa1400Gold_TL.exe` (EN Direct3D 8, "T&L"). Links, not identical: `Europa1400Gold.exe` (EN DirectDraw), `GildeGold_TL.exe` (DE T&L), `GildeGold.exe` (DE DirectDraw). Measures are separate: a function can match while its file differs. [Status page](docs/status.md): data, names, open work, refresh steps; [TODO](docs/TODO.md).
@@ -57,6 +47,16 @@ Substitute your address. Before editing C, check library provenance and native e
 Layout: [src/Develop/](src/README.md) (shared C), [stubs/](stubs/README.md) (client `.rc`/`.ico`), `references/` (vendor sources, patches, dependency inputs), `db/inventory-*.json` (native functions), `layout/` (link order, layout inputs), `rebrew-*.toml` (configuration, metadata), [tools/fsm-atlas/](docs/statemachines/README.md), [launcher/](launcher/README.md) (original game: edition, language, settings, in-memory fixes), [docs/](docs/README.md).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md). Never commit game binaries or compilers.
+
+## State machine atlas
+
+<p><a href="https://maci0.github.io/guild-rebrew/"><img src="docs/assets/open-atlas.svg" alt="Open the state machine atlas" width="330"></a></p>
+
+<p><a href="https://maci0.github.io/guild-rebrew/#/graph"><img src="docs/assets/atlas-graph.webp" alt="Atlas graph: state machines and C functions by game system" width="100%"></a></p>
+
+The [interactive simulator](https://maci0.github.io/guild-rebrew/) draws the game's rules (weather, courtship, becoming a master) as runnable diagrams: set inputs, fire events, watch the state. Most steps cite a C line or native address ([all systems](https://maci0.github.io/guild-rebrew/#/m/game-systems), press `/` to search): [Markdown](docs/statemachines/README.md), [functions](docs/statemachines/functions.md), [glossary](docs/statemachines/GLOSSARY.md), [curiosities](docs/statemachines/curiosities.md) (bugs, exploits, dead code, with evidence), [open questions](docs/statemachines/open-questions.md) (unverified steps, C/original differences), [coverage](docs/statemachines/coverage.md) (reviewed functions, not verified steps).
+
+<p><a href="https://maci0.github.io/guild-rebrew/#/m/weather-day"><img src="docs/assets/atlas-machine.webp" alt="Daily weather simulator" width="100%"></a></p>
 
 ## License
 
