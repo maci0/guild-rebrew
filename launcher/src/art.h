@@ -65,6 +65,8 @@ void art_shade(const u8* cells);
 /* Lights rows of a frame-sized image. Different rows may be lit concurrently.
  * Set shade_only when the previous pixels are intact and only cloud shadows have changed. */
 void art_rows(Image* to, int picture, int set, int y0, int y1, int shade_only);
+/* True when one lit layer hides everything behind this clip. */
+int art_covers(const Image* from, int picture, int x, const Box* clip);
 /* Draws the lit image of a town layer with its horizontal parallax shift. */
 void art_blend_layer(Image* to, const Image* from, int picture, int x, const Box* clip);
 /* Lights the part of a picture whose corner is at `left`, `top` in pixels, without the shade. */

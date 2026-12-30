@@ -1177,6 +1177,51 @@ static int descent(Gfx* g, Image* cropped, const Arms* arms)
 	return ok;
 }
 
+/* A mixed run may hide a clip, but a claimed solid clip must have no gaps. */
+static int solid_bands(void)
+{
+	int picture;
+	int covered = 0;
+	int exposed = 0;
+
+	for (picture = ART_HILLS; picture <= ART_FRONT; picture++) {
+		const Image* im = sc.picture + picture;
+		int shift;
+
+		for (shift = -24; shift <= -4; shift += 5) {
+			int y;
+
+			for (y = 180; y < WATER_Y; y += 17) {
+				int x;
+
+				for (x = 0; x < SCENE_W; x += 113) {
+					Box b = box_make(x, y, x + 113 < SCENE_W ? x + 113 : SCENE_W, y + 17);
+					int row;
+
+					if (!art_covers(im, picture, shift, &b)) {
+						exposed++;
+						continue;
+					}
+					covered++;
+					if (b.x0 < shift || b.x1 > shift + im->w || b.y1 > im->h) {
+						return 0;
+					}
+					for (row = b.y0; row < b.y1; row++) {
+						int col;
+
+						for (col = b.x0; col < b.x1; col++) {
+							if ((im->px[row * im->w + col - shift] >> 24) != 255) {
+								return 0;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	return covered && exposed;
+}
+
 static int bands(void)
 {
 	static Bands b;
@@ -1192,7 +1237,7 @@ static int bands(void)
 	scene_paint(1, 14, WINTER);
 	scene_step(0, 0);
 	gfx_begin(&g, &b.stage, 1);
-	if (!descent(&g, &b.copy, &arms)) {
+	if (!solid_bands() || !descent(&g, &b.copy, &arms)) {
 		return 1;
 	}
 	image_copy(&b.copy, &b.stage, 0);

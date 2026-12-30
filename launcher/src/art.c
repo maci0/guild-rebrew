@@ -588,6 +588,34 @@ void art_rows(Image* to, int picture, int set, int y0, int y1, int shade_only)
 	}
 }
 
+int art_covers(const Image* from, int picture, int x, const Box* clip)
+{
+	const Planes* p = art.picture + picture;
+	int left = clip->x0 - x;
+	int right = clip->x1 - x;
+	int y;
+
+	if (!p->runs || !from->px || p->frame.w != from->w || p->frame.h != from->h || clip->y0 < 0 || clip->y1 > from->h ||
+		box_empty(clip)) {
+		return 0;
+	}
+	for (y = clip->y0; y < clip->y1; y++) {
+		const AlphaRun* run = p->runs + y * p->runs_per_row;
+
+		if (!p->lit_rows[y] || left < p->from[2 * y] || right > p->from[2 * y + 1]) {
+			return 0;
+		}
+		/* Adjacent opaque runs are coalesced by find_runs. */
+		while (run->end <= left) {
+			run++;
+		}
+		if (run->kind != OPAQUE_RUN || run->end < right) {
+			return 0;
+		}
+	}
+	return 1;
+}
+
 void art_blend_layer(Image* to, const Image* from, int picture, int x, const Box* clip)
 {
 	const Planes* p = art.picture + picture;

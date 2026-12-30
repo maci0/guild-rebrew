@@ -129,12 +129,18 @@ void scene_step(float step, const Point* mouse)
 	}
 }
 
+static const float layer_top[LAYERS] = {0, 220, 170, 320};
+
+static int layer_left(int i)
+{
+	return below((sc.off[i] - MARGIN) * sc.zoom + 0.5f);
+}
+
 static void layer(Gfx* g, int i)
 {
-	static const float top[LAYERS] = {0, 220, 170, 320};
 	Box b = g->clip;
-	int y = (int) (top[i] * sc.zoom);
-	int x = below((sc.off[i] - MARGIN) * sc.zoom + 0.5f);
+	int y = (int) (layer_top[i] * sc.zoom);
+	int x = layer_left(i);
 
 	if (b.y0 < y) {
 		b.y0 = y;
@@ -185,12 +191,26 @@ typedef struct {
 
 static void draw_land(Gfx* g, ArmsPaint* paint)
 {
-	layer(g, LAYER_SKY);
-	fx_sky(g);
-	layer(g, LAYER_HILLS);
-	life_hills(g);
-	layer(g, LAYER_BACK);
-	life_back(g);
+	int first;
+
+	for (first = LAYER_FRONT; first > LAYER_SKY; first--) {
+		if (g->clip.y0 >= (int) (layer_top[first] * sc.zoom) &&
+			art_covers(sc.picture + (first - 1), first - 1, layer_left(first), &g->clip)) {
+			break;
+		}
+	}
+	if (first == LAYER_SKY) {
+		layer(g, LAYER_SKY);
+		fx_sky(g);
+	}
+	if (first <= LAYER_HILLS) {
+		layer(g, LAYER_HILLS);
+		life_hills(g);
+	}
+	if (first <= LAYER_BACK) {
+		layer(g, LAYER_BACK);
+		life_back(g);
+	}
 	layer(g, LAYER_FRONT);
 	life_front(g, paint);
 	fx_mist(g);
