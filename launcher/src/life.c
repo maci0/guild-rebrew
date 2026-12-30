@@ -8,6 +8,7 @@
 #include <string.h>
 
 static Image ship_picture;
+static Gfx ship_gfx;
 
 /* The light on painted cloth. Night leaves it a little more than the walls get. */
 static u32 cloth_light(void)
@@ -1017,24 +1018,19 @@ static void mirror(Gfx* g, const Image* im, int left, int up, int line, float po
 /* Paints the ship as it lies now, for the drawing and its reflection. */
 void life_ready(const Arms* arms)
 {
-	static float painted = -1;
 	const Image* cog = sc.picture + ART_SHIP;
 	const ArtFrame* f = art_frame(ART_SHIP);
 	float pad = (float) (int) (6 * sc.zoom);
-	Gfx h;
 
-	if (painted == sc.seconds + sc.zoom || !cog->px ||
-		!image_fit(&ship_picture, cog->w + 2 * (int) pad, cog->h + 2 * (int) pad)) {
+	if (!cog->px || !image_fit(&ship_picture, cog->w + 2 * (int) pad, cog->h + 2 * (int) pad)) {
 		return;
 	}
-	painted = sc.seconds + sc.zoom;
 	image_clear(&ship_picture, 0);
-	gfx_begin(&h, &ship_picture, sc.zoom);
-	gfx_translate(&h, pad / sc.zoom - f->x, pad / sc.zoom - f->y + (float) sin(sc.seconds * 0.9f));
-	gfx_rotate(&h, (float) sin(sc.seconds * 0.7f + 1) * 0.013f);
-	gfx_picture(&h, cog, f->x, f->y);
-	ship_colors(&h, arms, sc.seconds);
-	gfx_end(&h);
+	gfx_reuse(&ship_gfx, &ship_picture, sc.zoom);
+	gfx_translate(&ship_gfx, pad / sc.zoom - f->x, pad / sc.zoom - f->y + (float) sin(sc.seconds * 0.9f));
+	gfx_rotate(&ship_gfx, (float) sin(sc.seconds * 0.7f + 1) * 0.013f);
+	gfx_picture(&ship_gfx, cog, f->x, f->y);
+	ship_colors(&ship_gfx, arms, sc.seconds);
 }
 
 static void ship(Gfx* g, float x, float y, float seconds)
@@ -1495,5 +1491,6 @@ void life_river(Gfx* g)
 
 void life_free(void)
 {
+	gfx_end(&ship_gfx);
 	image_free(&ship_picture);
 }

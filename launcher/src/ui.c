@@ -1335,6 +1335,7 @@ void ui_paint(Image* frame)
 			u.falling = 1;
 			scene_fall_open();
 		}
+		scene_ready(u.stage.w, &u.arms);
 		gfx_begin(&s, &u.stage, z);
 		scene_live(&s, &u.arms);
 		gfx_end(&s);
@@ -1374,6 +1375,7 @@ void ui_paint(Image* frame)
 		part[parts++] = box_make(0, (int) (40 * z), (int) (48 * z), frame->h);
 		part[parts++] = box_make((int) (46 * z), (int) (682 * z), (int) (512 * z), frame->h);
 	}
+	scene_ready(u.stage.w, &u.arms);
 	for (i = 0; i < parts; i++) {
 		Gfx g;
 		Gfx s;

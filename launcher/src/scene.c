@@ -224,13 +224,17 @@ static void pass(const Gfx* g, const Arms* arms, int top, int low, int units, vo
 	}
 }
 
+void scene_ready(int width, const Arms* arms)
+{
+	fx_ready(width);
+	life_ready(arms);
+	heavens_ready();
+}
+
 void scene_live(Gfx* g, const Arms* arms)
 {
 	int shore = (int) (WATER_Y * sc.zoom);
 
-	fx_ready(g->im->w);
-	life_ready(arms);
-	heavens_ready();
 	/* The water mirrors the finished land, and what floats covers both. */
 	pass(g, arms, 0, shore, 24, draw_land);
 	pass(g, arms, shore, g->im->h, 24, draw_water);

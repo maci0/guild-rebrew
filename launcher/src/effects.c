@@ -671,7 +671,8 @@ static void water_bounds(int width)
 	fx.water_bounds_dirty = 0;
 }
 
-static void weather_ready(void);
+static void place_flakes(float seconds);
+static void place_drops(float seconds);
 
 void fx_ready(int width)
 {
@@ -680,7 +681,8 @@ void fx_ready(int width)
 	int i;
 
 	sparks_ready();
-	weather_ready();
+	place_flakes(sc.seconds);
+	place_drops(sc.seconds);
 	if (zoom == sc.zoom && width == last_width) {
 		if (fx.water_bounds_dirty) {
 			water_bounds(width);
@@ -1463,26 +1465,6 @@ static void place_drops(float seconds)
 		drops[i].power = power;
 	}
 	drop_count = i;
-}
-
-/* All bands and dirty rectangles in a frame share the same weather. */
-static void weather_ready(void)
-{
-	static int season = -1;
-	static float seconds;
-	static float offset;
-	static float amount;
-
-	if (season != sc.season || seconds != sc.seconds || offset != sc.off[LAYER_FRONT]) {
-		place_flakes(sc.seconds);
-		season = sc.season;
-		offset = sc.off[LAYER_FRONT];
-	}
-	if (seconds != sc.seconds || amount != sc.rain) {
-		place_drops(sc.seconds);
-		amount = sc.rain;
-	}
-	seconds = sc.seconds;
 }
 
 static void rain(Gfx* g)

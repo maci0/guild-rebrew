@@ -6,12 +6,14 @@
  *   probe sound              level of each sound, of silence and of all together
  *   probe clock              advances the town clock with 10-microsecond steps
  *   probe weather            weather checksums as individual scene inputs change
+ *   probe sail               ship checksums as the coat of arms changes at a fixed time
  *   probe frames COUNT HOUR [SEASON]  CPU time for animated 1200 by 720 frames
  *
  * The linker sends the calls of the text functions through __wrap_ versions, which note where text stands. */
 #include "../src/art.h"
 #include "../src/effects.h"
 #include "../src/jpeg.h"
+#include "../src/life.h"
 #include "../src/scene.h"
 #include "../src/sound.h"
 #include "../src/text.h"
@@ -446,6 +448,40 @@ static void weather(void)
 	image_free(&frame);
 }
 
+static int sail(void)
+{
+	Image frame = {0, 0, 0};
+	Gfx g;
+	u32 size;
+	u8* town = load("res/town.bin", &size);
+	int i;
+
+	gfx_prepare();
+	if (!art_open(town, size)) {
+		return 2;
+	}
+	scene_paint(1, 14, WINTER);
+	scene_step(0, 0);
+	image_new(&frame, SCENE_W, SCENE_H);
+	gfx_begin(&g, &frame, 1);
+	gfx_clip(&g, SHIP_X - 30, WATER_Y - 80, 60, 60);
+	for (i = 0; i < 3; i++) {
+		Arms arms;
+
+		arms_make(&arms, i == 1 ? 1u : 0u);
+		image_clear(&frame, 0);
+		life_ready(&arms);
+		life_river(&g);
+		printf("%08lx\n", (unsigned long) checksum(&frame));
+	}
+	gfx_end(&g);
+	image_free(&frame);
+	scene_free();
+	art_free();
+	free(town);
+	return 0;
+}
+
 int main(int argc, char** argv)
 {
 	const char* what = argc > 1 ? argv[1] : "";
@@ -468,13 +504,17 @@ int main(int argc, char** argv)
 	else if (!strcmp(what, "weather")) {
 		weather();
 	}
+	else if (!strcmp(what, "sail")) {
+		return sail();
+	}
 	else if (!strcmp(what, "frames") && (argc == 4 || argc == 5)) {
 		return frames(atoi(argv[2]), (float) atof(argv[3]), argc == 5 ? atoi(argv[4]) : SUMMER);
 	}
 	else {
 		fprintf(
 			stderr,
-			"usage: probe layout | blend | jpeg FILE 0|1 | sound | clock | weather | frames COUNT HOUR [SEASON]\n"
+			"usage: probe layout | blend | jpeg FILE 0|1 | sound | clock | weather | sail | frames COUNT HOUR "
+			"[SEASON]\n"
 		);
 		return 2;
 	}

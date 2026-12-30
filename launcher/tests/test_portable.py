@@ -75,6 +75,12 @@ def test_weather_tracks_season_parallax_time_and_rain(probe: Path) -> None:
     assert summer == clear
 
 
+def test_sail_updates_when_rules_change_without_animation(probe: Path) -> None:
+    original, changed, restored = run(probe, "sail").splitlines()
+    assert changed != original
+    assert restored == original
+
+
 # ---- Layout ----
 
 
