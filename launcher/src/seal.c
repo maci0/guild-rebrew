@@ -223,8 +223,20 @@ static u32 byte_(float v)
 	return v <= 0 ? 0 : v >= 255 ? 255 : (u32) (int) v;
 }
 
-static void light_wax(Point light, float glow)
+#define WAX_ROWS 8
+
+typedef struct {
+	Point light;
+	float glow;
+} Lamp;
+
+/* Read the finished height map, including neighbors across band edges. */
+static void light_wax(void* data, int band)
 {
+	const Lamp* lamp = (const Lamp*) data;
+	Point light = lamp->light;
+	float glow = lamp->glow;
+	int top = band * WAX_ROWS;
 	int n = se.size;
 	float z = se.zoom;
 	float len = (float) sqrt(light.x * light.x + light.y * light.y);
@@ -249,7 +261,7 @@ static void light_wax(Point light, float glow)
 	hx /= s;
 	hy /= s;
 	hz /= s;
-	for (y = 0; y < n; y++) {
+	for (y = top; y < n && y < top + WAX_ROWS; y++) {
 		const float* m = se.mix + y * n;
 		u32* o = se.lit.px + y * n;
 
@@ -384,12 +396,11 @@ static void seal_shadow(Gfx* g, float cx, float cy, float press)
 	}
 }
 
-void seal_draw(Gfx* g, float cx, float cy, Point light, float melt, float press, float glow)
+void seal_light(Point light, float melt, float glow)
 {
 	int i;
 	int area = se.size * se.size;
-	int left;
-	int top;
+	Lamp lamp;
 
 	if (!se.fresh) {
 		return;
@@ -405,10 +416,22 @@ void seal_draw(Gfx* g, float cx, float cy, Point light, float melt, float press,
 				se.mix[i] = se.from[i] + (se.to[i] - se.from[i]) * t;
 			}
 		}
-		light_wax(light, glow);
+		lamp.light = light;
+		lamp.glow = glow;
+		gfx_each(light_wax, &lamp, (se.size + WAX_ROWS - 1) / WAX_ROWS);
 		se.melt = melt;
 		se.light = light;
 		se.glow = glow;
+	}
+}
+
+void seal_draw(Gfx* g, float cx, float cy, float press)
+{
+	int left;
+	int top;
+
+	if (!se.fresh) {
+		return;
 	}
 	seal_shadow(g, cx, cy, press);
 	left = below((cx - ROOM) * se.zoom + 0.5f);

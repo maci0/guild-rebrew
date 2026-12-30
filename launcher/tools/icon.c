@@ -84,7 +84,8 @@ int main(int argc, char** argv)
 		if (!seal_shape(zoom * (float) k, &arms, "")) {
 			return 1;
 		}
-		seal_draw(&g, 1.10f * SEAL_R, 1.08f * SEAL_R, light, 1, 0, 0);
+		seal_light(light, 1, 0);
+		seal_draw(&g, 1.10f * SEAL_R, 1.08f * SEAL_R, 0);
 		gfx_end(&g);
 		put32(f, 40);
 		put32(f, (unsigned int) n);

@@ -587,6 +587,22 @@ static Image previous;
 static u32 expected;
 static int copies;
 
+/* The Windows pool owns one pass at a time. A seal drawn by a worker
+ * must never try to dispatch its lighting jobs from inside that pass. */
+static void reverse_pass(Job job, void* data, int count)
+{
+	static int busy;
+
+	if (busy) {
+		exit(1);
+	}
+	busy = 1;
+	while (count > 0) {
+		job(data, --count);
+	}
+	busy = 0;
+}
+
 static void check_first_pass(Job job, void* data, int count)
 {
 	if (checksum(&previous) != expected) {
@@ -627,6 +643,7 @@ static int present(void)
 	}
 	ui_paint(&previous);
 	scene_first_pass = check_first_pass;
+	gfx_pool = reverse_pass;
 	/* Falling sky, opening charter, partial frames, then a language change and another partial frame. */
 	for (i = 0; i < (int) (sizeof(steps) / sizeof(steps[0])); i++) {
 		int ticks = steps[i];
@@ -640,6 +657,10 @@ static int present(void)
 		}
 		while (ticks--) {
 			ui_tick(0.1f);
+		}
+		if (i == 6) {
+			/* Change the glow on a partial frame, before any sparks appear. */
+			ui.state = STATE_STARTING;
 		}
 		areas = ui_paint(&previous);
 		if (copies != i + 1 || checksum(&previous) == expected) {

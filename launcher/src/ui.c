@@ -1336,17 +1336,7 @@ static void draw_seal(Gfx* g, int ox, int oy)
 	if (u.stamped || u.intro < 0) {
 		seal_ribbon(g, SEAL_X, SEAL_Y, &u.arms, u.seconds);
 	}
-	seal_draw(
-		g,
-		SEAL_X + (float) ox / u.zoom,
-		SEAL_Y + (float) oy / u.zoom,
-		u.light,
-		u.melt,
-		u.press,
-		ui.state == STATE_STARTING ? 0.6f + 0.4f * (float) sin(u.seconds * 6)
-		: u.melt < 1               ? 1 - u.melt
-								   : u.heat[ID_PLAY] * 0.55f
-	);
+	seal_draw(g, SEAL_X + (float) ox / u.zoom, SEAL_Y + (float) oy / u.zoom, u.press);
 }
 
 /* On partial redraws the seal is stationary and no sparks cover it.
@@ -1439,6 +1429,16 @@ Retained ui_paint(Image* frame)
 		part[parts++] = box_make((int) (46 * z), (int) (682 * z), (int) (512 * z), frame->h);
 		keep.paper = box_make(left.x1, top.y1, part[1].x0, part[2].y0);
 		keep.above_seal = box_make(part[1].x0, top.y1, part[0].x0, part[1].y0);
+	}
+	/* The seal can be drawn by a worker. Finish lighting it before the scene jobs begin. */
+	if (u.intro < 0 || u.intro > POUR) {
+		seal_light(
+			u.light,
+			u.melt,
+			ui.state == STATE_STARTING ? 0.6f + 0.4f * (float) sin(u.seconds * 6)
+			: u.melt < 1               ? 1 - u.melt
+									   : u.heat[ID_PLAY] * 0.55f
+		);
 	}
 	for (i = 0; i < parts; i++) {
 		Gfx* g = &u.overlay;
