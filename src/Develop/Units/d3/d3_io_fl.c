@@ -10,9 +10,6 @@
 /* clang-format on */
 
 #if defined(REBREW_GOLD)
-/* Material count of a mesh. */
-#define MESH_MATERIAL_COUNT_OFF 0x1e0
-
 /* SIZE 0x20c */
 typedef struct FAST_CHUNK_MESH {
 	unsigned char pad_0[0x40];
@@ -35,8 +32,6 @@ typedef struct FAST_CHUNK_MESH {
 	unsigned char pad_209[3];
 } FAST_CHUNK_MESH;
 #else
-/* Material count of a mesh. */
-#define MESH_MATERIAL_COUNT_OFF 0x1e4
 typedef D3_MESH FAST_CHUNK_MESH;
 #endif
 typedef struct {
@@ -650,8 +645,9 @@ void FSCalculateObjectSize(D3_MESH* o)
 
 /* ADDRESS: GOLDDETL 0x004457c0 */
 /* ADDRESS: GOLDDE 0x00451180 */
-int d3_GetFastChunkSize(char* mesh, char* obj)
+int d3_GetFastChunkSize(char* mesh_data, char* obj)
 {
+	FAST_CHUNK_MESH* mesh = (FAST_CHUNK_MESH*) mesh_data;
 	int sz;
 	int n;
 	int i;
@@ -659,15 +655,15 @@ int d3_GetFastChunkSize(char* mesh, char* obj)
 	char* q;
 
 	sz = 0x18;
-	if (*(int*) (mesh + 0x44) > 0) {
-		sz = (*(int*) (mesh + 0x44) * 3 + 0x1b) * 8;
+	if (mesh->vertexCount > 0) {
+		sz = (mesh->vertexCount * 3 + 0x1b) * 8;
 	}
-	n = *(int*) (mesh + MESH_MATERIAL_COUNT_OFF);
+	n = mesh->textureCount;
 	if (n > 0xfe) {
-		sz += *(int*) (mesh + 0x4c) * 52;
+		sz += mesh->triangleCount * 52;
 	}
 	else {
-		sz += *(int*) (mesh + 0x4c) * 49;
+		sz += mesh->triangleCount * 49;
 	}
 	sz += n * 6;
 	if (n > 0) {
@@ -883,7 +879,7 @@ void d3_AddFastLoadChunk2BGF(char* name, char flag)
 			m_free_debug(marker);
 		}
 		obj->anzahl_pol = info.anzahl_pol;
-		obj->pol = m_alloc(info.anzahl_pol * 0x38, "d3_io_fs:AddFLChunk(pol)");
+		obj->pol = m_alloc(info.anzahl_pol * sizeof(*obj->pol), "d3_io_fs:AddFLChunk(pol)");
 		{
 			int block_count = obj->anzahl_pol * sizeof(FL_POL);
 			void* block_dst = obj->pol;
@@ -925,7 +921,7 @@ void d3_AddFastLoadChunk2BGF(char* name, char flag)
 #endif
 		}
 		marker = m_alloc(info.anzahl_mat, "d3_io_fs:Materials(bool)");
-		tmpmat = m_alloc(info.anzahl_mat * 0xe0, "d3_io_fs:TempMat[ReOrder]");
+		tmpmat = m_alloc(info.anzahl_mat * sizeof(*tmpmat), "d3_io_fs:TempMat[ReOrder]");
 		{
 			int block_count = info.anzahl_mat * sizeof(FL_MAT);
 #ifdef NOASM

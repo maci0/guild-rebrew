@@ -24,36 +24,47 @@ typedef struct {
 	int sub;
 } Entry;
 
+/* One 0xe0-byte material selected by the text parser's MATERIAL block. */
 typedef struct {
-	char pad00[0x80];
-	char name[0x40];
-	char pad0c0[0xe0 - 0xc0];
+	char basistextur[0x40];
+	char bumptextur[0x40];
+	char umgebungstextur[0x40];
+	unsigned char alpha_typ;
+	unsigned char alpha_wert;
+	char farbschluessel;
+	unsigned char unbekannt_c3;
+	char ohne_mipmap;
+	unsigned char unbekannt_c5[3];
+	unsigned char scroll_wert;
+	unsigned char unbekannt_c9[3];
+	float u_kachelung;
+	float v_kachelung;
+	float u_versatz;
+	float v_versatz;
+	float uvw_drehung;
 } D3_AGI_MATERIAL;
 
-/* SIZE 0xe0 */
 typedef struct {
-	int pad00[2];
-	int n;
-	int pad0c;
-	D3_AGI_MATERIAL* recs;
+	unsigned char unbekannt_00[8];
+	int material_index;
+	int material_anzahl;
+	D3_AGI_MATERIAL* materialien;
 } D3_MAT_PARSER_CTX;
 
+/* 0x38-byte face record. */
 typedef struct {
-	char pad00[0x18];
-	int a;
-	int b;
-	int c;
-	char pad24[0x38 - 0x24];
+	unsigned char unbekannt_00[0x18];
+	int eckpunkt[3];
+	unsigned char unbekannt_24[0x38 - 0x24];
 } D3_MESH_FACE_REC;
 
-/* SIZE 0x38 */
 typedef struct {
-	char pad00[0x18];
-	int n;
-	int pad1c;
-	D3_MESH_FACE_REC* recs;
-	char pad24[0x2c - 0x24];
-	int base;
+	unsigned char unbekannt_00[0x18];
+	int flaechen_index;
+	unsigned char unbekannt_1c[4];
+	D3_MESH_FACE_REC* flaechen;
+	unsigned char unbekannt_24[8];
+	int eckpunkt_basis;
 } D3_MESH_FACE_CTX;
 
 typedef struct {
@@ -111,22 +122,22 @@ void d3_InitMeshFaces(void);
 void d3_ParseMeshFaceNormal(void);
 void d3_ParseObjectName(void);
 void d3_ParseHasShadow(void);
-void d3_ParseMatBaseMap(int unused, int* o);
-void d3_ParseMatBumpMap(int unused, int* o);
+void d3_ParseMatBaseMap(int unused, D3_MAT_PARSER_CTX* ctx);
+void d3_ParseMatBumpMap(int unused, D3_MAT_PARSER_CTX* ctx);
 void d3_ParseMatEnvMap(void* stream, D3_MAT_PARSER_CTX* ctx);
-void d3_ParseMatBlendMode(int unused, int* material_context);
-void d3_ParseMatAlphaValue(int unused, char* p);
-void d3_ParseMatColorKeying(int unused, char* ctx);
-void d3_ParseMatNoMipMap(int unused, char* ctx);
+void d3_ParseMatBlendMode(int unused, D3_MAT_PARSER_CTX* ctx);
+void d3_ParseMatAlphaValue(int unused, D3_MAT_PARSER_CTX* ctx);
+void d3_ParseMatColorKeying(int unused, D3_MAT_PARSER_CTX* ctx);
+void d3_ParseMatNoMipMap(int unused, D3_MAT_PARSER_CTX* ctx);
 
-void d3_ParseMatScrollX(int unused, char* ctx);
-void d3_ParseMatScrollY(int unused, char* ctx);
-void d3_ParseMatUTile(int unused, char* ctx);
-void d3_ParseMatVTile(int unused, int ctx);
-void d3_ParseMatUOffset(int unused, int ctx);
-void d3_ParseMatVOffset(int unused, int ctx);
-void d3_ParseMatUvwRotate(int unused, int ctx);
-void d3_io_a_AllocateMaterialBuffer(int unused, char* s);
+void d3_ParseMatScrollX(int unused, D3_MAT_PARSER_CTX* ctx);
+void d3_ParseMatScrollY(int unused, D3_MAT_PARSER_CTX* ctx);
+void d3_ParseMatUTile(int unused, D3_MAT_PARSER_CTX* ctx);
+void d3_ParseMatVTile(int unused, D3_MAT_PARSER_CTX* ctx);
+void d3_ParseMatUOffset(int unused, D3_MAT_PARSER_CTX* ctx);
+void d3_ParseMatVOffset(int unused, D3_MAT_PARSER_CTX* ctx);
+void d3_ParseMatUvwRotate(int unused, D3_MAT_PARSER_CTX* ctx);
+void d3_io_a_AllocateMaterialBuffer(int unused, D3_MAT_PARSER_CTX* ctx);
 void d3_ParseMeshFaceIndex(void* stream, D3_MESH_FACE_CTX* ctx);
 void d3_ParseMeshCoords(int unused, char* obj);
 void d3_ParseMeshMaterialRef(int unused, char* ctx);
@@ -330,17 +341,19 @@ void d3_ParseTextBlock(void* stream, void* tblArg, int count, int user)
 /* ADDRESS: GOLDTL 0x0044cf20 */
 /* ADDRESS: GOLDDETL 0x00442d10 */
 /* ADDRESS: GOLD 0x0044e6f0 */
-void* d3_ParseMatDone(void* parserContext, void* materialRecord)
+void* d3_ParseMatDone(void* stream, void* material_context)
 {
-	(void) parserContext;
-	*(int*) ((char*) materialRecord + 8) += 1;
-	return materialRecord;
+	D3_MAT_PARSER_CTX* ctx = material_context;
+
+	(void) stream;
+	ctx->material_index += 1;
+	return material_context;
 }
 #endif
 
 /* ADDRESS: GOLDDETL 0x00442d20 */
 /* ADDRESS: GOLDDE 0x0044e6f0 */
-void d3_ParseMatBaseMap(int unused, int* o)
+void d3_ParseMatBaseMap(int unused, D3_MAT_PARSER_CTX* ctx)
 {
 	char* s;
 	char* p;
@@ -354,17 +367,17 @@ void d3_ParseMatBaseMap(int unused, int* o)
 		*p = 0;
 	}
 	q = s;
-	d = (char*) o[4] + o[2] * 0xe0;
+	d = ctx->materialien[ctx->material_index].basistextur;
 	do {
 		c = *q++;
 		*d++ = c;
 	} while (c != 0);
-	((void (*)(char*, int)) d3_ValidateTextureDimensions)((char*) o[4] + o[2] * 0xe0, 1);
+	((void (*)(char*, int)) d3_ValidateTextureDimensions)(ctx->materialien[ctx->material_index].basistextur, 1);
 }
 
 /* ADDRESS: GOLDDETL 0x00442d90 */
 /* ADDRESS: GOLDDE 0x0044e760 */
-void d3_ParseMatBumpMap(int unused, int* o)
+void d3_ParseMatBumpMap(int unused, D3_MAT_PARSER_CTX* ctx)
 {
 	char* s;
 	char* p;
@@ -378,12 +391,12 @@ void d3_ParseMatBumpMap(int unused, int* o)
 		*p = 0;
 	}
 	q = s;
-	d = (char*) o[4] + o[2] * 0xe0 + 0x40;
+	d = ctx->materialien[ctx->material_index].bumptextur;
 	do {
 		c = *q++;
 		*d++ = c;
 	} while (c != 0);
-	((void (*)(char*, int)) d3_ValidateTextureDimensions)((char*) o[4] + o[2] * 0xe0 + 0x40, 1);
+	((void (*)(char*, int)) d3_ValidateTextureDimensions)(ctx->materialien[ctx->material_index].bumptextur, 1);
 }
 
 /* ADDRESS: GOLD 0x0044e7e0 */
@@ -400,26 +413,26 @@ void d3_ParseMatEnvMap(void* stream, D3_MAT_PARSER_CTX* ctx)
 	if (dot != 0) {
 		*dot = 0;
 	}
-	strcpy(ctx->recs[ctx->n].name, tok);
-	((void (*)(char*, int)) d3_ValidateTextureDimensions)(ctx->recs[ctx->n].name, 1);
+	strcpy(ctx->materialien[ctx->material_index].umgebungstextur, tok);
+	((void (*)(char*, int)) d3_ValidateTextureDimensions)(ctx->materialien[ctx->material_index].umgebungstextur, 1);
 }
 
 /* ADDRESS: GOLDTL 0x0044d080 */
 /* ADDRESS: GOLDDETL 0x00442e70 */
 /* ADDRESS: GOLDDE 0x0044e840 */
 /* ADDRESS: GOLD 0x0044e850 */
-void d3_ParseMatBlendMode(int unused, int* material_context)
+void d3_ParseMatBlendMode(int unused, D3_MAT_PARSER_CTX* ctx)
 {
 	char* blend_mode;
 
 	blend_mode = strtok(0, str_dquote);
-	*((char*) material_context[4] + material_context[2] * 0xe0 + 0xc0) = 0;
+	ctx->materialien[ctx->material_index].alpha_typ = 0;
 	if (strcmp(blend_mode, "MIX") == 0) {
-		*((char*) material_context[4] + material_context[2] * 0xe0 + 0xc0) = 1;
+		ctx->materialien[ctx->material_index].alpha_typ = 1;
 		return;
 	}
 	if (strcmp(blend_mode, "ADD") == 0) {
-		*((char*) material_context[4] + material_context[2] * 0xe0 + 0xc0) = 2;
+		ctx->materialien[ctx->material_index].alpha_typ = 2;
 	}
 }
 
@@ -427,35 +440,35 @@ void d3_ParseMatBlendMode(int unused, int* material_context)
 /* ADDRESS: GOLDDETL 0x00442f00 */
 /* ADDRESS: GOLDDE 0x0044e8d0 */
 /* ADDRESS: GOLD 0x0044e8e0 */
-void d3_ParseMatAlphaValue(int unused, char* p)
+void d3_ParseMatAlphaValue(int unused, D3_MAT_PARSER_CTX* ctx)
 {
 	unsigned char v;
 
 	(void) unused;
 	v = atoi(strtok(0, str_space));
-	((char*) *(int*) (p + 0x10))[*(int*) (p + 8) * 0xe0 + 0xc1] = v;
+	ctx->materialien[ctx->material_index].alpha_wert = v;
 }
 
 /* ADDRESS: GOLDDETL 0x00442f40 */
 /* ADDRESS: GOLD 0x0044e920 */
 /* ADDRESS: GOLDDE 0x0044e910 */
-void d3_ParseMatColorKeying(int unused, char* ctx)
+void d3_ParseMatColorKeying(int unused, D3_MAT_PARSER_CTX* ctx)
 {
 	char v;
 
 	v = atoi(strtok(0, str_space));
-	*(char*) (*(int*) (ctx + 0x10) + *(int*) (ctx + 8) * 0xe0 + 0xc2) = v;
+	ctx->materialien[ctx->material_index].farbschluessel = v;
 }
 
 /* ADDRESS: GOLDDETL 0x00442f80 */
 /* ADDRESS: GOLD 0x0044e960 */
 /* ADDRESS: GOLDDE 0x0044e950 */
-void d3_ParseMatNoMipMap(int unused, char* ctx)
+void d3_ParseMatNoMipMap(int unused, D3_MAT_PARSER_CTX* ctx)
 {
 	char v;
 
 	v = atoi(strtok(0, str_space));
-	*(char*) (*(int*) (ctx + 0x10) + *(int*) (ctx + 8) * 0xe0 + 0xc4) = v;
+	ctx->materialien[ctx->material_index].ohne_mipmap = v;
 }
 
 #if defined(REBREW_GOLD)
@@ -474,101 +487,101 @@ void d3_ParseMeshRecordByte(int unused, int obj)
 	*(unsigned char*) (base + idx * 224 + 0xc8) = v;
 }
 #else
-void d3_ParseMatScrollX(int unused, char* ctx)
+void d3_ParseMatScrollX(int unused, D3_MAT_PARSER_CTX* ctx)
 {
 	char v;
 
 	v = atoi(strtok(0, str_space));
-	*(char*) (*(int*) (ctx + 0x10) + *(int*) (ctx + 8) * 0xe0 + 0xc8) = v;
+	ctx->materialien[ctx->material_index].scroll_wert = v;
 }
 #endif
 
 /* ADDRESS: GOLDDETL 0x00442fc0 */
-void d3_ParseMatScrollY(int unused, char* ctx)
+void d3_ParseMatScrollY(int unused, D3_MAT_PARSER_CTX* ctx)
 {
 	char v;
 
 	v = atoi(strtok(0, str_space));
-	*(char*) (*(int*) (ctx + 0x10) + *(int*) (ctx + 8) * 0xe0 + 0xc8) = v;
+	ctx->materialien[ctx->material_index].scroll_wert = v;
 }
 
 /* ADDRESS: GOLDDETL 0x00443000 */
 /* ADDRESS: GOLD 0x0044e9e0 */
 /* ADDRESS: GOLDDE 0x0044e9d0 */
-void d3_ParseMatUTile(int unused, char* ctx)
+void d3_ParseMatUTile(int unused, D3_MAT_PARSER_CTX* ctx)
 {
-	*(float*) (*(int*) (ctx + 0x10) + *(int*) (ctx + 8) * 0xe0 + 0xcc) = (float) atof(strtok(0, str_space));
+	ctx->materialien[ctx->material_index].u_kachelung = (float) atof(strtok(0, str_space));
 }
 
 /* ADDRESS: GOLD 0x0044ea20 */
 /* ADDRESS: GOLDTL 0x0044d290 */
 /* ADDRESS: GOLDDETL 0x00443040 */
 /* ADDRESS: GOLDDE 0x0044ea10 */
-void d3_ParseMatVTile(int unused, int ctx)
+void d3_ParseMatVTile(int unused, D3_MAT_PARSER_CTX* ctx)
 {
-	char* base;
+	D3_AGI_MATERIAL* materials;
 	float value;
 
 	value = (float) atof(strtok(0, str_space));
-	base = *(char**) (ctx + 0x10);
-	*(float*) (base + *(int*) (ctx + 8) * 0xe0 + 0xd0) = value;
+	materials = ctx->materialien;
+	materials[ctx->material_index].v_kachelung = value;
 }
 
 /* ADDRESS: GOLD 0x0044ea60 */
 /* ADDRESS: GOLDTL 0x0044d2d0 */
 /* ADDRESS: GOLDDETL 0x00443080 */
 /* ADDRESS: GOLDDE 0x0044ea50 */
-void d3_ParseMatUOffset(int unused, int ctx)
+void d3_ParseMatUOffset(int unused, D3_MAT_PARSER_CTX* ctx)
 {
-	char* base;
+	D3_AGI_MATERIAL* materials;
 	float value;
 
 	value = (float) atof(strtok(0, str_space));
-	base = *(char**) (ctx + 0x10);
-	*(float*) (base + *(int*) (ctx + 8) * 0xe0 + 0xd4) = value;
+	materials = ctx->materialien;
+	materials[ctx->material_index].u_versatz = value;
 }
 
 /* ADDRESS: GOLD 0x0044eaa0 */
 /* ADDRESS: GOLDTL 0x0044d310 */
 /* ADDRESS: GOLDDETL 0x004430c0 */
 /* ADDRESS: GOLDDE 0x0044ea90 */
-void d3_ParseMatVOffset(int unused, int ctx)
+void d3_ParseMatVOffset(int unused, D3_MAT_PARSER_CTX* ctx)
 {
-	char* base;
+	D3_AGI_MATERIAL* materials;
 	float value;
 
 	value = (float) atof(strtok(0, str_space));
-	base = *(char**) (ctx + 0x10);
-	*(float*) (base + *(int*) (ctx + 8) * 0xe0 + 0xd8) = value;
+	materials = ctx->materialien;
+	materials[ctx->material_index].v_versatz = value;
 }
 
 /* ADDRESS: GOLD 0x0044eae0 */
 /* ADDRESS: GOLDTL 0x0044d350 */
 /* ADDRESS: GOLDDETL 0x00443100 */
 /* ADDRESS: GOLDDE 0x0044ead0 */
-void d3_ParseMatUvwRotate(int unused, int ctx)
+void d3_ParseMatUvwRotate(int unused, D3_MAT_PARSER_CTX* ctx)
 {
-	char* base;
+	D3_AGI_MATERIAL* materials;
 	float value;
 
 	value = (float) atof(strtok(0, str_space));
-	base = *(char**) (ctx + 0x10);
-	*(float*) (base + *(int*) (ctx + 8) * 0xe0 + 0xdc) = value;
+	materials = ctx->materialien;
+	materials[ctx->material_index].uvw_drehung = value;
 }
 
 /* ADDRESS: GOLD 0x0044eb20 */
 /* ADDRESS: GOLDTL 0x0044d390 */
 /* ADDRESS: GOLDDETL 0x00443140 */
 /* ADDRESS: GOLDDE 0x0044eb10 */
-void d3_io_a_AllocateMaterialBuffer(int unused, char* s)
+void d3_io_a_AllocateMaterialBuffer(int unused, D3_MAT_PARSER_CTX* ctx)
 {
 	int n;
 
 	n = atoi(strtok(0, str_space));
-	*(int*) (s + 0xc) = n;
-	*(int*) (s + 8) = 0;
+	ctx->material_anzahl = n;
+	ctx->material_index = 0;
 	if (n > 0) {
-		*(void**) (s + 0x10) = m_alloc(n * 0xe0, "d3_io_a:AGIMaterialBuffer");
+		ctx->materialien = m_alloc(n * sizeof(*ctx->materialien), "d3_io_a:AGIMaterialBuffer");
 	}
 }
 
@@ -586,11 +599,11 @@ void d3_ParseMeshFaceIndex(void* stream, D3_MESH_FACE_CTX* ctx)
 	char* tok;
 
 	tok = strtok(0, str_space);
-	ctx->recs[ctx->n].a = atoi(tok) + ctx->base;
+	ctx->flaechen[ctx->flaechen_index].eckpunkt[0] = atoi(tok) + ctx->eckpunkt_basis;
 	tok = strtok(0, str_space);
-	ctx->recs[ctx->n].b = atoi(tok) + ctx->base;
+	ctx->flaechen[ctx->flaechen_index].eckpunkt[1] = atoi(tok) + ctx->eckpunkt_basis;
 	tok = strtok(0, str_space);
-	ctx->recs[ctx->n].c = atoi(tok) + ctx->base;
+	ctx->flaechen[ctx->flaechen_index].eckpunkt[2] = atoi(tok) + ctx->eckpunkt_basis;
 }
 
 /* ADDRESS: GOLDTL 0x0044d480 */
@@ -745,11 +758,13 @@ void d3_ParseTextObjectStream(void* stream, int ctx)
 
 #if defined(REBREW_GOLDDE)
 /* ADDRESS: GOLDDE 0x0044f000 */
-void* d3_ParseMatDone(void* parserContext, void* materialRecord)
+void* d3_ParseMatDone(void* stream, void* material_context)
 {
-	(void) parserContext;
-	*(int*) ((char*) materialRecord + 8) += 1;
-	return materialRecord;
+	D3_MAT_PARSER_CTX* ctx = material_context;
+
+	(void) stream;
+	ctx->material_index += 1;
+	return material_context;
 }
 #endif
 /* Layout filler only (0x90), not reconstruction: shifts the next source object to its reference VA. */

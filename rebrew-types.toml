@@ -361,7 +361,7 @@ extent = "allocation"
 evidence = "Reviewed current CH_DUMMY_PICKS after renaming header arg_* parameters and produktion.c entity_id; layout unchanged."
 cflags = "/O2 /Gd"
 source_hash = "309d22437c03bcc899d0bbd6452fbe6798ad93adca915afe0023a78187a84736"
-headers_hash = "a0b4f0be43e262476035a824105f0ace8eb3c99db8ecad914cb3394df813f454"
+headers_hash = "9eb2beed895772de7b1bb81b9b4bcee211ed267b9fd93ce716de8d728b0a3391"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -377,7 +377,7 @@ extent = "allocation"
 evidence = "Reviewed current CH_DUMMY_PICKS after renaming header arg_* parameters and produktion.c entity_id; layout unchanged."
 cflags = "/O2 /Gd"
 source_hash = "309d22437c03bcc899d0bbd6452fbe6798ad93adca915afe0023a78187a84736"
-headers_hash = "a0b4f0be43e262476035a824105f0ace8eb3c99db8ecad914cb3394df813f454"
+headers_hash = "9eb2beed895772de7b1bb81b9b4bcee211ed267b9fd93ce716de8d728b0a3391"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -393,7 +393,7 @@ extent = "allocation"
 evidence = "Reviewed current Kind after renaming header arg_* parameters and produktion.c entity_id; layout unchanged. Rechecked after correcting AI storage assertion names."
 cflags = "/O2 /Gd"
 source_hash = "a46e17234081bfea5cc88a37c5b254cfd5ef0bd4f207f4583d4d792a9ceffaaf"
-headers_hash = "570ddc197a8d4ac3bf66bd7035c583c5358fa530eeac5642f2fb4adf5ac2f081"
+headers_hash = "aeb8c8e152e16d5dcc5a87eec83af0dfaadfce3042bdb417e0b7bdc9fc56b188"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -409,7 +409,7 @@ extent = "allocation"
 evidence = "Reviewed current Kind after renaming header arg_* parameters and produktion.c entity_id; layout unchanged. Rechecked after correcting AI storage assertion names."
 cflags = "/O2 /Gd"
 source_hash = "a46e17234081bfea5cc88a37c5b254cfd5ef0bd4f207f4583d4d792a9ceffaaf"
-headers_hash = "570ddc197a8d4ac3bf66bd7035c583c5358fa530eeac5642f2fb4adf5ac2f081"
+headers_hash = "aeb8c8e152e16d5dcc5a87eec83af0dfaadfce3042bdb417e0b7bdc9fc56b188"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -541,7 +541,7 @@ extent = "allocation"
 evidence = "Native scene slot stride is 988 bytes with the occupied byte at 0x3d5. Scene cleanup uses the existing view without changing its layout."
 cflags = "/O2 /Gd"
 source_hash = "fc4fcb46d11971b1e0f0f04c31415703bad5dd444d7f52c085415675c01a29a0"
-headers_hash = "035d60cf3c2eb80b1d5907088fb08d270ff4b3bba9f6adaaf1c8488bad0a3f22"
+headers_hash = "884515f931ade61613a6a850ac6708ffd2c817043dde44d7211c6e4bae1d4930"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -557,7 +557,7 @@ extent = "allocation"
 evidence = "Native scene slot stride is 992 bytes with the occupied byte at 0x3d5. Scene cleanup uses the existing view without changing its layout."
 cflags = "/O2 /Gd"
 source_hash = "fc4fcb46d11971b1e0f0f04c31415703bad5dd444d7f52c085415675c01a29a0"
-headers_hash = "035d60cf3c2eb80b1d5907088fb08d270ff4b3bba9f6adaaf1c8488bad0a3f22"
+headers_hash = "884515f931ade61613a6a850ac6708ffd2c817043dde44d7211c6e4bae1d4930"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -776,7 +776,7 @@ native_size = 20
 extent = "allocation"
 evidence = "T&L 0x43ac00 builds a 20-byte stack callback context; 0x43aad0 consumes cdecl callback at +0, integer fields +4/+8/+0xc and skip byte +0x10. Full 123 and 292-byte objects preserved by .scratch/goal83-scene-contracts/normalized-preservation.json; inferred names, not persistent storage. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged. Rechecked unchanged layout after texture memory and terrain memory prototype corrections. Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound The DirectDraw port and later formatting leave the reviewed instruction block intact.; size, native extent and modeled offsets unchanged (compiler-checked). Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
-source_hash = "21d6e940b382c0e9551682c9d1728a95207a74ddd20b9aa194c3dd76bb004b87"
+source_hash = "6fe679a6dec4d8e555df4a8938e48ffa24f0fd8fb3cfaeb3cbda30fca9d60225"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
@@ -1207,7 +1207,7 @@ extent = "stride"
 evidence = "Native flight keyframe traversal uses an 88-byte stride. Consolidating the terrain scanline view leaves the keyframe declaration intact."
 cflags = "/O2 /Gd"
 source_hash = "0488d6ea28c502ac886822b11f27a6feaec2e92fe0d8e73fa3a69915ef68b770"
-headers_hash = "714f9cb39818f202b3bb4942b117585c4c5b2bffbb6abb56b8d923d14a851d91"
+headers_hash = "7dd23e5ca1e0645b8eec9b7be293a20c21355b20b868ebc4faa644b6957e299a"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -1223,7 +1223,7 @@ extent = "allocation"
 evidence = "Gold main_OpenGfxEngine passes the 96-byte graphics configuration to the renderer. The existing member order and native extent are unchanged by the client entry cleanup."
 cflags = "/O2 /Gd"
 source_hash = "187ba29b4a626a6603c58ac604daab7813aec81588c864b5fa7688566f8a85b1"
-headers_hash = "2ff21b543b3f1d495d3c6629d1117c9b647a2df771d6fe25cad030ce2d612f39"
+headers_hash = "86aa2cd660ca1daa24e6991f1a9eee880daf2971c7bc93d019ca934e21bd2aff"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -1616,6 +1616,182 @@ binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
 [types."audio.sound_voice".GOLDDETL.offsets]
 
+
+[types."d3.agi-material".GOLDTL]
+file = "src/Develop/Units/d3/d3_io_a.c"
+symbol = "D3_AGI_MATERIAL"
+size = 224
+native_size = 224
+extent = "stride"
+evidence = "d3_io_a_AllocateMaterialBuffer (0x0044d390) allocates count times 0xe0. d3_ParseMatVTile (0x0044d290) stores a float at material index times 0xe0 plus 0xd0."
+cflags = "/O2 /Gd"
+source_hash = "f0997e5fe72f442dcdcb8e2ff8a2a7c233a09c2dd4d7ae1d62c53d70666b6201"
+headers_hash = "18e2b3c4f973c25cb64f94032cebc85733fdaa5ee88edbf1a762373bf5354b2d"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types."d3.agi-material".GOLDTL.offsets]
+basistextur = 0
+bumptextur = 64
+umgebungstextur = 128
+alpha_typ = 192
+alpha_wert = 193
+farbschluessel = 194
+ohne_mipmap = 196
+scroll_wert = 200
+u_kachelung = 204
+v_kachelung = 208
+u_versatz = 212
+v_versatz = 216
+uvw_drehung = 220
+
+[types."d3.agi-material".GOLD]
+file = "src/Develop/Units/d3/d3_io_a.c"
+symbol = "D3_AGI_MATERIAL"
+size = 224
+native_size = 224
+extent = "stride"
+evidence = "d3_io_a_AllocateMaterialBuffer (0x0044eb20) allocates count times 0xe0. d3_ParseMatVTile (0x0044ea20) stores a float at material index times 0xe0 plus 0xd0."
+cflags = "/O2 /Gd"
+source_hash = "f0997e5fe72f442dcdcb8e2ff8a2a7c233a09c2dd4d7ae1d62c53d70666b6201"
+headers_hash = "18e2b3c4f973c25cb64f94032cebc85733fdaa5ee88edbf1a762373bf5354b2d"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types."d3.agi-material".GOLD.offsets]
+basistextur = 0
+bumptextur = 64
+umgebungstextur = 128
+alpha_typ = 192
+alpha_wert = 193
+farbschluessel = 194
+ohne_mipmap = 196
+scroll_wert = 200
+u_kachelung = 204
+v_kachelung = 208
+u_versatz = 212
+v_versatz = 216
+uvw_drehung = 220
+
+[types."d3.agi-material".GOLDDE]
+file = "src/Develop/Units/d3/d3_io_a.c"
+symbol = "D3_AGI_MATERIAL"
+size = 224
+native_size = 224
+extent = "stride"
+evidence = "d3_io_a_AllocateMaterialBuffer (0x0044eb10) allocates count times 0xe0. d3_ParseMatVTile (0x0044ea10) stores a float at material index times 0xe0 plus 0xd0."
+cflags = "/O2 /Gd"
+source_hash = "f0997e5fe72f442dcdcb8e2ff8a2a7c233a09c2dd4d7ae1d62c53d70666b6201"
+headers_hash = "18e2b3c4f973c25cb64f94032cebc85733fdaa5ee88edbf1a762373bf5354b2d"
+context_hash = "e0d310fe796f00e27ec299ada7c0b5267822c71cb59c91e3ff2d8ba3dac5a4a2"
+binary_hash = "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074"
+
+[types."d3.agi-material".GOLDDE.offsets]
+basistextur = 0
+bumptextur = 64
+umgebungstextur = 128
+alpha_typ = 192
+alpha_wert = 193
+farbschluessel = 194
+ohne_mipmap = 196
+scroll_wert = 200
+u_kachelung = 204
+v_kachelung = 208
+u_versatz = 212
+v_versatz = 216
+uvw_drehung = 220
+
+[types."d3.agi-material".GOLDDETL]
+file = "src/Develop/Units/d3/d3_io_a.c"
+symbol = "D3_AGI_MATERIAL"
+size = 224
+native_size = 224
+extent = "stride"
+evidence = "d3_io_a_AllocateMaterialBuffer (0x00443140) allocates count times 0xe0. d3_ParseMatVTile (0x00443040) stores a float at material index times 0xe0 plus 0xd0."
+cflags = "/O2 /Gd"
+source_hash = "f0997e5fe72f442dcdcb8e2ff8a2a7c233a09c2dd4d7ae1d62c53d70666b6201"
+headers_hash = "18e2b3c4f973c25cb64f94032cebc85733fdaa5ee88edbf1a762373bf5354b2d"
+context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types."d3.agi-material".GOLDDETL.offsets]
+basistextur = 0
+bumptextur = 64
+umgebungstextur = 128
+alpha_typ = 192
+alpha_wert = 193
+farbschluessel = 194
+ohne_mipmap = 196
+scroll_wert = 200
+u_kachelung = 204
+v_kachelung = 208
+u_versatz = 212
+v_versatz = 216
+uvw_drehung = 220
+
+[types."d3.agi-face".GOLDTL]
+file = "src/Develop/Units/d3/d3_io_a.c"
+symbol = "D3_MESH_FACE_REC"
+size = 56
+native_size = 56
+extent = "stride"
+evidence = "d3_ParseMeshFaceIndex (0x0044d3f0) indexes a 0x38-byte face record and stores three adjusted vertex indices at 0x18, 0x1c and 0x20."
+cflags = "/O2 /Gd"
+source_hash = "f0997e5fe72f442dcdcb8e2ff8a2a7c233a09c2dd4d7ae1d62c53d70666b6201"
+headers_hash = "18e2b3c4f973c25cb64f94032cebc85733fdaa5ee88edbf1a762373bf5354b2d"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types."d3.agi-face".GOLDTL.offsets]
+eckpunkt = 24
+
+[types."d3.agi-face".GOLD]
+file = "src/Develop/Units/d3/d3_io_a.c"
+symbol = "D3_MESH_FACE_REC"
+size = 56
+native_size = 56
+extent = "stride"
+evidence = "d3_ParseMeshFaceIndex (0x0044eb70) indexes a 0x38-byte face record and stores three adjusted vertex indices at 0x18, 0x1c and 0x20."
+cflags = "/O2 /Gd"
+source_hash = "f0997e5fe72f442dcdcb8e2ff8a2a7c233a09c2dd4d7ae1d62c53d70666b6201"
+headers_hash = "18e2b3c4f973c25cb64f94032cebc85733fdaa5ee88edbf1a762373bf5354b2d"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types."d3.agi-face".GOLD.offsets]
+eckpunkt = 24
+
+[types."d3.agi-face".GOLDDE]
+file = "src/Develop/Units/d3/d3_io_a.c"
+symbol = "D3_MESH_FACE_REC"
+size = 56
+native_size = 56
+extent = "stride"
+evidence = "d3_ParseMeshFaceIndex (0x0044eb60) indexes a 0x38-byte face record and stores three adjusted vertex indices at 0x18, 0x1c and 0x20."
+cflags = "/O2 /Gd"
+source_hash = "f0997e5fe72f442dcdcb8e2ff8a2a7c233a09c2dd4d7ae1d62c53d70666b6201"
+headers_hash = "18e2b3c4f973c25cb64f94032cebc85733fdaa5ee88edbf1a762373bf5354b2d"
+context_hash = "e0d310fe796f00e27ec299ada7c0b5267822c71cb59c91e3ff2d8ba3dac5a4a2"
+binary_hash = "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074"
+
+[types."d3.agi-face".GOLDDE.offsets]
+eckpunkt = 24
+
+[types."d3.agi-face".GOLDDETL]
+file = "src/Develop/Units/d3/d3_io_a.c"
+symbol = "D3_MESH_FACE_REC"
+size = 56
+native_size = 56
+extent = "stride"
+evidence = "d3_ParseMeshFaceIndex (0x00443190) indexes a 0x38-byte face record and stores three adjusted vertex indices at 0x18, 0x1c and 0x20."
+cflags = "/O2 /Gd"
+source_hash = "f0997e5fe72f442dcdcb8e2ff8a2a7c233a09c2dd4d7ae1d62c53d70666b6201"
+headers_hash = "18e2b3c4f973c25cb64f94032cebc85733fdaa5ee88edbf1a762373bf5354b2d"
+context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types."d3.agi-face".GOLDDETL.offsets]
+eckpunkt = 24
 
 [types.d3-water-region-memory.GOLDTL]
 file = "src/Develop/Units/d3/d3_memory.c"
