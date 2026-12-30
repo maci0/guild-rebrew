@@ -11,20 +11,21 @@
 #define SHADOW_CACHE 3
 
 typedef struct {
+	int left, right;
+} Span;
+
+typedef struct {
 	Box clip;
 	float x;
 	float y;
 	Image layer[2];
+	Span (*bounds)[2];
 } SealShadow;
 
 typedef struct {
 	double edge;
 	float radius;
 } PourSample;
-
-typedef struct {
-	int left, right;
-} SolidWax;
 
 static struct {
 	float zoom;
@@ -34,7 +35,7 @@ static struct {
 	float* mix;
 	PourSample* pour;
 	Image lit;
-	SolidWax* solid;
+	Span* solid;
 	/* What `lit` shows, to light it again only after a change. */
 	Point light;
 	float melt;
@@ -57,6 +58,7 @@ void seal_free(void)
 	for (i = 0; i < SHADOW_CACHE; i++) {
 		image_free(&se.shadow[i].layer[0]);
 		image_free(&se.shadow[i].layer[1]);
+		free(se.shadow[i].bounds);
 	}
 	memset(&se, 0, sizeof(se));
 }
@@ -98,7 +100,7 @@ int seal_shape(float zoom, const Arms* arms, const char* legend)
 		se.from = (float*) gfx_alloc(area * sizeof(float));
 		se.to = (float*) gfx_alloc(area * sizeof(float));
 		se.mix = (float*) gfx_alloc(area * sizeof(float));
-		se.solid = (SolidWax*) gfx_alloc(size * sizeof(SolidWax));
+		se.solid = (Span*) gfx_alloc(size * sizeof(Span));
 		if (!se.from || !se.to || !se.mix || !image_new(&se.lit, size, size)) {
 			seal_free();
 			return 0;
@@ -403,6 +405,8 @@ static void seal_shadow(Gfx* g, float cx, float cy, float press, int left, int t
 		image_new(&canvas, clip.x1, clip.y1);
 		gfx_begin(&paint, &canvas, z);
 		paint.clip = clip;
+		free(shadow->bounds);
+		shadow->bounds = gfx_alloc((unsigned int) (clip.y1 - clip.y0) * sizeof(*shadow->bounds));
 		for (i = 0; i < 2; i++) {
 			Image* layer = shadow->layer + i;
 			int row;
@@ -411,11 +415,20 @@ static void seal_shadow(Gfx* g, float cx, float cy, float press, int left, int t
 			image_clear(&canvas, 0);
 			shadow_layer(&paint, x, y, i ? inner : outer);
 			for (row = 0; row < layer->h; row++) {
-				memcpy(
-					layer->px + row * layer->w,
-					canvas.px + (clip.y0 + row) * canvas.w + clip.x0,
-					(size_t) layer->w * sizeof(u32)
-				);
+				Span* span = &shadow->bounds[row][i];
+				u32* pixels = layer->px + row * layer->w;
+
+				/* Cache the nonempty part of each shadow row. The two circles
+				 * leave different margins, particularly near the top and bottom. */
+				memcpy(pixels, canvas.px + (clip.y0 + row) * canvas.w + clip.x0, (size_t) layer->w * sizeof(u32));
+				span->left = 0;
+				span->right = layer->w;
+				while (span->left < span->right && !pixels[span->left]) {
+					span->left++;
+				}
+				while (span->right > span->left && !pixels[span->right - 1]) {
+					span->right--;
+				}
 			}
 		}
 		gfx_end(&paint);
@@ -431,21 +444,22 @@ static void seal_shadow(Gfx* g, float cx, float cy, float press, int left, int t
 		int k;
 
 		if (row >= 0 && row < se.size) {
-			const SolidWax* wax = se.solid + row;
+			const Span* wax = se.solid + row;
 
 			end = left + wax->left - clip.x0;
 			start = left + wax->right - clip.x0;
 		}
 		for (k = 0; k < 2; k++) {
 			const u32* in = shadow->layer[k].px + at;
+			const Span* span = &shadow->bounds[i - clip.y0][k];
+			int x0 = start > span->left ? start : span->left;
+			int x1 = end < span->right ? end : span->right;
 
-			if (end > 0) {
-				image_over_span(out, in, end < w ? end : w);
+			if (x1 > span->left) {
+				image_over_span(out + span->left, in + span->left, x1 - span->left);
 			}
-			if (start < w) {
-				int x0 = start > 0 ? start : 0;
-
-				image_over_span(out + x0, in + x0, w - x0);
+			if (x0 < span->right) {
+				image_over_span(out + x0, in + x0, span->right - x0);
 			}
 		}
 	}

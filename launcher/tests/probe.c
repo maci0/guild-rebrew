@@ -730,6 +730,16 @@ static int play_sheet(Image* frame, Image* copy)
  * these coordinates so both paths draw exactly the same shadows. */
 static int wax_shadows(Image* frame, Image* copy)
 {
+	/* Evict the three usual clips with a clear corner, a single column
+	 * crossing both circles and a short strip through the lower rim. */
+	static const Box clips[] = {
+		{480, 480, 720, 720},
+		{616, 480, 720, 720},
+		{480, 480, 618, 720},
+		{510, 510, 528, 528},
+		{604, 505, 605, 710},
+		{548, 680, 671, 698}
+	};
 	Arms arms;
 	Gfx g;
 	int i;
@@ -737,7 +747,7 @@ static int wax_shadows(Image* frame, Image* copy)
 
 	arms_make(&arms, 0);
 	gfx_begin(&g, frame, 1);
-	for (i = 0; i < 6 && ok; i++) {
+	for (i = 0; i < 10 && ok; i++) {
 		Point light = {-120, 80};
 
 		if (i == 0 || i == 3) {
@@ -748,13 +758,7 @@ static int wax_shadows(Image* frame, Image* copy)
 		}
 		light.x += (float) i * 40;
 		seal_light(light, i == 3 ? 0.5f : 1, 0);
-		g.clip = box_make(480, 480, 720, 720);
-		if (i == 1 || i == 4) {
-			g.clip.x0 = 616;
-		}
-		if (i == 2 || i == 5) {
-			g.clip.x1 = 618;
-		}
+		g.clip = clips[i < 3 ? i : (i - 3) % 6];
 		image_clear(frame, HEX(0xe8c382));
 		image_clear(copy, HEX(0xe8c382));
 		g.im = frame;
