@@ -779,13 +779,8 @@ static int make_window(void)
 	return app.window != 0;
 }
 
-/* One picture. Returns the time it took in milliseconds. */
-static void turn(DWORD* last)
+static void draw_frame(float seconds, DWORD now)
 {
-	DWORD now = timeGetTime();
-	float seconds = (float) (now - *last) / 1000;
-
-	*last = now;
 	if (ui_tick(seconds) || ui.motion || ui_stale()) {
 		ui_paint(&app.frame);
 		show();
@@ -808,11 +803,15 @@ static DWORD pace(void)
 	return app.took * 3 > least ? app.took * 3 : least;
 }
 
-static int run(void)
+static int run(int uncapped)
 {
 	DWORD last = timeGetTime();
 	DWORD minute = GetTickCount();
 	DWORD watched = 0;
+	LARGE_INTEGER frequency;
+	LARGE_INTEGER frame_at;
+	int fast = uncapped && QueryPerformanceFrequency(&frequency);
+	int was_fast = 0;
 	MSG message;
 
 	app.touched = last;
@@ -844,13 +843,36 @@ static int run(void)
 		}
 		hidden = IsIconic(app.window) || ui.state == STATE_RUNNING;
 		sound_rest(hidden);
+		if (fast && !hidden && ui.motion && GetForegroundWindow() == app.window) {
+			LARGE_INTEGER now;
+
+			if (!QueryPerformanceCounter(&now)) {
+				fast = 0;
+			}
+			else {
+				DWORD tick = timeGetTime();
+				float seconds =
+					was_fast ? (float) ((double) (now.QuadPart - frame_at.QuadPart) / (double) frequency.QuadPart)
+							 : (float) (tick - last) / 1000;
+
+				frame_at = now;
+				was_fast = 1;
+				last = tick;
+				draw_frame(seconds, tick);
+				continue;
+			}
+		}
+		was_fast = 0;
 		if (!hidden) {
 			/* Input arrives more often than pictures are due. */
 			DWORD due = last + pace();
 			DWORD now = timeGetTime();
 
 			if ((int) (due - now) <= 0) {
-				turn(&last);
+				float seconds = (float) (now - last) / 1000;
+
+				last = now;
+				draw_frame(seconds, now);
 				due = last + pace();
 				now = timeGetTime();
 			}
@@ -1004,7 +1026,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE before, LPSTR command, int how)
 	ui_paint(&app.frame);
 	ShowWindow(app.window, SW_SHOW);
 	SetForegroundWindow(app.window);
-	code = measure ? benchmark() : run();
+	code = measure ? benchmark() : run(!strcmp(command, "--uncapped"));
 	sound_close();
 	timeEndPeriod(1);
 	return code;

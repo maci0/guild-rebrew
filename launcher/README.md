@@ -32,6 +32,8 @@ GUILD_ORIGINALS=original uv run --no-project --with unicorn --with capstone --wi
 
 Run `"Guild Launcher.exe" --benchmark 4 > timing.txt` from a terminal to measure 300 animated 1200×720 frames in the winter town, using up to four render threads. The benchmark ignores mouse and keyboard input. It reports draw time, GDI blit and flush time, and the final frame checksum. Throughput excludes message handling and display refresh.
 
+Use `"Guild Launcher.exe" --uncapped` to run the animated foreground window without the normal frame delay. Background windows and reduced-motion mode still use normal pacing.
+
 ## Files and credits
 
 `src/{launcher,games,config,patch,speaker}.c` (Win32/discovery/ini/patching/audio), `src/{ui,charter,seal,arms}.c` (UI/heraldry), `src/{scene,town,life,effects,heavens}.c` (town/people/weather/sky), `src/{art,jpeg,gfx,text,sound}.c` (pictures and their light/JPEG/shapes/letters/mixer), `fixes/fixes.toml` -> `tools/make_fixes.py` -> `src/fix_table.c`, `res/` (`{town,sounds,fonts}.bin`, icon, manifest), [`art/`](art/README.md) (Blender scripts).
