@@ -149,7 +149,7 @@ void cut_SkipCombatCutscene(void* p, void* q)
 /* ADDRESS: GOLDDETL 0x004c6e80 */
 void cut_ResetCharacterSlots(void)
 {
-	memset(cutscene_Workspace.cut_CreatedPlayer, 0, 0x40);
+	memset(cutscene_Workspace.cut_CreatedPlayer, 0, sizeof(cutscene_Workspace.cut_CreatedPlayer));
 }
 
 /* --- d2_DrawElapsedTimer.c --- */
@@ -174,9 +174,9 @@ void d2_DrawElapsedTimer(void)
 	sprintf(
 		buf,
 		"%2i : %2i : %3i ms",
-		(((unsigned int) gm_GameTicks) - (*(unsigned int*) &cut_StartTick)) * 14 / 60000,
-		(((unsigned int) gm_GameTicks) - (*(unsigned int*) &cut_StartTick)) * 14 / 1000 % 60,
-		(((unsigned int) gm_GameTicks) - (*(unsigned int*) &cut_StartTick)) * 14 % 1000
+		(((unsigned int) gm_GameTicks) - ((unsigned int) cut_StartTick)) * 14 / 60000,
+		(((unsigned int) gm_GameTicks) - ((unsigned int) cut_StartTick)) * 14 / 1000 % 60,
+		(((unsigned int) gm_GameTicks) - ((unsigned int) cut_StartTick)) * 14 % 1000
 	);
 	d2_DrawWordWrappedText(0, 10, 200, 0x18, d2_ScreenSurface, buf, 0x30);
 #if defined(REBREW_GOLD)
@@ -448,27 +448,27 @@ void d2_UpdateVoteTallyMarkers(int unused, int resetMarkers, int voteRowIndex)
 /* Entity record as this function reads it. */
 typedef struct {
 	unsigned short index; /* +0x000 */
-	char pad002[2];
+	char unbekannt_002[2];
 	int id; /* +0x004 */
-	char pad008[0x166 - 0x8];
+	char unbekannt_008[0x166 - 0x8];
 	char stimmrecht; /* +0x166 */
-	char pad167;
+	char unbekannt_167;
 	unsigned char amt; /* +0x168 */
-	char pad169[0x1b1 - 0x169];
+	char unbekannt_169[0x1b1 - 0x169];
 	char verhindert; /* +0x1b1 */
-	char pad1b2[0x21c - 0x1b2];
+	char unbekannt_1b2[0x21c - 0x1b2];
 } SITZUNG_ENTITY;
 
 /* Person card descriptor (d2_BuildPersonStatusDesc / d2_DrawPersonCard). */
 typedef struct {
 	SITZUNG_ENTITY* e; /* +0x00 */
 	int element;       /* +0x04 */
-	int pad08[3];
+	int unbekannt_08[3];
 	int f14; /* +0x14 */
-	int pad18[5];
+	int unbekannt_18[5];
 	int marker; /* +0x2c */
 	int f30;    /* +0x30 */
-	int pad34;
+	int unbekannt_34;
 } SITZUNG_KARTE;
 
 /* cut_ParticipantSlots row. */
@@ -478,11 +478,11 @@ typedef struct {
 	int f8;
 	int fc;
 	int id; /* +0x10 */
-	char pad14[0x94 - 0x14];
+	char unbekannt_14[0x94 - 0x14];
 	int stimme; /* +0x94 */
 	int grund;  /* +0x98 */
 	int f9c;    /* +0x9c */
-	char pada0[0x35c - 0xa0];
+	char unbekannt_a0[0x35c - 0xa0];
 } SITZUNG_TEILNEHMER;
 
 /* Context handed to the turn callback: art 1 = dismissal (personen: holder,
@@ -1753,6 +1753,17 @@ void* memcpy(void*, const void*, unsigned int);
 void* memset(void*, int, unsigned int);
 char* strcpy(char*, const char*);
 
+enum {
+	CUT_PROZESS_GERICHTSGEBUEHR,
+	CUT_PROZESS_FOLTERGEBUEHR,
+	CUT_PROZESS_UNBEKANNT_34,
+	CUT_PROZESS_FOLTERART,
+	CUT_PROZESS_FOLTERRUNDEN,
+	CUT_PROZESS_FOLTERENTSCHEIDUNG,
+	CUT_PROZESS_FOLTER_GENEHMIGT,
+	CUT_PROZESS_UNBEKANNT_48
+};
+
 typedef struct CMsg {
 	int state;             /* +0x00 */
 	float f04;             /* +0x04 */
@@ -1760,7 +1771,7 @@ typedef struct CMsg {
 	float f0c;             /* +0x0c */
 	unsigned char text[4]; /* +0x10 */
 	int id[6];             /* +0x14 */
-	int pad[8];            /* +0x2c */
+	int prozess_daten[8];   /* +0x2c */
 	float f4c;             /* +0x4c */
 } CMsg;
 
@@ -1777,12 +1788,8 @@ typedef struct TrialLaw {
 	unsigned char b1f[5]; /* +0x1f */
 } TrialLaw;
 
-#ifndef max
-#define max(a, b) ((a) > (b) ? (a) : (b))
-#endif
-#ifndef min
-#define min(a, b) ((a) < (b) ? (a) : (b))
-#endif
+#define CUT_MAX(a, b) ((a) > (b) ? (a) : (b))
+#define CUT_MIN(a, b) ((a) < (b) ? (a) : (b))
 
 /* ADDRESS: GOLDTL 0x004dcf50 */
 /* ADDRESS: GOLD 0x004db700 */
@@ -1856,7 +1863,7 @@ void cut_MainProzess(char* event_arg)
 		faktoren[3] = 0.8f;
 		faktoren[4] = 0.6f;
 		gm_GetLawEntry(0, &gesetz);
-		gesetz_faktor = faktoren[max(min(gesetz.wert, 4), 0)];
+		gesetz_faktor = faktoren[CUT_MAX(CUT_MIN(gesetz.wert, 4), 0)];
 	}
 	d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 0);
 	cut_StartSceneCutscene("Gericht.ed3");
@@ -1870,14 +1877,14 @@ void cut_MainProzess(char* event_arg)
 	msg.id[4] = *(int*) (event + 0x44);
 	msg.text[0] = 10;
 	msg.text[1] = 0;
-	msg.pad[0] = 0;
-	msg.pad[1] = 0;
-	msg.pad[2] = 0;
-	msg.pad[3] = 0;
-	msg.pad[4] = 0;
-	msg.pad[5] = 0;
-	msg.pad[6] = 0;
-	msg.pad[7] = 0;
+	msg.prozess_daten[CUT_PROZESS_GERICHTSGEBUEHR] = 0;
+	msg.prozess_daten[CUT_PROZESS_FOLTERGEBUEHR] = 0;
+	msg.prozess_daten[CUT_PROZESS_UNBEKANNT_34] = 0;
+	msg.prozess_daten[CUT_PROZESS_FOLTERART] = 0;
+	msg.prozess_daten[CUT_PROZESS_FOLTERRUNDEN] = 0;
+	msg.prozess_daten[CUT_PROZESS_FOLTERENTSCHEIDUNG] = 0;
+	msg.prozess_daten[CUT_PROZESS_FOLTER_GENEHMIGT] = 0;
+	msg.prozess_daten[CUT_PROZESS_UNBEKANNT_48] = 0;
 	msg.f4c = 0.0f;
 	msg.id[5] = *(int*) (event + 0x48);
 	msg.state = 0;
@@ -1919,7 +1926,7 @@ void cut_MainProzess(char* event_arg)
 		msx_StartMusicIfAllowed("cd2\\ImKerker.mp3");
 	}
 	prozess_bank = sb_LoadLocalizedSampleBankIfAllowed("ADDON\\PROZESS_NEU.sbf", 0);
-	msg.pad[0] = gm_CalcTrialCourtFee((unsigned short*) anklaeger, (unsigned short*) angeklagter);
+	msg.prozess_daten[CUT_PROZESS_GERICHTSGEBUEHR] = gm_CalcTrialCourtFee((unsigned short*) anklaeger, (unsigned short*) angeklagter);
 	sprintf(namen_buf, "%s ", (char*) sim_GetCharacterInfo(richter->entity_index.u16) + 4);
 	ketten_ende = namen_buf + strlen(namen_buf);
 	sprintf(ketten_ende, "%s ", (char*) sim_GetCharacterInfo(anklaeger->entity_index.u16) + 4);
@@ -2108,10 +2115,10 @@ void cut_MainProzess(char* event_arg)
 
 	/* ---- 0x4dd976: msg.state == 1 follow-up ---- */
 	if (msg.state == 1) {
-		msg.pad[1] = gm_CalcTrialTortureFee((int) anklaeger, (int) angeklagter);
+		msg.prozess_daten[CUT_PROZESS_FOLTERGEBUEHR] = gm_CalcTrialTortureFee((int) anklaeger, (int) angeklagter);
 		d2_SetForm(cut_DuelHudFormId, 0);
 		io_Text((char*) (str_dollar_C));
-		io_Text((char*) (0x14ca), anklaeger->entity_index.u16, angeklagter->entity_index.u16, msg.pad[1]);
+		io_Text((char*) (0x14ca), anklaeger->entity_index.u16, angeklagter->entity_index.u16, msg.prozess_daten[CUT_PROZESS_FOLTERGEBUEHR]);
 		cut_WaitTicks(4);
 		skript_hnd = evt_StartGfxScript("cutscenes\\prozess\\prozess-folter-1.esc", "");
 		d2_SetForm(cut_DuelHudFormId, 0);
@@ -2153,17 +2160,17 @@ void cut_MainProzess(char* event_arg)
 			cut_WaitTicks(1);
 			io_Text((char*) (str_dollar_C));
 			skript_hnd = evt_StartGfxScript("cutscenes\\prozess\\prozess-folter-3.esc", "");
-			msg.pad[6] = 1;
+			msg.prozess_daten[CUT_PROZESS_FOLTER_GENEHMIGT] = 1;
 		}
 		else {
 			skript_hnd = evt_StartGfxScript("cutscenes\\prozess\\prozess-folter-2.esc", "");
 			io_Text((char*) (0x14d8));
-			msg.pad[6] = 0;
+			msg.prozess_daten[CUT_PROZESS_FOLTER_GENEHMIGT] = 0;
 		}
 		cut_WaitTicks(4);
 		cut_WaitForScript(skript_hnd);
-		msg.pad[7] = 0;
-		if (msg.pad[6] != 0) {
+		msg.prozess_daten[CUT_PROZESS_UNBEKANNT_48] = 0;
+		if (msg.prozess_daten[CUT_PROZESS_FOLTER_GENEHMIGT] != 0) {
 			char folterFile[7][0x10] = {
 				"dschraube.esc",
 				"stiefel.esc",
@@ -2187,7 +2194,7 @@ void cut_MainProzess(char* event_arg)
 			spieler_slot = gm_LocalPlayerSlot;
 			if (*(int*) (event + 0xc) ==
 				*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + spieler_slot * 540)) {
-				gebuehr_drittel = msg.pad[1] / 3;
+				gebuehr_drittel = msg.prozess_daten[CUT_PROZESS_FOLTERGEBUEHR] / 3;
 				cm_RequestTransferCurrencyNoKill(
 					richter->entity_id.s32,
 					anklaeger->entity_id.s32,
@@ -2234,9 +2241,9 @@ void cut_MainProzess(char* event_arg)
 			cut_WaitForScript(skript_hnd);
 			skript_hnd = evt_StartGfxScript("cutscenes\\prozess\\prozess-klaeger.esc", "1");
 			urteil = *(int*) (((char*) cutscene_Workspace.cut_ParticipantSlots + 0x94) + i * 0x35c) & 0xf;
-			msg.pad[3] = max(min(urteil, 6), 0);
-			msg.pad[4] = gm_CalcTrialTortureRounds((char*) &msg);
-			msg.pad[5] = 0;
+			msg.prozess_daten[CUT_PROZESS_FOLTERART] = CUT_MAX(CUT_MIN(urteil, 6), 0);
+			msg.prozess_daten[CUT_PROZESS_FOLTERRUNDEN] = gm_CalcTrialTortureRounds((char*) &msg);
+			msg.prozess_daten[CUT_PROZESS_FOLTERENTSCHEIDUNG] = 0;
 			sprintf(datei_buf, "PROZESS_5_FOLTER2_%s.sbf", folterName[urteil]);
 			bank_gestehen = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_5_FOLTER2_GESTEHEN.sbf", 0);
 			bank_methode = sb_LoadLocalizedSampleBankIfAllowed(datei_buf, 0);
@@ -2269,7 +2276,7 @@ void cut_MainProzess(char* event_arg)
 					} while (i < cnt2);
 				}
 			}
-			msg.pad[5] = *(int*) (((char*) cutscene_Workspace.cut_ParticipantSlots + 0x94) + i * 0x35c);
+			msg.prozess_daten[CUT_PROZESS_FOLTERENTSCHEIDUNG] = *(int*) (((char*) cutscene_Workspace.cut_ParticipantSlots + 0x94) + i * 0x35c);
 			ketten_ende = namen_buf + strlen(namen_buf);
 			name_zeiger = (char*) sim_GetCharacterInfo(((ENTITY_SLOT*) beisitzer_rec)->entity_index.u16);
 			if (name_zeiger != 0) {
@@ -2308,7 +2315,7 @@ void cut_MainProzess(char* event_arg)
 			cut_WaitForScript(skript_hnd);
 			d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
 			d2_SetForm(cut_DuelHudFormId, 0);
-			if (msg.pad[7] == 0) {
+			if (msg.prozess_daten[CUT_PROZESS_UNBEKANNT_48] == 0) {
 				folter_passiert = 0;
 				zufall = cut_rnd(6);
 				d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
@@ -2355,11 +2362,11 @@ void cut_MainProzess(char* event_arg)
 	}
 
 	/* ---- 0x4de60f ---- */
-	if (msg.pad[6] != 0) {
+	if (msg.prozess_daten[CUT_PROZESS_FOLTER_GENEHMIGT] != 0) {
 		d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
 		d2_SetForm(cut_DuelHudFormId, 0);
 		io_Text((char*) (str_dollar_C));
-		if (msg.pad[7] == 0) {
+		if (msg.prozess_daten[CUT_PROZESS_UNBEKANNT_48] == 0) {
 			io_Text((char*) (0x151f), angeklagter->entity_index.u16, anklaeger->entity_index.u16);
 			msg.f04 = msg.f04 * 0.8f;
 		}
@@ -2383,7 +2390,7 @@ void cut_MainProzess(char* event_arg)
 	d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
 	d2_SetForm(cut_DuelHudFormId, 0);
 	io_Text((char*) (str_dollar_C));
-	if (msg.pad[6] != 0) {
+	if (msg.prozess_daten[CUT_PROZESS_FOLTER_GENEHMIGT] != 0) {
 		bank_h0 = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_6_FOLTERERGEBNIS.sbf", 0);
 		evt_StartGfxScript("cutscenes\\prozess\\prozess-richter-reden.esc", "");
 		if (folter_passiert != 0) {
@@ -2565,7 +2572,7 @@ void cut_MainProzess(char* event_arg)
 		spieler_slot = gm_LocalPlayerSlot;
 		if (*(int*) (event + 0xc) ==
 			*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + spieler_slot * 540)) {
-			gebuehr_drittel = msg.pad[0] / 3;
+			gebuehr_drittel = msg.prozess_daten[CUT_PROZESS_GERICHTSGEBUEHR] / 3;
 			cm_RequestTransferCurrencyNoKill(
 				richter->entity_id.s32,
 				angeklagter->entity_id.s32,
@@ -2587,7 +2594,7 @@ void cut_MainProzess(char* event_arg)
 		}
 		cut_WaitTicks(6);
 		io_Text((char*) (str_dollar_C));
-		io_Text((char*) (0x1557), msg.pad[0], angeklagter->entity_index.u16);
+		io_Text((char*) (0x1557), msg.prozess_daten[CUT_PROZESS_GERICHTSGEBUEHR], angeklagter->entity_index.u16);
 		cut_WaitTicks(4);
 	}
 	else {
@@ -2614,12 +2621,12 @@ void cut_MainProzess(char* event_arg)
 		io_Text((char*) (0x152e), angeklagter->entity_index.u16);
 		cut_WaitTicks(4);
 		io_Text((char*) (str_dollar_C));
-		io_Text((char*) (0x1557), msg.pad[0], anklaeger->entity_index.u16);
+		io_Text((char*) (0x1557), msg.prozess_daten[CUT_PROZESS_GERICHTSGEBUEHR], anklaeger->entity_index.u16);
 		cut_WaitTicks(4);
 		spieler_slot = gm_LocalPlayerSlot;
 		if (*(int*) (event + 0xc) ==
 			*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + spieler_slot * 540)) {
-			gebuehr_drittel = msg.pad[0] / 3;
+			gebuehr_drittel = msg.prozess_daten[CUT_PROZESS_GERICHTSGEBUEHR] / 3;
 			cm_RequestTransferCurrencyNoKill(
 				richter->entity_id.s32,
 				anklaeger->entity_id.s32,
@@ -2643,7 +2650,7 @@ void cut_MainProzess(char* event_arg)
 	/* 0x4defad */
 	spieler_slot = gm_LocalPlayerSlot;
 	if (*(int*) (event + 0xc) == *(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + spieler_slot * 540)) {
-		if (msg.pad[6] != 0 && msg.f4c < 0.0f) {
+		if (msg.prozess_daten[CUT_PROZESS_FOLTER_GENEHMIGT] != 0 && msg.f4c < 0.0f) {
 			gm_ApplyEntityHealthDelta(angeklagter->entity_index.u16, msg.f4c);
 		}
 		if (ob_PotionActive((int) angeklagter, 0x22e) != 0) {
@@ -3064,13 +3071,11 @@ int d3_SpawnBlutlacheEffect(char* e)
 }
 
 /* --- cut_TriggerUnitCollapse.c --- */
-#if !defined(REBREW_GOLD)
-
 typedef struct {
-	char c[0x19];
-} blk19;
-/* SIZE 0x19 */
+	char c[sizeof("bewegung/zu_boden_sinken")];
+} COLLAPSE_ANIMATION_NAME;
 
+#if !defined(REBREW_GOLD)
 int cut_TriggerUnitCollapse(char* e)
 {
 	char* o;
@@ -3080,7 +3085,7 @@ int cut_TriggerUnitCollapse(char* e)
 			 d3t_PartCreateBlut)(*(char**) (*(char**) (e + 0x184) + 0x34), 0x40, 0.25f, 0.1f, 0.14f, 55.0f);
 		ch_Abort(*(char**) (e + 0x184));
 		o = ch_ActionCallback(*(char**) (e + 0x184), d3_SpawnBlutlacheEffect, 0x12, 0x36, 1);
-		*(blk19*) (o + 0xf0) = *(blk19*) "bewegung/zu_boden_sinken";
+		*(COLLAPSE_ANIMATION_NAME*) (o + 0xf0) = *(COLLAPSE_ANIMATION_NAME*) "bewegung/zu_boden_sinken";
 		(*(D3_OBJECT_VIEW_TL**) (*(char**) (e + 0x184) + 0x34))->scene_kind = 0;
 		cut_DuelFinishedFlag = 1;
 		return 1;
@@ -3091,18 +3096,9 @@ int cut_TriggerUnitCollapse(char* e)
 
 /* --- gm_CheckDuelKnockout.c --- */
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_object_view.h"
 typedef D3_OBJECT_VIEW_GOLD COMBAT_OBJECT_VIEW;
 #else
-#include "Develop/Units/d3/d3_object_view.h"
 typedef D3_OBJECT_VIEW_TL COMBAT_OBJECT_VIEW;
-#endif
-
-#if defined(REBREW_GOLD)
-typedef struct {
-	char c[0x19];
-} blk19;
-/* SIZE 0x19 */
 #endif
 
 /* ADDRESS: GOLDDETL 0x004cc860 */
@@ -3116,7 +3112,7 @@ int gm_CheckDuelKnockout(char* e)
 			 d3t_PartCreateBlut)(*(char**) (*(char**) (e + 0x184) + 0x34), 0x40, 0.25f, 0.1f, 0.14f, 55.0f);
 		ch_Abort(*(char**) (e + 0x184));
 		o = ch_ActionCallback(*(char**) (e + 0x184), d3_SpawnBlutlacheEffect, 0x12, 0x36, 1);
-		*(blk19*) (o + 0xf0) = *(blk19*) "bewegung/zu_boden_sinken";
+		*(COLLAPSE_ANIMATION_NAME*) (o + 0xf0) = *(COLLAPSE_ANIMATION_NAME*) "bewegung/zu_boden_sinken";
 		(*(COMBAT_OBJECT_VIEW**) (*(char**) (e + 0x184) + 0x34))->scene_kind = 0;
 		cut_DuelFinishedFlag = 1;
 		return 1;
@@ -3449,11 +3445,11 @@ void cut_HandleDuellOfficeLoss(char* duel)
 typedef struct {
 	int id;  /* +0x000  entity id (low word used) */
 	int idx; /* +0x004  lookup key for gm_FindPlayerById */
-	char pad8[0x1c];
+	char unbekannt_8[0x1c];
 	int acc; /* +0x024  accumulated duel score */
-	char pad28[0x15c];
+	char unbekannt_28[0x15c];
 	int entity; /* +0x184  created entity object */
-	char pad188[0x94];
+	char unbekannt_188[0x94];
 } Snap; /* 0x21c */
 
 typedef struct {
@@ -3797,18 +3793,18 @@ fail:
 typedef struct Ent {
 	unsigned short id;
 	unsigned char kind;
-	char pad3;
+	char unbekannt_3;
 	int handle;
-	char pad8[0x170 - 0x8];
+	char unbekannt_8[0x170 - 0x8];
 	char* link;
-	char pad174[0x1b1 - 0x174];
+	char unbekannt_174[0x1b1 - 0x174];
 	char busy;
-	char pad1b2[0x21c - 0x1b2];
+	char unbekannt_1b2[0x21c - 0x1b2];
 } Ent;
 /* SIZE 0x21c */
 
 typedef struct DuelCmd {
-	char pad0[0x34];
+	char unbekannt_0[0x34];
 	int a;
 	int b;
 } DuelCmd;
@@ -4523,7 +4519,6 @@ void cut_MainHochzeit(char* event_arg)
 
 /* --- cut_birth_death_events.c --- */
 
-extern int tp_d2_SelectedControl;
 int cut_PlayEventScript(const char*);
 
 void d2_CenterDialogWindows(int);
@@ -6492,7 +6487,7 @@ typedef struct {
 	int fc;
 	int f10;
 	char f14;
-	char pad15[0x347];
+	char unbekannt_15[0x347];
 } rec35c;
 /* SIZE 0x35c */
 
@@ -6573,7 +6568,7 @@ typedef struct {
 	int fc;
 	int f10;
 	char f14;
-	char pad15[0x347];
+	char unbekannt_15[0x347];
 } rec35c;
 /* SIZE 0x35c */
 #endif
@@ -6584,7 +6579,7 @@ typedef struct {
 	cmd_handler f0;
 	cmd_handler f4;
 	unsigned char f8;
-	char pad9[0xb];
+	char unbekannt_9[0xb];
 } cmd_entry;
 /* SIZE 0x14 */
 
@@ -6880,10 +6875,6 @@ void gm_ResumeGameSimulation(void)
 
 /* --- cut_ExecuteCutscene.c --- */
 
-extern char d3_FloorFogClampEnabled;
-extern float d3_FogDistanceScale;
-extern float d2_UiCenterScale;
-extern float d3_ViewportZFar;
 extern int d2_HudVisibleFlag;
 #if defined(REBREW_GOLD)
 /* Same functions under their GOLD names. */
@@ -6895,11 +6886,8 @@ void cut_DestroyAllCharacters(void);
 void gm_PauseGameSimulation(void);
 void gm_ResumeGameSimulation(void);
 #endif
-#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
-#define CUT_SCENE_CONTROL_COUNT 0x300
-#else
-#define CUT_SCENE_CONTROL_COUNT 0x400
-#endif
+#define CUT_SCENE_CONTROL_COUNT \
+	((int) (sizeof(cutscene_Workspace.cut_HiddenControlIndices) / sizeof(cutscene_Workspace.cut_HiddenControlIndices[0])))
 int cut_PreviousContextIndex;
 CUTSCENE_WORKSPACE cutscene_Workspace;
 
@@ -6934,7 +6922,7 @@ void cut_ExecuteCutscene(int* event)
 	float savedSpeed;
 	int count;
 	int savedFogClamp;
-	int saved_6b5c34;
+	int savedLowPolyMode;
 	struct {
 		int maxX;
 		int maxY;
@@ -6964,7 +6952,7 @@ void cut_ExecuteCutscene(int* event)
 	int* record;
 
 	savedSpeed = ch_GameWalkSpeedScale;
-	saved_6b5c34 = ch_LowPolyMode;
+	savedLowPolyMode = ch_LowPolyMode;
 	flag = 0;
 	count = 0;
 	savedFogClamp = 0;
@@ -6978,7 +6966,7 @@ void cut_ExecuteCutscene(int* event)
 	cutscene_Workspace.cut_SavedEventContextId = evt_ActiveContextId;
 	cut_DuelTurnCounter = 0;
 	d3_ResetActionTimers();
-	a = 0x480;
+	a = sizeof(cutscene_Workspace.cut_PlayerBackup);
 #ifdef NOASM
 	{
 		char* fill_dst_ = cutscene_Workspace.cut_PlayerBackup;
@@ -7166,7 +7154,7 @@ fill_tail:
 	cut_DuelHudFormId = savedForm;
 	if (cut_SkipMode == 0) {
 		cut_DestroyAllActiveCharacters();
-		ch_LowPolyMode = saved_6b5c34;
+		ch_LowPolyMode = savedLowPolyMode;
 		if (gm_ClientModeFlags & 8) {
 			gm_ResumeGame();
 		}
@@ -7474,22 +7462,22 @@ typedef struct {
 	int id;
 	int done;
 	unsigned char type;
-	char pad9[3];
+	char unbekannt_9[3];
 	int key;
-	char pad10[8];
+	char unbekannt_10[8];
 	GAME_TIMESTAMP t;
 	unsigned char flags;
-	char pad27;
+	char unbekannt_27;
 	int busy;
-	char pad2c[4];
+	char unbekannt_2c[4];
 	char active;
-	char pad31[0xe3];
+	char unbekannt_31[0xe3];
 } CutsceneUpdEnt;
 /* SIZE 0x114 */
 
 typedef struct {
 	EVENT_CHECK fn;
-	char pad4[0x10];
+	char unbekannt_4[0x10];
 } Kind;
 /* SIZE 0x14 */
 
@@ -7589,15 +7577,15 @@ int cut_UpdateCutscenes(void)
 /* --- cut_FindLowestIdFlaggedCutscene.c --- */
 typedef struct {
 	int id;
-	char pad4[4];
+	char unbekannt_4[4];
 	unsigned char type;
-	char pad9[0xb];
+	char unbekannt_9[0xb];
 	int key;
-	char pad18[0xe];
+	char unbekannt_18[0xe];
 	unsigned char flags;
-	char pad27[9];
+	char unbekannt_27[9];
 	char active;
-	char pad31[3];
+	char unbekannt_31[3];
 	int list[16];
 	char tail[0xa0];
 } Ent114;
@@ -7928,17 +7916,17 @@ char d3_ApplyObjectTextureSetCallback(char* obj, int* id)
 
 /* --- d2_group.c --- */
 typedef struct {
-	char pad0[0xc];
+	char unbekannt_0[0xc];
 	int w;
 	int h;
-	char pad14[0x14];
+	char unbekannt_14[0x14];
 	int* ids;
 	int count;
 } Screen;
 typedef struct {
-	char pad0[0x20];
+	char unbekannt_0[0x20];
 	int kind;
-	char pad24[0x2d0];
+	char unbekannt_24[0x2d0];
 } Obj2f4;
 typedef D2_RADIO_GROUP_TAIL List8c;
 
@@ -7965,7 +7953,7 @@ int d2_UpdateProgressBar(int h, int total, int reset)
 			((1.0f -
 			  (float) ((*(unsigned int*) &gm_GameTicks) - d2_ProgressBarStartTick) / d2_ProgressBarTotalDuration) *
 			 100.0f);
-		pct = max(v, 0);
+		pct = CUT_MAX(v, 0);
 	}
 	d2_SetElementValue(h, 0, 100, pct);
 	return pct;
