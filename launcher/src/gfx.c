@@ -322,17 +322,18 @@ void gfx_picture(Gfx* g, const Image* from, float x, float y)
 
 u32 color_mix(u32 a, u32 b, float t)
 {
+	const __m128i zero = _mm_setzero_si128();
 	int k = (int) (clampf(t, 0, 1) * 256 + 0.5f);
-	int i;
-	u32 out = 0;
+	__m128i p = _mm_unpacklo_epi8(_mm_cvtsi32_si128((int) a), zero);
+	__m128i q = _mm_unpacklo_epi8(_mm_cvtsi32_si128((int) b), zero);
+	__m128i delta = _mm_unpacklo_epi16(_mm_sub_epi16(q, p), zero);
+	__m128i n = _mm_add_epi32(_mm_madd_epi16(delta, _mm_set1_epi32(k)), _mm_set1_epi32(128));
+	__m128i bias = _mm_and_si128(_mm_srai_epi32(n, 31), _mm_set1_epi32(255));
+	__m128i mixed = _mm_add_epi32(_mm_unpacklo_epi16(p, zero), _mm_srai_epi32(_mm_add_epi32(n, bias), 8));
 
-	for (i = 0; i < 32; i += 8) {
-		int p = (int) (a >> i & 255);
-		int q = (int) (b >> i & 255);
-
-		out |= (u32) (p + ((q - p) * k + 128) / 256) << i;
-	}
-	return out;
+	/* Signed division rounds toward zero; an arithmetic shift rounds down. */
+	mixed = _mm_packs_epi32(mixed, mixed);
+	return (u32) _mm_cvtsi128_si32(_mm_packus_epi16(mixed, mixed));
 }
 
 u32 color_mul(u32 a, u32 b)
