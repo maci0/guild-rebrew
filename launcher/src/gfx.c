@@ -448,6 +448,7 @@ void gfx_end(Gfx* g)
 	free(g->spare_pt);
 	free(g->spare_first);
 	free(g->cells);
+	image_free(&g->radial.pixels);
 	memset(g, 0, sizeof(*g));
 }
 
@@ -923,7 +924,15 @@ static void path_drop(Gfx* g)
 	g->contours = 0;
 }
 
-static u32 premultiply(u32 color)
+/* Keep the x87 coverage and gradient calculations in registers. Passing
+ * their intermediate values as floats rounds some beam edges differently. */
+#ifdef _MSC_VER
+#define PIXEL_INLINE __forceinline
+#else
+#define PIXEL_INLINE
+#endif
+
+static PIXEL_INLINE u32 premultiply(u32 color)
 {
 	u32 a = color >> 24;
 	u32 rb = (color & 0x00ff00ffu) * (a + (a >> 7)) >> 8 & 0x00ff00ffu;
@@ -1062,7 +1071,7 @@ static __m128i dither_colors(u32 a, u32 b)
 	return _mm_unpacklo_epi16(first, last);
 }
 
-static u32 mix_dither(__m128i colors, float t, int x, int y)
+static PIXEL_INLINE u32 mix_dither(__m128i colors, float t, int x, int y)
 {
 	int k = (int) (t * 4096);
 	int noise = bayer[y & 7][x & 7] * 64;
@@ -1122,6 +1131,65 @@ static void fill_stripe(Gfx* g, Box b, float ox, float ux, __m128i colors)
 				d[x] = v >= 0.998f ? source[x] : over(d[x], source[x], (u32) (v * 256 + 0.5f));
 			}
 			x++;
+		}
+	}
+}
+
+/* The sunbeams rotate through a stationary gradient. Keep the premultiplied
+ * colors in each worker's band, independent of the path bounds and coverage. */
+static void fill_radial_band(Gfx* g, Box b, float ox, float oy, float scale, u32 inner, u32 outer)
+{
+	RadialBand* r = &g->radial;
+	Image* im = &r->pixels;
+	int width = g->clip.x1 - g->clip.x0;
+	int height = g->clip.y1 - g->clip.y0;
+	int w = b.x1 - b.x0;
+	__m128i colors = dither_colors(inner, outer);
+	int x, y;
+
+	if (im->w != width || im->h != height) {
+		image_new(im, width, height);
+	}
+	else if (
+		r->x != g->clip.x0 || r->y != g->clip.y0 || r->ox != ox || r->oy != oy || r->scale != scale ||
+		r->inner != inner || r->outer != outer
+	) {
+		image_clear(im, 0);
+	}
+	r->x = g->clip.x0;
+	r->y = g->clip.y0;
+	r->ox = ox;
+	r->oy = oy;
+	r->scale = scale;
+	r->inner = inner;
+	r->outer = outer;
+	for (y = b.y0; y < b.y1; y++) {
+		const float* row = g->cells + (y - b.y0) * w;
+		u32* source = im->px + (y - r->y) * width + (b.x0 - r->x);
+		u32* d = g->im->px + y * g->im->w + b.x0;
+		float sum = 0;
+		float dy = (float) y + 0.5f - oy;
+
+		for (x = 0; x < w; x++) {
+			float v;
+
+			if (sum >= -0.002f && sum <= 0.002f && x + 4 <= w &&
+				_mm_movemask_ps(_mm_cmpeq_ps(_mm_loadu_ps(row + x), _mm_setzero_ps())) == 15) {
+				x += 3;
+				continue;
+			}
+			sum += row[x];
+			v = sum < 0 ? -sum : sum;
+			if (v > 0.002f) {
+				/* Transparent samples can safely be computed again. */
+				if (!source[x]) {
+					float dx = (float) (b.x0 + x) + 0.5f - ox;
+					float t = (float) sqrt(dx * dx + dy * dy) * scale;
+
+					source[x] = premultiply(mix_dither(colors, clampf(t, 0, 1), b.x0 + x, y));
+				}
+				d[x] = over(d[x], source[x], v >= 0.998f ? 256 : (u32) (v * 256 + 0.5f));
+			}
 		}
 	}
 }
@@ -1192,17 +1260,19 @@ void gfx_fill_linear(Gfx* g, float x0, float y0, u32 c0, float x1, float y1, u32
 void gfx_fill_radial(Gfx* g, float cx, float cy, float r, u32 inner, u32 outer)
 {
 	const Matrix* m = &g->m;
+	float ox = cx * m->a + cy * m->c + m->e;
+	float oy = cx * m->b + cy * m->d + m->f;
+	float scale = 1 / (r * gfx_zoom(g));
+	Box b = g->clip;
 
-	fill_gradient(
-		g,
-		1,
-		cx * m->a + cy * m->c + m->e,
-		cx * m->b + cy * m->d + m->f,
-		1 / (r * gfx_zoom(g)),
-		0,
-		inner,
-		outer
-	);
+	if (r >= 128 && g->alpha == 1 && !g->prefix && b.y1 - b.y0 <= 64) {
+		if (cover(g, &b)) {
+			fill_radial_band(g, b, ox, oy, scale, inner, outer);
+		}
+		path_drop(g);
+		return;
+	}
+	fill_gradient(g, 1, ox, oy, scale, 0, inner, outer);
 }
 
 void gfx_mask(Gfx* g, u8* mask, int w, int h)

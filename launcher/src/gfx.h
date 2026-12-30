@@ -33,6 +33,13 @@ typedef struct {
 	float a, b, c, d, e, f;
 } Matrix;
 
+typedef struct {
+	Image pixels;
+	int x, y;
+	float ox, oy, scale;
+	u32 inner, outer;
+} RadialBand;
+
 /* The drawing state: target, clip in pixels, transform from units to pixels and the path under construction. */
 typedef struct {
 	Image* im;
@@ -54,6 +61,7 @@ typedef struct {
 	float* cells;
 	int cell_cap;
 	int prefix; /* pixels to the left in the same band, for paths crossing a tile boundary */
+	RadialBand radial;
 } Gfx;
 
 #define RGB_(r, g, b) (0xff000000u | ((u32) (r) << 16) | ((u32) (g) << 8) | (u32) (b))

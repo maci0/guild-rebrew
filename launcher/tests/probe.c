@@ -622,6 +622,48 @@ static int tiled_paths(void)
 	return ok;
 }
 
+/* Move a translucent mask over the same gradient, then change one cache
+ * input at a time. A full-height draw supplies the uncached reference. */
+static int radial_bands(void)
+{
+	Image whole = {0, 0, 0};
+	Image band = {0, 0, 0};
+	Gfx g;
+	int i, j;
+	int ok = 1;
+
+	image_new(&whole, 288, 96);
+	image_new(&band, 288, 96);
+	gfx_begin(&g, &whole, 1);
+	for (i = 0; i < 40 && ok; i++) {
+		int x = i >= 24 ? 13 : 7;
+		int y = i >= 28 ? 29 : 24;
+		int w = i >= 32 ? 231 : 256;
+		u32 inner = i >= 16 ? 0xffffaa64u : 0x58ffcc80u;
+		u32 outer = i >= 20 ? 0x36110408u : 0x00ffcc80u;
+
+		for (j = 0; j < 2; j++) {
+			gfx_reuse(&g, j ? &band : &whole, 1);
+			image_clear(g.im, HEX(0x456789) + i);
+			if (j) {
+				g.clip = box_make(x, y, x + w, y + 24);
+			}
+			g.alpha = i == 36 ? 0.6f : 1;
+			gfx_rect(&g, 0.25f + (i % 4) * 15, 0, 224.5f, 96);
+			gfx_fill_radial(&g, i >= 4 ? 111 : 106, i >= 8 ? 52 : 44, i >= 12 ? 148 : 132, inner, outer);
+		}
+		for (j = y; j < y + 24 && ok; j++) {
+			int at = j * whole.w + x;
+
+			ok = !memcmp(whole.px + at, band.px + at, w * sizeof(u32));
+		}
+	}
+	gfx_end(&g);
+	image_free(&whole);
+	image_free(&band);
+	return ok;
+}
+
 /* One to three pixels force scalar reflection samples. Compare with the
  * vector path below the last glint, including both clamped edges. */
 static int reflected_rows(Image* whole, Image* strips)
@@ -734,7 +776,7 @@ static int bands(void)
 	}
 	image_free(&b.stage);
 	image_free(&b.copy);
-	return !tiled_paths();
+	return !tiled_paths() || !radial_bands();
 }
 
 static int frames(int count, float hour, int season)
