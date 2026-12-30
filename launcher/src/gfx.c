@@ -182,6 +182,61 @@ static u32 blend4(const u32* a, const u32* b, u32 fx, u32 fy)
 	return ((rb0 * (256 - fy) + rb1 * fy) >> 8 & 0x00ff00ffu) | ((ag0 * (256 - fy) + ag1 * fy) & 0xff00ff00u);
 }
 
+static u32 picture_over(u32 to, u32 color, u32 fade)
+{
+	u32 a;
+
+	if (fade < 256) {
+		color = ((color & 0x00ff00ffu) * fade >> 8 & 0x00ff00ffu) | ((color >> 8 & 0x00ff00ffu) * fade & 0xff00ff00u);
+	}
+	a = color >> 24;
+	if (a >= 254) {
+		return color | 0xff000000u;
+	}
+	if (a) {
+		u32 keep = 256 - a;
+
+		return color +
+			   (((to & 0x00ff00ffu) * keep >> 8 & 0x00ff00ffu) | ((to >> 8 & 0x00ff00ffu) * keep & 0xff00ff00u));
+	}
+	return to;
+}
+
+/* A translated row with one axis already aligned needs at most two samples per pixel. */
+static void translated_row(u32* out, const Image* from, int n, int u, int v, u32 fade)
+{
+	int x = u >> 16;
+	int y = v >> 16;
+	int first = x < 0 ? -x : 0;
+	int end = from->w - 1 - x;
+	u32 fx = (u32) (u >> 8 & 255);
+	u32 fy = (u32) (v >> 8 & 255);
+	u32 mix = fx | fy;
+	int offset = fx ? 1 : from->w;
+	int i;
+
+	if (y < 0 || y >= from->h - 1) {
+		return;
+	}
+	if (end > n) {
+		end = n;
+	}
+	for (i = first; i < end; i++) {
+		const u32* p = from->px + y * from->w + (x + i);
+		u32 color = p[0];
+
+		if (mix) {
+			u32 other = p[offset];
+			u32 keep = 256 - mix;
+			u32 rb = ((color & 0x00ff00ffu) * keep + (other & 0x00ff00ffu) * mix) >> 8 & 0x00ff00ffu;
+			u32 ag = ((color >> 8 & 0x00ff00ffu) * keep + (other >> 8 & 0x00ff00ffu) * mix) & 0xff00ff00u;
+
+			color = rb | ag;
+		}
+		out[i] = picture_over(out[i], color, fade);
+	}
+}
+
 void gfx_picture(Gfx* g, const Image* from, float x, float y)
 {
 	Matrix m = g->m;
@@ -237,11 +292,14 @@ void gfx_picture(Gfx* g, const Image* from, float x, float y)
 		oy = (m.a * dy - m.b * dx) / det - 0.5f;
 		u = (int) (ox * 65536);
 		v = (int) (oy * 65536);
+		if (step_x == 65536 && !step_y && (!(u & 0xff00) || !(v & 0xff00))) {
+			translated_row(o, from, b.x1 - b.x0, u, v, fade);
+			continue;
+		}
 		for (px = b.x0; px < b.x1; px++, o++, u += step_x, v += step_y) {
 			int ix = u >> 16;
 			int iy = v >> 16;
 			u32 c;
-			u32 a;
 
 			if (ix < 0 || iy < 0 || ix >= from->w - 1 || iy >= from->h - 1) {
 				continue;
@@ -257,19 +315,7 @@ void gfx_picture(Gfx* g, const Image* from, float x, float y)
 				(u32) (u >> 8 & 255),
 				(u32) (v >> 8 & 255)
 			);
-			if (fade < 256) {
-				c = ((c & 0x00ff00ffu) * fade >> 8 & 0x00ff00ffu) | ((c >> 8 & 0x00ff00ffu) * fade & 0xff00ff00u);
-			}
-			a = c >> 24;
-			if (a >= 254) {
-				*o = c | 0xff000000u;
-			}
-			else if (a) {
-				u32 keep = 256 - a;
-
-				*o = c +
-					 (((*o & 0x00ff00ffu) * keep >> 8 & 0x00ff00ffu) | ((*o >> 8 & 0x00ff00ffu) * keep & 0xff00ff00u));
-			}
+			*o = picture_over(*o, c, fade);
 		}
 	}
 }
