@@ -368,10 +368,22 @@ Box box_join(Box a, Box b)
 void gfx_begin(Gfx* g, Image* im, float zoom)
 {
 	memset(g, 0, sizeof(*g));
+	gfx_reuse(g, im, zoom);
+}
+
+void gfx_reuse(Gfx* g, Image* im, float zoom)
+{
+	Matrix m = {0, 0, 0, 0, 0, 0};
+
 	g->im = im;
 	g->clip = box_make(0, 0, im->w, im->h);
-	g->m.a = zoom;
-	g->m.d = zoom;
+	m.a = zoom;
+	m.d = zoom;
+	g->m = m;
+	g->points = 0;
+	g->contours = 0;
+	g->at.x = 0;
+	g->at.y = 0;
 	g->zoom = zoom;
 	g->alpha = 1;
 }
@@ -380,6 +392,8 @@ void gfx_end(Gfx* g)
 {
 	free(g->pt);
 	free(g->first);
+	free(g->spare_pt);
+	free(g->spare_first);
 	free(g->cells);
 	memset(g, 0, sizeof(*g));
 }
@@ -941,17 +955,23 @@ static void outline(Gfx* g, float w0, float w1, float w2)
 	int* first = g->first;
 	int points = g->points;
 	int contours = g->contours;
+	int point_cap = g->point_cap;
+	int contour_cap = g->contour_cap;
 	Matrix keep = g->m;
 	float zoom = gfx_zoom(g);
 	int c;
 	int i;
 
-	g->pt = 0;
+	g->pt = g->spare_pt;
+	g->spare_pt = pt;
 	g->points = 0;
-	g->point_cap = 0;
-	g->first = 0;
+	g->point_cap = g->spare_point_cap;
+	g->spare_point_cap = point_cap;
+	g->first = g->spare_first;
+	g->spare_first = first;
 	g->contours = 0;
-	g->contour_cap = 0;
+	g->contour_cap = g->spare_contour_cap;
+	g->spare_contour_cap = contour_cap;
 	memset(&g->m, 0, sizeof(g->m));
 	g->m.a = 1;
 	g->m.d = 1;
@@ -999,8 +1019,6 @@ static void outline(Gfx* g, float w0, float w1, float w2)
 			}
 		}
 	}
-	free(pt);
-	free(first);
 	g->m = keep;
 }
 
