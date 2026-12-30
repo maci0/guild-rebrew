@@ -47,7 +47,8 @@ jobs=
 # /W4 rejects the nameless unions in the headers of Windows.
 compile windows /W3 launcher games config patch speaker & jobs="$jobs $!"
 compile pages /W4 ui strings fix_table charter seal arms & jobs="$jobs $!"
-compile town /W4 scene town town_map life heavens & jobs="$jobs $!"
+compile town /W4 scene town town_map heavens & jobs="$jobs $!"
+compile life /W4 life people birds windows street ship waterfowl ferry fish rings bank & jobs="$jobs $!"
 compile effects /W4 effects light sparks fireworks river weather aurora celestial & jobs="$jobs $!"
 compile base /W4 gfx text art jpeg sky sound ftol & jobs="$jobs $!"
 # RC.EXE aborts under wibo, the other runner.

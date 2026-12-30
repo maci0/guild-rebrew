@@ -107,6 +107,11 @@ u32 ink(float distance)
 	return color_mix(color_mix(INK, HEX(0x0a0c1c), town.now.night * 0.7f), town.now.haze, distance * 0.9f);
 }
 
+u32 cloth_light(void)
+{
+	return color_mix(town.now.light, HEX(0xffffff), 0.14f);
+}
+
 /* ---- Things that also move around ---- */
 
 void beam(Gfx* g, float x0, float y0, float x1, float y1, float w, u32 color)

@@ -98,6 +98,8 @@ int image_fit(Image* im, int w, int h);
 /* A material in the present light, seen from a distance of 0 (near) to 1. */
 u32 lit(u32 base, float distance, float shade);
 u32 ink(float distance);
+/* The light on painted cloth. Night leaves it a little more than the walls get. */
+u32 cloth_light(void);
 void beam(Gfx* g, float x0, float y0, float x1, float y1, float w, u32 color);
 void merlons(Gfx* g, float x, float y, float w, float size, float distance, u32 color);
 void barrel(Gfx* g, float x, float y, float s);

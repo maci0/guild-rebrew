@@ -152,6 +152,8 @@ float clampf(float v, float low, float high);
 /* A step toward a value that ends there. */
 float toward(float v, float to, float step);
 float smooth(float t);
+/* Repeats the range from `low` to `high` along all numbers. */
+float wrap(float v, float low, float high);
 /* floor() and ceil() as integers. The library functions reload the state of the FPU each time. */
 int below(double v);
 int above(double v);

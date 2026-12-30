@@ -647,3 +647,8 @@ void river_draw(Gfx* g)
 {
 	river_draw_from(g, 0);
 }
+
+int water_side(const Gfx* g, float y, float overlap, int mirrored)
+{
+	return mirrored ? (y - overlap) * town.zoom < g->clip.y1 : (y + overlap) * town.zoom > g->clip.y0;
+}

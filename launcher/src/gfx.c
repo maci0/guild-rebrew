@@ -265,6 +265,13 @@ float smooth(float t)
 	return t * t * (3 - 2 * t);
 }
 
+float wrap(float v, float low, float high)
+{
+	float t = (float) fmod(v - low, high - low);
+
+	return low + (t < 0 ? t + high - low : t);
+}
+
 void (*gfx_pool)(Job job, void* data, int count);
 
 void gfx_each(Job job, void* data, int count)

@@ -1,5 +1,6 @@
 #include "scene.h"
 
+#include "birds.h"
 #include "effects.h"
 #include "fireworks.h"
 #include "heavens.h"
@@ -9,6 +10,7 @@
 #include "sparks.h"
 #include "town.h"
 #include "weather.h"
+#include "windows.h"
 
 #include <math.h>
 #include <string.h>
@@ -60,7 +62,7 @@ void scene_title(const Image* title, float x, float y)
 
 void scene_bells(void)
 {
-	life_doves();
+	doves_release();
 }
 
 void scene_clock(int hour, int minute)
@@ -119,7 +121,7 @@ void scene_step(float step, const Point* mouse)
 		last = *mouse;
 	}
 	run_hours(step);
-	life_stir(step);
+	life_step(step);
 	effects_step(step);
 	hole_closed |= heavens_step(step);
 	beds();
@@ -235,7 +237,7 @@ static void draw_river(Gfx* g, ArmsPaint* paint)
 {
 	(void) paint;
 	life_river(g);
-	life_bank(g, town.seconds);
+	life_bank(g);
 	effects_weather(g);
 }
 
@@ -584,7 +586,7 @@ int scene_at(float x, float y)
 	if (x > 878 && x < 992 && y > 190 && y < 400) {
 		return ON_CHURCH;
 	}
-	if (y >= 330 && town.now.night > 0.3f && life_window_at(x, y)) {
+	if (y >= 330 && town.now.night > 0.3f && window_at(x, y)) {
 		return ON_WINDOW;
 	}
 	return y > 176 && y < 330 ? ON_CLOUD : ON_NOTHING;
@@ -605,7 +607,7 @@ void scene_click(int what, float x, float y, const Arms* arms)
 		weather_shower();
 		break;
 	case ON_CHURCH:
-		life_doves();
+		doves_release();
 		break;
 	case ON_BANNER:
 		sparks_gold(x, y, 35, 110);
@@ -619,7 +621,7 @@ void scene_click(int what, float x, float y, const Arms* arms)
 
 void scene_celebrate(const Arms* arms, float seconds)
 {
-	life_doves();
+	doves_release();
 	fireworks_start(arms, seconds);
 }
 
