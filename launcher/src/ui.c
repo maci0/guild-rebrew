@@ -7,6 +7,7 @@
 #include "sound.h"
 #include "text.h"
 
+#include <emmintrin.h>
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
@@ -1121,6 +1122,14 @@ static void draw_top(Gfx* g)
 }
 
 /* By night a candle near the mouse lights the parchment. */
+static __m128i candle_scale(__m128i value, __m128i scale)
+{
+	__m128i low = _mm_mullo_epi16(value, scale);
+	__m128i high = _mm_mulhi_epu16(value, scale);
+
+	return _mm_or_si128(_mm_srli_epi16(low, 8), _mm_slli_epi16(high, 8));
+}
+
 static void candle(Image* frame, const Box* clip, int ox, int oy)
 {
 	float gloom = scene_gloom();
@@ -1135,6 +1144,19 @@ static void candle(Image* frame, const Box* clip, int ox, int oy)
 	u32 warm_green = (u32) (256 - 17 * gloom);
 	u32 warm_blue = (u32) (256 - 52 * gloom);
 	Box b = box_cut(*clip, box_make(ox, oy, ox + u.sheet.w, oy + u.sheet.h));
+	const __m128i warm = _mm_set_epi16(
+		0,
+		(short) warm_red,
+		(short) warm_green,
+		(short) warm_blue,
+		0,
+		(short) warm_red,
+		(short) warm_green,
+		(short) warm_blue
+	);
+	const __m128i zero = _mm_setzero_si128();
+	const __m128i opaque = _mm_set1_epi32((int) 0xff000000u);
+	const __m128i threshold = _mm_set1_epi32(199);
 	int x;
 	int y;
 
@@ -1159,7 +1181,38 @@ static void candle(Image* frame, const Box* clip, int ox, int oy)
 				dx = ((float) x / z - cx) / 230;
 				from = (int) ((least + (1.05f - least) * flicker / (1 + (dx * dx + dy * dy) * 0.95f)) * 65536);
 			}
-			for (i = x; i < end; i++) {
+			for (i = x; i + 4 <= end; i += 4) {
+				__m128i cover = _mm_loadu_si128((const __m128i*) (s + i));
+				__m128i mask = _mm_cmpgt_epi32(_mm_srli_epi32(cover, 24), threshold);
+				int delta = to - from;
+				short a;
+				short b0;
+				short c;
+				short d;
+				__m128i low;
+				__m128i high;
+				__m128i source;
+				__m128i lit;
+
+				if (!_mm_movemask_epi8(mask)) {
+					continue;
+				}
+				a = (short) ((u32) (from + delta * (i - x) / 16) >> 8);
+				b0 = (short) ((u32) (from + delta * (i - x + 1) / 16) >> 8);
+				c = (short) ((u32) (from + delta * (i - x + 2) / 16) >> 8);
+				d = (short) ((u32) (from + delta * (i - x + 3) / 16) >> 8);
+				low = candle_scale(_mm_set_epi16(b0, b0, b0, b0, a, a, a, a), warm);
+				high = candle_scale(_mm_set_epi16(d, d, d, d, c, c, c, c), warm);
+				source = _mm_loadu_si128((const __m128i*) (o + i));
+				low = candle_scale(_mm_unpacklo_epi8(source, zero), low);
+				high = candle_scale(_mm_unpackhi_epi8(source, zero), high);
+				lit = _mm_or_si128(_mm_packus_epi16(low, high), opaque);
+				_mm_storeu_si128(
+					(__m128i*) (o + i),
+					_mm_or_si128(_mm_and_si128(mask, lit), _mm_andnot_si128(mask, source))
+				);
+			}
+			for (; i < end; i++) {
 				u32 c = o[i];
 				u32 cover = s[i] >> 24;
 				u32 l = (u32) (from + (to - from) * (i - x) / 16) >> 8;
