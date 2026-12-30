@@ -233,6 +233,6 @@
   ],
   "notes": [
     "In the simulator try_ok is constant during one call, so a failing call runs all four tries. In the game each try calls amt_SelectBuilding again and can return a different building.",
-    "The callback is registered as method 0x30 (am_Open1:2501) and never returns its own id."
+    "The callback is registered as method 0x30 (am_Open1:821) and never returns its own id."
   ]
 }

@@ -53,7 +53,7 @@ stateDiagram-v2
 | 6 | No supermap | scene-load |  | No supermap | The loaded scene has a floor and no map exists. |  |  | `d3_LoadScene:173` |
 | 7 | Supermap allocated | scene-load | `!has_floor` | Supermap allocated | The loaded scene has no floor; the existing map is rebuilt. |  | `d3sm_Update` | `d3_LoadScene:167` |
 | 8 | Supermap allocated | scene-load |  | No supermap | The loaded scene has a floor, so the map is freed. |  | `d3sm_Destroy` | `d3_LoadScene:174` |
-| 9 | Supermap allocated | release-cache |  | No supermap | Engine shutdown releases the shadow cache and frees the map. |  | `d3sm_Destroy` | `d3s_ReleaseCache:19` |
+| 9 | Supermap allocated | release-cache |  | No supermap | Engine shutdown releases the shadow cache and frees the map. |  | `d3sm_Destroy` | `d3s_ReleaseCache:18` |
 
 ## Events
 

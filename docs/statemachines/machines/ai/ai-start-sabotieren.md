@@ -77,25 +77,25 @@ stateDiagram-v2
 | 0 | Not evaluated | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblSabotieren:1` |
 | 1 | Rejected (returns 0) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblSabotieren:1` |
 | 2 | Selected (returns 0x17 or sub-method id) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblSabotieren:1` |
-| 3 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` | `gm_GetSeasonTreasury` | `am_PssblSabotieren:17` |
-| 4 | busy == 0? | automatic |  | Residence and object 0x14? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblSabotieren:19` |
-| 5 | Residence and object 0x14? | automatic | `!has_home && !kind3` | Delegate to sub-method | Empty request, request code 1. |  |  | `am_PssblSabotieren:26` |
-| 6 | Residence and object 0x14? | automatic | `kind3 && !flag_2` | Rejected (returns 0) | A kind 3 entity without mask 2 at +0x1e8 cannot sabotage. | returns `0` |  | `am_PssblSabotieren:35` |
-| 7 | Residence and object 0x14? | automatic | `!kind3 && !has_0x14` | Delegate to sub-method | Buy request {type 2, object 0x14, 1, f 0.22} for {type 4, residence id, 1}, request code 1. |  | `gm_ff_Objekt` | `am_PssblSabotieren:48` |
-| 8 | Residence and object 0x14? | automatic |  | Law 0x18 deterrent roll? | The actor is equipped. The law is consulted. |  | `gm_GetLawEntry` | `am_PssblSabotieren:55` |
-| 9 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 0x17 or sub-method id) | The character first gets what it lacks: a residence, object 0x14 or, after a failed skill roll, a preparation for the sabotage. The records are copied at am_PssblSabotieren:28,50,99. | `ret = sub_ret` | `ai_SelectBestMethod` | `am_PssblSabotieren:27` |
-| 10 | Delegate to sub-method | automatic |  | Rejected (returns 0) | No method can provide the prerequisite right now, so the plan is dropped for this turn. | returns `0` |  | `am_PssblSabotieren:31` |
-| 11 | Law 0x18 deterrent roll? | automatic | `law6 != 0 && rnd4 == 0 && !feud` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_RandomMod` | `am_PssblSabotieren:56` |
-| 12 | Law 0x18 deterrent roll? | automatic |  | Incoming request empty? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblSabotieren:56` |
-| 13 | Incoming request empty? | automatic | `out1_kind != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `am_PssblSabotieren:59` |
-| 14 | Incoming request empty? | automatic |  | Target building? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblSabotieren:59` |
-| 15 | Target building? | automatic | `!target_ok` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_SelectBuilding` `gm_FindById` `he_HasNoActiveAction0x88` | `am_PssblSabotieren:67` |
-| 16 | Target building? | automatic |  | Cost within 44% of treasury? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblSabotieren:67` |
-| 17 | Cost within 44% of treasury? | automatic | `treasury * 44 / 100 < cost` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalculateGebaeudeValue` `gm_CalcPersonWealth` `prv_EvalPriv` | `am_PssblSabotieren:88` |
-| 18 | Cost within 44% of treasury? | automatic |  | Skill roll | This test is passed and the evaluation moves on to the next question. |  | `gm_CalcSkillDuelScore` `gm_RandomFloat01` | `am_PssblSabotieren:89` |
-| 19 | Skill roll | automatic | `!roll_ok` | Delegate to sub-method | Request {type 0xe, a 2, b 1, f 0}, request code 0. |  |  | `am_PssblSabotieren:97` |
-| 20 | Skill roll | automatic | `!unblocked` | Rejected (returns 0) | Another event or action already affects the target, so sabotage is pointless now. | returns `0` | `he_HasNoActiveEvent04b` `he_HasNoActiveAction0x2e` `he_HasNoActiveAction0x62` `he_HasNoActiveAction0x88` | `am_PssblSabotieren:104` |
-| 21 | Skill roll | automatic |  | Selected (returns 0x17 or sub-method id) | The character will have the rival's building sabotaged. out1 = {type 4, building id, 1, d cost, f law6 * 2 + 1}. | `ret = 0x17`<br>returns `0x17` |  | `am_PssblSabotieren:120` |
+| 3 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` | `gm_GetSeasonTreasury` | `am_PssblSabotieren:19` |
+| 4 | busy == 0? | automatic |  | Residence and object 0x14? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblSabotieren:21` |
+| 5 | Residence and object 0x14? | automatic | `!has_home && !kind3` | Delegate to sub-method | Empty request, request code 1. |  |  | `am_PssblSabotieren:28` |
+| 6 | Residence and object 0x14? | automatic | `kind3 && !flag_2` | Rejected (returns 0) | A kind 3 entity without mask 2 at +0x1e8 cannot sabotage. | returns `0` |  | `am_PssblSabotieren:37` |
+| 7 | Residence and object 0x14? | automatic | `!kind3 && !has_0x14` | Delegate to sub-method | Buy request {type 2, object 0x14, 1, f 0.22} for {type 4, residence id, 1}, request code 1. |  | `gm_ff_Objekt` | `am_PssblSabotieren:50` |
+| 8 | Residence and object 0x14? | automatic |  | Law 0x18 deterrent roll? | The actor is equipped. The law is consulted. |  | `gm_GetLawEntry` | `am_PssblSabotieren:57` |
+| 9 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 0x17 or sub-method id) | The character first gets what it lacks: a residence, object 0x14 or, after a failed skill roll, a preparation for the sabotage. The records are copied at am_PssblSabotieren:30,52,101. | `ret = sub_ret` | `ai_SelectBestMethod` | `am_PssblSabotieren:29` |
+| 10 | Delegate to sub-method | automatic |  | Rejected (returns 0) | No method can provide the prerequisite right now, so the plan is dropped for this turn. | returns `0` |  | `am_PssblSabotieren:33` |
+| 11 | Law 0x18 deterrent roll? | automatic | `law6 != 0 && rnd4 == 0 && !feud` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_RandomMod` | `am_PssblSabotieren:58` |
+| 12 | Law 0x18 deterrent roll? | automatic |  | Incoming request empty? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblSabotieren:58` |
+| 13 | Incoming request empty? | automatic | `out1_kind != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `am_PssblSabotieren:61` |
+| 14 | Incoming request empty? | automatic |  | Target building? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblSabotieren:61` |
+| 15 | Target building? | automatic | `!target_ok` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_SelectBuilding` `gm_FindById` `he_HasNoActiveAction0x88` | `am_PssblSabotieren:69` |
+| 16 | Target building? | automatic |  | Cost within 44% of treasury? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblSabotieren:69` |
+| 17 | Cost within 44% of treasury? | automatic | `treasury * 44 / 100 < cost` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalculateGebaeudeValue` `gm_CalcPersonWealth` `prv_EvalPriv` | `am_PssblSabotieren:90` |
+| 18 | Cost within 44% of treasury? | automatic |  | Skill roll | This test is passed and the evaluation moves on to the next question. |  | `gm_CalcSkillDuelScore` `gm_RandomFloat01` | `am_PssblSabotieren:91` |
+| 19 | Skill roll | automatic | `!roll_ok` | Delegate to sub-method | Request {type 0xe, a 2, b 1, f 0}, request code 0. |  |  | `am_PssblSabotieren:99` |
+| 20 | Skill roll | automatic | `!unblocked` | Rejected (returns 0) | Another event or action already affects the target, so sabotage is pointless now. | returns `0` | `he_HasNoActiveEvent04b` `he_HasNoActiveAction0x2e` `he_HasNoActiveAction0x62` `he_HasNoActiveAction0x88` | `am_PssblSabotieren:106` |
+| 21 | Skill roll | automatic |  | Selected (returns 0x17 or sub-method id) | The character will have the rival's building sabotaged. out1 = {type 4, building id, 1, d cost, f law6 * 2 + 1}. | `ret = 0x17`<br>returns `0x17` |  | `am_PssblSabotieren:122` |
 
 ## Events
 

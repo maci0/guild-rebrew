@@ -142,7 +142,7 @@
         "err_Inform"
       ],
       "doc": "The file cannot be opened: \"Could not open textfile:<path>\" is reported and 0 is returned before the name is stored.",
-      "src": "txt_loadTextFile:40"
+      "src": "txt_loadTextFile:41"
     },
     {
       "from": "loaded",
@@ -153,7 +153,7 @@
         "m_free_debug"
       ],
       "doc": "The string buffer is freed and the pointer cleared; the rest of the slot is left as is.",
-      "src": "io_FreeTextFile:10"
+      "src": "io_FreeTextFile:11"
     },
     {
       "from": "released",
@@ -164,7 +164,7 @@
         "m_free_debug"
       ],
       "doc": "Releasing an already released bank passes the null buffer to m_free_debug again and changes nothing.",
-      "src": "io_FreeTextFile:8"
+      "src": "io_FreeTextFile:9"
     },
     {
       "from": "released",

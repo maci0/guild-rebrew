@@ -1410116,7 +1410116,7 @@ source_hash = "a698e2ab1c5c8b00e862fe555e0cdafabe4c966fe28364d1b4ec8dc8d6123797"
 evidence = "The native copies at 0x00447a47, 0x00447ab0, 0x00447c78 and 0x00447cb0 align with LEA ECX,[EDI+EDI*2], AND ECX,3 and SUB EBX,ECX, then copy bytes, dwords and tail bytes with REP MOVSB/MOVSD/MOVSB. MSVC 6 memcpy probes did not emit the alignment prelude (docs/handwritten-asm.md). The context field names changed; the inline blocks retain the reviewed instructions."
 
 [source.definitions."src/Develop/Units/d3/d3_interface.c".d3_SelectUniverse.GOLDDE]
-source_hash = "6c1d2cfcff87a82d433c093a53bf4d464731fb7270de52b4c6745b4d984974cf"
+source_hash = "a698e2ab1c5c8b00e862fe555e0cdafabe4c966fe28364d1b4ec8dc8d6123797"
 evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00447a47 (movsb/movsd/movsb), 0x00447ab0 (movsb/movsd/movsb), 0x00447c78 (movsb/movsd/movsb), 0x00447cb0 (movsb/movsd/movsb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_interface.c".d3_Transparency.GOLD]
@@ -1411039,7 +1411039,7 @@ source_hash = "a2b1a01951821a9eb55e8a6cb4a5e22f045a3a1f697d8a459a721791e2046f56"
 evidence = "Native Europa1400Gold.exe has reachable INT3 at 0x0053daa1 and 0x0053db2f on failing popup guards and resumes in the function. MSVC 6.0 SP5 Processor Pack /O2 /Gd /Oi emits an external transfer for __debugbreak and an import transfer for DebugBreak, unlike these one-byte in-body instructions (docs/handwritten-asm.md, int 3 checks)."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he.c".he_CloseForm.GOLDDE]
-source_hash = "229fb460562316112b7a3a3739fa757759f96c78ac26fc72faacd87c9ec1704c"
+source_hash = "a2b1a01951821a9eb55e8a6cb4a5e22f045a3a1f697d8a459a721791e2046f56"
 evidence = "Native GildeGold.exe has reachable INT3 at 0x0053d841 and 0x0053d8cf on the failing guard paths and resumes in the function. MSVC 6.0 SP5 Processor Pack /O2 /Gd /Oi emits an external transfer for __debugbreak and an import transfer for DebugBreak, unlike these one-byte in-body instructions (docs/handwritten-asm.md, int 3 checks)."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he.c".he_CloseForm.GOLDTL]
@@ -1411050,7 +1411050,7 @@ source_hash = "93d7af349abefe6ca35a352a3dc1f4e1c5b06fd9e1804fbae5265d22bea7331d"
 evidence = "Native Europa1400Gold.exe has reachable INT3 at 0x0053da4e and 0x0053da58 on failing popup guards and resumes in the function. MSVC 6.0 SP5 Processor Pack /O2 /Gd /Oi emits an external transfer for __debugbreak and an import transfer for DebugBreak, unlike these one-byte in-body instructions (docs/handwritten-asm.md, int 3 checks)."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he.c".he_OpenForm.GOLDDE]
-source_hash = "196390118f6ef9fc9f9f7b3831727f3274047cdbb42a7e3cb5a86ec2b438fe21"
+source_hash = "93d7af349abefe6ca35a352a3dc1f4e1c5b06fd9e1804fbae5265d22bea7331d"
 evidence = "Native GildeGold.exe has reachable INT3 at 0x0053d7ee and 0x0053d7f8 on the failing guard paths and resumes in the function. MSVC 6.0 SP5 Processor Pack /O2 /Gd /Oi emits an external transfer for __debugbreak and an import transfer for DebugBreak, unlike these one-byte in-body instructions (docs/handwritten-asm.md, int 3 checks)."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he.c".he_OpenForm.GOLDTL]
@@ -1411135,11 +1411135,11 @@ source_hash = "9c4a2564a7a1f3a222649e9fccf0a57c970578a6bfc08dc985ea92a093ff25ee"
 evidence = "Inference: very likely original inline assembly in native GOLDTL parent SaveBMP24 at 0x401ed0 (complete 26-byte fill cores at 0x401eee, 0x401f1d) and at the reviewed native GOLDTL SaveBMP8 core sites 0x401d31, 0x401d60. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts, with operand homing directly checked in both client building-table instances (spilling literal 0x3f0 and reloading EBX before the core). This family inference is independent of failed C searches; compiler controls and archive/stock-library exclusions only corroborate it. Goal108 independently checks the 2 SaveBMP24 cores (rejecting a one-byte slide at each) and freshly checks 209 distinct target/site pairs including SaveBMP8 0x401d31, 0x401d60. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. The existing source block is preserved; helper names, original macro spelling/authorship, full-function byte verdict, raw-link placement, provider, layout and storage-owner proof are not claimed. Evidence: .scratch/goal108-assembly-provenance/warning-core-checks.json, native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/DieGildeAddOn/cutscenes/cutscene.c".cut_ExecuteCutscene.GOLDDETL]
-source_hash = "0e4c8ef78942c4012557e4c58914a4d3ae2028959f9801248f4e08caf42a27da"
+source_hash = "3e6ece4f29991cefdf1838b391b6892937cda7940a1aeb6677c6bae99ce3591d"
 evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x004d22f0 (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/DieGildeAddOn/cutscenes/cutscene.c".cut_ExecuteCutscene.GOLDDE]
-source_hash = "0e4c8ef78942c4012557e4c58914a4d3ae2028959f9801248f4e08caf42a27da"
+source_hash = "3e6ece4f29991cefdf1838b391b6892937cda7940a1aeb6677c6bae99ce3591d"
 evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x004e4100 (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d2.v1/d2.c".d2_TextOut.GOLDTL]
@@ -1411634,11 +1411634,11 @@ source_hash = "52b27fca5f3c884f305ca90c1c8bfdc1b05d26bc1b86ec82b68f125b52e9b7d2"
 evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x004afc6c (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_meister.c".ai_MeisterTradeFernEinkauf.GOLDDE]
-source_hash = "206733667c46cf8d3e7b18e0b1e9aba56bc73b725097cb382ea49d1cfce887b9"
+source_hash = "dfbca3a6fded72b1a183070b541c3438926227da177a418256a6ee94f3fd7139"
 evidence = "Native GildeGold.exe has reachable INT3 at 0x0048d07f on the failing guard paths and resumes in the function. MSVC 6.0 SP5 Processor Pack /O2 /Gd /Oi emits an external transfer for __debugbreak and an import transfer for DebugBreak, unlike these one-byte in-body instructions (docs/handwritten-asm.md, int 3 checks)."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_meister.c".ai_MeisterTradeFernEinkauf.GOLD]
-source_hash = "206733667c46cf8d3e7b18e0b1e9aba56bc73b725097cb382ea49d1cfce887b9"
+source_hash = "dfbca3a6fded72b1a183070b541c3438926227da177a418256a6ee94f3fd7139"
 evidence = "Native Europa1400Gold.exe has reachable INT3 at 0x0048d06f on the failing guard paths and resumes in the function. MSVC 6.0 SP5 Processor Pack /O2 /Gd /Oi emits an external transfer for __debugbreak and an import transfer for DebugBreak, unlike these one-byte in-body instructions (docs/handwritten-asm.md, int 3 checks)."
 
 [source.definitions."src/Develop/Units/d3/d3_mirror.c".CreateOutlineFromPoints.GOLD]
@@ -1411762,11 +1411762,11 @@ source_hash = "1738eb00d50ba1b495f7419f0654fa106ed3823592258eca4d48749d6a5edfdb"
 evidence = "Native GildeGold.exe executes bare INT3 (0xcc) at 0x00404877, 0x00404884 and 0x0040489b on the three action-link validation failures. Removing the unused DebugBreak fallback preserves the native in-body breakpoint; the pinned MSVC 6 compiler emits an external transfer for DebugBreak."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_WalkOnPathRC.GOLD]
-source_hash = "65e1bd0f4617316124d3ce89bee0220696fa02696559287d14bf5f56c7219359"
+source_hash = "1118dc90cc22821bb6889982fbc4801f520827a482ec6b59f1931211ac9a8d53"
 evidence = "Native Gold 0x00409bd0 carries int3 at 0x00409d09 when waypoint allocation returns 0; the __asm block reproduces that trap in place of the former null dereference. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00409d09 remain in their assertion branches and the source assembly blocks are unchanged."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_WalkOnPathRC.GOLDDE]
-source_hash = "65e1bd0f4617316124d3ce89bee0220696fa02696559287d14bf5f56c7219359"
+source_hash = "1118dc90cc22821bb6889982fbc4801f520827a482ec6b59f1931211ac9a8d53"
 evidence = "The German GildeGold.exe body at 0x00409bd0 equals Gold 0x00409bd0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00409d09 remain in their assertion branches and the source assembly blocks are unchanged."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_TrackEnemy.GOLD]
@@ -1411778,7 +1411778,7 @@ source_hash = "5e5f544e313d84d81cb37de452ca423f14a0c0373025c90f21762bf7981daec0"
 evidence = "Native GildeGold.exe executes bare INT3 (0xcc) at 0x00408628 when waypoint allocation fails. Removing the unused DebugBreak fallback preserves the native in-body breakpoint; the pinned MSVC 6 compiler emits an external transfer for DebugBreak."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_TrackEnemy.GOLDDETL]
-source_hash = "58330633447c957bae465ce9900ab1e9f2c2f58918915ecde7bc3fda0793b69e"
+source_hash = "5e5f544e313d84d81cb37de452ca423f14a0c0373025c90f21762bf7981daec0"
 evidence = "The native GOLDDETL body contains the breakpoint instruction int 3 (0xcc) at 0x408358, inside the function. No C statement of MSVC 6 emits it. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00408358 remain in their assertion branches and the source assembly blocks are unchanged."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_TrackEnemy.GOLDTL]

@@ -67,4 +67,4 @@ stateDiagram-v2
 
 - The range update is d2_SetElementValue(button, 0, quantity, current value). The button is a d2_AddWindowField field (kind 0x41) with flags 10; d2_SetElementValue (GOLDTL 0x00472380, RELOC) takes the numeric branch (flag 2), stores min 0 at +0x1c, max quantity at +0x18 and the old value at +0x12c, and does not clamp: only flag 0x80 fields get the step and minimum adjustment. So the value stays as chosen even when quantity has dropped below it.
 - When a held type has no button and all six are taken, d2_UpdateTrainingRows:82 jumps to the value update with j == 6, which reads the button field one entry past the row's item array. This is what the RELOC body does.
-- Item types whose Objekt prototype kind byte is 9 never get a button (d2_UpdateTrainingRows:?).
+- Item types whose Objekt prototype kind byte is 9 never get a button (d2_UpdateTrainingRows:70).

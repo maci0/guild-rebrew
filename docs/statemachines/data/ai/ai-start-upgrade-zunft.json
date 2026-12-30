@@ -266,13 +266,13 @@
       "to": "rejected",
       "guard": "item_id != 0 || order1_kind != 0 || container_id != 0",
       "returns": "0",
-      "src": "am_PssblUpgradeZunft:25",
+      "src": "am_PssblUpgradeZunft:27",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-pre",
       "to": "c-hall",
-      "src": "am_PssblUpgradeZunft:25",
+      "src": "am_PssblUpgradeZunft:27",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -283,7 +283,7 @@
         "gm_StartFilteredEntitySearch"
       ],
       "returns": "0",
-      "src": "am_PssblUpgradeZunft:45",
+      "src": "am_PssblUpgradeZunft:47",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -293,7 +293,7 @@
         "gm_ff_Objekt",
         "gm_SumQueryEntryValues"
       ],
-      "src": "am_PssblUpgradeZunft:49",
+      "src": "am_PssblUpgradeZunft:51",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -308,7 +308,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "The repair method accepts the job, paid from the guild fund.",
-      "src": "am_PssblUpgradeZunft:67"
+      "src": "am_PssblUpgradeZunft:69"
     },
     {
       "from": "c-repair",
@@ -321,7 +321,7 @@
         "amt_CalcBuildingRepairCost"
       ],
       "doc": "The guild fund cannot pay the repair, so the master considers donating the amount.",
-      "src": "am_PssblUpgradeZunft:74"
+      "src": "am_PssblUpgradeZunft:76"
     },
     {
       "from": "c-repair",
@@ -330,14 +330,14 @@
         "amt_GetUpgrade"
       ],
       "doc": "No repair is needed, or it could not be arranged. The master looks at the furnishings.",
-      "src": "am_PssblUpgradeZunft:94"
+      "src": "am_PssblUpgradeZunft:96"
     },
     {
       "from": "c-upgrade",
       "to": "c-extend",
       "guard": "!upgrade_found",
       "doc": "Nothing is missing, so the master considers enlarging the guild house.",
-      "src": "am_PssblUpgradeZunft:126"
+      "src": "am_PssblUpgradeZunft:128"
     },
     {
       "from": "c-upgrade",
@@ -349,8 +349,8 @@
       "calls": [
         "gm_GetSeasonPrice"
       ],
-      "doc": "The code donates when the item price is below the fund value (comparison t >= price at am_PssblUpgradeZunft:115 fails). This is the branch as matched; the intent looks inverted.",
-      "src": "am_PssblUpgradeZunft:124"
+      "doc": "The code donates when the item price is below the fund value (comparison t >= price at am_PssblUpgradeZunft:117 fails). This is the branch as matched; the intent looks inverted.",
+      "src": "am_PssblUpgradeZunft:126"
     },
     {
       "from": "c-upgrade",
@@ -364,14 +364,14 @@
         "ai_SelectBestMethod"
       ],
       "doc": "A purchase method takes the request for the missing furnishing.",
-      "src": "am_PssblUpgradeZunft:116"
+      "src": "am_PssblUpgradeZunft:118"
     },
     {
       "from": "c-upgrade",
       "to": "rejected",
       "returns": "0",
       "doc": "No method can buy the furnishing now.",
-      "src": "am_PssblUpgradeZunft:118"
+      "src": "am_PssblUpgradeZunft:120"
     },
     {
       "from": "c-extend",
@@ -379,7 +379,7 @@
       "guard": "flags_45",
       "returns": "0",
       "doc": "A bit of mask 0x45 is set in the building's state flags at +0x5a (meaning of these bits not established).",
-      "src": "am_PssblUpgradeZunft:129"
+      "src": "am_PssblUpgradeZunft:131"
     },
     {
       "from": "c-extend",
@@ -387,7 +387,7 @@
       "guard": "at_max_level",
       "returns": "0",
       "doc": "The guild house is already at its largest size.",
-      "src": "am_PssblUpgradeZunft:132"
+      "src": "am_PssblUpgradeZunft:134"
     },
     {
       "from": "c-extend",
@@ -402,7 +402,7 @@
       ],
       "returns": "0x39",
       "doc": "The guild fund covers the extension, so it is ordered.",
-      "src": "am_PssblUpgradeZunft:137"
+      "src": "am_PssblUpgradeZunft:139"
     },
     {
       "from": "c-extend",
@@ -413,7 +413,7 @@
       ],
       "returns": "0",
       "doc": "The master keeps a personal reserve of 80000 and will not donate below it.",
-      "src": "am_PssblUpgradeZunft:148"
+      "src": "am_PssblUpgradeZunft:150"
     },
     {
       "from": "c-extend",
@@ -421,7 +421,7 @@
       "guard": "(treasury - 80000) / 2 < extend_price + 0x20",
       "returns": "0",
       "doc": "Half of what exceeds the reserve does not cover the extension.",
-      "src": "am_PssblUpgradeZunft:151"
+      "src": "am_PssblUpgradeZunft:153"
     },
     {
       "from": "c-extend",
@@ -433,7 +433,7 @@
       ],
       "returns": "0x39",
       "doc": "The master donates the extension price to the guild fund.",
-      "src": "am_PssblUpgradeZunft:153"
+      "src": "am_PssblUpgradeZunft:155"
     },
     {
       "from": "c-donate",
@@ -444,7 +444,7 @@
       ],
       "returns": "0",
       "doc": "The master's treasury is below his reserve.",
-      "src": "am_PssblUpgradeZunft:80"
+      "src": "am_PssblUpgradeZunft:82"
     },
     {
       "from": "c-donate",
@@ -452,7 +452,7 @@
       "guard": "(treasury - 80000) / 4 < need + 0x20",
       "returns": "0",
       "doc": "A quarter of the surplus does not cover the amount.",
-      "src": "am_PssblUpgradeZunft:84"
+      "src": "am_PssblUpgradeZunft:86"
     },
     {
       "from": "c-donate",
@@ -464,12 +464,12 @@
       ],
       "returns": "0x39",
       "doc": "The master donates the missing amount to the guild fund (order {type 1, fund object}, {type 0x12, amount}).",
-      "src": "am_PssblUpgradeZunft:86"
+      "src": "am_PssblUpgradeZunft:88"
     }
   ],
   "notes": [
     "The C body is the evidence used here.",
-    "The range test at am_PssblUpgradeZunft:30 (guild_type < 0x1e && guild_type > 0x21) can never be true, so any other office code falls into the 0x1a category branch.",
+    "The range test at am_PssblUpgradeZunft:32 (guild_type < 0x1e && guild_type > 0x21) can never be true, so any other office code falls into the 0x1a category branch.",
     "On the donation path reached from the repair branch the d field of order1 is 1; from the furnishing branch it is also 1 (flag)."
   ]
 }

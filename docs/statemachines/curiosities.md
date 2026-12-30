@@ -1020,7 +1020,7 @@ Machine: [Council vote dialog](machines/ui/ui-d2-council-vote-dialog.md) · Evid
 
 After the normal cost check, planner rejects cannon shots if 1/4 of actor cash cannot cover the cost.
 
-Machine: [Cannon shot solution cache](machines/game-rules/cannon-shot-solution.md) · Evidence: `GOLDTL 0x004a6210`, `gm_ComputeCannonShot:85`, `gm_ComputeCannonShot:89` · Basis: byte-verified C source
+Machine: [Cannon shot solution cache](machines/game-rules/cannon-shot-solution.md) · Evidence: `GOLDTL 0x004a6210`, `gm_ComputeCannonShot:83`, `gm_ComputeCannonShot:87` · Basis: byte-verified C source
 
 ### Upgrade sets pending bit twice
 
@@ -1056,7 +1056,7 @@ Machine: [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) · Ev
 
 `d2_UpdateKanoneDialog` writes settings locally to shared cache (`0x009a921c`), not via command.
 
-Machine: [Kanone (cannon) aiming screen](machines/ui/ui-d2-kanone-ui.md) · Evidence: `GOLDTL 0x00588200`, `GOLDTL 0x009a921c`, `d2_UpdateKanoneDialog:107` · Basis: byte-verified C source
+Machine: [Kanone (cannon) aiming screen](machines/ui/ui-d2-kanone-ui.md) · Evidence: `GOLDTL 0x00588200`, `GOLDTL 0x009a921c`, `d2_UpdateKanoneDialog:95` · Basis: byte-verified C source
 
 ### Skipping birth skips RNG draws
 
@@ -1134,7 +1134,7 @@ Machine: [Run: change profession](machines/ai/ai-run-change-profession.md) · Ev
 
 Missing ware becomes subgoal only if `market_price >= hall_cash`; lower prices take the separate funding path.
 
-Machine: [AI method 0x39 Upgrade Zunft (pick)](machines/ai/ai-start-upgrade-zunft.md) · Evidence: `GOLDTL 0x004a04b0`, `am_PssblUpgradeZunft:46`, `am_PssblUpgradeZunft:95`, `am_PssblUpgradeZunft:114` · Basis: byte-verified C source
+Machine: [AI method 0x39 Upgrade Zunft (pick)](machines/ai/ai-start-upgrade-zunft.md) · Evidence: `GOLDTL 0x004a04b0`, `am_PssblUpgradeZunft:48`, `am_PssblUpgradeZunft:97`, `am_PssblUpgradeZunft:116` · Basis: byte-verified C source
 
 ### Buildings share scene slot by category
 

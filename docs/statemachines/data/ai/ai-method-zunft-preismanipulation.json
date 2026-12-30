@@ -436,8 +436,8 @@
     }
   ],
   "notes": [
-    "am_PssblZunftPreismanipulation was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with am_PssblZunftPreismanipulation:26-191.",
-    "When a later trade scores below the current lowest one, the code stores index 1 in k, not the loop index (native 0x0049f6d0, am_PssblZunftPreismanipulation:205). The machine treats k as given.",
+    "am_PssblZunftPreismanipulation was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with am_PssblZunftPreismanipulation:26-89.",
+    "When a later trade scores below the current lowest one, the code stores index 1 in k, not the loop index (native 0x0049f6d0, am_PssblZunftPreismanipulation:103). The machine treats k as given.",
     "Score per trade: (total + 1 - own) / total * (16 - own) / 15 * average price ratio, with total and own capped at 15.",
     "am_ExecZunftPreismanipulation is in am_PssblZunftAufruhr and has status RELOC."
   ]

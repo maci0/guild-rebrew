@@ -44,7 +44,7 @@ stateDiagram-v2
 | 0 | No socket | init | `socket_ok` | Socket open | The hosting client prepares to announce game data on the local network. |  | `WSAStartup` `socket` `setsockopt` `bind` | `bc_Init:12` |
 | 1 | No socket | init |  | No socket | No socket could be created. The system error text is fetched and dropped. |  | `GetLastError` `FormatMessageA` | `bc_Init:13` |
 | 2 | Socket open | init |  | Socket open | The socket already exists, so a second call changes nothing. |  |  | `bc_Init:8` |
-| 3 | Socket open | send |  | Socket open | One record goes out to every machine on the local network. | `datagrams++` |  | `bc_Send:17` |
+| 3 | Socket open | send |  | Socket open | One record goes out to every machine on the local network. | `datagrams++` |  | `bc_Send:7-14` |
 | 4 | No socket | send |  | No socket | Without a socket the record is silently dropped. |  |  | `bc_Send:6` |
 | 5 | Socket open | close |  | No socket | The game shuts down and releases the socket. |  |  | `bc_Exit:7` |
 | 6 | No socket | close |  | No socket | Nothing is open, so nothing is closed. |  |  | `bc_Exit:6` |

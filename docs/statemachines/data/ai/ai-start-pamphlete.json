@@ -180,13 +180,13 @@
       "to": "rejected",
       "guard": "busy != 0",
       "returns": "0",
-      "src": "am_PssblPamphlet:9",
+      "src": "am_PssblPamphlet:11",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-busy",
       "to": "c-cool",
-      "src": "am_PssblPamphlet:9",
+      "src": "am_PssblPamphlet:11",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -197,13 +197,13 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "am_PssblPamphlet:13",
+      "src": "am_PssblPamphlet:15",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-cool",
       "to": "c-home",
-      "src": "am_PssblPamphlet:17",
+      "src": "am_PssblPamphlet:19",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -211,14 +211,14 @@
       "to": "c-sub",
       "guard": "!has_home && !kind3",
       "doc": "Request {type 5, a 4, b 1} under parent id 0x28, request code 1.",
-      "src": "am_PssblPamphlet:24"
+      "src": "am_PssblPamphlet:26"
     },
     {
       "from": "c-home",
       "to": "rejected",
       "guard": "kind3 && !flag_4",
       "returns": "0",
-      "src": "am_PssblPamphlet:33",
+      "src": "am_PssblPamphlet:35",
       "doc": "A kind 3 entity without mask 4 at +0x1e8 cannot spread pamphlets."
     },
     {
@@ -229,12 +229,12 @@
         "gm_ff_Objekt"
       ],
       "doc": "Buy request {type 2, object 0x15, 1, f 0.44} for {type 4, residence id, 1} under parent id 0x29, request code 1.",
-      "src": "am_PssblPamphlet:46"
+      "src": "am_PssblPamphlet:48"
     },
     {
       "from": "c-home",
       "to": "c-target",
-      "src": "am_PssblPamphlet:53",
+      "src": "am_PssblPamphlet:55",
       "doc": "The actor is equipped and chooses a victim."
     },
     {
@@ -247,14 +247,14 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "doc": "The character first gets what it lacks: a residence, or object 0x15 to make pamphlets with. The records are copied at am_PssblPamphlet:26,48.",
-      "src": "am_PssblPamphlet:25"
+      "doc": "The character first gets what it lacks: a residence, or object 0x15 to make pamphlets with. The records are copied at am_PssblPamphlet:28,50.",
+      "src": "am_PssblPamphlet:27"
     },
     {
       "from": "c-sub",
       "to": "rejected",
       "returns": "0",
-      "src": "am_PssblPamphlet:29",
+      "src": "am_PssblPamphlet:31",
       "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
     },
     {
@@ -268,19 +268,19 @@
         "ai_SelectPamphletTarget"
       ],
       "returns": "0x29",
-      "src": "am_PssblPamphlet:56",
+      "src": "am_PssblPamphlet:58",
       "doc": "A victim was found and the pamphlet campaign is selected."
     },
     {
       "from": "c-target",
       "to": "rejected",
       "returns": "0",
-      "src": "am_PssblPamphlet:60",
+      "src": "am_PssblPamphlet:62",
       "doc": "ai_SelectPamphletTarget refuses: the actor has no action point left (+0x194 < 1), no ranked candidate is found, he_CountEntityActions or he_HasNoActiveAction0x88 rejects the candidate, more than 3 actions already concern the candidate, or a random roll below count * 0.25 fails."
     }
   ],
   "notes": [
-    "The residence request uses parent id 0x28 (Drohen), not 0x29 (am_PssblPamphlet:24).",
+    "The residence request uses parent id 0x28 (Drohen), not 0x29 (am_PssblPamphlet:26).",
     "Addresses: GOLD 0x0049d0e0, GOLDDE 0x0049d0f0, GOLDTL 0x0049cb20 and GOLDDETL 0x0048b560."
   ]
 }

@@ -188,7 +188,7 @@
         "d3sm_Destroy"
       ],
       "doc": "Engine shutdown releases the shadow cache and frees the map.",
-      "src": "d3s_ReleaseCache:19"
+      "src": "d3s_ReleaseCache:18"
     }
   ],
   "notes": [

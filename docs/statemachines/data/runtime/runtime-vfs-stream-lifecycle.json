@@ -562,7 +562,7 @@
         "m_pool_free"
       ],
       "doc": "The C file is closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs_fclose:55"
+      "src": "vfs_fclose:56"
     },
     {
       "from": "gz-read",
@@ -577,7 +577,7 @@
         "m_pool_free"
       ],
       "doc": "The gzip file is closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs_fclose:52"
+      "src": "vfs_fclose:53"
     },
     {
       "from": "zip-read",
@@ -593,7 +593,7 @@
         "m_pool_free"
       ],
       "doc": "The member and its archive are closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs_fclose:48"
+      "src": "vfs_fclose:49"
     },
     {
       "from": "file-write",
@@ -608,7 +608,7 @@
         "m_pool_free"
       ],
       "doc": "The written file is flushed and closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs_fclose:55"
+      "src": "vfs_fclose:56"
     },
     {
       "from": "gz-write",
@@ -623,7 +623,7 @@
         "m_pool_free"
       ],
       "doc": "The gzip file is finished and closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs_fclose:52"
+      "src": "vfs_fclose:53"
     },
     {
       "from": "mem-read",
@@ -637,7 +637,7 @@
         "m_pool_free"
       ],
       "doc": "The caller keeps its buffer. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs_fclose:59"
+      "src": "vfs_fclose:60"
     },
     {
       "from": "mem-inflate",
@@ -652,7 +652,7 @@
         "m_pool_free"
       ],
       "doc": "The inflate state is released. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs_fclose:13"
+      "src": "vfs_fclose:14"
     },
     {
       "from": "mem-write",
@@ -666,7 +666,7 @@
         "m_pool_free"
       ],
       "doc": "The close call returns how many bytes were written into the buffer. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs_fclose:41"
+      "src": "vfs_fclose:42"
     },
     {
       "from": "mem-deflate",
@@ -682,7 +682,7 @@
         "m_pool_free"
       ],
       "doc": "Deflate is finished, the checksum and the uncompressed length are appended when 8 bytes are left, and the close call returns the compressed size. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs_fclose:16"
+      "src": "vfs_fclose:17"
     },
     {
       "from": "closed",
@@ -692,7 +692,7 @@
         "ret = 0"
       ],
       "doc": "Closing a null stream does nothing.",
-      "src": "vfs_fclose:9"
+      "src": "vfs_fclose:10"
     }
   ],
   "notes": [

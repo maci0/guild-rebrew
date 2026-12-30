@@ -62,7 +62,7 @@ stateDiagram-v2
 | 9 | Buffer allocated | pop | `depth > 0` | Buffer allocated | The noted step went well, so its note is erased. Clears the two text fields and the line of the popped frame. | `depth--`<br>`trap = 0` |  | `PopErrorContext:4` |
 | 10 | Buffer allocated | pop |  | Buffer allocated | A pop without a matching push is a programming error and stops in the debugger. | `trap = 1` |  | `PopErrorContext:21` |
 | 11 | No buffer | dump |  | No buffer | With no stack there is nothing to write to the tracker log. | `dumped = 0`<br>`trap = 0` |  | `tr_log:6` |
-| 12 | Buffer allocated | dump |  | Buffer allocated | Walks from the top frame down to the base and logs each one at severity 0x400 (___tracker.log). | `dumped = depth`<br>`trap = 0` | `err_DoLog` | `tr_log:8` |
+| 12 | Buffer allocated | dump |  | Buffer allocated | Walks from the top frame down to the base and logs each one at severity 0x400 (___tracker.log). | `dumped = depth`<br>`trap = 0` | `err_DoLog` | `tr_log:8-13` |
 | 13 | No buffer | free |  | No buffer | Freeing a stack that was never allocated is a programming error and stops in the debugger. | `trap = 1` |  | `tr_shutdown:21` |
 | 14 | Buffer allocated | free | `depth == 0` | No buffer | At client exit all notes are closed, so the stack memory is returned to the allocator. | `capacity = 0`<br>`trap = 0` | `m_free_debug` | `tr_shutdown:4` |
 | 15 | Buffer allocated | free |  | Buffer allocated | Frames are still pushed (base < top). Nothing is freed. | `trap = 1` |  | `tr_shutdown:21` |

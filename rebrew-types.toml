@@ -358,15 +358,14 @@ symbol = "CH_DUMMY_PICKS"
 size = 132
 native_size = 132
 extent = "allocation"
-evidence = "Reviewed current CH_DUMMY_PICKS after renaming header arg_* parameters and produktion.c entity_id; layout unchanged."
+evidence = "Reviewed current CH_DUMMY_PICKS after renaming header arg_* parameters and produktion.c entity_id; layout unchanged. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
-source_hash = "309d22437c03bcc899d0bbd6452fbe6798ad93adca915afe0023a78187a84736"
+source_hash = "4b1058948dded5c7360c15b4bc81f9346acee3aceb09988c04629e652df302c0"
 headers_hash = "9eb2beed895772de7b1bb81b9b4bcee211ed267b9fd93ce716de8d728b0a3391"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."ch.dummy_picks".GOLDTL.offsets]
-
 
 [types."ch.dummy_picks".GOLD]
 file = "src/Develop/Units/character/character.c"
@@ -374,31 +373,28 @@ symbol = "CH_DUMMY_PICKS"
 size = 132
 native_size = 132
 extent = "allocation"
-evidence = "Reviewed current CH_DUMMY_PICKS after renaming header arg_* parameters and produktion.c entity_id; layout unchanged."
+evidence = "Reviewed current CH_DUMMY_PICKS after renaming header arg_* parameters and produktion.c entity_id; layout unchanged. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
-source_hash = "309d22437c03bcc899d0bbd6452fbe6798ad93adca915afe0023a78187a84736"
+source_hash = "4b1058948dded5c7360c15b4bc81f9346acee3aceb09988c04629e652df302c0"
 headers_hash = "9eb2beed895772de7b1bb81b9b4bcee211ed267b9fd93ce716de8d728b0a3391"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."ch.dummy_picks".GOLD.offsets]
-
-
 [types."event.validator_view".GOLDTL]
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
 symbol = "Kind"
 size = 20
 native_size = 20
 extent = "allocation"
-evidence = "Reviewed current Kind after renaming header arg_* parameters and produktion.c entity_id; layout unchanged. Rechecked after correcting AI storage assertion names."
+evidence = "Reviewed current Kind after renaming header arg_* parameters and produktion.c entity_id; layout unchanged. Rechecked after correcting AI storage assertion names. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
-source_hash = "a46e17234081bfea5cc88a37c5b254cfd5ef0bd4f207f4583d4d792a9ceffaaf"
-headers_hash = "aeb8c8e152e16d5dcc5a87eec83af0dfaadfce3042bdb417e0b7bdc9fc56b188"
+source_hash = "bbf420a2031eef7a7542c75fff32f65748bfaf517bb724ea7b0d9038e74a083d"
+headers_hash = "120561fe65266b137e477e878d95f2f1ddf6f84debe9960d8f8e60a24cd9e933"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."event.validator_view".GOLDTL.offsets]
-
 
 [types."event.validator_view".GOLD]
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
@@ -406,16 +402,14 @@ symbol = "Kind"
 size = 20
 native_size = 20
 extent = "allocation"
-evidence = "Reviewed current Kind after renaming header arg_* parameters and produktion.c entity_id; layout unchanged. Rechecked after correcting AI storage assertion names."
+evidence = "Reviewed current Kind after renaming header arg_* parameters and produktion.c entity_id; layout unchanged. Rechecked after correcting AI storage assertion names. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
-source_hash = "a46e17234081bfea5cc88a37c5b254cfd5ef0bd4f207f4583d4d792a9ceffaaf"
-headers_hash = "aeb8c8e152e16d5dcc5a87eec83af0dfaadfce3042bdb417e0b7bdc9fc56b188"
+source_hash = "bbf420a2031eef7a7542c75fff32f65748bfaf517bb724ea7b0d9038e74a083d"
+headers_hash = "120561fe65266b137e477e878d95f2f1ddf6f84debe9960d8f8e60a24cd9e933"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."event.validator_view".GOLD.offsets]
-
-
 [types."client.timer_callback_slot".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/client_timer.h"
 symbol = "TIMER_CALLBACK_SLOT"
@@ -538,10 +532,10 @@ symbol = "D3_UNIVERSE_VIEW"
 size = 988
 native_size = 988
 extent = "allocation"
-evidence = "Rechecked the existing native universe extent and unchanged D3_UNIVERSE_VIEW after removing duplicate declarations from client_lighting.h. The scene.c object comparison is unchanged."
+evidence = "Rechecked the existing native universe extent and unchanged D3_UNIVERSE_VIEW after removing duplicate declarations from client_lighting.h. The scene.c object comparison is unchanged. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "fc4fcb46d11971b1e0f0f04c31415703bad5dd444d7f52c085415675c01a29a0"
-headers_hash = "92f1babe800bdc56f93009eceecff7a9c7de8cd14f7a08ae82e0bd8f0c987b65"
+headers_hash = "452f604106cb6815b08d20b39b97ce8dbe3c785b585512cf34ce06a5a0592ba7"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -554,16 +548,15 @@ symbol = "D3_UNIVERSE_VIEW"
 size = 992
 native_size = 992
 extent = "allocation"
-evidence = "Native scene slot stride is 992 bytes with the occupied byte at 0x3d5. Scene cleanup uses the existing view without changing its layout."
+evidence = "Native scene slot stride is 992 bytes with the occupied byte at 0x3d5. Scene cleanup uses the existing view without changing its layout. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "fc4fcb46d11971b1e0f0f04c31415703bad5dd444d7f52c085415675c01a29a0"
-headers_hash = "884515f931ade61613a6a850ac6708ffd2c817043dde44d7211c6e4bae1d4930"
+headers_hash = "452f604106cb6815b08d20b39b97ce8dbe3c785b585512cf34ce06a5a0592ba7"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.universe-view".GOLD.offsets]
 verwendet = 981
-
 [types."lc.gebaeude-bauplatz-result".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/client_placement.h"
 symbol = "LC_GEBAEUDE_BAUPLATZ"
@@ -1172,15 +1165,14 @@ symbol = "ENTITY_DEFECT_WORD"
 size = 4
 native_size = 4
 extent = "allocation"
-evidence = "Reviewed current ENTITY_DEFECT_WORD after renaming header arg_* parameters and produktion.c entity_id; layout unchanged. Rechecked after correcting AI storage assertion names."
+evidence = "Reviewed current ENTITY_DEFECT_WORD after renaming header arg_* parameters and produktion.c entity_id; layout unchanged. Rechecked after correcting AI storage assertion names. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "f3dd9d27de6496b5a5099df5a7ec48252bb0b00d4752c2c38a7a4d9f6076b718"
-headers_hash = "5c4aa255331ef4dd2f31cab8322659f2db05ceefe6551ef5ab3ec961ea8557a7"
+headers_hash = "9bd692bb121c48f0c6a740120cc01ebae373113e30a4d8632a9d74f6e6df2877"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types.entity_defect_word.GOLDTL.offsets]
-
 
 [types.entity_defect_word.GOLDDETL]
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
@@ -1188,48 +1180,42 @@ symbol = "ENTITY_DEFECT_WORD"
 size = 4
 native_size = 4
 extent = "allocation"
-evidence = "Existing native allocation and C extent retained. Refreshed the include context after the AI storage declaration cleanup."
+evidence = "Existing native allocation and C extent retained. Refreshed the include context after the AI storage declaration cleanup. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "f3dd9d27de6496b5a5099df5a7ec48252bb0b00d4752c2c38a7a4d9f6076b718"
-headers_hash = "4888dd7d623ecbbe81e26115657dac37b214afafb70533bc22af38a710fdf4bd"
+headers_hash = "9bd692bb121c48f0c6a740120cc01ebae373113e30a4d8632a9d74f6e6df2877"
 context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
 [types.entity_defect_word.GOLDDETL.offsets]
-
-
 [types."d3.flight_keyframe".GOLD]
 file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "D3_FLIGHT_KEYFRAME"
 size = 88
 native_size = 88
 extent = "stride"
-evidence = "Native flight keyframe traversal uses an 88-byte stride. Consolidating the terrain scanline view leaves the keyframe declaration intact."
+evidence = "Native flight keyframe traversal uses an 88-byte stride. Consolidating the terrain scanline view leaves the keyframe declaration intact. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "0488d6ea28c502ac886822b11f27a6feaec2e92fe0d8e73fa3a69915ef68b770"
-headers_hash = "7dd23e5ca1e0645b8eec9b7be293a20c21355b20b868ebc4faa644b6957e299a"
+headers_hash = "3d9b6f844805d00181df37c5ce99b787648953d662a037fe20376879a5270583"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.flight_keyframe".GOLD.offsets]
-
-
 [types."main.graphics_config.gold".GOLD]
 file = "src/Develop/DieGildeAddOn/main/main.c"
 symbol = "D3_WINDOW_GFX_CONFIG"
 size = 96
 native_size = 96
 extent = "allocation"
-evidence = "Gold main_OpenGfxEngine passes the 96-byte graphics configuration to the renderer. The existing member order and native extent are unchanged by the client entry cleanup."
+evidence = "Gold main_OpenGfxEngine passes the 96-byte graphics configuration to the renderer. The existing member order and native extent are unchanged by the client entry cleanup. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "187ba29b4a626a6603c58ac604daab7813aec81588c864b5fa7688566f8a85b1"
-headers_hash = "86aa2cd660ca1daa24e6991f1a9eee880daf2971c7bc93d019ca934e21bd2aff"
+headers_hash = "563e663776a1d8d1d96cead3c9f194dd51ca7f48aec365d54d2a0322aecfd509"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."main.graphics_config.gold".GOLD.offsets]
-
-
 [types."d2.radio_slot".GOLDTL]
 file = "src/Develop/Units/d2.v1/d2_radio_slot.h"
 symbol = "D2_RADIO_SLOT"
@@ -1623,9 +1609,9 @@ symbol = "D3SM_CELL"
 size = 28
 native_size = 28
 extent = "stride"
-evidence = "d3sm_CrossSubstitute at 0x45e550 indexes the map table at +0x24 with (8 * index - index) * 4, advances by 0x1c and compares and stores surface type at cell offset 0."
+evidence = "d3sm_CrossSubstitute at 0x45e550 indexes the map table at +0x24 with (8 * index - index) * 4, advances by 0x1c and compares and stores surface type at cell offset 0. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
-source_hash = "bc36ebd4f7b9188c8f671d47ab5af94193ddd9292235bba85d3d7a269951b8a4"
+source_hash = "a5037cdc7e2ac34f38b329870b13bfcd187cec0258a9a45317121bd2e87501ca"
 headers_hash = "66cba4948f6135f6e0546d6183a4dd55c3cc05a0382c4e7505843550db59859c"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
@@ -1640,9 +1626,9 @@ symbol = "D3SM_CELL"
 size = 28
 native_size = 28
 extent = "stride"
-evidence = "d3sm_CrossSubstitute at 0x45e560 indexes the map table at +0x24 with (8 * index - index) * 4, advances by 0x1c and compares and stores surface type at cell offset 0."
+evidence = "d3sm_CrossSubstitute at 0x45e560 indexes the map table at +0x24 with (8 * index - index) * 4, advances by 0x1c and compares and stores surface type at cell offset 0. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
-source_hash = "bc36ebd4f7b9188c8f671d47ab5af94193ddd9292235bba85d3d7a269951b8a4"
+source_hash = "a5037cdc7e2ac34f38b329870b13bfcd187cec0258a9a45317121bd2e87501ca"
 headers_hash = "66cba4948f6135f6e0546d6183a4dd55c3cc05a0382c4e7505843550db59859c"
 context_hash = "e0d310fe796f00e27ec299ada7c0b5267822c71cb59c91e3ff2d8ba3dac5a4a2"
 binary_hash = "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074"
@@ -1657,9 +1643,9 @@ symbol = "D3SM_CELL"
 size = 28
 native_size = 28
 extent = "stride"
-evidence = "d3sm_CrossSubstitute at 0x45b1d0 indexes the map table at +0x24 with (8 * index - index) * 4, advances by 0x1c and compares and stores surface type at cell offset 0."
+evidence = "d3sm_CrossSubstitute at 0x45b1d0 indexes the map table at +0x24 with (8 * index - index) * 4, advances by 0x1c and compares and stores surface type at cell offset 0. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
-source_hash = "bc36ebd4f7b9188c8f671d47ab5af94193ddd9292235bba85d3d7a269951b8a4"
+source_hash = "a5037cdc7e2ac34f38b329870b13bfcd187cec0258a9a45317121bd2e87501ca"
 headers_hash = "66cba4948f6135f6e0546d6183a4dd55c3cc05a0382c4e7505843550db59859c"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
@@ -1674,9 +1660,9 @@ symbol = "D3SM_CELL"
 size = 28
 native_size = 28
 extent = "stride"
-evidence = "d3sm_CrossSubstitute at 0x450290 indexes the map table at +0x24 with (8 * index - index) * 4, advances by 0x1c and compares and stores surface type at cell offset 0."
+evidence = "d3sm_CrossSubstitute at 0x450290 indexes the map table at +0x24 with (8 * index - index) * 4, advances by 0x1c and compares and stores surface type at cell offset 0. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
-source_hash = "bc36ebd4f7b9188c8f671d47ab5af94193ddd9292235bba85d3d7a269951b8a4"
+source_hash = "a5037cdc7e2ac34f38b329870b13bfcd187cec0258a9a45317121bd2e87501ca"
 headers_hash = "66cba4948f6135f6e0546d6183a4dd55c3cc05a0382c4e7505843550db59859c"
 context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
@@ -1684,17 +1670,16 @@ binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 [types."d3.supermap-cell".GOLDDETL.offsets]
 surface_type = 0
 unknown_04 = 4
-
 [types."d3.floor_cache_slot".GOLD]
 file = "src/Develop/Units/d3/d3_floor.c"
 symbol = "D3_FLOOR_CACHE_SLOT"
 size = 68
 native_size = 68
 extent = "stride"
-evidence = "fltx_Init at 0x0043f180 allocates count * 0x44. fltx_CacheInvalidate at 0x0043f990 walks that stride, clears the byte at +0x40 and fills the 25 bytes at +0x24."
+evidence = "fltx_Init at 0x0043f180 allocates count * 0x44. fltx_CacheInvalidate at 0x0043f990 walks that stride, clears the byte at +0x40 and fills the 25 bytes at +0x24. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "878586172cf351aba0acc1661bba044ba1148988fe993f5e0679de9f45c0ba35"
-headers_hash = "eac0278c711e5a914750a8584c0d29bdd67f0bbdf243fbec7f05ac8497ce4926"
+headers_hash = "d00fc72d5c6647dde8f6ecda9413ad2493526ecd4c409d0d5d1ce4f037b615be"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -1712,10 +1697,10 @@ symbol = "D3_FLOOR_CACHE_SLOT"
 size = 68
 native_size = 68
 extent = "stride"
-evidence = "fltx_Init at 0x0043f180 allocates count * 0x44. fltx_CacheInvalidate at 0x0043f990 walks that stride, clears the byte at +0x40 and fills the 25 bytes at +0x24."
+evidence = "fltx_Init at 0x0043f180 allocates count * 0x44. fltx_CacheInvalidate at 0x0043f990 walks that stride, clears the byte at +0x40 and fills the 25 bytes at +0x24. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "878586172cf351aba0acc1661bba044ba1148988fe993f5e0679de9f45c0ba35"
-headers_hash = "eac0278c711e5a914750a8584c0d29bdd67f0bbdf243fbec7f05ac8497ce4926"
+headers_hash = "d00fc72d5c6647dde8f6ecda9413ad2493526ecd4c409d0d5d1ce4f037b615be"
 context_hash = "e0d310fe796f00e27ec299ada7c0b5267822c71cb59c91e3ff2d8ba3dac5a4a2"
 binary_hash = "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074"
 
@@ -1726,7 +1711,6 @@ extent = 8
 checksum = 12
 patches = 36
 unknown_flag_40 = 64
-
 [types."d3.shadow.texture_cache_slot".GOLDTL]
 file = "src/Develop/Units/d3/d3_shadow.c"
 symbol = "D3_SHADOW_TEX_CACHE_SLOT"
@@ -1989,16 +1973,15 @@ symbol = "D3_WATER_REGION_MEMORY"
 size = 344
 native_size = 344
 extent = "stride"
-evidence = "GoldTL d3_GetTerrainMemorySize 0x459d90 indexes the water-region array at floor +0x7da0 with 0x158 stride and reads a texture reference at offset 0. The floor loader allocates count times 0x158."
+evidence = "GoldTL d3_GetTerrainMemorySize 0x459d90 indexes the water-region array at floor +0x7da0 with 0x158 stride and reads a texture reference at offset 0. The floor loader allocates count times 0x158. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "ca1eaca65f4a88e0a1566a1a43e96070eb1ed3cf4888bbcb44eae2ec5ab1d589"
-headers_hash = "820b83f7b6f7f4eb2735bd59783a9995f9a802705e1f84cd0d06d58ff601033e"
+headers_hash = "fab5727db3f1dd290215cc9b2eb76ae3e51adae75ecf5758561907adacb40681"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types.d3-water-region-memory.GOLDTL.offsets]
 texture = 0
-
 [types.d3-event-slot.GOLDTL]
 file = "src/Develop/Units/d3/d3_event.c"
 symbol = "D3_EVENT_SLOT"
@@ -2073,10 +2056,10 @@ symbol = "D3_UNIVERSE_CTX_VIEW"
 size = 992
 native_size = 992
 extent = "stride"
-evidence = "d3_SelectUniverse uses this stride to index the active and outgoing universes. It copies the 0x48-byte fog palette at +0xe0 and 0x2a0-byte lighting preset at +0x128. DirectDraw also stores hardware-rendering state at +0x3dc."
+evidence = "d3_SelectUniverse uses this stride to index the active and outgoing universes. It copies the 0x48-byte fog palette at +0xe0 and 0x2a0-byte lighting preset at +0x128. DirectDraw also stores hardware-rendering state at +0x3dc. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "40a02ec42ed263cafd9a4cd36a9c86937812e989f83dbff3ec5d2e4ef7d46ebb"
-headers_hash = "23479ce77157606c5e3f199796bd63f8a064a71b6ab63452866c12c5957e6c0d"
+headers_hash = "5add26bbf94bed559207df0df8e012afbe959c00dd10eac208473a0580f1e661"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -2092,10 +2075,10 @@ symbol = "D3_UNIVERSE_CTX_VIEW"
 size = 988
 native_size = 988
 extent = "stride"
-evidence = "d3_SelectUniverse uses this stride to index the active and outgoing universes. It copies the 0x48-byte fog palette at +0xe0 and 0x2a0-byte lighting preset at +0x128. DirectDraw also stores hardware-rendering state at +0x3dc."
+evidence = "d3_SelectUniverse uses this stride to index the active and outgoing universes. It copies the 0x48-byte fog palette at +0xe0 and 0x2a0-byte lighting preset at +0x128. DirectDraw also stores hardware-rendering state at +0x3dc. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "40a02ec42ed263cafd9a4cd36a9c86937812e989f83dbff3ec5d2e4ef7d46ebb"
-headers_hash = "23479ce77157606c5e3f199796bd63f8a064a71b6ab63452866c12c5957e6c0d"
+headers_hash = "5add26bbf94bed559207df0df8e012afbe959c00dd10eac208473a0580f1e661"
 context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
@@ -2111,10 +2094,10 @@ symbol = "D3_UNIVERSE_CTX_VIEW"
 size = 992
 native_size = 992
 extent = "stride"
-evidence = "d3_SelectUniverse uses this stride to index the active and outgoing universes. It copies the 0x48-byte fog palette at +0xe0 and 0x2a0-byte lighting preset at +0x128. DirectDraw also stores hardware-rendering state at +0x3dc."
+evidence = "d3_SelectUniverse uses this stride to index the active and outgoing universes. It copies the 0x48-byte fog palette at +0xe0 and 0x2a0-byte lighting preset at +0x128. DirectDraw also stores hardware-rendering state at +0x3dc. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "40a02ec42ed263cafd9a4cd36a9c86937812e989f83dbff3ec5d2e4ef7d46ebb"
-headers_hash = "23479ce77157606c5e3f199796bd63f8a064a71b6ab63452866c12c5957e6c0d"
+headers_hash = "5add26bbf94bed559207df0df8e012afbe959c00dd10eac208473a0580f1e661"
 context_hash = "e0d310fe796f00e27ec299ada7c0b5267822c71cb59c91e3ff2d8ba3dac5a4a2"
 binary_hash = "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074"
 
@@ -2130,10 +2113,10 @@ symbol = "D3_UNIVERSE_CTX_VIEW"
 size = 988
 native_size = 988
 extent = "stride"
-evidence = "GoldTL d3_SelectUniverse 0x4432d0 indexes the active and outgoing universes. It copies the 0x48-byte fog palette at +0xe0 and 0x2a0-byte lighting preset at +0x128."
+evidence = "GoldTL d3_SelectUniverse 0x4432d0 indexes the active and outgoing universes. It copies the 0x48-byte fog palette at +0xe0 and 0x2a0-byte lighting preset at +0x128. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "40a02ec42ed263cafd9a4cd36a9c86937812e989f83dbff3ec5d2e4ef7d46ebb"
-headers_hash = "23479ce77157606c5e3f199796bd63f8a064a71b6ab63452866c12c5957e6c0d"
+headers_hash = "5add26bbf94bed559207df0df8e012afbe959c00dd10eac208473a0580f1e661"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -2142,17 +2125,16 @@ kamera = 136
 nebelpalette = 224
 lichtvorgabe = 296
 zustandsflags = 984
-
 [types.d3-quadtree-cell.GOLDTL]
 file = "src/Develop/Units/d3/d3_quad.c"
 symbol = "D3_QUADTREE_CELL"
 size = 68
 native_size = 72
 extent = "allocation"
-evidence = "d3q_AddAllInside allocates 0x48-byte nodes. This prefix holds four child links, the object count and the linked-list endpoints. The final dword is outside this prefix."
+evidence = "d3q_AddAllInside allocates 0x48-byte nodes. This prefix holds four child links, the object count and the linked-list endpoints. The final dword is outside this prefix. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "2529d694d5d7cd8859436f55ce4ae4db3333f955394986480f242f3636b8301b"
-headers_hash = "4de10b16cb65f0124c9015346b367a023b81505178e0f92d4afb8796ceb22faf"
+headers_hash = "2e059f55fc549ad58effcd2473f1c8c54017fa1a085310cddf89df42dba3790e"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -2168,10 +2150,10 @@ symbol = "D3_QUADTREE_CELL"
 size = 68
 native_size = 72
 extent = "allocation"
-evidence = "d3q_AddAllInside allocates 0x48-byte nodes. This prefix holds four child links, the object count and the linked-list endpoints. The final dword is outside this prefix."
+evidence = "d3q_AddAllInside allocates 0x48-byte nodes. This prefix holds four child links, the object count and the linked-list endpoints. The final dword is outside this prefix. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "2529d694d5d7cd8859436f55ce4ae4db3333f955394986480f242f3636b8301b"
-headers_hash = "4de10b16cb65f0124c9015346b367a023b81505178e0f92d4afb8796ceb22faf"
+headers_hash = "2e059f55fc549ad58effcd2473f1c8c54017fa1a085310cddf89df42dba3790e"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -2187,10 +2169,10 @@ symbol = "D3_QUADTREE_CELL"
 size = 68
 native_size = 72
 extent = "allocation"
-evidence = "d3q_AddAllInside allocates 0x48-byte nodes. This prefix holds four child links, the object count and the linked-list endpoints. The final dword is outside this prefix."
+evidence = "d3q_AddAllInside allocates 0x48-byte nodes. This prefix holds four child links, the object count and the linked-list endpoints. The final dword is outside this prefix. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "2529d694d5d7cd8859436f55ce4ae4db3333f955394986480f242f3636b8301b"
-headers_hash = "4de10b16cb65f0124c9015346b367a023b81505178e0f92d4afb8796ceb22faf"
+headers_hash = "2e059f55fc549ad58effcd2473f1c8c54017fa1a085310cddf89df42dba3790e"
 context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
@@ -2206,10 +2188,10 @@ symbol = "D3_QUADTREE_CELL"
 size = 68
 native_size = 72
 extent = "allocation"
-evidence = "d3q_AddAllInside allocates 0x48-byte nodes. This prefix holds four child links, the object count and the linked-list endpoints. The final dword is outside this prefix."
+evidence = "d3q_AddAllInside allocates 0x48-byte nodes. This prefix holds four child links, the object count and the linked-list endpoints. The final dword is outside this prefix. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "2529d694d5d7cd8859436f55ce4ae4db3333f955394986480f242f3636b8301b"
-headers_hash = "4de10b16cb65f0124c9015346b367a023b81505178e0f92d4afb8796ceb22faf"
+headers_hash = "2e059f55fc549ad58effcd2473f1c8c54017fa1a085310cddf89df42dba3790e"
 context_hash = "e0d310fe796f00e27ec299ada7c0b5267822c71cb59c91e3ff2d8ba3dac5a4a2"
 binary_hash = "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074"
 
@@ -2218,7 +2200,6 @@ child = 0
 count = 48
 head = 60
 tail = 64
-
 [types."movie.directshow_client".GOLDTL]
 file = "src/Develop/Units/movie/movie.c"
 symbol = "MovieClient"
@@ -2485,10 +2466,10 @@ symbol = "CH_PATH_POINT"
 size = 2
 native_size = 2
 extent = "stride"
-evidence = "pf_FindPath writes two coordinate bytes per cell. ch_TrackEnemy allocates path.n times two bytes and ch_GetWaypoints copies them by waypoint."
+evidence = "pf_FindPath writes two coordinate bytes per cell. ch_TrackEnemy allocates path.n times two bytes and ch_GetWaypoints copies them by waypoint. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "4b1058948dded5c7360c15b4bc81f9346acee3aceb09988c04629e652df302c0"
-headers_hash = "a0b4f0be43e262476035a824105f0ace8eb3c99db8ecad914cb3394df813f454"
+headers_hash = "9eb2beed895772de7b1bb81b9b4bcee211ed267b9fd93ce716de8d728b0a3391"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -2502,17 +2483,16 @@ symbol = "CH_PATH_POINT"
 size = 2
 native_size = 2
 extent = "stride"
-evidence = "pf_FindPath writes two coordinate bytes per cell. ch_TrackEnemy allocates path.n times two bytes and ch_GetWaypoints copies them by waypoint."
+evidence = "pf_FindPath writes two coordinate bytes per cell. ch_TrackEnemy allocates path.n times two bytes and ch_GetWaypoints copies them by waypoint. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "4b1058948dded5c7360c15b4bc81f9346acee3aceb09988c04629e652df302c0"
-headers_hash = "a0b4f0be43e262476035a824105f0ace8eb3c99db8ecad914cb3394df813f454"
+headers_hash = "9eb2beed895772de7b1bb81b9b4bcee211ed267b9fd93ce716de8d728b0a3391"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."ch.path_point".GOLD.offsets]
 x = 0
 y = 1
-
 [types."pf.grid_view".GOLDTL]
 file = "src/Develop/Units/pathfind/pathfind.c"
 symbol = "PF_GRID"
@@ -2553,10 +2533,10 @@ symbol = "LB_PLAYER_RECORD"
 size = 87
 native_size = 87
 extent = "stride"
-evidence = "lb_FindFreePlayerRecord at 0x004cded0 scans eight records with stride 0x57. lb_ExLobbyClientCommand copies 0x57 bytes from packet offset 0x14. windows/lobby.c uses the same layout in its join and update senders."
+evidence = "lb_FindFreePlayerRecord at 0x004cded0 scans eight records with stride 0x57. lb_ExLobbyClientCommand copies 0x57 bytes from packet offset 0x14. windows/lobby.c uses the same layout in its join and update senders. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "85b2e400c0599f1c8163e0332b0634cdec59f8bd9e206530ca2610fb75f53fbd"
-headers_hash = "1c79a604a500227fd689d975fefd854b9e44373043abc8499dfd054bee19e6cd"
+headers_hash = "19d5e12e3ef49fed6dfd8e728363773f5afa5bd63de753008d6b901677b39545"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -2578,10 +2558,10 @@ symbol = "LB_PLAYER_RECORD"
 size = 87
 native_size = 87
 extent = "stride"
-evidence = "lb_FindFreePlayerRecord at 0x004cd350 scans eight records with stride 0x57. lb_ExLobbyClientCommand copies 0x57 bytes from packet offset 0x14. windows/lobby.c uses the same layout in its join and update senders."
+evidence = "lb_FindFreePlayerRecord at 0x004cd350 scans eight records with stride 0x57. lb_ExLobbyClientCommand copies 0x57 bytes from packet offset 0x14. windows/lobby.c uses the same layout in its join and update senders. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "85b2e400c0599f1c8163e0332b0634cdec59f8bd9e206530ca2610fb75f53fbd"
-headers_hash = "1c79a604a500227fd689d975fefd854b9e44373043abc8499dfd054bee19e6cd"
+headers_hash = "19d5e12e3ef49fed6dfd8e728363773f5afa5bd63de753008d6b901677b39545"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -2603,10 +2583,10 @@ symbol = "LB_PLAYER_RECORD"
 size = 87
 native_size = 87
 extent = "stride"
-evidence = "lb_FindFreePlayerRecord at 0x004cd350 scans eight records with stride 0x57. lb_ExLobbyClientCommand copies 0x57 bytes from packet offset 0x14. windows/lobby.c uses the same layout in its join and update senders."
+evidence = "lb_FindFreePlayerRecord at 0x004cd350 scans eight records with stride 0x57. lb_ExLobbyClientCommand copies 0x57 bytes from packet offset 0x14. windows/lobby.c uses the same layout in its join and update senders. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "85b2e400c0599f1c8163e0332b0634cdec59f8bd9e206530ca2610fb75f53fbd"
-headers_hash = "1c79a604a500227fd689d975fefd854b9e44373043abc8499dfd054bee19e6cd"
+headers_hash = "19d5e12e3ef49fed6dfd8e728363773f5afa5bd63de753008d6b901677b39545"
 context_hash = "e0d310fe796f00e27ec299ada7c0b5267822c71cb59c91e3ff2d8ba3dac5a4a2"
 binary_hash = "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074"
 
@@ -2628,10 +2608,10 @@ symbol = "LB_PLAYER_RECORD"
 size = 87
 native_size = 87
 extent = "stride"
-evidence = "lb_FindFreePlayerRecord at 0x004bb6b0 scans eight records with stride 0x57. lb_ExLobbyClientCommand copies 0x57 bytes from packet offset 0x14. windows/lobby.c uses the same layout in its join and update senders."
+evidence = "lb_FindFreePlayerRecord at 0x004bb6b0 scans eight records with stride 0x57. lb_ExLobbyClientCommand copies 0x57 bytes from packet offset 0x14. windows/lobby.c uses the same layout in its join and update senders. Layout rechecked by the compiler after combining the source cleanup."
 cflags = "/O2 /Gd"
 source_hash = "85b2e400c0599f1c8163e0332b0634cdec59f8bd9e206530ca2610fb75f53fbd"
-headers_hash = "1c79a604a500227fd689d975fefd854b9e44373043abc8499dfd054bee19e6cd"
+headers_hash = "19d5e12e3ef49fed6dfd8e728363773f5afa5bd63de753008d6b901677b39545"
 context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
@@ -2646,7 +2626,6 @@ faith = 17
 first_name = 18
 last_name = 34
 unknown_32 = 50
-
 [types."d2.gfx_surface".GOLDDETL]
 file = "src/Develop/Units/d2.v1/gfx_surface.h"
 symbol = "GFX_SURFACE"
