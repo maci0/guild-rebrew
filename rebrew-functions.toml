@@ -1410828,19 +1410828,19 @@ source_hash = "c33617526e838cccbd5647f91ba910aadc42d575f5fcf15ebe7fbf5791f1f3c8"
 evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x0048725b (stosb/stosd/stosb), 0x00487286 (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he_events.c".he_RunWerbung.GOLDTL]
-source_hash = "7de67eb4e74b868a1f4dbf84262ce2a7f480b6bc0b0181e527d32694e4b2b50a"
+source_hash = "1bc7a55677a74ccd4de2798c221c97576751c0440f7f8363bc71b1ff0fe0deb2"
 evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x54d591, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he_events.c".he_RunWerbung.GOLD]
-source_hash = "7de67eb4e74b868a1f4dbf84262ce2a7f480b6bc0b0181e527d32694e4b2b50a"
+source_hash = "1bc7a55677a74ccd4de2798c221c97576751c0440f7f8363bc71b1ff0fe0deb2"
 evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00545611 (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he_events.c".he_RunWerbung.GOLDDE]
-source_hash = "7de67eb4e74b868a1f4dbf84262ce2a7f480b6bc0b0181e527d32694e4b2b50a"
+source_hash = "1bc7a55677a74ccd4de2798c221c97576751c0440f7f8363bc71b1ff0fe0deb2"
 evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x005453c1 (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he_events.c".he_RunWerbung.GOLDDETL]
-source_hash = "7de67eb4e74b868a1f4dbf84262ce2a7f480b6bc0b0181e527d32694e4b2b50a"
+source_hash = "1bc7a55677a74ccd4de2798c221c97576751c0440f7f8363bc71b1ff0fe0deb2"
 evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x533a31, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he_events.c".he_RunSimWirtshaus.GOLD]
@@ -1410852,11 +1410852,11 @@ source_hash = "bdd468867bbb9e335d5c3ab1879d9243707a16e6091b56f396a936bdf0c882e0"
 evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x0054d29d (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he_events.c".he_RunFest.GOLD]
-source_hash = "2420f28da23325966bbfdb624f5e9e0160bd4c516768b94fc454aebb447a1993"
+source_hash = "3ebc15e71ec570beb072c62e452b65d432ee4ad8e004b2b8ee50ae7b3a15b4cb"
 evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00543b0d (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he_events.c".he_RunFest.GOLDDE]
-source_hash = "2420f28da23325966bbfdb624f5e9e0160bd4c516768b94fc454aebb447a1993"
+source_hash = "3ebc15e71ec570beb072c62e452b65d432ee4ad8e004b2b8ee50ae7b3a15b4cb"
 evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x005438bd (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/friedhof.c".d2_OpenFriedhofFogDialog.GOLDTL]

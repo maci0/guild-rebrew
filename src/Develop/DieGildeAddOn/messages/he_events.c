@@ -863,7 +863,6 @@ int gm_CalculateGebaeudeValue(char*, int);
 int gm_GetEntityMood(char* e);
 void d3r_World(char*, char*, void*);
 void he_HandleAccidentOutcome(int action, char* subject, char* owner, char* home, float health, int silent);
-extern char d2_UiActionModalActive;
 extern int tp_d2_ActiveHudSlot;
 int lr_GetRandom(short);
 BARD_EVENT* lr_GetEntry(short);
@@ -1938,9 +1937,9 @@ void he_RunProzess(char* action)
 		*(int*) (msg + 0x40) = ((HE_ACTION_RECORD*) action)->f_b8;
 		*(int*) (msg + 0x44) = ((HE_ACTION_RECORD*) action)->f_bc;
 		*(int*) (msg + 0x48) = ((HE_ACTION_RECORD*) action)->f_c0;
-		msg[0x30] = ((((HE_ACTION_RECORD*) action)->f_c0 != -1) + 5);
-		msg[8] = 2;
-		msg[0x26] = 0xa2;
+		((CM_CUTSCENE_HEADER*) msg)->participant_count = ((((HE_ACTION_RECORD*) action)->f_c0 != -1) + 5);
+		((CM_CUTSCENE_HEADER*) msg)->cutscene_type = 2;
+		((CM_CUTSCENE_HEADER*) msg)->flags = (char) 0xa2;
 		*(int*) (msg + 0x14) = -1;
 		*(int*) (msg + 0x0c) =
 			*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + gm_LocalPlayerSlot * 0x21c);
@@ -2252,7 +2251,7 @@ void he_RunFest(Order* o)
 	if (pl != 0) {
 		g = ((Group * (*)(int, int, int, int) ) gm_ff_Objekt)(pl->home, 1, 0, 0x17);
 		if (g == 0) {
-			o->stamp = (*&gm_ClockTimestampNow);
+			o->stamp = gm_ClockTimestampNow;
 			((void (*)(int, Order*)) cm_SendSetHE)(-1, o);
 			return;
 		}
@@ -2337,11 +2336,11 @@ void he_RunFest(Order* o)
 			}
 			he_PostEntityMessage(party.ent->id, -1, msg, 0x20, 0x5fd, "");
 		}
-		o->stamp = (*&gm_ClockTimestampNow);
+		o->stamp = gm_ClockTimestampNow;
 		((void (*)(int, Order*)) cm_SendSetHE)(-1, o);
 		return;
 	case 1:
-		o->stamp = (*&gm_ClockTimestampNow);
+		o->stamp = gm_ClockTimestampNow;
 		((void (*)(int, Order*)) cm_SendSetHE)(-1, o);
 		return;
 	}
@@ -2351,7 +2350,7 @@ void he_RunFest(Order* o)
 /* ADDRESS: GOLDDETL 0x005320e0 */
 void he_InitInvitation(char* e)
 {
-	*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = (*&gm_ClockTimestampNow);
+	*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 	gm_AddTime(e + 0x52, 2, 0, 0);
 	*(int*) (e + 0x70) = 0;
 }
@@ -3093,10 +3092,10 @@ void he_RunWerbung(char* action_record)
 			}
 			((CM_CUTSCENE_PACKET_06*) nachricht)->actor_entity_id = werber->entity_id.s32;
 			((CM_CUTSCENE_PACKET_06*) nachricht)->target_entity_id = zielperson->entity_id.s32;
-			nachricht[8] = 6;
-			nachricht[0x26] = 0xb2;
+			msg_record->cutscene_type = 6;
+			msg_record->flags = (char) 0xb2;
 			msg_record->building_entity_id = -1;
-			nachricht[0x30] = 2;
+			msg_record->participant_count = 2;
 			msg_record->sender_entity_id =
 				*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + gm_LocalPlayerSlot * 0x21c);
 			*(GM_CLOCK_TIMESTAMP*) (nachricht + 0x18) = gm_ClockTimestampNow;
@@ -3153,7 +3152,7 @@ tail_done:
 /* ADDRESS: GOLDDE 0x005455e0 */
 void he_StartRandomEvent(char* e)
 {
-	*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = (*&gm_ClockTimestampNow);
+	*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 	*(short*) (e + 0x56) = gm_RandomMod(10) + 10;
 	*(int*) (e + 0x58) = (unsigned short) gm_RandomMod(0x3b);
 	*(int*) (e + 0x5c) = 0;
@@ -3696,10 +3695,10 @@ void he_RunRazzia(char* e)
 			}
 			if (f * 100.0f + (float) (gm_RandomMod(0x4b) & 0xffff) > limit * 125.0f) {
 				memset(pkt, 0, sizeof(pkt));
-				pkt[8] = 3;
-				pkt[0x26] = 0xa2;
+				((CM_CUTSCENE_HEADER*) pkt)->cutscene_type = 3;
+				((CM_CUTSCENE_HEADER*) pkt)->flags = (char) 0xa2;
 				*(int*) (pkt + 0x14) = own->entity_id.s32;
-				pkt[0x30] = 2;
+				((CM_CUTSCENE_HEADER*) pkt)->participant_count = 2;
 				pkt[0x7c] = 2;
 				*(int*) (pkt + 0x0c) =
 					((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
@@ -3908,7 +3907,7 @@ void he_StartDuellChallenge(char* t)
 	int n;
 	int i;
 
-	*(GM_CLOCK_TIMESTAMP*) (t + 0x52) = (*&gm_ClockTimestampNow);
+	*(GM_CLOCK_TIMESTAMP*) (t + 0x52) = gm_ClockTimestampNow;
 	((HE_ACTION_RECORD*) t)->action_state = 2;
 	if ((t[0x78] & 2) == 0) {
 		return;
@@ -3917,7 +3916,7 @@ void he_StartDuellChallenge(char* t)
 	secondEntity = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) t)->f_b0);
 	if (firstEntity == 0 || (firstEntity->f_1c8.s32 & 0x100) || secondEntity == 0 ||
 		(secondEntity->f_1c8.s32 & 0x200)) {
-		*(GM_CLOCK_TIMESTAMP*) (t + 0x52) = (*&gm_ClockTimestampNow);
+		*(GM_CLOCK_TIMESTAMP*) (t + 0x52) = gm_ClockTimestampNow;
 		gm_AddTime((GM_CLOCK_TIMESTAMP*) (t + 0x52), 0, 2, 0);
 		((HE_ACTION_RECORD*) t)->pending_command_id = cm_SendSetHE(-1, t);
 		return;
@@ -4024,7 +4023,7 @@ void he_RunDuellChallenge(HE_DUEL_CHALLENGE_ORDER* o)
 					}
 				}
 			}
-			o->stamp = (*&gm_ClockTimestampNow);
+			o->stamp = gm_ClockTimestampNow;
 			gm_AddTime(&o->stamp, 0, 2, 0);
 			o->event = ((int (*)(int, HE_DUEL_CHALLENGE_ORDER*)) cm_SendSetHE)(-1, o);
 		}
@@ -4348,10 +4347,10 @@ void he_RunDuellCutscene(HE_DUEL_CUTSCENE_ORDER* o)
 			if (b != 0) {
 				char msg[0x114];
 				memset(msg, 0, sizeof(msg));
-				msg[8] = 4;
-				msg[0x26] = 0xa2;
+				((CM_CUTSCENE_HEADER*) msg)->cutscene_type = 4;
+				((CM_CUTSCENE_HEADER*) msg)->flags = (char) 0xa2;
 				((CM_CUTSCENE_PACKET_04*) msg)->building_entity_id = -1;
-				msg[0x30] = 2;
+				((CM_CUTSCENE_HEADER*) msg)->participant_count = 2;
 				((CM_CUTSCENE_PACKET_04*) msg)->sender_entity_id =
 					*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
 							 (unsigned short) gm_LocalPlayerSlot * 0x21c);
@@ -4575,7 +4574,7 @@ unsigned char he_StepActionTimer(HE_TIMER_ACTION* a)
 /* ADDRESS: GOLDDE 0x00548330 */
 void he_InitAction0x52(char* e)
 {
-	*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = (*&gm_ClockTimestampNow);
+	*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 	*(int*) (e + 0xb0) = *(int*) (e + 0xac) + 1;
 	gm_AddTime(e + 0x52, 0x18, 0, 0);
 }
@@ -5237,10 +5236,10 @@ void he_RunNachwuchs(char* action)
 				((CM_CUTSCENE_PACKET_07*) msg)->sender_entity_id = entry->entity_id.s32;
 				((CM_CUTSCENE_PACKET_07*) msg)->actor_entity_id = entry->entity_id.s32;
 				((CM_CUTSCENE_PACKET_07*) msg)->target_entity_id = rec_id;
-				((CM_CUTSCENE_PACKET_07*) msg)->pad_0[8] = 7;
-				((CM_CUTSCENE_PACKET_07*) msg)->pad_26[0] = 0x20;
+				((CM_CUTSCENE_HEADER*) msg)->cutscene_type = 7;
+				((CM_CUTSCENE_HEADER*) msg)->flags = 0x20;
 				((CM_CUTSCENE_PACKET_07*) msg)->building_entity_id = -1;
-				((CM_CUTSCENE_PACKET_07*) msg)->pad_26[10] = 2;
+				((CM_CUTSCENE_HEADER*) msg)->participant_count = 2;
 				*(GM_CLOCK_TIMESTAMP*) (msg + 0x18) = gm_ClockTimestampNow;
 				gm_AddTime((char*) msg + 0x18, 0, 0x1e, 0);
 				cm_EnqueueStagedPacket((char*) msg);
@@ -5351,14 +5350,14 @@ void he_RunBerufsausbildung(char* t)
 		((void (*)(int, int)) cm_RequestSetEntityLevel)(e->entity_id, *(unsigned char*) (t + 0xb0));
 		p = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) t)->f_ac.s32);
 		if (p == 0) {
-			*(GM_CLOCK_TIMESTAMP*) (t + 0x52) = (*&gm_ClockTimestampNow);
+			*(GM_CLOCK_TIMESTAMP*) (t + 0x52) = gm_ClockTimestampNow;
 			cm_SendSetHE(-1, t);
 			return;
 		}
 		io_sprintf(buf, 0x1a9c, e->entity_index, (e->gender ? 0x18f : 0x130) + *(unsigned char*) (t + 0xb0));
 		h = p->entity_id.s32;
 		he_PostEntityMessage(h, h, buf, 0, 0x5f4, 0);
-		*(GM_CLOCK_TIMESTAMP*) (t + 0x52) = (*&gm_ClockTimestampNow);
+		*(GM_CLOCK_TIMESTAMP*) (t + 0x52) = gm_ClockTimestampNow;
 		cm_SendSetHE(-1, t);
 		return;
 	case 0:
@@ -5367,7 +5366,7 @@ void he_RunBerufsausbildung(char* t)
 		)[((HE_ACTION_RECORD*) t)->house]);
 		p = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) t)->f_ac.s32);
 		if (p == 0) {
-			*(GM_CLOCK_TIMESTAMP*) (t + 0x52) = (*&gm_ClockTimestampNow);
+			*(GM_CLOCK_TIMESTAMP*) (t + 0x52) = gm_ClockTimestampNow;
 			cm_SendSetHE(-1, t);
 			return;
 		}
@@ -5429,7 +5428,7 @@ void he_RunUni(char* t)
 		)[((HE_ACTION_RECORD*) t)->house]);
 		p = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) t)->f_ac.s32);
 		if (p == 0) {
-			*(GM_CLOCK_TIMESTAMP*) (t + 0x52) = (*&gm_ClockTimestampNow);
+			*(GM_CLOCK_TIMESTAMP*) (t + 0x52) = gm_ClockTimestampNow;
 			cm_SendSetHE(-1, t);
 			return;
 		}
@@ -5446,7 +5445,7 @@ void he_RunUni(char* t)
 		)[((HE_ACTION_RECORD*) t)->house]);
 		p = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) t)->f_ac.s32);
 		if (p == 0) {
-			*(GM_CLOCK_TIMESTAMP*) (t + 0x52) = (*&gm_ClockTimestampNow);
+			*(GM_CLOCK_TIMESTAMP*) (t + 0x52) = gm_ClockTimestampNow;
 			cm_SendSetHE(-1, t);
 			return;
 		}
@@ -5456,7 +5455,7 @@ void he_RunUni(char* t)
 		if (q != 0) {
 			(q->f_64)++;
 		}
-		*(GM_CLOCK_TIMESTAMP*) (t + 0x52) = (*&gm_ClockTimestampNow);
+		*(GM_CLOCK_TIMESTAMP*) (t + 0x52) = gm_ClockTimestampNow;
 		cm_SendSetHE(-1, t);
 		return;
 	}
@@ -5691,7 +5690,7 @@ void he_RunPlagueSpread(HE_PLAGUE_SPREAD_ORDER* o)
 	BUILDING_PROTOTYPE* prot_base;
 	int i;
 
-	o->stamp = (*&gm_ClockTimestampNow);
+	o->stamp = gm_ClockTimestampNow;
 	n = 0x100;
 	i = gm_RandomMod(0x100);
 	inst_base = (HE_PLAGUE_PLAYER_VIEW*) spiel_BuildingStateData.lpGebaeudeINST;
@@ -5749,7 +5748,7 @@ void he_RunPlagueSpread(HE_PLAGUE_SPREAD_ORDER* o)
 			((HE_MESSAGE_HEADER*) m)->target_entity_id.s32 = -1;
 			m[4] = 0x78;
 			m[0x36] = 9;
-			*(GM_CLOCK_TIMESTAMP*) (m + 0x28) = (*&gm_ClockTimestampNow);
+			*(GM_CLOCK_TIMESTAMP*) (m + 0x28) = gm_ClockTimestampNow;
 			for (i = 0; i < 0x300; i++) {
 				if (((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_type == 6 ||
 					((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_type == 7) {
@@ -6058,8 +6057,8 @@ void he_StartTaschendieb(char* p)
 		((int*) (p + 0xac))[i] = -1;
 	}
 	p[0xd2] = 0;
-	*(GM_CLOCK_TIMESTAMP*) (p + 0xc4) = (*&gm_ClockTimestampNow);
-	*(GM_CLOCK_TIMESTAMP*) (p + 0x52) = (*&gm_ClockTimestampNow);
+	*(GM_CLOCK_TIMESTAMP*) (p + 0xc4) = gm_ClockTimestampNow;
+	*(GM_CLOCK_TIMESTAMP*) (p + 0x52) = gm_ClockTimestampNow;
 	gm_AddTime((GM_CLOCK_TIMESTAMP*) (p + 0x52), 0, 2, 0);
 }
 
@@ -6504,7 +6503,7 @@ void he_RunSchutzgeld(char* self)
 	}
 	((HE_ACTION_RECORD*) self)->pending_command_id = -1;
 	if (ent == 0 || p == 0 || p->slot_index.u16 == 0xffff) {
-		*(GM_CLOCK_TIMESTAMP*) (self + 0x52) = (*&gm_ClockTimestampNow);
+		*(GM_CLOCK_TIMESTAMP*) (self + 0x52) = gm_ClockTimestampNow;
 		gm_AddTime((GM_CLOCK_TIMESTAMP*) (self + 0x52), 0, 2, 0);
 		((HE_ACTION_RECORD*) self)->action_state = -1;
 		((HE_ACTION_RECORD*) self)->pending_command_id = cm_SendSetHE(-1, self);
@@ -6515,14 +6514,14 @@ void he_RunSchutzgeld(char* self)
 		((void (*)(char*, int, int, int)) he_AssignActionSlot)((char*) p, 0, ent->entity_index.u16, (int) self);
 		cm_SendCancelCharacterActions(ent->entity_id.s32);
 		ch_StartMovement(ent->entity_id.s32, p->entity_id.s32, -1, 0, 1, "Schutzgeld");
-		*(GM_CLOCK_TIMESTAMP*) (self + 0x52) = (*&gm_ClockTimestampNow);
+		*(GM_CLOCK_TIMESTAMP*) (self + 0x52) = gm_ClockTimestampNow;
 		gm_AddTime((GM_CLOCK_TIMESTAMP*) (self + 0x52), 0, 10, 0);
 		((HE_ACTION_RECORD*) self)->action_state = 2;
 		((HE_ACTION_RECORD*) self)->pending_command_id = cm_SendSetHE(2, self);
 		return;
 	case 2:
 		if (*(int*) (ent->character_instance.s32 + 0x128) != 0) {
-			*(GM_CLOCK_TIMESTAMP*) (self + 0x52) = (*&gm_ClockTimestampNow);
+			*(GM_CLOCK_TIMESTAMP*) (self + 0x52) = gm_ClockTimestampNow;
 			gm_AddTime((GM_CLOCK_TIMESTAMP*) (self + 0x52), 0, step, 0);
 			((HE_ACTION_RECORD*) self)->action_state = 2;
 			((HE_ACTION_RECORD*) self)->pending_command_id = cm_SendSetHE(2, self);
@@ -6534,7 +6533,7 @@ void he_RunSchutzgeld(char* self)
 												(char*) &spiel_ActorSlots.gm_EntitySlotTable + 0x2
 											))));
 		if (kind != 6 && kind != 7) {
-			*(GM_CLOCK_TIMESTAMP*) (self + 0x52) = (*&gm_ClockTimestampNow);
+			*(GM_CLOCK_TIMESTAMP*) (self + 0x52) = gm_ClockTimestampNow;
 			gm_AddTime((GM_CLOCK_TIMESTAMP*) (self + 0x52), 0, (gm_RandomMod(0x10) & 0xffff) + 2, 0);
 			((HE_ACTION_RECORD*) self)->action_state = 3;
 			if (p->state_flags.u16 & 0x100) {
@@ -6571,9 +6570,9 @@ void he_RunSchutzgeld(char* self)
 			msg.type = 0x63;
 			msg.code = 9;
 			msg.value = ((HE_ACTION_RECORD*) self)->serial;
-			msg.pos = (*&gm_ClockTimestampNow);
+			msg.pos = gm_ClockTimestampNow;
 			cm_SendCopyEntityData((char*) &msg);
-			*(GM_CLOCK_TIMESTAMP*) (self + 0x52) = (*&gm_ClockTimestampNow);
+			*(GM_CLOCK_TIMESTAMP*) (self + 0x52) = gm_ClockTimestampNow;
 			gm_AddTime((GM_CLOCK_TIMESTAMP*) (self + 0x52), 3, 0, 0);
 			((HE_ACTION_RECORD*) self)->action_state = 3;
 			((HE_ACTION_RECORD*) self)->f_b8 = 2;
@@ -6595,8 +6594,8 @@ void he_RunSchutzgeld(char* self)
 				q = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) self)->f_bc);
 				q->round_activity_value = q->round_activity_value + ((HE_ACTION_RECORD*) self)->f_b4.s32;
 			}
-			*(GM_CLOCK_TIMESTAMP*) (self + 0x52) = (*&gm_ClockTimestampNow);
-			*(GM_CLOCK_TIMESTAMP*) (self + 0x44) = (*&gm_ClockTimestampNow);
+			*(GM_CLOCK_TIMESTAMP*) (self + 0x52) = gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) (self + 0x44) = gm_ClockTimestampNow;
 			gm_AddTime((GM_CLOCK_TIMESTAMP*) (self + 0x52), 0x30, 0, 0);
 			((HE_ACTION_RECORD*) self)->action_state = step;
 			((HE_ACTION_RECORD*) self)->pending_command_id = cm_SendSetHE(step, self);
@@ -6607,7 +6606,7 @@ void he_RunSchutzgeld(char* self)
 			return;
 		}
 		if (((HE_ACTION_RECORD*) self)->f_b8 == 0) {
-			*(GM_CLOCK_TIMESTAMP*) (self + 0x52) = (*&gm_ClockTimestampNow);
+			*(GM_CLOCK_TIMESTAMP*) (self + 0x52) = gm_ClockTimestampNow;
 			gm_AddTime((GM_CLOCK_TIMESTAMP*) (self + 0x52), 0, 5, 0);
 			((HE_ACTION_RECORD*) self)->action_state = step;
 			((HE_ACTION_RECORD*) self)->pending_command_id = cm_SendSetHE(step, self);
@@ -6618,7 +6617,7 @@ void he_RunSchutzgeld(char* self)
 			return;
 		}
 		else {
-			*(GM_CLOCK_TIMESTAMP*) (self + 0x52) = (*&gm_ClockTimestampNow);
+			*(GM_CLOCK_TIMESTAMP*) (self + 0x52) = gm_ClockTimestampNow;
 			gm_AddTime((GM_CLOCK_TIMESTAMP*) (self + 0x52), 0, 5, 0);
 			((HE_ACTION_RECORD*) self)->action_state = step;
 			((HE_ACTION_RECORD*) self)->pending_command_id = cm_SendSetHE(step, self);
@@ -6648,7 +6647,7 @@ void he_RunSchutzgeld(char* self)
 			0,
 			"Schutzgeld"
 		);
-		*(GM_CLOCK_TIMESTAMP*) (self + 0x52) = (*&gm_ClockTimestampNow);
+		*(GM_CLOCK_TIMESTAMP*) (self + 0x52) = gm_ClockTimestampNow;
 		gm_AddTime((GM_CLOCK_TIMESTAMP*) (self + 0x52), 0, 2, 0);
 		((HE_ACTION_RECORD*) self)->action_state = -1;
 		((HE_ACTION_RECORD*) self)->pending_command_id = cm_SendSetHE(-1, self);
@@ -6908,10 +6907,10 @@ void he_RunUmlandPatrol(char* obj)
 				h_obj = ((HE_ACTION_RECORD*) obj)->house;
 				if (h_found != h_obj) {
 					memset(msg, 0, sizeof(msg));
-					msg[8] = 3;
-					msg[0x26] = 0xa2;
+					((CM_CUTSCENE_HEADER*) msg)->cutscene_type = 3;
+					((CM_CUTSCENE_HEADER*) msg)->flags = (char) 0xa2;
 					((CM_CUTSCENE_PACKET_03*) msg)->building_entity_id = -1;
-					0x30 [msg] = 2;
+					((CM_CUTSCENE_HEADER*) msg)->participant_count = 2;
 					msg[0x7c] = 4;
 					((CM_CUTSCENE_PACKET_03*) msg)->sender_entity_id =
 						*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + gm_LocalPlayerSlot * 0x21c + 4);
@@ -7043,7 +7042,7 @@ void he_InitTimedActionState(char* p)
 /* ADDRESS: GOLDDETL 0x0053ab20 */
 void he_StartSimUnfall(char* e)
 {
-	*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = (*&gm_ClockTimestampNow);
+	*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 	*(short*) (e + 0x56) = 10;
 	*(int*) (e + 0x58) = 0;
 	*(int*) (e + 0x5c) = 0;
@@ -7183,7 +7182,7 @@ void RunSimUnfall(char* s)
 void he_StartPacht(char* e)
 {
 	if ((e[0x78] & 4) == 0) {
-		*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = (*&gm_ClockTimestampNow);
+		*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 		gm_AddTime(e + 0x52, 0x18, 0, 0);
 		((HE_ACTION_RECORD*) e)->due_hour.s16 = 9;
 		((HE_ACTION_RECORD*) e)->due_minute = 0;
@@ -7309,10 +7308,10 @@ void he_RunPacht(char* e)
 			}
 		}
 		if (n != 0) {
-			msg[8] = 0xa;
-			msg[0x26] = 0x22;
+			((CM_CUTSCENE_HEADER*) msg)->cutscene_type = 0xa;
+			((CM_CUTSCENE_HEADER*) msg)->flags = 0x22;
 			*(volatile int*) (msg + 0x14) = -1;
-			msg[0x30] = (unsigned char) n;
+			((CM_CUTSCENE_HEADER*) msg)->participant_count = (unsigned char) n;
 			{
 				*(int*) (msg + 0xc) =
 					((HE_LEASE_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].handle;
@@ -7575,7 +7574,7 @@ void he_RunTitelVergabe(char* obj)
 /* ADDRESS: GOLDDE 0x0054d190 */
 void he_AllocSimWirtshaus(char* e)
 {
-	*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = (*&gm_ClockTimestampNow);
+	*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 	*(short*) (e + 0x56) = 0x16;
 	*(int*) (e + 0x58) = 0x1e;
 	*(int*) (e + 0x5c) = 0;
@@ -7967,7 +7966,7 @@ void he_InitAction0x6bGedicht(char* e)
 	if ((e[0x78] & 4) == 0) {
 		*(short*) (e + 0xac) = lr_GetCount();
 		((HE_ACTION_RECORD*) e)->f_b4.s32 = -1;
-		*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = (*&gm_ClockTimestampNow);
+		*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(0, e);
 	}
 }
@@ -8108,7 +8107,7 @@ void he_RunBarde(char* obj)
 void he_InitAction0x6d(char* e)
 {
 	if ((e[0x78] & 4) == 0) {
-		*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = (*&gm_ClockTimestampNow);
+		*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 		((HE_ACTION_RECORD*) e)->f_ac.s32 = 0;
 		((HE_ACTION_RECORD*) e)->f_b0 = 0;
 		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(0, e);
@@ -8489,7 +8488,7 @@ void he_RunGeliebte(char* e)
 #if !defined(REBREW_GOLD)
 void he_InitSimKrankheiten(char* e)
 {
-	*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = (*&gm_ClockTimestampNow);
+	*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 	*(short*) (e + 0x56) = 10;
 	*(int*) (e + 0x58) = 0;
 	*(int*) (e + 0x5c) = 0;
@@ -9634,30 +9633,30 @@ void he_AllocSensenmann(char* e)
 
 /* ADDRESS: GOLDDETL 0x0053f1e0 */
 /* ADDRESS: GOLDDE 0x00550b60 */
-void he_RunSensenmann(char* e)
+void he_RunSensenmann(char* action)
 {
 	int n;
-	char buf[0x200];
-	int r;
-	int idx;
-	unsigned int lo;
-	unsigned int hi;
+	char message[0x200];
+	int move_result;
+	int building_index;
+	unsigned int category_mask_low;
+	unsigned int category_mask_high;
 	Bld* p;
-	BUILDING_PROTOTYPE* q;
+	BUILDING_PROTOTYPE* prototype;
 
-	if (((HE_ACTION_RECORD*) e)->action_state == -2 || ((HE_ACTION_RECORD*) e)->action_state == -1) {
-		if (((HE_ACTION_RECORD*) e)->f_c8.s32 != 0) {
-			d3_KillObject((D3_OBJECT*) (((HE_ACTION_RECORD*) e)->f_c8.s32));
+	if (((HE_ACTION_RECORD*) action)->action_state == -2 || ((HE_ACTION_RECORD*) action)->action_state == -1) {
+		if (((HE_ACTION_RECORD*) action)->f_c8.s32 != 0) {
+			d3_KillObject((D3_OBJECT*) (((HE_ACTION_RECORD*) action)->f_c8.s32));
 		}
 		if (he_SensenmannMusicActive != 0) {
 			msx_RestoreMusicIfAllowed();
 		}
 		he_SensenmannMusicActive = 0;
-		he_FreeHandlungsEinheit(e);
+		he_FreeHandlungsEinheit(action);
 		return;
 	}
-	if (((HE_ACTION_RECORD*) e)->f_c8.s32 == 0 && he_SpawnSensenmann(e) == 0) {
-		he_FreeHandlungsEinheit(e);
+	if (((HE_ACTION_RECORD*) action)->f_c8.s32 == 0 && he_SpawnSensenmann(action) == 0) {
+		he_FreeHandlungsEinheit(action);
 		if (he_SensenmannMusicActive != 0) {
 			msx_RestoreMusicIfAllowed();
 		}
@@ -9670,81 +9669,81 @@ void he_RunSensenmann(char* e)
 			he_SensenmannMusicActive = 1;
 		}
 	}
-	*(struct pos14_EvtSensenmann*) (e + 0x52) = (*(struct pos14_EvtSensenmann*) &gm_ClockTimestampNow);
-	switch (((HE_ACTION_RECORD*) e)->action_state) {
+	*(struct pos14_EvtSensenmann*) (action + 0x52) = (*(struct pos14_EvtSensenmann*) &gm_ClockTimestampNow);
+	switch (((HE_ACTION_RECORD*) action)->action_state) {
 	case 0:
-		r = he_StepSensenmannMove((void*) e);
-		if (r == 1) {
-			((HE_ACTION_RECORD*) e)->action_state = 0;
-			gm_AddTime(e + 0x52, 0, 2, 0);
+		move_result = he_StepSensenmannMove((void*) action);
+		if (move_result == 1) {
+			((HE_ACTION_RECORD*) action)->action_state = 0;
+			gm_AddTime(action + 0x52, 0, 2, 0);
 			return;
 		}
-		if (r == 2) {
-			((HE_ACTION_RECORD*) e)->f_b0 = ((HE_ACTION_RECORD*) e)->f_b4.s32;
-			if (((HE_ACTION_RECORD*) e)->f_c0 <= 0) {
-				if (((HE_ACTION_RECORD*) e)->f_c0 == 0) {
-					((HE_ACTION_RECORD*) e)->f_b4.s32 = ((HE_ACTION_RECORD*) e)->f_ac.s32;
-					if (he_PlaceSensenmannCamera((void*) e)) {
-						gm_AddTime(e + 0x52, 0, 0xf, 0);
-						((HE_ACTION_RECORD*) e)->action_state = 2;
-						((HE_ACTION_RECORD*) e)->f_c0 = ((HE_ACTION_RECORD*) e)->f_c0 - 1;
+		if (move_result == 2) {
+			((HE_ACTION_RECORD*) action)->f_b0 = ((HE_ACTION_RECORD*) action)->f_b4.s32;
+			if (((HE_ACTION_RECORD*) action)->f_c0 <= 0) {
+				if (((HE_ACTION_RECORD*) action)->f_c0 == 0) {
+					((HE_ACTION_RECORD*) action)->f_b4.s32 = ((HE_ACTION_RECORD*) action)->f_ac.s32;
+					if (he_PlaceSensenmannCamera((void*) action)) {
+						gm_AddTime(action + 0x52, 0, 0xf, 0);
+						((HE_ACTION_RECORD*) action)->action_state = 2;
+						((HE_ACTION_RECORD*) action)->f_c0 = ((HE_ACTION_RECORD*) action)->f_c0 - 1;
 						return;
 					}
-					gm_AddTime(e + 0x52, 0, 2, 0);
-					((HE_ACTION_RECORD*) e)->action_state = -1;
+					gm_AddTime(action + 0x52, 0, 2, 0);
+					((HE_ACTION_RECORD*) action)->action_state = -1;
 					return;
 				}
-				((HE_ACTION_RECORD*) e)->action_state = -1;
+				((HE_ACTION_RECORD*) action)->action_state = -1;
 				return;
 			}
 			n = 0x100;
-			idx = ((HE_ACTION_RECORD*) e)->f_b8;
+			building_index = ((HE_ACTION_RECORD*) action)->f_b8;
 			do {
-				lo = 0;
-				p = &((Bld*) spiel_BuildingStateData.lpGebaeudeINST)[idx];
-				q = &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[p->kind];
-				hi = 0;
-				if (q->category > 0x1f) {
-					hi = 1 << (q->category - 0x20);
+				category_mask_low = 0;
+				p = &((Bld*) spiel_BuildingStateData.lpGebaeudeINST)[building_index];
+				prototype = &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[p->kind];
+				category_mask_high = 0;
+				if (prototype->category > 0x1f) {
+					category_mask_high = 1 << (prototype->category - 0x20);
 				}
 				else {
-					lo = 1 << q->category;
+					category_mask_low = 1 << prototype->category;
 				}
-				if (p->x27 != 0xffff && ((lo & 0x807c4110) || (hi & 1))) {
+				if (p->x27 != 0xffff && ((category_mask_low & 0x807c4110) || (category_mask_high & 1))) {
 					break;
 				}
 				p = 0;
 				n--;
-				idx = (idx + ((HE_ACTION_RECORD*) e)->f_bc) % 256;
+				building_index = (building_index + ((HE_ACTION_RECORD*) action)->f_bc) % 256;
 			} while (n != 0);
-			((HE_ACTION_RECORD*) e)->f_b8 = (((HE_ACTION_RECORD*) e)->f_bc + idx) % 256;
+			((HE_ACTION_RECORD*) action)->f_b8 = (((HE_ACTION_RECORD*) action)->f_bc + building_index) % 256;
 			if (p == 0) {
-				((HE_ACTION_RECORD*) e)->action_state = -1;
+				((HE_ACTION_RECORD*) action)->action_state = -1;
 				return;
 			}
-			io_sprintf(buf, (int) "EvtSensenmann: next target = %G", p);
-			((HE_ACTION_RECORD*) e)->f_b4.s32 = p->id;
-			((HE_ACTION_RECORD*) e)->f_c0 = ((HE_ACTION_RECORD*) e)->f_c0 - 1;
-			if (he_PlaceSensenmannCamera((void*) e)) {
-				gm_AddTime(e + 0x52, 0, 0xf, 0);
-				((HE_ACTION_RECORD*) e)->action_state = 2;
+			io_sprintf(message, (int) "EvtSensenmann: next target = %G", p);
+			((HE_ACTION_RECORD*) action)->f_b4.s32 = p->id;
+			((HE_ACTION_RECORD*) action)->f_c0 = ((HE_ACTION_RECORD*) action)->f_c0 - 1;
+			if (he_PlaceSensenmannCamera((void*) action)) {
+				gm_AddTime(action + 0x52, 0, 0xf, 0);
+				((HE_ACTION_RECORD*) action)->action_state = 2;
 				return;
 			}
-			gm_AddTime(e + 0x52, 0, 2, 0);
-			((HE_ACTION_RECORD*) e)->action_state = -1;
+			gm_AddTime(action + 0x52, 0, 2, 0);
+			((HE_ACTION_RECORD*) action)->action_state = -1;
 			return;
 		}
-		gm_AddTime(e + 0x52, 0, 2, 0);
-		((HE_ACTION_RECORD*) e)->action_state = -1;
+		gm_AddTime(action + 0x52, 0, 2, 0);
+		((HE_ACTION_RECORD*) action)->action_state = -1;
 		return;
 	case 2:
-		gm_AddTime(e + 0x52, 0, 2, 0);
-		if (he_AimSensenmann((void*) e)) {
-			((HE_ACTION_RECORD*) e)->action_state = 0;
+		gm_AddTime(action + 0x52, 0, 2, 0);
+		if (he_AimSensenmann((void*) action)) {
+			((HE_ACTION_RECORD*) action)->action_state = 0;
 			return;
 		}
 		msg_PestEnd();
-		((HE_ACTION_RECORD*) e)->action_state = -1;
+		((HE_ACTION_RECORD*) action)->action_state = -1;
 		return;
 	}
 }
@@ -10382,7 +10381,7 @@ void he_ScheduleActionFromCurrentTime(char* e)
 #if !defined(REBREW_GOLD)
 void he_StartMeisterpruefungNotice(char* e)
 {
-	*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = (*&gm_ClockTimestampNow);
+	*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 	gm_AddTime(e + 0x52, 2, 0, 0);
 	*(int*) (e + 0x70) = 0;
 }
@@ -10482,15 +10481,15 @@ void he_RunAction0x7f(char* u)
 			m.kind = 0x7e;
 			m.owner = ((HE_ACTION_RECORD*) u)->f_ac.s32;
 			m.target = -1;
-			m.at = (*&gm_ClockTimestampNow);
+			m.at = gm_ClockTimestampNow;
 			m.code = 9;
 			m.owner2 = ((HE_ACTION_RECORD*) u)->f_ac.s32;
 			m.other = ((HE_ACTION_RECORD*) u)->serial;
-			m.due = (*&gm_ClockTimestampNow);
+			m.due = gm_ClockTimestampNow;
 			gm_AddTime(&m.due, 2, 0, 0);
 			cm_SendCopyEntityData(&m);
 			((HE_ACTION_RECORD*) u)->action_state = 1;
-			*(GM_CLOCK_TIMESTAMP*) (u + 0x52) = (*&gm_ClockTimestampNow);
+			*(GM_CLOCK_TIMESTAMP*) (u + 0x52) = gm_ClockTimestampNow;
 			gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 8, 0, 0);
 			return;
 		}
@@ -10633,7 +10632,7 @@ void he_RunSideChange(char* action_record)
 void he_StartAction0x82SkillModifier(char* e)
 {
 	if ((e[0x78] & 4) == 0) {
-		*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = (*&gm_ClockTimestampNow);
+		*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 		gm_AddTime(e + 0x52, ((HE_ACTION_RECORD*) e)->f_b8, 0, 0);
 		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(0, e);
 	}
@@ -11023,7 +11022,7 @@ int he_Open1(void)
 #elif defined(REBREW_GOLDDETL)
 	if (he_Register(41, (void*) he_StartSkillDuelEvent, (void*) he_FreeActionHandlerThunk) != 0) {
 #else
-if (he_Register(41, (void*) he_InitializeAction41Time, (void*) he_FreeActionEvent41Thunk) != 0) {
+	if (he_Register(41, (void*) he_InitializeAction41Time, (void*) he_FreeActionEvent41Thunk) != 0) {
 #endif
 		return 1;
 	}
@@ -11041,7 +11040,7 @@ if (he_Register(41, (void*) he_InitializeAction41Time, (void*) he_FreeActionEven
 #elif defined(REBREW_GOLDDETL)
 	if (he_Register(45, (void*) he_FreeActionHandlerThunk, (void*) he_FreeActionHandlerThunk) != 0) {
 #else
-if (he_Register(45, (void*) he_StartCourtAction, (void*) he_FinishCourtAction) != 0) {
+	if (he_Register(45, (void*) he_StartCourtAction, (void*) he_FinishCourtAction) != 0) {
 #endif
 		return 1;
 	}
@@ -11050,19 +11049,17 @@ if (he_Register(45, (void*) he_StartCourtAction, (void*) he_FinishCourtAction) !
 	}
 #if defined(REBREW_GOLD)
 	if (he_Register(47, (void*) he_SetActionDeadlineToCurrentTime, (void*) he_RunSkillDuelEvent) != 0) {
+#else
+	if (he_Register(47, (void*) he_StartSkillDuelEvent, (void*) he_RunSkillDuelEvent) != 0) {
+#endif
 		return 1;
 	}
+#if defined(REBREW_GOLD)
 	if (he_Register(48, (void*) he_RunFreeAction, (void*) he_RunFreeAction) != 0) {
 #elif defined(REBREW_GOLDDETL)
-	if (he_Register(47, (void*) he_StartSkillDuelEvent, (void*) he_RunSkillDuelEvent) != 0) {
-		return 1;
-	}
 	if (he_Register(48, (void*) he_FreeActionHandlerThunk, (void*) he_FreeActionHandlerThunk) != 0) {
 #else
-if (he_Register(47, (void*) he_StartSkillDuelEvent, (void*) he_RunSkillDuelEvent) != 0) {
-	return 1;
-}
-if (he_Register(48, (void*) he_StartFreeAction, (void*) he_RunFreeAction) != 0) {
+	if (he_Register(48, (void*) he_StartFreeAction, (void*) he_RunFreeAction) != 0) {
 #endif
 		return 1;
 	}
@@ -11125,7 +11122,7 @@ if (he_Register(48, (void*) he_StartFreeAction, (void*) he_RunFreeAction) != 0) 
 #elif defined(REBREW_GOLDDETL)
 	if (he_Register(84, (void*) he_StartFriedhofStealAction, (void*) he_RunMeisterpruefungPrompt) != 0) {
 #else
-if (he_Register(84, (void*) he_StartMeisterpruefungPrompt, (void*) he_RunMeisterpruefungPrompt) != 0) {
+	if (he_Register(84, (void*) he_StartMeisterpruefungPrompt, (void*) he_RunMeisterpruefungPrompt) != 0) {
 #endif
 		return 1;
 	}
@@ -11135,21 +11132,17 @@ if (he_Register(84, (void*) he_StartMeisterpruefungPrompt, (void*) he_RunMeister
 	if (he_Register(86, (void*) he_InitAction0x56, (void*) he_RunGambleBet) != 0) {
 		return 1;
 	}
-#if defined(REBREW_GOLD)
-	if (he_Register(87, (void*) he_AllocSellObjekt, (void*) cm_RequestSellObjekt) != 0) {
-		return 1;
-	}
-	if (he_Register(88, (void*) he_AllocSellObjekt, (void*) he_RunBuildingDamageEvent) != 0) {
-#elif defined(REBREW_GOLDDETL)
+#if defined(REBREW_GOLDDETL)
 	if (he_Register(87, (void*) he_AllocBuildingDamageEvent, (void*) cm_RequestSellObjekt) != 0) {
+#else
+	if (he_Register(87, (void*) he_AllocSellObjekt, (void*) cm_RequestSellObjekt) != 0) {
+#endif
 		return 1;
 	}
-	if (he_Register(88, (void*) he_AllocBuildingDamageEvent, (void*) he_RunBuildingDamageEvent) != 0) {
+#if defined(REBREW_GOLD)
+	if (he_Register(88, (void*) he_AllocSellObjekt, (void*) he_RunBuildingDamageEvent) != 0) {
 #else
-if (he_Register(87, (void*) he_AllocSellObjekt, (void*) cm_RequestSellObjekt) != 0) {
-	return 1;
-}
-if (he_Register(88, (void*) he_AllocBuildingDamageEvent, (void*) he_RunBuildingDamageEvent) != 0) {
+	if (he_Register(88, (void*) he_AllocBuildingDamageEvent, (void*) he_RunBuildingDamageEvent) != 0) {
 #endif
 		return 1;
 	}
@@ -11233,7 +11226,7 @@ if (he_Register(88, (void*) he_AllocBuildingDamageEvent, (void*) he_RunBuildingD
 #elif defined(REBREW_GOLDDETL)
 	if (he_Register(112, (void*) he_StartSimUnfall, (void*) RunSimKrankheiten) != 0) {
 #else
-if (he_Register(112, (void*) he_InitSimKrankheiten, (void*) RunSimKrankheiten) != 0) {
+	if (he_Register(112, (void*) he_InitSimKrankheiten, (void*) RunSimKrankheiten) != 0) {
 #endif
 		return 1;
 	}
@@ -11260,7 +11253,7 @@ if (he_Register(112, (void*) he_InitSimKrankheiten, (void*) RunSimKrankheiten) !
 #elif defined(REBREW_GOLDDETL)
 	if (he_Register(123, (void*) he_FreeActionHandlerThunk, (void*) he_FreeActionHandlerThunk) != 0) {
 #else
-if (he_Register(123, (void*) he_FreeActionHandler123InitThunk, (void*) he_FreeActionHandler123StepThunk) != 0) {
+	if (he_Register(123, (void*) he_FreeActionHandler123InitThunk, (void*) he_FreeActionHandler123StepThunk) != 0) {
 #endif
 		return 1;
 	}
@@ -11272,7 +11265,7 @@ if (he_Register(123, (void*) he_FreeActionHandler123InitThunk, (void*) he_FreeAc
 #elif defined(REBREW_GOLDDETL)
 	if (he_Register(126, (void*) he_InitInvitation, (void*) he_RunMeisterpruefungNoticePrompt) != 0) {
 #else
-if (he_Register(126, (void*) he_StartMeisterpruefungNotice, (void*) he_RunMeisterpruefungNoticePrompt) != 0) {
+	if (he_Register(126, (void*) he_StartMeisterpruefungNotice, (void*) he_RunMeisterpruefungNoticePrompt) != 0) {
 #endif
 		return 1;
 	}
