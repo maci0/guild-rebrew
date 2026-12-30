@@ -92,30 +92,30 @@ typedef struct H97_D2_CONTROL_TL {
 } H97_D2_CONTROL_TL;
 
 #if defined(REBREW_GOLD)
-typedef struct H105_D2_WIN {
+typedef struct D2_BUTTON_ROW_WINDOW {
 	char pad00[0x08];
 	short width;
 	char pad0a[0x3c4 - 0x0a];
-} H105_D2_WIN;
+} D2_BUTTON_ROW_WINDOW;
 
-typedef struct H105_D2_CONTROL_TL {
+typedef struct D2_BUTTON_ROW_CONTROL {
 	char pad00[0x74];
 	short font;
 	char pad76[0x2ec - 0x76];
-} H105_D2_CONTROL_TL;
+} D2_BUTTON_ROW_CONTROL;
 void d2_AddDirtyRect(int x, int y, int w, int h);
 #else
-typedef struct H105_D2_WIN {
+typedef struct D2_BUTTON_ROW_WINDOW {
 	char pad00[0x0c];
 	int width;
 	char pad10[0x3cc - 0x10];
-} H105_D2_WIN;
+} D2_BUTTON_ROW_WINDOW;
 
-typedef struct H105_D2_CONTROL_TL {
+typedef struct D2_BUTTON_ROW_CONTROL {
 	char pad00[0x84];
 	int font;
 	char pad88[0x2f4 - 0x88];
-} H105_D2_CONTROL_TL;
+} D2_BUTTON_ROW_CONTROL;
 #endif
 
 typedef struct H106_D2_CONTROL_TL {
@@ -322,19 +322,7 @@ extern unsigned char** tp_d2_ActiveHudSlot;
 extern int d2_HudTopBarXOffsets[3];
 extern int d2_StatusBannerStartTick;
 extern int d2_SelectionPanelDirty;
-extern int d2_HudFamilyTreeButtonId;
-extern int d2_HudRankingButtonId;
-extern int d2_HudCityStatsButtonId;
-extern int d2_HudInventoryButtonId;
-extern int d2_HudPlayerStatsButtonId;
 extern int d2_HudMsgFilterBtnId;
-extern int d2_HudCityMapButtonId;
-extern int d2_HudCompassButtonId;
-extern int d2_HudThemeResourceId;
-extern int d2_InfoPanelFormId;
-extern int d2_CurrentValueBar;
-extern int d2_InfoPanelTopButtonId;
-extern int d2_EventBarToggleButtonId;
 
 typedef struct {
 	float x;
@@ -4394,11 +4382,6 @@ void d3t_DeleteSnow(int);
 void d3t_SetSnow(int*, int, ...);
 void d3t_SetRain(int*, int, ...);
 
-extern unsigned int d3_LastSceneScriptTick;
-extern float d3_CameraMinPitch;
-extern float d3_CameraMaxPitch;
-extern int d3_CameraAnimDuration;
-extern float d3_CameraPanSpeedScale;
 
 #pragma pack(1)
 /* SIZE 0xa */
@@ -4410,17 +4393,9 @@ struct DAYLIGHT_PHASE_ENTRY {
 };
 #pragma pack()
 
-extern struct DAYLIGHT_PHASE_ENTRY gm_DaylightPhaseSchedule[6];
-extern unsigned char d3_DayLightVectors[224];
-extern float d3_SummerAmbientColorPresets[7][4];
-extern unsigned char d3_NightLightVectors[224];
-extern float d3_WinterAmbientColorPresets[7][4];
-extern int d3_LastDaylightPhaseIndex;
-extern float d3_DaylightPhaseFraction;
 extern int d2_ScrollPergaTopElem;
 extern int d2_ScrollPergaBottomElem;
 extern int d2_QuickChatLastTick;
-extern int d3_LastStormHour;
 
 /* ADDRESS: GOLDTL 0x0052a3a0 */
 /* ADDRESS: GOLDDETL 0x005135b0 */
@@ -11033,7 +11008,7 @@ void d2_SetElementWidth(int element, int width);
 void d2_LayoutCenteredButtonRow(int windowId, int y, int* button_ids, int labelCount, ...)
 {
 #ifdef REBREW_GOLD
-	H105_D2_WIN* winp;
+	D2_BUTTON_ROW_WINDOW* winp;
 	int maxw;
 	char buf[32][64];
 	va_list ap;
@@ -11045,7 +11020,7 @@ void d2_LayoutCenteredButtonRow(int windowId, int y, int* button_ids, int labelC
 	int start;
 	int span;
 
-	winp = &((H105_D2_WIN*) d2_FramePool.d2_Windows)[windowId];
+	winp = &((D2_BUTTON_ROW_WINDOW*) d2_FramePool.d2_Windows)[windowId];
 	maxw = 0;
 	va_start(ap, labelCount);
 	for (i = 0; i < labelCount; i++) {
@@ -11076,11 +11051,11 @@ void d2_LayoutCenteredButtonRow(int windowId, int y, int* button_ids, int labelC
 	for (i = 0; i < labelCount; i++, start += step) {
 		w = d2_CreateButtonOnWin((char*) (start - maxw / 2), y, 0xc5, (int) buf[i], windowId);
 		button_ids[i] = w;
-		((H105_D2_CONTROL_TL*) (d2_GuiElementTable))[w].font = 0x54;
+		((D2_BUTTON_ROW_CONTROL*) (d2_GuiElementTable))[w].font = 0x54;
 		d2_SetElementWidth(w, maxw);
 	}
 #else
-	H105_D2_WIN* winp;
+	D2_BUTTON_ROW_WINDOW* winp;
 	va_list ap;
 	char buf[32][64];
 	char* src;
@@ -11090,7 +11065,7 @@ void d2_LayoutCenteredButtonRow(int windowId, int y, int* button_ids, int labelC
 	int step;
 	int start;
 
-	winp = &((H105_D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[windowId];
+	winp = &((D2_BUTTON_ROW_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[windowId];
 	maxw = 0;
 	va_start(ap, labelCount);
 	for (i = 0; i < labelCount; i++) {
@@ -11118,7 +11093,7 @@ void d2_LayoutCenteredButtonRow(int windowId, int y, int* button_ids, int labelC
 	for (i = 0; i < labelCount; i++) {
 		w = d2_CreateButtonOnWin((char*) (start + step * i - maxw / 2), y, 0xc5, (int) buf[i], windowId);
 		button_ids[i] = w;
-		*(int*) (((char*) &((H105_D2_CONTROL_TL*) d2_GuiElementTable)[w].font)) = 0x54;
+		*(int*) (((char*) &((D2_BUTTON_ROW_CONTROL*) d2_GuiElementTable)[w].font)) = 0x54;
 		d2_SetElementWidth(w, maxw);
 	}
 #endif
