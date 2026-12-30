@@ -64,35 +64,35 @@ int he_RegisterAhmHandlers(void)
 
 /* ADDRESS: GOLDDETL 0x0055b8e0 */
 /* ADDRESS: GOLDDE 0x0056d2d0 */
-void he_StartAhmUnlockRecipe(char* u)
+void he_StartAhmUnlockRecipe(char* action)
 {
-	ENTITY_SLOT* h;
-	int* p;
-	int r;
+	ENTITY_SLOT* alchemist;
+	int* recipe;
+	int duration;
 
-	h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
-	if (h != 0) {
-		p = ahm_PickRandomUnknownRecipe((int) h);
-		if (p != 0) {
-			((HE_ACTION_RECORD*) u)->f_b0 = *p;
-			r = ahm_CalcUnlockDuration((char*) h, p);
-			((HE_ACTION_RECORD*) u)->f_b4.s32 = r;
-			((HE_ACTION_RECORD*) u)->f_b8 = r;
-			*(GM_CLOCK_TIMESTAMP*) (u + 0xbc) = gm_ClockTimestampNow;
-			*(GM_CLOCK_TIMESTAMP*) (u + 0x52) = gm_ClockTimestampNow;
-			gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 0, 5, 0);
-			((HE_ACTION_RECORD*) u)->action_state = 0;
+	alchemist = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);
+	if (alchemist != 0) {
+		recipe = ahm_PickRandomUnknownRecipe((int) alchemist);
+		if (recipe != 0) {
+			((HE_ACTION_RECORD*) action)->f_b0 = *recipe;
+			duration = ahm_CalcUnlockDuration((char*) alchemist, recipe);
+			((HE_ACTION_RECORD*) action)->f_b4.s32 = duration;
+			((HE_ACTION_RECORD*) action)->f_b8 = duration;
+			*(GM_CLOCK_TIMESTAMP*) (action + 0xbc) = gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) (action + 0x52) = gm_ClockTimestampNow;
+			gm_AddTime((GM_CLOCK_TIMESTAMP*) (action + 0x52), 0, 5, 0);
+			((HE_ACTION_RECORD*) action)->action_state = 0;
 			((void (*)(char*, int, int, char*)) he_AssignActionSlot)(
-				h->home_building.p,
-				gm_ff_Objekt(*(int*) (h->home_building.p + 0x5d), 2, 6, 0, 0x24b),
-				h->entity_index.u16,
-				u
+				alchemist->home_building.p,
+				gm_ff_Objekt(*(int*) (alchemist->home_building.p + 0x5d), 2, 6, 0, 0x24b),
+				alchemist->entity_index.u16,
+				action
 			);
 			snd_WorkerComment();
 			return;
 		}
 	}
-	he_FreeHandlungsEinheit(u);
+	he_FreeHandlungsEinheit(action);
 }
 
 /* ADDRESS: GOLDDETL 0x0055b9e0 */

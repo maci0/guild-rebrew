@@ -38616,7 +38616,9 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-30T05:11:07+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
 
 ["GOLDDETL.0x006612e0"]
 kind = "GLOBAL"
@@ -87246,10 +87248,11 @@ type = "unsigned char"
 name = "he_HandlungFilterKind"
 size = 1
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:10:16+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+storage_kind = "object"
 
 ["GOLD.0x00625708".verification]
 status = "DISPLACED"
@@ -87264,10 +87267,11 @@ type = "int"
 name = "he_HandlungFilterId"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:10:16+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+storage_kind = "object"
 
 ["GOLD.0x0062570c".verification]
 status = "DISPLACED"
@@ -87282,10 +87286,11 @@ type = "unsigned short"
 name = "he_HandlungFilterHouse"
 size = 2
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:10:16+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+storage_kind = "object"
 
 ["GOLD.0x00625710".verification]
 status = "DISPLACED"
@@ -87300,10 +87305,11 @@ type = "int"
 name = "he_HandlungFilterTarget"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:10:16+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+storage_kind = "object"
 
 ["GOLD.0x00625714".verification]
 status = "DISPLACED"
@@ -87318,10 +87324,11 @@ type = "int"
 name = "d2_ActionPopupCount"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:10:16+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
 moved_from = "src/Develop/Units/d2.v1/d2_initial_state.c"
+storage_kind = "object"
 
 ["GOLD.0x00625718".verification]
 status = "DRIFT"
@@ -87334,10 +87341,11 @@ type = "int"
 name = "d2_ActionPopupSelectedIndex"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:10:16+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
 moved_from = "src/Develop/Units/d2.v1/d2_initial_state.c"
+storage_kind = "object"
 
 ["GOLD.0x0062571c".verification]
 status = "DISPLACED"
@@ -87889,10 +87897,11 @@ type = "struct modelent[37]"
 name = "he_BuildingSceneModels"
 size = 2960
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:10:16+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
 moved_from = "src/Develop/DieGildeAddOn/game/he_CreateGebaeudeSceneModel.c"
+storage_kind = "object"
 
 ["GOLD.0x00627e98".verification]
 status = "DISPLACED"
@@ -132947,60 +132956,66 @@ type = "unsigned char"
 name = "he_HandlungFilterKind"
 size = 1
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:11:07+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x0064e9cc"]
 type = "int"
 name = "he_HandlungFilterId"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:11:07+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x0064e9d0"]
 type = "unsigned short"
 name = "he_HandlungFilterHouse"
 size = 2
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:11:07+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x0064e9d4"]
 type = "int"
 name = "he_HandlungFilterTarget"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:11:07+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x0064e9d8"]
 type = "int"
 name = "d2_ActionPopupCount"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:11:07+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
 moved_from = "src/Develop/Units/d2.v1/d2_initial_state.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x0064e9dc"]
 type = "int"
 name = "d2_ActionPopupSelectedIndex"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:11:07+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
 moved_from = "src/Develop/Units/d2.v1/d2_initial_state.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x0064fa48"]
 type = "char[18]"
@@ -133415,10 +133430,11 @@ type = "struct modelent[37]"
 name = "he_BuildingSceneModels"
 size = 2960
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:11:07+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
 moved_from = "src/Develop/DieGildeAddOn/game/he_CreateGebaeudeSceneModel.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00652060"]
 type = "char[7]"
@@ -137942,7 +137958,9 @@ name = "he_NextEventSerial"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-30T05:11:07+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
 
 ["GOLDDETL.0x0071daf8"]
 type = "int"
@@ -137950,7 +137968,9 @@ name = "he_MaxActiveEventIndex"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-30T05:11:07+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
 
 ["GOLDDETL.0x0071dafc"]
 type = "char"
@@ -137958,7 +137978,9 @@ name = "he_HandlungSearchInitFlag"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-30T05:11:07+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
 
 ["GOLDDETL.0x0071db00"]
 type = "int"
@@ -137966,7 +137988,9 @@ name = "he_HandlungSearchCounter"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-30T05:11:07+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
 
 ["GOLDDETL.0x0071db08"]
 type = "unsigned char"
@@ -138514,7 +138538,9 @@ name = "d2_ActionPopupFormId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-30T05:11:07+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
 
 ["GOLDDETL.0x00726c40"]
 type = "D2_ACTION_POPUP_SLOT[16]"
@@ -138522,7 +138548,9 @@ name = "d2_ActionPopupSlots"
 size = 192
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-30T05:11:07+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
 
 ["GOLDDETL.0x00779d00"]
 type = "unsigned char *[256]"
@@ -182257,60 +182285,66 @@ name = "he_HandlungFilterKind"
 type = "unsigned char"
 size = 1
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:10:39+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+storage_kind = "object"
 
 ["GOLDDE.0x0062570c"]
 name = "he_HandlungFilterId"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:10:39+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+storage_kind = "object"
 
 ["GOLDDE.0x00625710"]
 name = "he_HandlungFilterHouse"
 type = "unsigned short"
 size = 2
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:10:39+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+storage_kind = "object"
 
 ["GOLDDE.0x00625714"]
 name = "he_HandlungFilterTarget"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:10:39+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+storage_kind = "object"
 
 ["GOLDDE.0x00625718"]
 name = "d2_ActionPopupCount"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:10:39+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
 moved_from = "src/Develop/Units/d2.v1/d2_initial_state.c"
+storage_kind = "object"
 
 ["GOLDDE.0x0062571c"]
 name = "d2_ActionPopupSelectedIndex"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:10:39+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
 moved_from = "src/Develop/Units/d2.v1/d2_initial_state.c"
+storage_kind = "object"
 
 ["GOLDDE.0x00625720"]
 name = "g_AmbushLocationNames"
@@ -182873,10 +182907,11 @@ name = "he_BuildingSceneModels"
 type = "struct modelent[37]"
 size = 2960
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-30T05:10:39+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_core.c"
 moved_from = "src/Develop/DieGildeAddOn/game/he_CreateGebaeudeSceneModel.c"
+storage_kind = "object"
 
 ["GOLDDE.0x00628cb0"]
 name = "str_Meister_s_s_kauft_fuer_li_Credits_hat_li_li_Einh"
@@ -189502,7 +189537,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-30T05:10:39+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
 
 ["GOLDDE.0x006f2620"]
 name = "he_MaxActiveEventIndex"
@@ -189510,7 +189547,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-30T05:10:39+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
 
 ["GOLDDE.0x006f2624"]
 name = "he_HandlungSearchInitFlag"
@@ -189518,7 +189557,9 @@ type = "char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-30T05:10:39+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
 
 ["GOLDDE.0x006f2628"]
 name = "he_HandlungSearchCounter"
@@ -189526,7 +189567,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-30T05:10:39+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
 
 ["GOLDDE.0x006f262c"]
 name = "tp_d2_ActiveHudSlot"
@@ -189535,7 +189578,9 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-30T05:10:39+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
 
 ["GOLDDE.0x006f2630"]
 name = "d2_UiActionModalActive"
@@ -190238,7 +190283,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-30T05:10:39+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
 
 ["GOLDDE.0x006faa80"]
 name = "d2_ActionPopupSlots"
@@ -190246,7 +190293,9 @@ type = "D2_ACTION_POPUP_SLOT[16]"
 size = 192
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-30T05:10:39+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
 
 ["GOLDDE.0x006fab40"]
 name = "he_State"
@@ -197733,7 +197782,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-25T10:41:32+00:00"
+updated_at = "2026-12-30T05:10:16+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
 
 ["GOLD.0x006f2680"]
 name = "d2_LobbyChatPrevLineCount"
@@ -210185,7 +210236,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-25T10:41:37+00:00"
+updated_at = "2026-12-30T05:10:39+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
 
 ["GOLDDE.0x006f2680"]
 name = "d2_LobbyChatPrevLineCount"
@@ -216327,7 +216380,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-25T10:41:39+00:00"
+updated_at = "2026-12-30T05:11:07+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
 
 ["GOLDDETL.0x0071dfa0"]
 name = "he_NotifyDetailBuf"
@@ -225340,3 +225395,51 @@ definition_hash = "0ea21335523ba7abad86a437dcf903f779b35434c3e6b168f0641d416eef0
 built_va = "0x62de78"
 placement_method = "link-symbol"
 measured_at = "2026-12-29T07:17:28+00:00"
+
+["GOLDTL.0x00665ef0"]
+storage_kind = "object"
+type = "const unsigned int[2]"
+name = "he_FriedhofBuildingCategoryMask"
+size = 8
+section = ".rdata"
+file = "src/Develop/DieGildeAddOn/messages/he_friedhof.c"
+kind = "DATA"
+note = "Eight-byte category mask retained for native .rdata layout; matched at the linked symbol VA."
+updated_by = "data"
+updated_at = "2026-12-30T05:11:37+00:00"
+
+["GOLD.0x005eec48"]
+storage_kind = "object"
+type = "const unsigned int[2]"
+name = "he_FriedhofBuildingCategoryMask"
+size = 8
+section = ".rdata"
+file = "src/Develop/DieGildeAddOn/messages/he_friedhof.c"
+kind = "DATA"
+note = "Eight-byte category mask retained for native .rdata layout; matched at the linked symbol VA."
+updated_by = "data"
+updated_at = "2026-12-30T05:12:02+00:00"
+
+["GOLDDE.0x005eec48"]
+storage_kind = "object"
+type = "const unsigned int[2]"
+name = "he_FriedhofBuildingCategoryMask"
+size = 8
+section = ".rdata"
+file = "src/Develop/DieGildeAddOn/messages/he_friedhof.c"
+kind = "DATA"
+note = "Eight-byte category mask retained for native .rdata layout; matched at the linked symbol VA."
+updated_by = "data"
+updated_at = "2026-12-30T05:12:27+00:00"
+
+["GOLDDETL.0x00618dc8"]
+storage_kind = "object"
+type = "const unsigned int[2]"
+name = "he_FriedhofBuildingCategoryMask"
+size = 8
+section = ".rdata"
+file = "src/Develop/DieGildeAddOn/messages/he_friedhof.c"
+kind = "DATA"
+note = "Eight-byte category mask retained for native .rdata layout; matched at the linked symbol VA."
+updated_by = "data"
+updated_at = "2026-12-30T05:12:53+00:00"

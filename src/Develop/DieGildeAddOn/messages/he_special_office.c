@@ -28,15 +28,15 @@ int he_RegisterAction0xa2Handler(void)
 /* ADDRESS: GOLD 0x00573540 */
 void he_InitSpecialOffices(void* self)
 {
-	char* rec;
+	HE_ACTION_RECORD* action;
 
-	rec = self;
-	if ((*(unsigned char*) (rec + 0x78) & 4) == 0 && *(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4) > 0xa) {
-		gm_AddTime(rec + 0x52, 0x18, 0, 0);
-		*(unsigned short*) (rec + 0x56) = 0xa;
-		*(int*) (rec + 0x58) = 0;
-		*(int*) (rec + 0x5c) = 0;
-		*(int*) (rec + 0x70) = 0;
+	action = self;
+	if ((action->flags.u8 & 4) == 0 && (unsigned short) gm_ClockTimestampNow.b > 0xa) {
+		gm_AddTime(&action->due_year, 0x18, 0, 0);
+		action->due_hour.u16 = 0xa;
+		action->due_minute = 0;
+		*(int*) action->due_time_seconds_high = 0;
+		action->action_state = 0;
 	}
 }
 

@@ -191,39 +191,6 @@ struct slot_he_FreeAction {
 	int dlg;
 };
 
-#if defined(REBREW_GOLD)
-typedef struct {
-	unsigned char r;
-	unsigned char g;
-	unsigned char f0 : 1;
-	unsigned char f1 : 7;
-	unsigned char x;
-} MarkerColor;
-
-typedef struct {
-	unsigned char b0;
-	unsigned char f0 : 1;
-	unsigned char r0 : 1;
-	unsigned char f2 : 1;
-	unsigned char f3 : 1;
-	unsigned char f4 : 1;
-	unsigned char r1 : 3;
-	unsigned char pad2[6];
-	unsigned char r2 : 1;
-	unsigned char e : 1;
-	unsigned char r3 : 6;
-	unsigned char pad9[3];
-} AnimationFlags;
-
-typedef struct {
-	int id;
-	float pos[3];
-	float f10;
-	float rot[3];
-	char pad20[0x38];
-} AnimationFrame;
-
-#else
 typedef struct {
 	unsigned char r;
 	unsigned char g;
@@ -254,8 +221,6 @@ typedef struct {
 	float rot[3];
 	char pad20[0x38];
 } HE_GFX_ANIM_FRAME;
-
-#endif
 struct unit {
 	unsigned char kind;
 	char pad1[7];
@@ -495,13 +460,8 @@ void d3_SetObjectPosition(char*, int*);
 
 char* d3_CreateObject(int parent, float* pos, float* dir, char* name);
 
-#if defined(REBREW_GOLD)
-void d3_ChangeObjectTransparency(char* obj, char* context, MarkerColor color);
-int d3a_CreateObject(char* obj, AnimationFlags flags, int count, AnimationFrame* frames);
-#else
-void d3_ChangeObjectTransparency(char* a, char* b, HE_GFX_TRANSPARENCY c);
-int d3a_CreateObject(char* obj, HE_GFX_ANIM_FLAGS fl, int n, HE_GFX_ANIM_FRAME* frames);
-#endif
+void d3_ChangeObjectTransparency(char* obj, char* context, HE_GFX_TRANSPARENCY color);
+int d3a_CreateObject(char* obj, HE_GFX_ANIM_FLAGS flags, int count, HE_GFX_ANIM_FRAME* frames);
 void d3_SelectUniverse(int, int);
 char* gm_SearchTable67(int id);
 void d3_SetObjectVisible(int, int);
@@ -512,7 +472,6 @@ void he_AddEventDeal(int id, int owner, char* name, int amount, void* pos);
 #endif
 void cm_SendCopyEntityData(void*);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
-char* gm_AddObjekt(void);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 void* ahm_GetWorkshopOwner(unsigned char*);
 char* gm_ff_Objekt(int, int, int, ...);
@@ -849,39 +808,32 @@ int he_Register(int index, int create_handler, int dispatch_handler)
 /* ADDRESS: GOLDDE 0x0053d630 */
 unsigned int d2_EvictOldestActionPopupSlot(void)
 {
-	GM_CLOCK_TIMESTAMP pos;
-	D2_ACTION_POPUP_SLOT* r;
-	char* p;
-	char* found;
-	int foundi;
-	int i;
+	GM_CLOCK_TIMESTAMP oldest_time;
+	D2_ACTION_POPUP_SLOT* slot;
+	char* action;
+	char* oldest_action;
+	int oldest_index;
+	int slot_index;
 
-	pos = gm_ClockTimestampNow;
-	found = 0;
-	foundi = -1;
-	for (i = 0, r = d2_ActionPopupSlots; (int) r < (int) (d2_ActionPopupSlots + 16); r++, i++) {
-		if (r->p != 0 && r->h != -1) {
-			if (gm_VergleicheDatum((GM_CLOCK_TIMESTAMP*) (r->p + 0x44), &pos) < 0) {
-				p = r->p;
-				foundi = i;
-				pos = *(GM_CLOCK_TIMESTAMP*) (p + 0x44);
-				found = p;
+	oldest_time = gm_ClockTimestampNow;
+	oldest_action = 0;
+	oldest_index = -1;
+	for (slot_index = 0, slot = d2_ActionPopupSlots; (int) slot < (int) (d2_ActionPopupSlots + 16); slot++, slot_index++) {
+		if (slot->p != 0 && slot->h != -1) {
+			if (gm_VergleicheDatum((GM_CLOCK_TIMESTAMP*) (slot->p + 0x44), &oldest_time) < 0) {
+				action = slot->p;
+				oldest_index = slot_index;
+				oldest_time = *(GM_CLOCK_TIMESTAMP*) (action + 0x44);
+				oldest_action = action;
 			}
 		}
 	}
-	if (found != 0) {
-		he_CloseForm(found);
-		he_FreeHandlungsEinheit((HE_ACTION*) found);
+	if (oldest_action != 0) {
+		he_CloseForm(oldest_action);
+		he_FreeHandlungsEinheit((HE_ACTION*) oldest_action);
 		return 0xf;
 	}
-	if (foundi != -1) {
-#ifdef NOASM
-		{
-			__declspec(dllimport) void __stdcall DebugBreak(void);
-
-			DebugBreak();
-		}
-#else
+	if (oldest_index != -1) {
 		/* Debugger breakpoint on a failed pointer check; no registers used. Asm
 		 * because MSVC 6 has no breakpoint intrinsic. */
 		/* clang-format off */
@@ -889,85 +841,68 @@ unsigned int d2_EvictOldestActionPopupSlot(void)
 			int 3 ; breakpoint trap
 		}
 		/* clang-format on */
-#endif
 	}
-	return foundi;
+	return oldest_index;
 }
 
 /* ADDRESS: GOLDTL 0x00545670 */
 /* ADDRESS: GOLD 0x0053d950 */
 /* ADDRESS: GOLDDE 0x0053d6f0 */
 /* ADDRESS: GOLDDETL 0x0052bd20 */
-int he_OpenForm(char* e, short x, short y, int form_path, int icon_id)
+int he_OpenForm(char* action, short x, short y, int form_path, int icon_id)
 {
-	int a;
-	int i;
-	int v;
+	int control_address;
+	int slot_index;
+	int control_id;
 
-	if ((e[0x78] & 8) == 0) {
-		*(int*) (e + 0x74) = 0;
+	if ((((HE_ACTION_RECORD*) action)->flags.c & 8) == 0) {
+		((HE_ACTION_RECORD*) action)->slot = 0;
 		return 1;
 	}
-	for (i = 0, a = ((int) &d2_ActionPopupSlots + 0x4); a < ((int) &d2_ActionPopupSlots + 0xc4); a += 0xc, i++) {
-		if (*(int*) a == -1) {
+	for (slot_index = 0, control_address = ((int) &d2_ActionPopupSlots + 0x4); control_address < ((int) &d2_ActionPopupSlots + 0xc4); control_address += 0xc, slot_index++) {
+		if (*(int*) control_address == -1) {
 			goto found_slot;
 		}
 	}
 	goto allocate_slot;
 found_slot:
-	if (i >= 0x10) {
+	if (slot_index >= 0x10) {
 	allocate_slot:
-		i = d2_EvictOldestActionPopupSlot();
+		slot_index = d2_EvictOldestActionPopupSlot();
 	}
-	if (i == -1) {
-		*(int*) (e + 0x74) = 0;
+	if (slot_index == -1) {
+		((HE_ACTION_RECORD*) action)->slot = 0;
 		return 2;
 	}
-	if (i > d2_ActionPopupCount) {
-		d2_ActionPopupCount = i;
+	if (slot_index > d2_ActionPopupCount) {
+		d2_ActionPopupCount = slot_index;
 	}
 	d2_SetForm(d2_ActionPopupFormId, 0);
-	*(int*) (e + 0x74) = (int) &d2_ActionPopupSlots[i];
-	*(int*) ((char*) *(int*) (e + 0x74)) = (int) e;
-	*(int*) ((char*) *(int*) (e + 0x74) + 4) = d2_AddElementToWindow(i << 5, 0, icon_id, d2_CurrentWindowId);
-	v = *(int*) ((char*) *(int*) (e + 0x74) + 4);
-	((D2_GUI_CONTROL*) (d2_GuiElementTable))[v].value_058 = 1;
-	*(int*) ((char*) *(int*) (e + 0x74) + 8) = d2_LoadForm(x, y, form_path);
-	d2_CenterForm(*(int*) ((char*) *(int*) (e + 0x74) + 8), 3);
-	d2_SetFormVisibility(*(int*) ((char*) *(int*) (e + 0x74) + 8), 0);
-	if (*(int*) ((char*) *(int*) (e + 0x74) + 4) == -1) {
-#ifdef NOASM
-		{
-			__declspec(dllimport) void __stdcall DebugBreak(void);
-
-			DebugBreak();
-		}
-#else
-		/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+	((HE_ACTION_RECORD*) action)->slot = &d2_ActionPopupSlots[slot_index];
+	((D2_ACTION_POPUP_SLOT*) ((HE_ACTION_RECORD*) action)->slot)->p = action;
+	((D2_ACTION_POPUP_SLOT*) ((HE_ACTION_RECORD*) action)->slot)->h = d2_AddElementToWindow(slot_index << 5, 0, icon_id, d2_CurrentWindowId);
+	control_id = ((D2_ACTION_POPUP_SLOT*) ((HE_ACTION_RECORD*) action)->slot)->h;
+	((D2_GUI_CONTROL*) (d2_GuiElementTable))[control_id].value_058 = 1;
+	((D2_ACTION_POPUP_SLOT*) ((HE_ACTION_RECORD*) action)->slot)->x8 = d2_LoadForm(x, y, form_path);
+	d2_CenterForm(((D2_ACTION_POPUP_SLOT*) ((HE_ACTION_RECORD*) action)->slot)->x8, 3);
+	d2_SetFormVisibility(((D2_ACTION_POPUP_SLOT*) ((HE_ACTION_RECORD*) action)->slot)->x8, 0);
+	if (((D2_ACTION_POPUP_SLOT*) ((HE_ACTION_RECORD*) action)->slot)->h == -1) {
+		/* Debugger breakpoint on control_address failed pointer check; no registers used. Asm
 		 * because MSVC 6 has no breakpoint intrinsic. */
 		/* clang-format off */
 		__asm {
 			int 3 ; breakpoint trap
 		}
 		/* clang-format on */
-#endif
 	}
-	if (*(int*) ((char*) *(int*) (e + 0x74) + 8) == -1) {
-#ifdef NOASM
-		{
-			__declspec(dllimport) void __stdcall DebugBreak(void);
-
-			DebugBreak();
-		}
-#else
-		/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+	if (((D2_ACTION_POPUP_SLOT*) ((HE_ACTION_RECORD*) action)->slot)->x8 == -1) {
+		/* Debugger breakpoint on control_address failed pointer check; no registers used. Asm
 		 * because MSVC 6 has no breakpoint intrinsic. */
 		/* clang-format off */
 		__asm {
 			int 3 ; breakpoint trap
 		}
 		/* clang-format on */
-#endif
 	}
 	return 0;
 }
@@ -976,26 +911,19 @@ found_slot:
 /* ADDRESS: GOLDTL 0x00545780 */
 /* ADDRESS: GOLDDE 0x0053d800 */
 /* ADDRESS: GOLDDETL 0x0052be30 */
-void he_CloseForm(char* obj)
+void he_CloseForm(char* action)
 {
-	int i;
+	int slot_index;
 
-	if (*(int*) (obj + 0x74) == 0) {
+	if (((HE_ACTION_RECORD*) action)->slot == 0) {
 		return;
 	}
-	if (*(int*) (*(int*) (obj + 0x74) + 4) != -1) {
+	if (((D2_ACTION_POPUP_SLOT*) ((HE_ACTION_RECORD*) action)->slot)->h != -1) {
 		d2_SetForm(d2_ActionPopupFormId, 0);
-		d2_DestroyElement(*(int*) (*(int*) (obj + 0x74) + 4));
-		*(int*) (*(int*) (obj + 0x74) + 4) = -1;
+		d2_DestroyElement(((D2_ACTION_POPUP_SLOT*) ((HE_ACTION_RECORD*) action)->slot)->h);
+		((D2_ACTION_POPUP_SLOT*) ((HE_ACTION_RECORD*) action)->slot)->h = -1;
 	}
 	else {
-#ifdef NOASM
-		{
-			__declspec(dllimport) void __stdcall DebugBreak(void);
-
-			DebugBreak();
-		}
-#else
 		/* Debugger breakpoint on a failed pointer check; no registers used. Asm
 		 * because MSVC 6 has no breakpoint intrinsic. */
 		/* clang-format off */
@@ -1003,40 +931,32 @@ void he_CloseForm(char* obj)
 			int 3 ; breakpoint trap
 		}
 		/* clang-format on */
-#endif
 	}
-	if (*(int*) (*(int*) (obj + 0x74) + 8) != -1) {
-		d2_DestroyForm(*(int*) (*(int*) (obj + 0x74) + 8));
-		*(int*) (*(int*) (obj + 0x74) + 8) = -1;
+	if (((D2_ACTION_POPUP_SLOT*) ((HE_ACTION_RECORD*) action)->slot)->x8 != -1) {
+		d2_DestroyForm(((D2_ACTION_POPUP_SLOT*) ((HE_ACTION_RECORD*) action)->slot)->x8);
+		((D2_ACTION_POPUP_SLOT*) ((HE_ACTION_RECORD*) action)->slot)->x8 = -1;
 	}
-	if (tp_d2_ActiveHudSlot == *(int*) (obj + 0x74)) {
+	if (tp_d2_ActiveHudSlot == (int) ((HE_ACTION_RECORD*) action)->slot) {
 		tp_d2_ActiveHudSlot = 0;
 	}
-	*(int*) (obj + 0x74) = 0;
-	for (i = 0; i < 16; i++) {
-		if (d2_ActionPopupSlots[i].h == -1) {
+	((HE_ACTION_RECORD*) action)->slot = 0;
+	for (slot_index = 0; slot_index < 16; slot_index++) {
+		if (d2_ActionPopupSlots[slot_index].h == -1) {
 			break;
 		}
 	}
-	if (i < 16) {
-		for (; i < 16; i++) {
-			if (i < 15) {
-				if (d2_ActionPopupSlots[i + 1].h != -1) {
-					d2_ActionPopupSlots[i].h = d2_ActionPopupSlots[i + 1].h;
-					d2_ActionPopupSlots[i].p = d2_ActionPopupSlots[i + 1].p;
-					d2_ActionPopupSlots[i].x8 = d2_ActionPopupSlots[i + 1].x8;
-					*(D2_ACTION_POPUP_SLOT**) (d2_ActionPopupSlots[i].p + 0x74) = &d2_ActionPopupSlots[i];
-					d2_ActionPopupSlots[i + 1].h = -1;
-					d2_ActionPopupSlots[i + 1].p = 0;
-					d2_ActionPopupSlots[i + 1].x8 = -1;
-					if (d2_ActionPopupSlots[i].h == -1 && d2_ActionPopupSlots[i].p != 0) {
-#ifdef NOASM
-						{
-							__declspec(dllimport) void __stdcall DebugBreak(void);
-
-							DebugBreak();
-						}
-#else
+	if (slot_index < 16) {
+		for (; slot_index < 16; slot_index++) {
+			if (slot_index < 15) {
+				if (d2_ActionPopupSlots[slot_index + 1].h != -1) {
+					d2_ActionPopupSlots[slot_index].h = d2_ActionPopupSlots[slot_index + 1].h;
+					d2_ActionPopupSlots[slot_index].p = d2_ActionPopupSlots[slot_index + 1].p;
+					d2_ActionPopupSlots[slot_index].x8 = d2_ActionPopupSlots[slot_index + 1].x8;
+					((HE_ACTION_RECORD*) d2_ActionPopupSlots[slot_index].p)->slot = &d2_ActionPopupSlots[slot_index];
+					d2_ActionPopupSlots[slot_index + 1].h = -1;
+					d2_ActionPopupSlots[slot_index + 1].p = 0;
+					d2_ActionPopupSlots[slot_index + 1].x8 = -1;
+					if (d2_ActionPopupSlots[slot_index].h == -1 && d2_ActionPopupSlots[slot_index].p != 0) {
 						/* Debugger breakpoint on a failed pointer check; no registers used. Asm
 						 * because MSVC 6 has no breakpoint intrinsic. */
 						/* clang-format off */
@@ -1044,22 +964,21 @@ void he_CloseForm(char* obj)
 							int 3 ; breakpoint trap
 						}
 						/* clang-format on */
-#endif
 					}
 				}
 			}
-			if (d2_ActionPopupSlots[i].h != -1) {
+			if (d2_ActionPopupSlots[slot_index].h != -1) {
 				d2_PositionControl(
-					((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_ActionPopupSlots[i].h].x - 0x20,
-					((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_ActionPopupSlots[i].h].y,
-					d2_ActionPopupSlots[i].h
+					((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_ActionPopupSlots[slot_index].h].x - 0x20,
+					((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_ActionPopupSlots[slot_index].h].y,
+					d2_ActionPopupSlots[slot_index].h
 				);
 			}
 		}
 	}
-	for (i = 0; i < 16; i++) {
-		if (d2_ActionPopupSlots[i].h != -1) {
-			d2_ActionPopupCount = i;
+	for (slot_index = 0; slot_index < 16; slot_index++) {
+		if (d2_ActionPopupSlots[slot_index].h != -1) {
+			d2_ActionPopupCount = slot_index;
 		}
 	}
 }
@@ -1704,57 +1623,6 @@ void he_GfxInfoSetPosByParent(char* entity)
 /* ADDRESS: GOLDDE 0x0053e5f0 */
 char* he_AddGfx(char* effectState, char* name, char* entity)
 {
-#if defined(REBREW_GOLD)
-	AnimationFrame frames[2];
-	AnimationFlags flags;
-	MarkerColor color;
-	float pos[4];
-	float lo;
-	float hi;
-	char* obj;
-
-	d3r_World(entity, (float*) (entity + 0x4c), pos);
-	d3t_GetObjectExtentY(entity, &lo, &hi);
-	pos[1] = hi;
-	obj = d3_CreateObject(0, pos, (float*) d3_ZeroVec4, name);
-	*(char**) (effectState + 0xc) = obj;
-	*(char**) (effectState + 8) = entity;
-	if (obj != 0) {
-		obj[0x211] &= 0xfd;
-		obj[0x212] |= 0xc;
-		obj[0x213] &= 0xfb;
-		((D3_OBJECT_VIEW_GOLD*) obj)->scene_kind = 5;
-		*(int*) &color = 0;
-		color.f1 = 0;
-		color.f0 = 1;
-		color.r = 0x80;
-		d3_ChangeObjectTransparency(obj, *(char**) (obj + 0x1cc), color);
-		d3t_HighlightObjectColored(obj, 0xc0, 0xa0, 0x80);
-		memset(&flags, 0, sizeof(flags));
-		flags.f2 = 0;
-		flags.f4 = 0;
-		flags.e = 1;
-		flags.f3 = 0;
-		flags.b0 = 0;
-		flags.f0 = 0;
-		frames[0].id = 0x8c0;
-		frames[0].rot[0] = 0.0f;
-		frames[0].rot[1] = 0.0f;
-		frames[0].rot[2] = 0.0f;
-		frames[0].pos[0] = 0.0f;
-		frames[0].pos[1] = 0.0f;
-		frames[0].pos[2] = 0.0f;
-		frames[1].rot[0] = 0.0f;
-		frames[1].rot[2] = 0.0f;
-		frames[1].pos[0] = 0.0f;
-		frames[1].pos[1] = 0.0f;
-		frames[1].pos[2] = 0.0f;
-		frames[1].rot[1] = 201.061935f;
-		d3a_CreateObject(obj, flags, 2, frames);
-		he_GfxInfoSetPosByParent(entity);
-	}
-	return obj;
-#else
 	HE_GFX_ANIM_FRAME frames[2];
 	HE_GFX_ANIM_FLAGS flags;
 	HE_GFX_TRANSPARENCY color;
@@ -1770,10 +1638,17 @@ char* he_AddGfx(char* effectState, char* name, char* entity)
 	*(char**) (effectState + 0xc) = obj;
 	*(char**) (effectState + 8) = entity;
 	if (obj != 0) {
+#if defined(REBREW_GOLD)
+		obj[0x211] &= 0xfd;
+		obj[0x212] |= 0xc;
+		obj[0x213] &= 0xfb;
+		((D3_OBJECT_VIEW_GOLD*) obj)->scene_kind = 5;
+#else
 		obj[0x214] &= 0x7f;
 		obj[0x216] |= 3;
 		obj[0x217] &= 0xfe;
 		((D3_OBJECT*) obj)->scene_kind = 5;
+#endif
 		*(int*) &color = 0;
 		color.f1 = 0;
 		color.f0 = 1;
@@ -1804,7 +1679,6 @@ char* he_AddGfx(char* effectState, char* name, char* entity)
 		he_GfxInfoSetPosByParent(entity);
 	}
 	return obj;
-#endif
 }
 #if defined(REBREW_GOLD)
 #undef d3t_HighlightObjectColored

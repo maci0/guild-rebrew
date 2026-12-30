@@ -14,9 +14,9 @@ MESSAGE_FILTER_STORAGE message_filter_Storage;
 /* ADDRESS: GOLDDETL 0x00563bf0 */
 /* ADDRESS: GOLD 0x00575880 */
 /* ADDRESS: GOLDDE 0x005755c0 */
-void main_LoadMessageFilterMask(char* text)
+void main_LoadMessageFilterMask(char* ini_path)
 {
-	strcpy(message_filter_Storage.main_MessageFilterIniPath, text);
+	strcpy(message_filter_Storage.main_MessageFilterIniPath, ini_path);
 	main_MessageFilterMask =
 		GetPrivateProfileIntA("Game", "message_filter_mask", 0, message_filter_Storage.main_MessageFilterIniPath);
 }
@@ -25,17 +25,17 @@ void main_LoadMessageFilterMask(char* text)
 /* ADDRESS: GOLDDE 0x00575600 */
 void io_SaveMessageFilterMask(void)
 {
-	char buf[12];
+	char mask_text[12];
 
-	sprintf(buf, "%d", main_MessageFilterMask);
-	WritePrivateProfileStringA("Game", "message_filter_mask", buf, message_filter_Storage.main_MessageFilterIniPath);
+	sprintf(mask_text, "%d", main_MessageFilterMask);
+	WritePrivateProfileStringA("Game", "message_filter_mask", mask_text, message_filter_Storage.main_MessageFilterIniPath);
 }
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0057de40 */
-int io_TestMessageFilterMask(int v)
+int io_TestMessageFilterMask(int mask)
 {
-	return main_MessageFilterMask & v;
+	return main_MessageFilterMask & mask;
 }
 
 void io_SetMessageFilterMask(int mask, int on)
@@ -53,9 +53,9 @@ void io_SetMessageFilterMask(int mask, int on)
 /* ADDRESS: GOLDTL 0x0057de80 */
 /* ADDRESS: GOLDDETL 0x00563c70 */
 /* ADDRESS: GOLDDE 0x00575640 */
-int d2_IsPrivilegeMessageEnabled(unsigned int message)
+int d2_IsPrivilegeMessageEnabled(unsigned int message_id)
 {
-	switch (message) {
+	switch (message_id) {
 	case 0x605:
 		if (main_MessageFilterMask & 1) {
 			return 1;
@@ -109,11 +109,11 @@ int d2_IsPrivilegeMessageEnabled(unsigned int message)
 
 /* ADDRESS: GOLDDETL 0x00563d40 */
 /* ADDRESS: GOLDDE 0x00575710 */
-void d2_ToggleMessageFilterFlag(int id, int on)
+void d2_ToggleMessageFilterFlag(int message_id, int enabled)
 {
-	switch (id) {
+	switch (message_id) {
 	case 0x605:
-		if (on) {
+		if (enabled) {
 			main_MessageFilterMask |= 1;
 		}
 		else {
@@ -121,7 +121,7 @@ void d2_ToggleMessageFilterFlag(int id, int on)
 		}
 		break;
 	case 0x606:
-		if (on) {
+		if (enabled) {
 			main_MessageFilterMask |= 2;
 		}
 		else {
@@ -129,7 +129,7 @@ void d2_ToggleMessageFilterFlag(int id, int on)
 		}
 		break;
 	case 0x607:
-		if (on) {
+		if (enabled) {
 			main_MessageFilterMask |= 4;
 		}
 		else {
@@ -137,7 +137,7 @@ void d2_ToggleMessageFilterFlag(int id, int on)
 		}
 		break;
 	case 0x608:
-		if (on) {
+		if (enabled) {
 			main_MessageFilterMask |= 8;
 		}
 		else {
@@ -145,7 +145,7 @@ void d2_ToggleMessageFilterFlag(int id, int on)
 		}
 		break;
 	case 0x609:
-		if (on) {
+		if (enabled) {
 			main_MessageFilterMask |= 0x10;
 		}
 		else {
@@ -153,7 +153,7 @@ void d2_ToggleMessageFilterFlag(int id, int on)
 		}
 		break;
 	case 0x60a:
-		if (on) {
+		if (enabled) {
 			main_MessageFilterMask |= 0x20;
 		}
 		else {
@@ -161,7 +161,7 @@ void d2_ToggleMessageFilterFlag(int id, int on)
 		}
 		break;
 	case 0x60b:
-		if (on) {
+		if (enabled) {
 			main_MessageFilterMask |= 0x40;
 		}
 		else {
@@ -169,7 +169,7 @@ void d2_ToggleMessageFilterFlag(int id, int on)
 		}
 		break;
 	case 0x60c:
-		if (on) {
+		if (enabled) {
 			main_MessageFilterMask |= 0x80;
 		}
 		else {
@@ -177,7 +177,7 @@ void d2_ToggleMessageFilterFlag(int id, int on)
 		}
 		break;
 	case 0x60d:
-		if (on) {
+		if (enabled) {
 			main_MessageFilterMask |= 0x100;
 		}
 		else {

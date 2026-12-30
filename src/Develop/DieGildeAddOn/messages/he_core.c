@@ -44,19 +44,19 @@
 #define BUILD_MESH_FLAG_OFFSET 0x213
 #define BUILD_MESH_FLAG_MASK 4
 #define BUILD_MESH_CLEAR_MASK 0xfb
-/* 1-byte ret no-op handler pushed at +0x1a8; Gold and GoldDETL fold it into a shared no-op. */
-#define HE_NOOP_RUN_HANDLER ((handler) d2_NoOp)
-#elif defined(REBREW_GOLDDETL)
-#define NEW_RESOURCE_DISMISS 2
-#define BUILD_MESH_FLAG_OFFSET 0x217
-#define BUILD_MESH_FLAG_MASK 1
-#define BUILD_MESH_CLEAR_MASK 0xfe
-#define HE_NOOP_RUN_HANDLER ((handler) vfs_ResourceShutdownNoop)
 #else
 #define NEW_RESOURCE_DISMISS 2
 #define BUILD_MESH_FLAG_OFFSET 0x217
 #define BUILD_MESH_FLAG_MASK 1
 #define BUILD_MESH_CLEAR_MASK 0xfe
+#endif
+
+/* Gold and GoldDETL fold the one-byte run handler into a shared no-op. */
+#if defined(REBREW_GOLD)
+#define HE_NOOP_RUN_HANDLER ((handler) d2_NoOp)
+#elif defined(REBREW_GOLDDETL)
+#define HE_NOOP_RUN_HANDLER ((handler) vfs_ResourceShutdownNoop)
+#else
 #define HE_NOOP_RUN_HANDLER he_RunAction0x4dNoop
 #endif
 
@@ -280,10 +280,10 @@ void init_SelectBuildingSet(int);
 void sv_SetBuildingFlags(void*);
 void he_UpdateBuildingSide(int);
 int he_GetMaxConstructionSteps(char*);
-int __ftol(void);
-extern void GebBauScriptCallback(char* obj, char* buildAction);
 
+#if defined(REBREW_GOLD)
 extern signed char gm_SelectedMissionIndex;
+#endif
 int he_Register(int, handler, handler);
 extern void d2_NoOp(void);
 void he_RunFreieArbeit(char*);

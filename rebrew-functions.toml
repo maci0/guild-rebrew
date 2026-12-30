@@ -1411035,21 +1411035,38 @@ source_hash = "ff59ea07e5a79ecb095a6a3e8695d3880566ad5b50f3d58eed466f6d0391ebd4"
 evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x005114d7 (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he.c".he_CloseForm.GOLD]
-source_hash = "229fb460562316112b7a3a3739fa757759f96c78ac26fc72faacd87c9ec1704c"
-evidence = "Native Europa1400Gold.exe has reachable INT3 at 0x0053daa1 and 0x0053db2f on the failing guard paths and resumes in the function. MSVC 6.0 SP5 Processor Pack /O2 /Gd /Oi emits an external transfer for __debugbreak and an import transfer for DebugBreak, unlike these one-byte in-body instructions (docs/handwritten-asm.md, int 3 checks)."
+source_hash = "a2b1a01951821a9eb55e8a6cb4a5e22f045a3a1f697d8a459a721791e2046f56"
+evidence = "Native Europa1400Gold.exe has reachable INT3 at 0x0053daa1 and 0x0053db2f on failing popup guards and resumes in the function. MSVC 6.0 SP5 Processor Pack /O2 /Gd /Oi emits an external transfer for __debugbreak and an import transfer for DebugBreak, unlike these one-byte in-body instructions (docs/handwritten-asm.md, int 3 checks)."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he.c".he_CloseForm.GOLDDE]
 source_hash = "229fb460562316112b7a3a3739fa757759f96c78ac26fc72faacd87c9ec1704c"
 evidence = "Native GildeGold.exe has reachable INT3 at 0x0053d841 and 0x0053d8cf on the failing guard paths and resumes in the function. MSVC 6.0 SP5 Processor Pack /O2 /Gd /Oi emits an external transfer for __debugbreak and an import transfer for DebugBreak, unlike these one-byte in-body instructions (docs/handwritten-asm.md, int 3 checks)."
 
+[source.definitions."src/Develop/DieGildeAddOn/messages/he.c".he_CloseForm.GOLDTL]
+source_hash = "a2b1a01951821a9eb55e8a6cb4a5e22f045a3a1f697d8a459a721791e2046f56"
+evidence = "Native Europa1400Gold_TL.exe has reachable INT3 at 0x005457c1 and 0x0054584c on failing popup guards and resumes in the function. MSVC 6.0 SP5 Processor Pack /O2 /Gd /Oi emits an external transfer for __debugbreak and an import transfer for DebugBreak, unlike these one-byte in-body instructions (docs/handwritten-asm.md, int 3 checks)."
 [source.definitions."src/Develop/DieGildeAddOn/messages/he.c".he_OpenForm.GOLD]
-source_hash = "196390118f6ef9fc9f9f7b3831727f3274047cdbb42a7e3cb5a86ec2b438fe21"
-evidence = "Native Europa1400Gold.exe has reachable INT3 at 0x0053da4e and 0x0053da58 on the failing guard paths and resumes in the function. MSVC 6.0 SP5 Processor Pack /O2 /Gd /Oi emits an external transfer for __debugbreak and an import transfer for DebugBreak, unlike these one-byte in-body instructions (docs/handwritten-asm.md, int 3 checks)."
+source_hash = "93d7af349abefe6ca35a352a3dc1f4e1c5b06fd9e1804fbae5265d22bea7331d"
+evidence = "Native Europa1400Gold.exe has reachable INT3 at 0x0053da4e and 0x0053da58 on failing popup guards and resumes in the function. MSVC 6.0 SP5 Processor Pack /O2 /Gd /Oi emits an external transfer for __debugbreak and an import transfer for DebugBreak, unlike these one-byte in-body instructions (docs/handwritten-asm.md, int 3 checks)."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he.c".he_OpenForm.GOLDDE]
 source_hash = "196390118f6ef9fc9f9f7b3831727f3274047cdbb42a7e3cb5a86ec2b438fe21"
 evidence = "Native GildeGold.exe has reachable INT3 at 0x0053d7ee and 0x0053d7f8 on the failing guard paths and resumes in the function. MSVC 6.0 SP5 Processor Pack /O2 /Gd /Oi emits an external transfer for __debugbreak and an import transfer for DebugBreak, unlike these one-byte in-body instructions (docs/handwritten-asm.md, int 3 checks)."
 
+[source.definitions."src/Develop/DieGildeAddOn/messages/he.c".he_OpenForm.GOLDTL]
+source_hash = "93d7af349abefe6ca35a352a3dc1f4e1c5b06fd9e1804fbae5265d22bea7331d"
+evidence = "Native Europa1400Gold_TL.exe has reachable INT3 at 0x0054576d and 0x00545777 on failing popup guards and resumes in the function. MSVC 6.0 SP5 Processor Pack /O2 /Gd /Oi emits an external transfer for __debugbreak and an import transfer for DebugBreak, unlike these one-byte in-body instructions (docs/handwritten-asm.md, int 3 checks)."
+[source.definitions."src/Develop/DieGildeAddOn/messages/he.c".d2_EvictOldestActionPopupSlot.GOLD]
+source_hash = "76a003bb9e9014b4048442fbec25817a72bd576fca6504451cb9d9b542c02341"
+evidence = "Native Europa1400Gold.exe has reachable INT3 at 0x0053d944 on failing popup guards and resumes in the function. MSVC 6.0 SP5 Processor Pack /O2 /Gd /Oi emits an external transfer for __debugbreak and an import transfer for DebugBreak, unlike these one-byte in-body instructions (docs/handwritten-asm.md, int 3 checks)."
+
+[source.definitions."src/Develop/DieGildeAddOn/messages/he.c".d2_EvictOldestActionPopupSlot.GOLDTL]
+source_hash = "76a003bb9e9014b4048442fbec25817a72bd576fca6504451cb9d9b542c02341"
+evidence = "Native Europa1400Gold_TL.exe has reachable INT3 at 0x00545664 on failing popup guards and resumes in the function. MSVC 6.0 SP5 Processor Pack /O2 /Gd /Oi emits an external transfer for __debugbreak and an import transfer for DebugBreak, unlike these one-byte in-body instructions (docs/handwritten-asm.md, int 3 checks)."
+
+[source.definitions."src/Develop/DieGildeAddOn/messages/he.c".d2_EvictOldestActionPopupSlot.GOLDDE]
+source_hash = "76a003bb9e9014b4048442fbec25817a72bd576fca6504451cb9d9b542c02341"
+evidence = "Native GildeGold.exe has reachable INT3 at 0x0053d6e4 on failing popup guards and resumes in the function. MSVC 6.0 SP5 Processor Pack /O2 /Gd /Oi emits an external transfer for __debugbreak and an import transfer for DebugBreak, unlike these one-byte in-body instructions (docs/handwritten-asm.md, int 3 checks)."
 [source.definitions."src/Develop/DieGildeAddOn/windows/zigeuner.c".d2_SelectPlauschTarget.GOLD]
 source_hash = "e6f60cbe603615e61be911f1d51399c6ffcc9e67ce7a8d9c00ee6dfe2f98ce6e"
 evidence = "Native zero-fill blocks at 0x005d8516 use LEA ECX,[EDI+EDI*2], AND ECX,3, and SUB EBX,ECX, followed by REP STOSB, REP STOSD, and REP STOSB. Their count and order match the current function's inline assembly. The pinned MSVC 6 memset probes do not emit the register and alignment prelude (docs/handwritten-asm.md)."
