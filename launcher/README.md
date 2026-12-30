@@ -30,7 +30,7 @@ uv run --no-project --with pytest --with pillow pytest launcher/tests/test_porta
 GUILD_ORIGINALS=original uv run --no-project --with unicorn --with capstone --with pytest pytest launcher/tests/test_fixes.py
 ```
 
-Run `"Guild Launcher.exe" --benchmark 4 > timing.txt` from a terminal to measure 300 animated 1200×720 frames in the winter town, using up to four render threads. The report separates draw time from the GDI blit and flush. Its throughput excludes message handling and display refresh.
+Run `"Guild Launcher.exe" --benchmark 4 > timing.txt` from a terminal to measure 300 animated 1200×720 frames in the winter town, using up to four render threads. The benchmark ignores mouse and keyboard input. It reports draw time, GDI blit and flush time, and the final frame checksum. Throughput excludes message handling and display refresh.
 
 ## Files and credits
 

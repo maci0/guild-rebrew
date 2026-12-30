@@ -38,6 +38,7 @@ static struct {
 	int quiet;     /* nobody looks: do not draw */
 	DWORD touched; /* the last time the player did something */
 	DWORD took;    /* milliseconds for a picture, on average */
+	int measuring;
 } app;
 
 /* Threads that share the drawing. */
@@ -81,18 +82,20 @@ static void share(Job job, void* data, int count)
 {
 	int n = count - 1 < pool.workers ? count - 1 : pool.workers;
 
+	if (count < 2) {
+		if (count == 1) {
+			job(data, 0);
+		}
+		return;
+	}
 	pool.job = job;
 	pool.data = data;
 	pool.count = count;
 	pool.next = 0;
 	pool.busy = n;
-	if (n > 0) {
-		ReleaseSemaphore(pool.go, n, 0);
-	}
+	ReleaseSemaphore(pool.go, n, 0);
 	work();
-	if (n > 0) {
-		WaitForSingleObject(pool.done, INFINITE);
-	}
+	WaitForSingleObject(pool.done, INFINITE);
 }
 
 static void pool_open(int limit)
@@ -629,6 +632,10 @@ static LRESULT CALLBACK handle(HWND window, UINT message, WPARAM w, LPARAM l)
 	float y = (float) (short) HIWORD(l) / (app.zoom > 0 ? app.zoom : 1);
 	PAINTSTRUCT paint;
 
+	if (app.measuring && ((message >= WM_MOUSEFIRST && message <= WM_MOUSELAST) ||
+						  (message >= WM_KEYFIRST && message <= WM_KEYLAST) || message == WM_MOUSELEAVE)) {
+		return 0;
+	}
 	switch (message) {
 	case WM_PAINT:
 		BeginPaint(window, &paint);
@@ -706,15 +713,17 @@ static LRESULT CALLBACK handle(HWND window, UINT message, WPARAM w, LPARAM l)
 		return 0;
 	case WM_DISPLAYCHANGE:
 	case 0x02e0: /* WM_DPICHANGED */
-		if (app.zoom > 0 && best_zoom() != app.zoom && !IsIconic(window)) {
+		if (!app.measuring && app.zoom > 0 && best_zoom() != app.zoom && !IsIconic(window)) {
 			resize(best_zoom());
 		}
 		return 0;
 	case WM_CLOSE:
-		if (app.dirty) {
-			save();
+		if (!app.measuring) {
+			if (app.dirty) {
+				save();
+			}
+			config_save();
 		}
-		config_save();
 		DestroyWindow(window);
 		return 0;
 	case WM_DESTROY:
@@ -874,6 +883,7 @@ static int benchmark(void)
 	LARGE_INTEGER blitted;
 	double draw = 0;
 	double present = 0;
+	u32 pixels = 2166136261u;
 	int i;
 
 	if (!QueryPerformanceFrequency(&frequency)) {
@@ -901,15 +911,19 @@ static int benchmark(void)
 			present += (double) (blitted.QuadPart - drawn.QuadPart);
 		}
 	}
+	for (i = 0; i < app.frame.w * app.frame.h; i++) {
+		pixels = (pixels ^ app.frame.px[i]) * 16777619u;
+	}
 	printf(
-		"%d x %d, %d render thread(s), %d frames: %.2f us draw, %.2f us blit, %.2f frames/s\n",
+		"%d x %d, %d render thread(s), %d frames: %.2f us draw, %.2f us blit, %.2f frames/s, pixels %08lx\n",
 		app.frame.w,
 		app.frame.h,
 		pool.workers + 1,
 		FRAMES,
 		draw * 1e6 / ((double) frequency.QuadPart * FRAMES),
 		present * 1e6 / ((double) frequency.QuadPart * FRAMES),
-		(double) frequency.QuadPart * FRAMES / (draw + present)
+		(double) frequency.QuadPart * FRAMES / (draw + present),
+		(unsigned long) pixels
 	);
 	return 0;
 }
@@ -927,6 +941,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE before, LPSTR command, int how)
 	(void) instance;
 	(void) before;
 	(void) how;
+	app.measuring = measure;
 	if (measure && command[11]) {
 		char* end;
 		long threads = strtol(command + 12, &end, 10);
