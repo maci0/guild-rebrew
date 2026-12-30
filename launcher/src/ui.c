@@ -1151,17 +1151,8 @@ static void draw_top(Gfx* g)
 }
 
 /* By night a candle near the mouse lights the parchment. */
-static __m128i candle_scale(__m128i value, __m128i scale)
+static void candle(Image* frame, const Box* clip, int ox, int oy, float gloom)
 {
-	__m128i low = _mm_mullo_epi16(value, scale);
-	__m128i high = _mm_mulhi_epu16(value, scale);
-
-	return _mm_or_si128(_mm_srli_epi16(low, 8), _mm_slli_epi16(high, 8));
-}
-
-static void candle(Image* frame, const Box* clip, int ox, int oy)
-{
-	float gloom = scene_gloom();
 	float flash = scene_flash() * gloom;
 	float z = u.zoom;
 	float cx = u.inside && u.mouse.x < 760 ? u.mouse.x : 420;
@@ -1173,15 +1164,18 @@ static void candle(Image* frame, const Box* clip, int ox, int oy)
 	u32 warm_green = (u32) (256 - 17 * gloom);
 	u32 warm_blue = (u32) (256 - 52 * gloom);
 	Box b = box_cut(*clip, box_make(ox, oy, ox + u.sheet.w, oy + u.sheet.h));
-	const __m128i warm = _mm_set_epi16(
-		0,
-		(short) warm_red,
-		(short) warm_green,
-		(short) warm_blue,
-		0,
-		(short) warm_red,
-		(short) warm_green,
-		(short) warm_blue
+	const __m128i warm = _mm_slli_epi16(
+		_mm_set_epi16(
+			0,
+			(short) warm_red,
+			(short) warm_green,
+			(short) warm_blue,
+			0,
+			(short) warm_red,
+			(short) warm_green,
+			(short) warm_blue
+		),
+		1
 	);
 	const __m128i zero = _mm_setzero_si128();
 	const __m128i opaque = _mm_set1_epi32((int) 0xff000000u);
@@ -1189,9 +1183,6 @@ static void candle(Image* frame, const Box* clip, int ox, int oy)
 	int x;
 	int y;
 
-	if (gloom < 0.04f) {
-		return;
-	}
 	for (y = b.y0; y < b.y1; y++) {
 		const u32* s = u.sheet.px + (y - oy) * u.sheet.w - ox;
 		u32* o = frame->px + y * frame->w;
@@ -1205,36 +1196,44 @@ static void candle(Image* frame, const Box* clip, int ox, int oy)
 			float dx = ((float) (x + 16) / z - cx) / 230;
 			float k = least + (1.05f - least) * flicker / (1 + (dx * dx + dy * dy) * 0.95f);
 
+			int delta;
+			int base;
+			__m128i levels;
+			__m128i step;
+
 			to = (int) (k * 65536);
 			if (x == b.x0) {
 				dx = ((float) x / z - cx) / 230;
 				from = (int) ((least + (1.05f - least) * flicker / (1 + (dx * dx + dy * dy) * 0.95f)) * 65536);
 			}
+			/* Keep four extra bits until the final shift. Bias falling spans
+			 * so division by 16 still truncates toward zero. */
+			delta = to - from;
+			base = 16 * from + (delta < 0 ? 15 : 0);
+			levels = _mm_set_epi32(base + 3 * delta, base + 2 * delta, base + delta, base);
+			step = _mm_set1_epi32(4 * delta);
 			for (i = x; i + 4 <= end; i += 4) {
 				__m128i cover = _mm_loadu_si128((const __m128i*) (s + i));
 				__m128i mask = _mm_cmpgt_epi32(_mm_srli_epi32(cover, 24), threshold);
-				int delta = to - from;
-				short a;
-				short b0;
-				short c;
-				short d;
+				__m128i light = _mm_srli_epi32(levels, 12);
 				__m128i low;
 				__m128i high;
 				__m128i source;
 				__m128i lit;
 
+				levels = _mm_add_epi32(levels, step);
 				if (!_mm_movemask_epi8(mask)) {
 					continue;
 				}
-				a = (short) ((u32) (from + delta * (i - x) / 16) >> 8);
-				b0 = (short) ((u32) (from + delta * (i - x + 1) / 16) >> 8);
-				c = (short) ((u32) (from + delta * (i - x + 2) / 16) >> 8);
-				d = (short) ((u32) (from + delta * (i - x + 3) / 16) >> 8);
-				low = candle_scale(_mm_set_epi16(b0, b0, b0, b0, a, a, a, a), warm);
-				high = candle_scale(_mm_set_epi16(d, d, d, d, c, c, c, c), warm);
+				/* Light fits in nine bits. Shift it by seven and warmth by
+				 * one so the high product gives (light * warmth) >> 8.
+				 * Unpack each source byte into the high byte for the same scale. */
+				light = _mm_or_si128(_mm_slli_epi32(light, 7), _mm_slli_epi32(light, 23));
+				low = _mm_mulhi_epu16(_mm_unpacklo_epi32(light, light), warm);
+				high = _mm_mulhi_epu16(_mm_unpackhi_epi32(light, light), warm);
 				source = _mm_loadu_si128((const __m128i*) (o + i));
-				low = candle_scale(_mm_unpacklo_epi8(source, zero), low);
-				high = candle_scale(_mm_unpackhi_epi8(source, zero), high);
+				low = _mm_mulhi_epu16(_mm_unpacklo_epi8(zero, source), low);
+				high = _mm_mulhi_epu16(_mm_unpackhi_epi8(zero, source), high);
 				lit = _mm_or_si128(_mm_packus_epi16(low, high), opaque);
 				_mm_storeu_si128(
 					(__m128i*) (o + i),
@@ -1269,6 +1268,7 @@ typedef struct {
 	int x;
 	int y;
 	int controls;
+	float gloom;
 	Box previous;
 	int edge; /* the charter is not unrolled below */
 } Compose;
@@ -1281,7 +1281,9 @@ static void compose(void* data, Box rows)
 	rows.y1 = rows.y1 < c->edge ? rows.y1 : c->edge;
 	if (rows.y1 > rows.y0) {
 		image_blend(c->frame, &u.sheet, c->x, c->y, &rows, 1);
-		candle(c->frame, &rows, c->x, c->y);
+		if (c->gloom >= 0.04f) {
+			candle(c->frame, &rows, c->x, c->y, c->gloom);
+		}
 	}
 	/* The first 48 units contain the entire button row, including the focus ring. */
 	if (c->controls && !rows.y0 && rows.x1 > 1000 * u.zoom) {
@@ -1430,6 +1432,7 @@ Retained ui_paint(Image* frame)
 
 		c.controls = !sparkles && !open;
 		c.frame = frame;
+		c.gloom = scene_gloom();
 		c.x = (int) (SHEET_X * z) + ox;
 		c.y = (int) (SHEET_Y * z) + oy;
 		c.edge = (int) (edge_y * z);
