@@ -794,30 +794,43 @@ static void edge(float* acc, int w, int h, float px, float py, float qx, float q
 /* Fills `cells` for the part of the path inside `b`, which is reduced to the path's own extent. */
 static int cover(Gfx* g, Box* b)
 {
-	float x0 = 1e9f;
-	float y0 = 1e9f;
-	float x1 = -1e9f;
-	float y1 = -1e9f;
+	__m128 lo = _mm_set1_ps(1e9f);
+	__m128 hi = _mm_set1_ps(-1e9f);
+	float low[4];
+	float high[4];
+	float x0;
+	float y0;
+	float x1;
+	float y1;
 	int i;
 	int c;
 	int w;
 	int h;
 
-	for (i = 0; i < g->points; i++) {
-		if (g->pt[i].x < x0) {
-			x0 = g->pt[i].x;
-		}
-		if (g->pt[i].x > x1) {
-			x1 = g->pt[i].x;
-		}
-		if (g->pt[i].y < y0) {
-			y0 = g->pt[i].y;
-		}
-		if (g->pt[i].y > y1) {
-			y1 = g->pt[i].y;
-		}
+	if (g->points < 3) {
+		return 0;
 	}
-	if (g->points < 3 || x1 < (float) b->x0 || y1 < (float) b->y0 || x0 > (float) b->x1 || y0 > (float) b->y1) {
+	for (i = 0; i + 1 < g->points; i += 2) {
+		__m128 pair = _mm_loadu_ps(&g->pt[i].x);
+
+		lo = _mm_min_ps(pair, lo);
+		hi = _mm_max_ps(pair, hi);
+	}
+	_mm_storeu_ps(low, _mm_min_ps(lo, _mm_movehl_ps(lo, lo)));
+	_mm_storeu_ps(high, _mm_max_ps(hi, _mm_movehl_ps(hi, hi)));
+	x0 = low[0];
+	y0 = low[1];
+	x1 = high[0];
+	y1 = high[1];
+	if (i < g->points) {
+		Point last = g->pt[i];
+
+		x0 = last.x < x0 ? last.x : x0;
+		y0 = last.y < y0 ? last.y : y0;
+		x1 = last.x > x1 ? last.x : x1;
+		y1 = last.y > y1 ? last.y : y1;
+	}
+	if (x1 < (float) b->x0 || y1 < (float) b->y0 || x0 > (float) b->x1 || y0 > (float) b->y1) {
 		return 0;
 	}
 	x0 = clampf(x0, -1e6f, 1e6f);
