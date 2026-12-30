@@ -360,15 +360,12 @@ void art_shade(const u8* cells)
 }
 
 /* The sun that arrives at a pixel, 0 to 256. */
-static int shade_at(const Planes* p, int x, int y)
+static int shade_at(const Planes* p, const u8* row, float fy, int x)
 {
 	float cx = clampf(((float) x / p->zoom + p->frame.x + 16) / ART_CELL, 0, ART_CELLS_X - 1.01f);
-	float cy = clampf(((float) y / p->zoom + p->frame.y) / ART_CELL, 0, ART_CELLS_Y - 1.01f);
 	int ix = (int) cx;
-	int iy = (int) cy;
-	const u8* c = art.shade + iy * ART_CELLS_X + ix;
+	const u8* c = row + ix;
 	float fx = cx - (float) ix;
-	float fy = cy - (float) iy;
 
 	return (int) (((float) c[0] * (1 - fx) + (float) c[1] * fx) * (1 - fy) +
 				  ((float) c[ART_CELLS_X] * (1 - fx) + (float) c[ART_CELLS_X + 1] * fx) * fy) +
@@ -470,13 +467,23 @@ void art_rows(Image* to, int picture, int set, int y0, int y1)
 		int x = p->from[2 * y];
 		int end = p->from[2 * y + 1];
 		u32* o = to->px + y * w;
-		int sun = art.shade && x < end ? shade_at(p, x, y) : 256;
+		int sun = 256;
+		const u8* shade_row = 0;
+		float fy = 0;
 
+		if (art.shade && x < end) {
+			float cy = clampf(((float) y / p->zoom + p->frame.y) / ART_CELL, 0, ART_CELLS_Y - 1.01f);
+			int iy = (int) cy;
+
+			fy = cy - (float) iy;
+			shade_row = art.shade + iy * ART_CELLS_X;
+			sun = shade_at(p, shade_row, fy, x);
+		}
 		memset(o, 0, (size_t) x * 4);
 		memset(o + end, 0, (size_t) (w - end) * 4);
 		while (x < end) {
 			int n = end - x < SPAN ? end - x : SPAN;
-			int next = art.shade ? shade_at(p, x + n, y) : 256;
+			int next = shade_row ? shade_at(p, shade_row, fy, x + n) : 256;
 
 			light_span(p, art.set + set, o + x, y * w + x, n, sun, next);
 			sun = next;
