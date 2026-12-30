@@ -53,6 +53,7 @@ typedef struct {
 	float zoom; /* pixels in a unit before any transform */
 	float* cells;
 	int cell_cap;
+	int prefix; /* pixels to the left in the same band, for paths crossing a tile boundary */
 } Gfx;
 
 #define RGB_(r, g, b) (0xff000000u | ((u32) (r) << 16) | ((u32) (g) << 8) | (u32) (b))

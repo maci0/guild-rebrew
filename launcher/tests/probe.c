@@ -9,7 +9,7 @@
  *   probe weather            weather checksums as individual scene inputs change
  *   probe sail               ship checksums as the coat of arms changes at a fixed time
  *   probe present            previous image stays intact during the first land pass
- *   probe bands              completed rows match the stage, including the black hole
+ *   probe bands              tile coverage, ripples, ferry light and the black hole
  *   probe frames COUNT HOUR [SEASON]  CPU time for animated 1200 by 720 frames
  *
  * The linker sends the calls of the text functions through __wrap_ versions, which note where text stands. */
@@ -546,31 +546,76 @@ typedef struct {
 	Image stage;
 	Image copy;
 	Box clip[2];
-	u8 copied[2][SCENE_H];
+	u8 copied[SCENE_H][SCENE_W];
 } Bands;
 
-/* Every row must finish exactly once, in any job order. */
+/* Each pixel inside either clip must finish exactly once, in any job order. */
 static void copy_band(void* data, Box rows)
 {
 	Bands* b = (Bands*) data;
-	int k = rows.x0 == b->clip[0].x0 ? 0 : 1;
-	const Box* clip = b->clip + k;
-	int y;
+	int k;
+	int x, y;
 
-	if (rows.x0 != clip->x0 || rows.x1 != clip->x1 || rows.y0 < clip->y0 || rows.y1 <= rows.y0 || rows.y1 > clip->y1) {
+	for (k = 0; k < 2; k++) {
+		Box overlap = box_cut(b->clip[k], rows);
+
+		if (!memcmp(&overlap, &rows, sizeof(rows))) {
+			break;
+		}
+	}
+	if (k == 2 || box_empty(&rows)) {
 		exit(1);
 	}
 	for (y = rows.y0; y < rows.y1; y++) {
-		if (b->copied[k][y]++) {
-			exit(1);
+		for (x = rows.x0; x < rows.x1; x++) {
+			if (b->copied[y][x]++) {
+				exit(1);
+			}
 		}
 	}
 	image_copy(&b->copy, &b->stage, &rows);
 }
 
+/* A ripple spanning two jobs must match a single unbroken stroke. */
+static int tiled_ripples(void)
+{
+	Image whole = {0, 0, 0};
+	Image tiles = {0, 0, 0};
+	Gfx g;
+	int i, j;
+	int ok = 1;
+
+	image_new(&whole, 256, 72);
+	image_new(&tiles, 256, 72);
+	gfx_begin(&g, &whole, 1);
+	for (i = 0; i < 128 && ok; i++) {
+		float r = 36 + (float) i * 0.079f;
+
+		image_clear(&whole, HEX(0x456789));
+		image_clear(&tiles, HEX(0x456789));
+		for (j = 0; j < 3; j++) {
+			gfx_reuse(&g, j ? &tiles : &whole, 1);
+			if (j == 1) {
+				g.clip.x1 = 130;
+			}
+			if (j == 2) {
+				g.clip.x0 = 130;
+				g.prefix = 130;
+			}
+			gfx_ellipse(&g, 127.7f, 36.5f, r, r * 0.26f);
+			gfx_stroke(&g, 1.1f, HEX(0xfff5d4));
+		}
+		ok = !memcmp(whole.px, tiles.px, whole.w * whole.h * sizeof(u32));
+	}
+	gfx_end(&g);
+	image_free(&whole);
+	image_free(&tiles);
+	return ok;
+}
+
 static int bands(void)
 {
-	Bands b;
+	static Bands b;
 	Gfx g;
 	Arms arms;
 	int i;
@@ -608,7 +653,7 @@ static int bands(void)
 			int y;
 
 			for (y = b.clip[k].y0; y < b.clip[k].y1; y++) {
-				if (!b.copied[k][y]) {
+				if (memchr(b.copied[y] + b.clip[k].x0, 0, b.clip[k].x1 - b.clip[k].x0)) {
 					return 1;
 				}
 			}
@@ -618,10 +663,26 @@ static int bands(void)
 			return 1;
 		}
 	}
+	/* Only the outer glow of the ferry lantern crosses the tile boundary. */
+	sc.seconds = 18.7f;
+	sc.now.night = 1;
+	image_clear(&b.stage, HEX(0x101010));
+	image_clear(&b.copy, HEX(0x101010));
+	g.clip = box_make(820, 576, 1040, 720);
+	life_river(&g);
+	g.im = &b.copy;
+	g.clip.x1 = 930;
+	life_river(&g);
+	g.clip = box_make(930, 576, 1040, 720);
+	g.prefix = 930 - 820;
+	life_river(&g);
+	if (memcmp(b.stage.px, b.copy.px, b.stage.w * b.stage.h * sizeof(u32)) != 0) {
+		return 1;
+	}
 	gfx_end(&g);
 	image_free(&b.stage);
 	image_free(&b.copy);
-	return 0;
+	return !tiled_ripples();
 }
 
 static int frames(int count, float hour, int season)

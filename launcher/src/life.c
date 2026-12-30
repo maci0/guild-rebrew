@@ -1744,7 +1744,8 @@ static void rowing_boat(Gfx* g, float seconds)
 	static const Look ferryman = {HEX(0x4c5f7c), HEX(0x5a4636), HAT_BRIM, 0, ITEM_NONE, 104};
 	static const Look traveler = {HEX(0x8c3a34), HEX(0x5a4636), HAT_HOOD, 1, ITEM_NONE, 88};
 
-	if (!seen(g, x - 40, y - 40, 80, 80)) {
+	/* The lantern reaches 26 units beyond its post at x - 22. */
+	if (!seen(g, x - 48, y - 40, 88, 80)) {
 		return;
 	}
 	for (flip = 1; flip >= 0; flip--) {

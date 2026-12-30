@@ -54,7 +54,7 @@ void scene_step(float step, const Point* mouse);
 extern void (*scene_first_pass)(Job job, void* data, int count);
 /* Draw the clip and an optional disjoint side clip. Set first for the first call each frame.
  * Keep the image between frames. Both clips must fit the image.
- * An optional finish callback consumes completed row bands in parallel before scene_live returns. */
+ * An optional finish callback consumes disjoint finished rectangles in parallel before scene_live returns. */
 typedef void (*SceneFinish)(void* data, Box rows);
 void scene_live(Gfx* g, const Box* side, const Arms* arms, int first, SceneFinish finish, void* data);
 /* What lies under a point of the window. */

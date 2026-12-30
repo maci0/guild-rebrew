@@ -437,6 +437,7 @@ void gfx_reuse(Gfx* g, Image* im, float zoom)
 	g->at.x = 0;
 	g->at.y = 0;
 	g->zoom = zoom;
+	g->prefix = 0;
 	g->alpha = 1;
 }
 
@@ -877,6 +878,11 @@ static int cover(Gfx* g, Box* b)
 	y0 = clampf(y0, -1e6f, 1e6f);
 	x1 = clampf(x1, -1e6f, 1e6f);
 	y1 = clampf(y1, -1e6f, 1e6f);
+	/* Preserve the running coverage sum across adjacent tiles. The right
+	 * tile starts with the same path coordinates and skips only the writes. */
+	if (g->prefix && b->x0 == g->clip.x0) {
+		b->x0 -= g->prefix;
+	}
 	*b = box_cut(*b, box_make(below(x0), below(y0), below(x1) + 1, below(y1) + 1));
 	if (box_empty(b)) {
 		return 0;
@@ -1010,13 +1016,16 @@ void gfx_fill(Gfx* g, u32 color)
 
 			/* Between the horizontal edges only the end pixels can have partial coverage.
 			 * The left edge contributes to the first two cells, the right to the last. */
-			if (rect && solid && w >= 8 && y > b.y0 && y + 1 < b.y1) {
+			if (rect && solid && b.x0 >= g->clip.x0 && w >= 8 && y > b.y0 && y + 1 < b.y1) {
 				fill_rect_edge(d, s, row[0]);
 				solid_span(d, 1, w - 1, s);
 				fill_rect_edge(d + w - 1, s, row[0] + row[1] + row[w - 1]);
 				continue;
 			}
-			for (x = 0; x < w; x++) {
+			for (x = 0; x < g->clip.x0 - b.x0; x++) {
+				sum += row[x];
+			}
+			for (; x < w; x++) {
 				float v;
 				int a;
 
@@ -1082,7 +1091,10 @@ static void fill_gradient(Gfx* g, int radial, float ox, float oy, float ux, floa
 			float sum = 0;
 			float dy = (float) y + 0.5f - oy;
 
-			for (x = 0; x < w; x++) {
+			for (x = 0; x < g->clip.x0 - b.x0; x++) {
+				sum += row[x];
+			}
+			for (; x < w; x++) {
 				float v;
 
 				sum += row[x];

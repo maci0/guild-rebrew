@@ -170,7 +170,9 @@ typedef struct {
 	int band; /* rows */
 	const Box* side;
 	Box rows[2];
-	int split; /* first job in the side clip */
+	int split; /* bands in the main clip before tiling */
+	int pairs; /* river bands shared by two jobs */
+	int bank;
 	int ship;
 	SceneFinish finish;
 	void* data;
@@ -211,6 +213,7 @@ static void draw_band(void* data, int i)
 	Gfx* g;
 	Box rows;
 	int index;
+	int band;
 
 	if (p->ship) {
 		if (!i) {
@@ -219,14 +222,22 @@ static void draw_band(void* data, int i)
 		}
 		i--;
 	}
-	/* Start the busy quay and river bands first so other workers can take
-	 * the lighter sky rows while the boats and birds are still drawing. */
-	if (i < p->split && (p->draw == draw_river || p->draw == draw_land)) {
-		i = p->split - 1 - i;
+	/* The busiest bands start first. Paired jobs paint opposite sides of
+	 * the river, each with its own path and coverage buffers. */
+	band = i < 2 * p->pairs ? i / 2 : i - p->pairs;
+	rows = p->rows[band >= p->split];
+	index = band >= p->split ? band - p->split : band;
+	if (band < p->split && (p->draw == draw_river || p->draw == draw_land)) {
+		index = p->split - 1 - band;
 	}
-	/* Each clip starts at its own top. Keep the cache index unique across both. */
-	rows = p->rows[i >= p->split];
-	index = i >= p->split ? i - p->split : i;
+	if (band < p->pairs) {
+		if (i & 1) {
+			rows.x0 = p->bank;
+		}
+		else {
+			rows.x1 = p->bank;
+		}
+	}
 	rows.y0 += index * p->band;
 	if (rows.y1 > rows.y0 + p->band) {
 		rows.y1 = rows.y0 + p->band;
@@ -241,6 +252,9 @@ static void draw_band(void* data, int i)
 			gfx_begin(g, p->g->im, sc.zoom);
 		}
 		g->clip = rows;
+		if (band < p->pairs && (i & 1)) {
+			g->prefix = rows.x0 - p->rows[0].x0;
+		}
 		p->draw(g, p->arms);
 		if (g == &local) {
 			gfx_end(g);
@@ -257,6 +271,7 @@ static void pass(Pass* p, int top, int low, int units, int ship, void (*draw)(Gf
 {
 	int jobs = 0;
 	int k;
+	int shore = (int) (WATER_Y * sc.zoom);
 
 	p->band = (int) (units * sc.zoom);
 	p->ship = ship;
@@ -274,7 +289,15 @@ static void pass(Pass* p, int top, int low, int units, int ship, void (*draw)(Gf
 			p->split = jobs;
 		}
 	}
-	jobs += ship != 0;
+	/* Separate the reeds and heron from the swans and merchant ship. */
+	p->pairs = 0;
+	p->bank = (int) (930 * sc.zoom);
+	if (draw == draw_river && p->split && p->rows[0].y1 > shore && p->rows[0].x0 < p->bank && p->rows[0].x1 > p->bank) {
+		int land = shore - p->rows[0].y0;
+
+		p->pairs = p->split - (land > 0 ? land / p->band : 0);
+	}
+	jobs += p->pairs + (ship != 0);
 	if (ship) {
 		scene_first_pass(draw_band, p, jobs);
 	}
