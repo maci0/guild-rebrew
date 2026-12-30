@@ -539,6 +539,7 @@ void art_rows(Image* to, int picture, int set, int y0, int y1)
 		int x = p->from[2 * y];
 		int end = p->from[2 * y + 1];
 		u32* o = to->px + y * w;
+		const AlphaRun* run = p->runs ? p->runs + y * p->runs_per_row : 0;
 		int sun = 256;
 		const u8* shade_row = 0;
 		float fy = 0;
@@ -557,7 +558,16 @@ void art_rows(Image* to, int picture, int set, int y0, int y1)
 			int n = end - x < SPAN ? end - x : SPAN;
 			int next = shade_row ? shade_at(p, shade_row, fy, x + n) : 256;
 
-			light_span(p, art.set + set, o + x, y * w + x, n, sun, next);
+			while (run && run->end <= x) {
+				run++;
+			}
+			/* Keep the original span endpoints for the cloud shadow ramp. */
+			if (run && run->kind == CLEAR_RUN && run->end >= x + n) {
+				memset(o + x, 0, (size_t) n * sizeof(u32));
+			}
+			else {
+				light_span(p, art.set + set, o + x, y * w + x, n, sun, next);
+			}
 			sun = next;
 			x += n;
 		}
