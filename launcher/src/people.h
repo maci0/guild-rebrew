@@ -38,6 +38,9 @@ typedef struct {
 /* Someone stands at a point and looks along `dir`, 1 or -1. `step` is the angle of the stride.
  * Only a watchman with a halberd needs `paint`, for the arms on the shield. */
 void person(Gfx* g, float x, float y, float dir, float step, const Look* look, ArmsPaint* paint);
+/* A horse steps in front of a two-wheeled cart. The hooves stand at `y`, the nose points along `dir`. `way` is how far
+ * they have come. */
+void cart(Gfx* g, float x, float y, float dir, float way);
 void people_draw(Gfx* g, ArmsPaint* paint);
 /* At vespers the brothers climb to the church with torches, first in front of the houses and then between them. */
 void procession_draw(Gfx* g, int layer);

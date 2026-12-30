@@ -90,6 +90,18 @@ static int exe_look(const char* path, Exe* exe)
 	return 1;
 }
 
+static int shop_of(const char* folder)
+{
+	char path[MAX_PATH];
+
+	strcpy(path, folder);
+	CharLowerA(path);
+	if (strstr(path, "\\steamapps\\")) {
+		return SHOP_STEAM;
+	}
+	return path_join(path, folder, "goggame.dll") && is_file(path) ? SHOP_GOG : SHOP_FOLDER;
+}
+
 int game_look(const char* folder, Game* game)
 {
 	char path[MAX_PATH];
@@ -123,12 +135,7 @@ int game_look(const char* folder, Game* game)
 		path_join(path, folder, "Resources\\textbin_german.bin");
 		game->language = is_file(path) ? GERMAN : ENGLISH;
 	}
-	strcpy(path, folder);
-	CharLowerA(path);
-	game->shop = strstr(path, "\\steamapps\\") ? SHOP_STEAM : SHOP_FOLDER;
-	if (game->shop == SHOP_FOLDER && path_join(path, folder, "goggame.dll") && is_file(path)) {
-		game->shop = SHOP_GOG;
-	}
+	game->shop = shop_of(folder);
 	game->broken_paths = config_broken(folder);
 	to_utf8(game->folder, sizeof(game->folder), folder, CP_ACP);
 	return game->folder[0] != 0;
@@ -276,6 +283,47 @@ static void try_steam(Search* s, const char* steam)
 	}
 }
 
+static void try_steam_clients(Search* s)
+{
+	char path[MAX_PATH];
+	char* p;
+
+	if (read_value(HKEY_CURRENT_USER, "Software\\Valve\\Steam", "SteamPath", path)) {
+		for (p = path; *p; p++) {
+			if (*p == '/') {
+				*p = '\\';
+			}
+		}
+		try_steam(s, path);
+	}
+	if (read_value(HKEY_LOCAL_MACHINE, "Software\\Valve\\Steam", "InstallPath", path)) {
+		try_steam(s, path);
+	}
+}
+
+/* Tries the folder of the launcher, the one around it and what lies in both. */
+static void try_near_launcher(Search* s)
+{
+	char path[MAX_PATH];
+	char* end;
+
+	GetModuleFileNameA(0, path, MAX_PATH);
+	end = strrchr(path, '\\');
+	if (end) {
+		*end = 0;
+		try_folder(s, path);
+		try_inside(s, path);
+		end = strrchr(path, '\\');
+		if (end) {
+			*end = 0;
+			try_folder(s, path);
+			if (strchr(path, '\\')) {
+				try_inside(s, path);
+			}
+		}
+	}
+}
+
 static void try_drives(Search* s)
 {
 	static const char* const parents[] = {
@@ -316,8 +364,6 @@ int game_find(Game* found, int most, const char* extra)
 	static const char uninstall[] = "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall";
 	static const char gog[] = "Software\\GOG.com\\Games";
 	Search s;
-	char path[MAX_PATH];
-	char* end;
 	int i;
 
 	s.found = found;
@@ -329,33 +375,9 @@ int game_find(Game* found, int most, const char* extra)
 	for (i = 0; i < s.count; i++) {
 		found[i].by_hand = 1;
 	}
-	GetModuleFileNameA(0, path, MAX_PATH);
-	end = strrchr(path, '\\');
-	if (end) {
-		*end = 0;
-		try_folder(&s, path);
-		try_inside(&s, path);
-		end = strrchr(path, '\\');
-		if (end) {
-			*end = 0;
-			try_folder(&s, path);
-			if (strchr(path, '\\')) {
-				try_inside(&s, path);
-			}
-		}
-	}
+	try_near_launcher(&s);
 	try_keys(&s, HKEY_LOCAL_MACHINE, gog, "path");
-	if (read_value(HKEY_CURRENT_USER, "Software\\Valve\\Steam", "SteamPath", path)) {
-		for (end = path; *end; end++) {
-			if (*end == '/') {
-				*end = '\\';
-			}
-		}
-		try_steam(&s, path);
-	}
-	if (read_value(HKEY_LOCAL_MACHINE, "Software\\Valve\\Steam", "InstallPath", path)) {
-		try_steam(&s, path);
-	}
+	try_steam_clients(&s);
 	try_keys(&s, HKEY_LOCAL_MACHINE, uninstall, "InstallLocation");
 	try_keys(&s, HKEY_CURRENT_USER, uninstall, "InstallLocation");
 	try_drives(&s);

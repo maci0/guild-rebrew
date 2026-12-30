@@ -9,7 +9,7 @@
 
 #define PI 3.14159265f
 #define ROOM (SEAL_R + 8) /* from the center to the border of the picture */
-#define NO_WAX -1000.0f
+#define NO_WAX (-1000.0f)
 
 typedef struct {
 	double edge;
