@@ -17,19 +17,24 @@ typedef struct {
 	Image layer[2];
 } SealShadow;
 
+typedef struct {
+	double edge;
+	float radius;
+} PourSample;
+
 static struct {
 	float zoom;
 	int size;
 	float* from; /* heights in units */
 	float* to;
 	float* mix;
+	PourSample* pour;
 	Image lit;
 	/* What `lit` shows, to light it again only after a change. */
 	Point light;
 	float melt;
 	float glow;
 	int fresh;
-	int pouring;
 	SealShadow shadow[SHADOW_CACHE];
 	int shadow_next;
 } se;
@@ -41,6 +46,7 @@ void seal_free(void)
 	free(se.from);
 	free(se.to);
 	free(se.mix);
+	free(se.pour);
 	image_free(&se.lit);
 	for (i = 0; i < SHADOW_CACHE; i++) {
 		image_free(&se.shadow[i].layer[0]);
@@ -172,7 +178,8 @@ int seal_shape(float zoom, const Arms* arms, const char* legend)
 		se.fresh = 1;
 	}
 	se.melt = -1;
-	se.pouring = 0;
+	free(se.pour);
+	se.pour = NULL;
 	free(high);
 	free(soft);
 	free(line);
@@ -182,20 +189,33 @@ int seal_shape(float zoom, const Arms* arms, const char* legend)
 void seal_pour(float t)
 {
 	int n = se.size;
-	int x;
-	int y;
+	double scale = 0.12f + 0.88f * smooth(t);
+	int i;
 
-	for (y = 0; y < n; y++) {
-		for (x = 0; x < n; x++) {
-			float dx = ((float) x + 0.5f) / se.zoom - ROOM;
-			float dy = ((float) y + 0.5f) / se.zoom - ROOM;
-			float r = (float) sqrt(dx * dx + dy * dy);
-			float e = edge((float) atan2(dy, dx)) * (0.12f + 0.88f * smooth(t));
+	/* Only the scale and height change as the wax spreads. */
+	if (!se.pour && n) {
+		int x;
+		int y;
 
-			se.mix[y * n + x] = r >= e ? 0 : (float) sqrt(1 - r * r / (e * e)) * (11 - 5 * t);
+		se.pour = (PourSample*) gfx_alloc(n * n * sizeof(PourSample));
+		for (y = 0; y < n; y++) {
+			for (x = 0; x < n; x++) {
+				float dx = ((float) x + 0.5f) / se.zoom - ROOM;
+				float dy = ((float) y + 0.5f) / se.zoom - ROOM;
+				/* Preserve the original x87 rounding of the angle before evaluating the rim. */
+				volatile float angle = (float) atan2(dy, dx);
+
+				se.pour[y * n + x].radius = (float) sqrt(dx * dx + dy * dy);
+				se.pour[y * n + x].edge = edge(angle);
+			}
 		}
 	}
-	se.pouring = 1;
+	for (i = 0; i < n * n; i++) {
+		float r = se.pour[i].radius;
+		float e = (float) (se.pour[i].edge * scale);
+
+		se.mix[i] = r >= e ? 0 : (float) sqrt(1 - r * r / (e * e)) * (11 - 5 * t);
+	}
 }
 
 static u32 byte_(float v)
@@ -377,8 +397,8 @@ void seal_draw(Gfx* g, float cx, float cy, Point light, float melt, float press,
 	light.x = (float) below(light.x / 4) * 4;
 	light.y = (float) below(light.y / 4) * 4;
 	glow = (float) below(glow * 32) / 32;
-	if (melt != se.melt || se.pouring || light.x != se.light.x || light.y != se.light.y || glow != se.glow) {
-		if (melt != se.melt && !se.pouring) {
+	if (melt != se.melt || se.pour || light.x != se.light.x || light.y != se.light.y || glow != se.glow) {
+		if (melt != se.melt && !se.pour) {
 			float t = smooth(clampf(melt, 0, 1));
 
 			for (i = 0; i < area; i++) {
