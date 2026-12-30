@@ -6,7 +6,7 @@
 
 void life_hills(Gfx* g);
 void life_back(Gfx* g);
-void life_front(Gfx* g, const Arms* arms);
+void life_front(Gfx* g, ArmsPaint* paint);
 void life_river(Gfx* g);
 /* Call before drawing. */
 void life_ready(const Arms* arms);

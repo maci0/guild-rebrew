@@ -81,6 +81,7 @@ static struct {
 	float painted_growth[FIXES_MAX];
 	Image title[2]; /* in dark and in light ink */
 	Arms arms;
+	ArmsPaint badge;
 	u32 rules;
 	char code[6];
 	float copy_time;
@@ -412,7 +413,8 @@ static void rule_seal(Gfx* g, int compact)
 	}
 	word = tr(label);
 	charter_mantling(g, cx, y, w);
-	arms_draw(g, &u.arms, cx - w / 2, y, w, HEX(0xffffff), 0);
+	u.badge.design = &u.arms;
+	arms_draw(g, &u.badge, cx - w / 2, y, w, HEX(0xffffff), 0);
 	if (compact) {
 		x = cx;
 		action = cx - text_width(g, FACE_BODY, 15, word) / 2;
@@ -2383,6 +2385,7 @@ int ui_zoom(float zoom)
 
 void ui_free(void)
 {
+	arms_end(&u.badge);
 	gfx_end(&u.controls);
 	gfx_end(&u.overlay);
 	image_free(&u.vine);

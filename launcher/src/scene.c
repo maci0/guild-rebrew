@@ -165,6 +165,7 @@ static void layer(Gfx* g, int i)
 #define BAND_HEIGHT 24
 #define BANK_X 930
 static Gfx band_gfx[CACHED_BANDS];
+static ArmsPaint band_paint[CACHED_BANDS];
 
 typedef struct {
 	const Gfx* g;
@@ -179,10 +180,10 @@ typedef struct {
 	void (*prior)(void*);
 	SceneFinish finish;
 	void* data;
-	void (*draw)(Gfx* g, const Arms* arms);
+	void (*draw)(Gfx* g, ArmsPaint* paint);
 } Pass;
 
-static void draw_land(Gfx* g, const Arms* arms)
+static void draw_land(Gfx* g, ArmsPaint* paint)
 {
 	layer(g, LAYER_SKY);
 	fx_sky(g);
@@ -191,34 +192,36 @@ static void draw_land(Gfx* g, const Arms* arms)
 	layer(g, LAYER_BACK);
 	life_back(g);
 	layer(g, LAYER_FRONT);
-	life_front(g, arms);
+	life_front(g, paint);
 	fx_mist(g);
 }
 
-static void draw_water(Gfx* g, const Arms* arms)
+static void draw_water(Gfx* g, ArmsPaint* paint)
 {
-	(void) arms;
+	(void) paint;
 	fx_water(g);
 }
 
-static void draw_river(Gfx* g, const Arms* arms)
+static void draw_river(Gfx* g, ArmsPaint* paint)
 {
-	(void) arms;
+	(void) paint;
 	life_river(g);
 	life_bank(g, sc.seconds);
 	fx_weather(g);
 }
 
-static void draw_surface(Gfx* g, const Arms* arms)
+static void draw_surface(Gfx* g, ArmsPaint* paint)
 {
 	fx_water(g);
-	draw_river(g, arms);
+	draw_river(g, paint);
 }
 
 static void draw_band(void* data, int i)
 {
 	const Pass* p = (const Pass*) data;
 	Gfx local;
+	ArmsPaint spare;
+	ArmsPaint* paint;
 	Gfx* g;
 	Box rows;
 	int index;
@@ -261,10 +264,13 @@ static void draw_band(void* data, int i)
 	if (p->draw) {
 		if (i < CACHED_BANDS) {
 			g = band_gfx + i;
+			paint = band_paint + i;
 			gfx_reuse(g, p->g->im, sc.zoom);
 		}
 		else {
 			g = &local;
+			paint = &spare;
+			memset(paint, 0, sizeof(*paint));
 			gfx_begin(g, p->g->im, sc.zoom);
 		}
 		g->clip = rows;
@@ -274,9 +280,11 @@ static void draw_band(void* data, int i)
 		if (band < p->pairs && (i & 1)) {
 			g->prefix = rows.x0 - p->rows[0].x0;
 		}
-		p->draw(g, p->arms);
+		paint->design = p->arms;
+		p->draw(g, paint);
 		if (g == &local) {
 			gfx_end(g);
+			arms_end(paint);
 		}
 	}
 	if (p->finish) {
@@ -286,7 +294,7 @@ static void draw_band(void* data, int i)
 
 void (*scene_first_pass)(Job job, void* data, int count) = gfx_each;
 
-static void pass(Pass* p, int top, int low, int units, int ship, void (*draw)(Gfx* g, const Arms* arms))
+static void pass(Pass* p, int top, int low, int units, int ship, void (*draw)(Gfx* g, ArmsPaint* paint))
 {
 	int jobs = 0;
 	int k;
@@ -544,6 +552,7 @@ void scene_free(void)
 
 	for (i = 0; i < CACHED_BANDS; i++) {
 		gfx_end(band_gfx + i);
+		arms_end(band_paint + i);
 	}
 	town_free();
 	life_free();

@@ -9,6 +9,7 @@
 
 static Image ship_picture;
 static Gfx ship_gfx;
+static ArmsPaint sail;
 static Image rigged;
 static Gfx rig;
 
@@ -254,7 +255,7 @@ typedef struct {
 	unsigned char size; /* percent */
 } Look;
 
-static void person(Gfx* g, float x, float y, float dir, float step, const Look* look, const Arms* arms)
+static void person(Gfx* g, float x, float y, float dir, float step, const Look* look, ArmsPaint* paint)
 {
 	Matrix keep = g->m;
 	float s = (float) look->size / 100;
@@ -400,7 +401,7 @@ static void person(Gfx* g, float x, float y, float dir, float step, const Look* 
 		gfx_fill(g, skin);
 	}
 	if (look->item == ITEM_HALBERD) {
-		arms_draw(g, arms, -5.4f, -13, 5.2f, cloth_light(), 0);
+		arms_draw(g, paint, -5.4f, -13, 5.2f, cloth_light(), 0);
 	}
 	/* Head and hat. */
 	gfx_rect(g, -0.5f, -14.4f, 1.6f, 1.3f);
@@ -563,7 +564,7 @@ enum {
 	NIGHT = 2
 };
 
-static void people(Gfx* g, const Arms* arms, float seconds)
+static void people(Gfx* g, ArmsPaint* paint, float seconds)
 {
 	static const struct {
 		Look look;
@@ -607,7 +608,7 @@ static void people(Gfx* g, const Arms* arms, float seconds)
 		if (above_cart && walkers[i].look.item != ITEM_HALBERD) {
 			continue;
 		}
-		person(g, x, walkers[i].y, walkers[i].speed > 0 ? 1.0f : -1.0f, way * 0.42f, &walkers[i].look, arms);
+		person(g, x, walkers[i].y, walkers[i].speed > 0 ? 1.0f : -1.0f, way * 0.42f, &walkers[i].look, paint);
 	}
 	if (now == DAY && !above_cart) {
 		float way = 13 * seconds + 190;
@@ -728,7 +729,7 @@ static void laundry(Gfx* g, float seconds)
 }
 
 /* The long banner on the gate tower bears the arms. */
-static void gate_banner(Gfx* g, const Arms* arms, float seconds)
+static void gate_banner(Gfx* g, ArmsPaint* paint, float seconds)
 {
 	float x = 1063;
 	float y = 468;
@@ -743,8 +744,8 @@ static void gate_banner(Gfx* g, const Arms* arms, float seconds)
 	}
 	sway = 1.4f * (float) sin(seconds * 1.1f);
 	cloth = color_mul(cloth_light(), HEX(0xd8d2ca)); /* the wall is in the shade of its own stones */
-	field = color_mul(tincture_color(arms->tincture[0]), cloth);
-	trim = color_mul(tincture_color(arms->charge_tincture), cloth);
+	field = color_mul(tincture_color(paint->design->tincture[0]), cloth);
+	trim = color_mul(tincture_color(paint->design->charge_tincture), cloth);
 	/* Its shadow on the wall. */
 	gfx_move(g, x - 7.6f, y + 1);
 	gfx_line(g, x + 10.6f, y + 1);
@@ -764,7 +765,7 @@ static void gate_banner(Gfx* g, const Arms* arms, float seconds)
 		gfx_quad(g, x - w + sway * 0.3f, y + h / 2, x - w, y);
 		gfx_fill_linear(g, x - 9, 0, i ? field : trim, x + 10, 0, color_mix(i ? field : trim, ink(0), 0.34f));
 	}
-	arms_draw(g, arms, x - 6 + sway * 0.3f, y + 10, 12, cloth, 0.3f + sway * 0.3f);
+	arms_draw(g, paint, x - 6 + sway * 0.3f, y + 10, 12, cloth, 0.3f + sway * 0.3f);
 	/* Folds hang from the beam, whose shadow lies across the top. Each is a soft valley, dark in the middle. */
 	for (i = 0; i < 8; i++) {
 		static const float fold[4][3] =
@@ -1188,7 +1189,7 @@ static void gate_coins(Gfx* g)
 	}
 }
 
-void life_front(Gfx* g, const Arms* arms)
+void life_front(Gfx* g, ArmsPaint* paint)
 {
 	Matrix keep = g->m;
 
@@ -1196,11 +1197,11 @@ void life_front(Gfx* g, const Arms* arms)
 	smoke(g, LAYER_FRONT, sc.seconds);
 	laundry(g, sc.seconds);
 	lamps(g, LAYER_FRONT, sc.seconds);
-	gate_banner(g, arms, sc.seconds);
-	arms_banner(g, arms, sc.flag.x, sc.flag.y, 33, 21, sc.seconds * 3.1f, cloth_light());
+	gate_banner(g, paint, sc.seconds);
+	arms_banner(g, paint, sc.flag.x, sc.flag.y, 33, 21, sc.seconds * 3.1f, cloth_light());
 	lanterns(g, sc.seconds);
 	procession(g, LAYER_FRONT, sc.seconds);
-	people(g, arms, sc.seconds);
+	people(g, paint, sc.seconds);
 	if (play.coins > 0 && seen(g, 975, 480, 175, 82)) {
 		gate_coins(g);
 	}
@@ -1282,7 +1283,8 @@ static void ship_colors(Gfx* g, const Arms* arms, float seconds)
 		gfx_translate(g, 0, 91);
 	}
 	g->alpha = 0.9f * (1 - lift * lift);
-	arms_draw(g, arms, -10, -86, 24, shine, 3.6f + 0.5f * (float) sin(seconds * 0.6f));
+	sail.design = arms;
+	arms_draw(g, &sail, -10, -86, 24, shine, 3.6f + 0.5f * (float) sin(seconds * 0.6f));
 	g->m = keep;
 	g->alpha = 1;
 	/* A pennant streams from the masthead. */
@@ -2166,5 +2168,6 @@ void life_free(void)
 	gfx_end(&rig);
 	image_free(&rigged);
 	gfx_end(&ship_gfx);
+	arms_end(&sail);
 	image_free(&ship_picture);
 }

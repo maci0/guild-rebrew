@@ -54,6 +54,20 @@ typedef struct {
 	int extra_tincture;
 } Arms;
 
+/* Zero before first use. Each drawing job owns its buffers and borrows
+ * the current design for the duration of the draw. */
+typedef struct {
+	const Arms* design;
+	Gfx brush;
+	Image face, cloth, flag;
+	u8* mask;
+	u8* tone;
+	Arms flag_design;
+	float flag_zoom, flag_w, flag_h;
+	u32 flag_light;
+} ArmsPaint;
+
+void arms_end(ArmsPaint* paint);
 void arms_make(Arms* arms, u32 rules);
 /* Five letters and digits that name the rules exactly. `out` holds 6 bytes. */
 void arms_code(u32 rules, char* out);
@@ -65,8 +79,8 @@ u32 tincture_color(int tincture);
 #define SHIELD_TALL 1.2f
 /* `light` colors the cloth or the wood they are painted on. */
 /* `bulge` is 0 for a wooden shield, else how far the cloth below it swings out, in units. */
-void arms_draw(Gfx* g, const Arms* arms, float x, float y, float w, u32 light, float bulge);
-void arms_banner(Gfx* g, const Arms* arms, float x, float y, float w, float h, float wave, u32 light);
+void arms_draw(Gfx* g, ArmsPaint* paint, float x, float y, float w, u32 light, float bulge);
+void arms_banner(Gfx* g, ArmsPaint* paint, float x, float y, float w, float h, float wave, u32 light);
 /* Masks for a relief: `high` stands out, `line` is engraved. The tinctures become their hatchings. */
 void arms_relief(Gfx* g, const Arms* arms, float x, float y, float w, u8* high, u8* line, int mw, int mh);
 void shield_path(Gfx* g, float x, float y, float w);

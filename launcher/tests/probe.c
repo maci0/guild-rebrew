@@ -27,6 +27,7 @@
 #include "../src/town.h"
 #include "../src/ui.h"
 
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -1285,6 +1286,46 @@ static int shadows(void)
 	return !changed;
 }
 
+/* Reuse one band across changes of light, design, clip, wind and zoom. */
+static int cloth(void)
+{
+	ArmsPaint kept = {0};
+	Image images[2] = {{0}};
+	Arms arms;
+	int i, j;
+	int ok = 1;
+
+	image_new(images, 160, 96);
+	image_new(images + 1, 160, 96);
+	for (i = 0; i < 48 && ok; i++) {
+		float zoom = 0.5f + (float) (i / 12) * 0.5f;
+		float wave = (float) i * 0.47f;
+		u32 light = i % 4 < 2 ? HEX(0xffefdf) : HEX(0x645682);
+
+		arms_make(&arms, (u32) (i / 5));
+		for (j = 0; j < 2; j++) {
+			ArmsPaint fresh = {0};
+			ArmsPaint* paint = j ? &fresh : &kept;
+			Gfx g;
+
+			image_clear(images + j, HEX(0x739197));
+			gfx_begin(&g, images + j, zoom);
+			g.clip.y0 = i % 3 == 0 ? 14 : 0;
+			g.clip.y1 = i % 3 == 1 ? 28 : 96;
+			paint->design = &arms;
+			arms_banner(&g, paint, 2, 8, 33, 21, wave, light);
+			arms_draw(&g, paint, 44 + 0.3f * (float) sin(wave), 5, 24, light, i % 6 ? 3.5f : 0);
+			gfx_end(&g);
+			arms_end(&fresh);
+		}
+		ok = !memcmp(images[0].px, images[1].px, 160 * 96 * sizeof(u32));
+	}
+	image_free(images);
+	image_free(images + 1);
+	arms_end(&kept);
+	return ok;
+}
+
 static int sail(void)
 {
 	Image frame = {0, 0, 0};
@@ -1294,7 +1335,7 @@ static int sail(void)
 	int i;
 
 	gfx_prepare();
-	if (!art_open(town, size)) {
+	if (!cloth() || !art_open(town, size)) {
 		return 2;
 	}
 	scene_paint(1, 14, WINTER);
