@@ -20,21 +20,6 @@ typedef char MSX_DIG_DRIVER_size_check[(sizeof(MSX_DIG_DRIVER) == 0x1c) ? 1 : -1
 #undef PostMessageA
 /* clang-format on */
 
-typedef void(__stdcall* AIL_INIT_SAMPLE_FN)(int);
-
-#if defined(REBREW_GOLD)
-typedef void(__stdcall* MSX_START_SAMPLE_PROC)(int);
-#else
-typedef void(__stdcall* MSX_START_SAMPLE_FN)(int);
-#endif
-typedef void(__stdcall* AIL_END_SAMPLE_FN)(int);
-
-typedef void(__stdcall* MSX_START_STREAM_FN)(int);
-
-typedef int(__stdcall* f)(int, int);
-
-typedef int(__stdcall* f_msx_GetStreamLengthMs)(int, int, int);
-
 __declspec(dllimport) int __stdcall AIL_startup(void);
 __declspec(dllimport) char* __stdcall AIL_last_error(void);
 int MSS_auto_cleanup(void);
@@ -328,20 +313,21 @@ int sfx_CloseDigOutput(int* wave_driver)
 /* ADDRESS: GOLDDE 0x0042b9f0 */
 int sfx_CloseAllDigOutputs(void)
 {
-	int r = 0;
-	int a;
+	int result = 0;
+	int** slot;
 
 	if (msx_Initialized != 0) {
-		for (a = (int) sfx_pOutputDevs; a < (int) (sfx_pOutputDevs + 16); a += 4) {
-			if (*(int*) a != 0 && sfx_CloseDigOutput((int*) *(int*) a) == -1) {
-				r = -1;
+		/* The native loop compares the 32-bit addresses as signed integers. */
+		for (slot = sfx_pOutputDevs; (int) slot < (int) (sfx_pOutputDevs + 16); ++slot) {
+			if (*slot != 0 && sfx_CloseDigOutput(*slot) == -1) {
+				result = -1;
 			}
 		}
 	}
 	else {
-		r = -1;
+		result = -1;
 	}
-	return r;
+	return result;
 }
 
 /* ADDRESS: GOLDDETL 0x00424d20 */
@@ -374,20 +360,21 @@ int sfx_TempReleaseDigOutput(int* audio)
 /* ADDRESS: GOLDDE 0x0042ba70 */
 int sfx_TempReleaseAllDigOutputs(void)
 {
-	int r = 0;
-	int a;
+	int result = 0;
+	int** slot;
 
 	if (msx_Initialized != 0) {
-		for (a = (int) sfx_pOutputDevs; a < (int) (sfx_pOutputDevs + 16); a += 4) {
-			if (*(int*) a != 0 && sfx_TempReleaseDigOutput((int*) *(int*) a) != 0) {
-				r = -1;
+		/* The native loop compares the 32-bit addresses as signed integers. */
+		for (slot = sfx_pOutputDevs; (int) slot < (int) (sfx_pOutputDevs + 16); ++slot) {
+			if (*slot != 0 && sfx_TempReleaseDigOutput(*slot) != 0) {
+				result = -1;
 			}
 		}
 	}
 	else {
-		r = -1;
+		result = -1;
 	}
-	return r;
+	return result;
 }
 
 /* ADDRESS: GOLDDETL 0x00424da0 */
@@ -660,7 +647,7 @@ int sfx_InitSample(int sampleHandle)
 {
 	int r = 0;
 
-	if (*&msx_Initialized != 0) {
+	if (msx_Initialized != 0) {
 		if (getSampleSlotByHandle(sampleHandle) >= 0) {
 			AIL_init_sample(sampleHandle);
 		}
@@ -674,38 +661,16 @@ int sfx_InitSample(int sampleHandle)
 	return r;
 }
 
-#if defined(REBREW_GOLD)
 /* Inferred name: validates and starts an allocated sample handle. */
 /* ADDRESS: GOLD 0x0042bd30 */
 /* ADDRESS: GOLDDE 0x0042bd30 */
-int sfx_StartSample(int sampleHandle)
-{
-	int result = 0;
-
-	if (*&msx_Initialized != 0) {
-		if (getSampleSlotByHandle(sampleHandle) >= 0) {
-			AIL_start_sample(sampleHandle);
-		}
-		else {
-			result = -1;
-		}
-	}
-	else {
-		result = -1;
-	}
-	return result;
-}
-
-#endif
-
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDDETL 0x00425020 */
 /* ADDRESS: GOLDTL 0x0042a7f0 */
 int sfx_StartSample(int sampleHandle)
 {
 	int result = 0;
 
-	if (*&msx_Initialized != 0) {
+	if (msx_Initialized != 0) {
 		if (getSampleSlotByHandle(sampleHandle) >= 0) {
 			AIL_start_sample(sampleHandle);
 		}
@@ -719,16 +684,14 @@ int sfx_StartSample(int sampleHandle)
 	return result;
 }
 
-#endif
-
 /* ADDRESS: GOLDTL 0x0042a820 */
-int sfx_StopSample(int key)
+int sfx_StopSample(int sample_handle)
 {
 	int r = 0;
 
 	if (msx_Initialized != 0) {
-		if (getSampleSlotByHandle(key) >= 0) {
-			AIL_stop_sample(key);
+		if (getSampleSlotByHandle(sample_handle) >= 0) {
+			AIL_stop_sample(sample_handle);
 		}
 		else {
 			r = -1;
@@ -770,7 +733,7 @@ int sfx_EndSample(int sampleHandle)
 {
 	int r = 0;
 
-	if (*&msx_Initialized != 0) {
+	if (msx_Initialized != 0) {
 		if (getSampleSlotByHandle(sampleHandle) >= 0) {
 			AIL_end_sample(sampleHandle);
 		}
@@ -824,7 +787,7 @@ int sfx_SetSampleVolume(int sampleHandle, int volume)
 {
 	int result = 0;
 
-	if (*&msx_Initialized != 0) {
+	if (msx_Initialized != 0) {
 		if (getSampleSlotByHandle(sampleHandle) >= 0) {
 			AIL_set_sample_volume(sampleHandle, volume);
 		}
@@ -839,13 +802,13 @@ int sfx_SetSampleVolume(int sampleHandle, int volume)
 }
 
 /* ADDRESS: GOLDTL 0x0042a960 */
-int msx_GetSampleVolume(int key, int* out)
+int msx_GetSampleVolume(int sample_handle, int* out)
 {
 	int r = 0;
 
 	if (msx_Initialized != 0) {
-		if (getSampleSlotByHandle(key) >= 0) {
-			*out = AIL_sample_volume(key);
+		if (getSampleSlotByHandle(sample_handle) >= 0) {
+			*out = AIL_sample_volume(sample_handle);
 		}
 		else {
 			r = -1;
@@ -865,7 +828,7 @@ int sfx_SetSamplePan(int sampleHandle, int pan)
 {
 	int r = 0;
 
-	if (*&msx_Initialized != 0) {
+	if (msx_Initialized != 0) {
 		if (getSampleSlotByHandle(sampleHandle) >= 0) {
 			AIL_set_sample_pan(sampleHandle, pan);
 		}
@@ -906,7 +869,7 @@ int sfx_SetSampleLoopCount(int sampleHandle, int loopCount)
 {
 	int result = 0;
 
-	if (*&msx_Initialized != 0) {
+	if (msx_Initialized != 0) {
 		if (getSampleSlotByHandle(sampleHandle) >= 0) {
 			AIL_set_sample_loop_count(sampleHandle, loopCount);
 		}
@@ -1140,7 +1103,7 @@ int sfx_StartStream(int streamHandle)
 {
 	int result = 0;
 
-	if (*&msx_Initialized != 0) {
+	if (msx_Initialized != 0) {
 		if (getStreamSlotByHandle(streamHandle) >= 0) {
 			AIL_start_stream(streamHandle);
 		}
@@ -1162,7 +1125,7 @@ int sfx_PauseStream(int streamHandle, int paused)
 {
 	int r = 0;
 
-	if (*&msx_Initialized != 0) {
+	if (msx_Initialized != 0) {
 		if (getStreamSlotByHandle(streamHandle) >= 0) {
 			AIL_pause_stream(streamHandle, paused);
 		}
@@ -1203,7 +1166,7 @@ int sfx_SetStreamVolume(int streamHandle, int volume)
 {
 	int r = 0;
 
-	if (*&msx_Initialized != 0) {
+	if (msx_Initialized != 0) {
 		if (getStreamSlotByHandle(streamHandle) >= 0) {
 			AIL_set_stream_volume(streamHandle, volume);
 		}
@@ -1244,7 +1207,7 @@ int sfx_SetStreamLoopCount(int streamHandle, int loopCount)
 {
 	int result = 0;
 
-	if (*&msx_Initialized != 0) {
+	if (msx_Initialized != 0) {
 		if (getStreamSlotByHandle(streamHandle) >= 0) {
 			AIL_set_stream_loop_count(streamHandle, loopCount);
 		}
@@ -1266,7 +1229,7 @@ int sfx_SetStreamMsPosition(int streamHandle, int msPos)
 {
 	int r = 0;
 
-	if (*&msx_Initialized != 0) {
+	if (msx_Initialized != 0) {
 		if (getStreamSlotByHandle(streamHandle) >= 0) {
 			AIL_set_stream_ms_position(streamHandle, msPos);
 		}
@@ -1378,7 +1341,7 @@ int sfx_GetStreamMsPosition(int streamHandle, int* outMsPos)
 {
 	int result = 0;
 
-	if (*&msx_Initialized != 0) {
+	if (msx_Initialized != 0) {
 		if (getStreamSlotByHandle(streamHandle) >= 0) {
 			AIL_stream_ms_position(streamHandle, 0, outMsPos);
 		}
@@ -1400,7 +1363,7 @@ int sfx_GetStreamMsLength(int streamHandle, int outLengthMs)
 {
 	int result = 0;
 
-	if (*&msx_Initialized != 0) {
+	if (msx_Initialized != 0) {
 		if (getStreamSlotByHandle(streamHandle) >= 0) {
 			AIL_stream_ms_position(streamHandle, (int*) outLengthMs, 0);
 		}

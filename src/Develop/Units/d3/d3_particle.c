@@ -46,10 +46,16 @@
 #endif
 
 #if !defined(REBREW_GOLD)
-typedef long(__stdcall*
-				 CreateVertexBufferFn)(D3D_DEVICE_VIEW*, unsigned int, unsigned long, unsigned long, int, void**);
+typedef long(__stdcall* D3_DEVICE_CREATE_VERTEX_BUFFER_FN)(
+	D3D_DEVICE_VIEW*,
+	unsigned int,
+	unsigned long,
+	unsigned long,
+	int,
+	void**
+);
 
-typedef int(__stdcall* Fn1)(void* self);
+typedef int(__stdcall* D3_VB_RELEASE_BUFFER_FN)(void* self);
 
 typedef int(__stdcall* D3_VB_RELEASE_FN)(void*);
 
@@ -341,7 +347,6 @@ char d3ps_UpdEmitterCylinder();
 
 #if defined(REBREW_GOLD)
 extern int d3_TextureBank;
-extern volatile int gm_GameTicks;
 /* Squared distance of the vertex being fogged. */
 extern float d3_FogVertexDistSquared;
 extern unsigned char d3_HardwareRendering;
@@ -395,7 +400,6 @@ float d3_EffectFace1U1;
 int d3_EffectFace1V1;
 float d3_EffectFace1U2;
 float d3_EffectFace1V2;
-#else
 #endif
 
 D3_RENDER_LIST_SENTINEL d3_SceneRenderListHeadSentinel;
@@ -454,7 +458,7 @@ void d3_InitRenderVertexBuffer(void)
 	d3_SceneRenderListHeadSentinel.prev = 0;
 	(*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318)) = (char*) &d3_SceneRenderListHeadSentinel;
 	d3_RenderVertexStride = stride;
-	((CreateVertexBufferFn) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl)[23])(
+	((D3_DEVICE_CREATE_VERTEX_BUFFER_FN) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl)[23])(
 		(d3_Direct3DDevice8),
 		d3_RenderVertexBufferCapacity * stride,
 		0x248,
@@ -473,7 +477,7 @@ void d3_ReleaseRenderVertexBuffer(void)
 		d3ps_Delete(d3_SceneRenderListHeadSentinel.next);
 	}
 	(*(int*) &d8_vesa_Storage.d3_LastReleaseRefCount) =
-		((Fn1) ((void**) *(*(void***) &d3_particle_Storage.tp_d3_RenderVertexBuffer))[2])(
+		((D3_VB_RELEASE_BUFFER_FN) ((void**) *(*(void***) &d3_particle_Storage.tp_d3_RenderVertexBuffer))[2])(
 			(*(void***) &d3_particle_Storage.tp_d3_RenderVertexBuffer)
 		);
 	(*(void***) &d3_particle_Storage.tp_d3_RenderVertexBuffer) = 0;
@@ -621,8 +625,8 @@ char* d3ps_Create(
 				*(int*) (s->particles.p + i * 0x54 + 8) = 0;
 				*(int*) (s->particles.p + i * 0x54 + 0x30) = stamp;
 				*(int*) (s->particles.p + i * 0x54 + 0x48) = s->initial_point_size.s32;
-				*(unsigned char*) (s->particles.p + i * 0x54 + 0x51) &= 0xfe;
-				*(unsigned char*) (s->particles.p + i * 0x54 + 0x50) = 0;
+				((D3_EMITTER_PARTICLE*) s->particles.p)[i].flags &= 0xfe;
+				((D3_EMITTER_PARTICLE*) s->particles.p)[i].animationFrame = 0;
 				*(int*) (s->particles.p + i * 0x54 + 0x4c) = -1;
 			}
 			s->object_flags |= 2;
@@ -692,8 +696,8 @@ char* d3ps_Create(
 				*(int*) (s->particles.p + i * 0x54 + 8) = 0;
 				*(int*) (s->particles.p + i * 0x54 + 0x30) = stamp;
 				*(int*) (s->particles.p + i * 0x54 + 0x48) = s->initial_point_size.s32;
-				*(unsigned char*) (s->particles.p + i * 0x54 + 0x51) &= 0xfe;
-				*(unsigned char*) (s->particles.p + i * 0x54 + 0x50) = 0;
+				((D3_EMITTER_PARTICLE*) s->particles.p)[i].flags &= 0xfe;
+				((D3_EMITTER_PARTICLE*) s->particles.p)[i].animationFrame = 0;
 				*(int*) (s->particles.p + i * 0x54 + 0x4c) = -1;
 			}
 			s->object_flags |= 8;

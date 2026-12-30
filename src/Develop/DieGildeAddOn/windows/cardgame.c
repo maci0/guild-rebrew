@@ -195,7 +195,6 @@ int d2_GetControlValue(int);
 #if defined(REBREW_GOLD)
 void d2_CloseExpelWorkersWindow(void);
 int gm_ReplacePlayerCardSlot(int slotIdx);
-#else
 #endif
 extern const int d2_CardSpriteBaseOffset;
 void d2_SetElementFont(int, int);
@@ -213,7 +212,7 @@ CARD_GAME d2_CardGameState;
 /* ADDRESS: GOLDDE 0x005d9de0 */
 int d2_OpenPokerDialog(void)
 {
-	int i;
+	int card_slot;
 
 	if (d2_CardGameFormId.form_id != -1) {
 		return 0;
@@ -227,20 +226,20 @@ int d2_OpenPokerDialog(void)
 	d2_CenterDialogWindows(d2_CardGameFormId.form_id);
 	d2_SetForm(d2_CardGameFormId.form_id, 1);
 	d2_CardGameRowWindows[1].win = d2_CurrentWindowId;
-	for (i = 0; i < 5; i++) {
-		d2_CardGameRowWindows[1].items[i] = -1;
+	for (card_slot = 0; card_slot < 5; card_slot++) {
+		d2_CardGameRowWindows[1].items[card_slot] = -1;
 	}
 	d2_CardGameRowWindows[1].items[5] = 0;
 	d2_SetForm(d2_CardGameFormId.form_id, 2);
 	d2_CardGameRowWindows[2].win = d2_CurrentWindowId;
-	for (i = 0; i < 5; i++) {
-		d2_CardGameRowWindows[2].items[i] = -1;
+	for (card_slot = 0; card_slot < 5; card_slot++) {
+		d2_CardGameRowWindows[2].items[card_slot] = -1;
 	}
 	d2_CardGameRowWindows[2].items[5] = 0;
 	d2_SetForm(d2_CardGameFormId.form_id, 3);
 	d2_CardGameRowWindows[0].win = d2_CurrentWindowId;
-	for (i = 0; i < 5; i++) {
-		d2_CardGameRowWindows[0].items[i] = -1;
+	for (card_slot = 0; card_slot < 5; card_slot++) {
+		d2_CardGameRowWindows[0].items[card_slot] = -1;
 	}
 	d2_CardGameRowWindows[0].items[5] = 1;
 	d2_SetForm(d2_CardGameFormId.form_id, 6);

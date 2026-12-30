@@ -89,13 +89,6 @@ typedef struct {
 
 typedef BBOX_CORNER* (*GET_CORNERS_FN)(char* obj, char* m, char* p);
 
-/* SIZE 0x14 */
-typedef struct {
-	int w;
-	int pad[3];
-	unsigned char* data;
-} Map;
-
 /* Terrain height probe: converts three map points to cell coordinates, sorts them by row, then
  * walks every scanline between them through d3t_GetFloorHeightInLine while keeping the lowest and
  * highest terrain height. Each early guard returns 1; on success the two float outputs carry the
@@ -524,7 +517,7 @@ void d3_InvalidateObject(char*, int);
 void d3a_DeleteObject(void*);
 void d3_UpdateObjectMatrices(char* e, char* cam, int f);
 char* d3r_BoundingBox(char* e, int h, char* p);
-int d3t_GetFloorHeightInLine(Map* map, int* lo, int* hi, int x0, int x1, int y);
+int d3t_GetFloorHeightInLine(D3_TILE_MAP* map, int* lo, int* hi, int x0, int x1, int y);
 void d3_SetObjectAngleDirect(char*, int, int, int);
 void d3r_World(char*, const float*, float*);
 int* d3ps_Create(int count, const char* texture_name, Bytes4 style, float size, int scene_object, void (*update)(void));
@@ -1332,13 +1325,13 @@ char d3t_GetObjectRadius(char* obj, char* cam, float* center, float* radius)
 
 /* ADDRESS: GOLDDETL 0x00411d90 */
 /* ADDRESS: GOLDDE 0x00412000 */
-int d3t_GetFloorHeightInLine(Map* map, int* lo, int* hi, int x0, int x1, int y)
+int d3t_GetFloorHeightInLine(D3_TILE_MAP* map, int* lo, int* hi, int x0, int x1, int y)
 {
 	int tmp;
 	int i;
 	unsigned char* p;
 
-	if (y < 0 || y >= map->w) {
+	if (y < 0 || y >= map->stride) {
 		return 1;
 	}
 	if (x1 < x0) {
@@ -1346,14 +1339,14 @@ int d3t_GetFloorHeightInLine(Map* map, int* lo, int* hi, int x0, int x1, int y)
 		x0 = x1;
 		x1 = tmp;
 	}
-	if (x0 >= map->w || x1 < 0) {
+	if (x0 >= map->stride || x1 < 0) {
 		return 1;
 	}
 	x0 = x0 < 0 ? 0 : x0;
-	if (x1 >= map->w - 1) {
-		x1 = map->w - 1;
+	if (x1 >= map->stride - 1) {
+		x1 = map->stride - 1;
 	}
-	p = map->data + map->w * y + x0;
+	p = map->cells + map->stride * y + x0;
 	for (i = x0; i <= x1; i++) {
 		*lo = *lo < *p ? *lo : *p;
 		*hi = *hi > *p ? *hi : *p;
@@ -1445,12 +1438,12 @@ int d3t_GetFloorHeightInTri(void* obj, void* a, void* b, void* c, void* d, void*
 			left = (float) hit;
 			hit = ((l.ax > l.bx ? l.ax : l.bx) > cx ? (l.ax > l.bx ? l.ax : l.bx) : cx);
 			right = (float) hit;
-			hit = d3t_GetFloorHeightInLine((Map*) map, (int*) &d, (int*) &e, left, right, ay);
+			hit = d3t_GetFloorHeightInLine(map, (int*) &d, (int*) &e, left, right, ay);
 		}
 		else {
 			left = (float) l.ax;
 			l.tmp = (float) l.bx;
-			hit = d3t_GetFloorHeightInLine((Map*) map, (int*) &d, (int*) &e, left, l.tmp, ay);
+			hit = d3t_GetFloorHeightInLine(map, (int*) &d, (int*) &e, left, l.tmp, ay);
 			dx = (float) (cx - l.ax);
 			dy = (float) (cy - ay);
 			l.slope_a = dx / dy;
@@ -1458,7 +1451,7 @@ int d3t_GetFloorHeightInTri(void* obj, void* a, void* b, void* c, void* d, void*
 			left += l.slope_a;
 			right = slope_b + l.tmp;
 			for (y = ay + 1; y <= cy; y++) {
-				hit &= d3t_GetFloorHeightInLine((Map*) map, (int*) &d, (int*) &e, left, right, y);
+				hit &= d3t_GetFloorHeightInLine(map, (int*) &d, (int*) &e, left, right, y);
 				left += l.slope_a;
 				right += slope_b;
 			}
@@ -1473,14 +1466,14 @@ int d3t_GetFloorHeightInTri(void* obj, void* a, void* b, void* c, void* d, void*
 		slope_b = ((double) (l.bx - l.ax) / (double) (l.by - ay));
 		hit = 1;
 		for (y = ay; y <= l.by; y++) {
-			hit &= d3t_GetFloorHeightInLine((Map*) map, (int*) &d, (int*) &e, left, right, y);
+			hit &= d3t_GetFloorHeightInLine(map, (int*) &d, (int*) &e, left, right, y);
 			left += l.slope_a;
 			right += slope_b;
 		}
 		slope_b = ((double) (cx - l.bx) / (double) (cy - l.by));
 		right = (float) l.bx - slope_b;
 		for (; y <= cy; y++) {
-			hit &= d3t_GetFloorHeightInLine((Map*) map, (int*) &d, (int*) &e, left, right, y);
+			hit &= d3t_GetFloorHeightInLine(map, (int*) &d, (int*) &e, left, right, y);
 			left += l.slope_a;
 			right += slope_b;
 		}

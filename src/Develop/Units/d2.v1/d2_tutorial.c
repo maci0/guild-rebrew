@@ -16,6 +16,8 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_win.h"
+#include "Develop/Units/d2.v1/d2_window.h"
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 
@@ -1911,12 +1913,17 @@ void d2_HideTutorialPrompt(void)
 /* ADDRESS: GOLDDE 0x00577cd0 */
 void d2_OpenTutorialProgress(void)
 {
+#if defined(REBREW_GOLD)
+	typedef GOLD_GUI_WINDOW TUTORIAL_WINDOW;
+#else
+	typedef D2_WIN TUTORIAL_WINDOW;
+#endif
+
 	d2_TutorialState[26] = d2_LoadForm(0, 0, "tutorial\\progress");
 	d2_CenterForm(d2_TutorialState[26], 3);
 	d2_SetForm(d2_TutorialState[26], 0);
-#if defined(REBREW_GOLD)
 	d2_TutorialState[27] = d2_AddWindowValueGauge(
-		(*(short*) (((int) ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows) + 0x8) + d2_CurrentWindowId * 964)) / 2 - 200,
+		((TUTORIAL_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId].width / 2 - 200,
 		5,
 		0x190,
 		0,
@@ -1925,19 +1932,6 @@ void d2_OpenTutorialProgress(void)
 		0x42,
 		d2_CurrentWindowId
 	);
-#else
-	d2_TutorialState[27] = d2_AddWindowValueGauge(
-		(((int*) ((D2_WINDOW_EXTENT_VIEW*) ((char*) d2_FramePool.d2_Windows + 0xc)))[d2_CurrentWindowId * 243]) / 2 -
-			200,
-		5,
-		0x190,
-		0,
-		0x190,
-		0x75,
-		0x42,
-		d2_CurrentWindowId
-	);
-#endif
 }
 
 /* ADDRESS: GOLD 0x00578020 */

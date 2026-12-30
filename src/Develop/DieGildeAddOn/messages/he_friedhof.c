@@ -5,6 +5,7 @@
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/entity.h"
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
@@ -34,27 +35,6 @@ const unsigned int he_FriedhofBuildingCategoryMask[2] = {0x807c4116U, 1U};
 #else
 #define BUTTON_ACCEPT_OR_REFUSE 2
 #endif
-
-typedef struct Time14 {
-	char raw[14];
-} Time14;
-
-typedef struct EventRec {
-	char pad_00[8];
-	unsigned short house;
-	char pad_0a[0x48];
-	Time14 f_52;
-	char pad_60[0x10];
-	int f_70;
-	char pad_74[0x10];
-	int f_84;
-	char pad_88[0x24];
-	int f_ac;
-	int f_b0;
-	int f_b4;
-	char pad_b8[4];
-	int f_bc;
-} EventRec;
 
 typedef struct EntityRec {
 	unsigned short idx;
@@ -308,7 +288,6 @@ void d3_SelectUniverse(int, int);
 void d3r_World(char*, char*, float*);
 void evt_RunScriptWithCommandline(char* o, int n, ...);
 void evt_ExitScript(char*);
-extern float gv_GraveOwnerShare[];
 void gv_SendExtendProductionTime(char*, unsigned char*, int, int, short, int);
 void gv_SendSetGraveOwner(int, unsigned char*, int, int);
 char* gm_FindNextFilteredEntity(void);
@@ -644,104 +623,104 @@ void he_RunHauchDesVerfalls(char* event)
 	int who;
 	int key;
 
-	p = (char*) gm_LookupEntityRecordById(((EventRec*) event)->f_b4);
+	p = (char*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b4.s32);
 	s = -1;
-	if (((EventRec*) event)->f_70 == s || ((EventRec*) event)->f_70 == -2) {
+	if (((HE_ACTION_RECORD*) event)->action_state == s || ((HE_ACTION_RECORD*) event)->action_state == -2) {
 		goto tail1;
 	}
 	if (p == 0) {
 		goto tail2;
 	}
-	switch (((EventRec*) event)->f_70) {
+	switch (((HE_ACTION_RECORD*) event)->action_state) {
 	case 0:
 		he_AssignActionSlot(0, 0, ((EntityRec*) p)->idx, (unsigned char*) event);
-		((EventRec*) event)->f_84 = s;
-		((EventRec*) event)->f_70 = ((EventRec*) event)->f_70 + 1;
+		((HE_ACTION_RECORD*) event)->pending_command_id = s;
+		((HE_ACTION_RECORD*) event)->action_state = ((HE_ACTION_RECORD*) event)->action_state + 1;
 		return;
 	case 1:
-		q = gm_StartFilteredEntitySearch(1, 1, ((EventRec*) event)->f_ac);
+		q = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_ac.s32);
 		if (q == 0) {
-			((EventRec*) event)->f_70 = s;
+			((HE_ACTION_RECORD*) event)->action_state = s;
 			break;
 		}
 		ch_StartMovement(
 			who,
 			key,
 			s,
-			(int) (key = *(int*) (q + 1), who = ((EventRec*) event)->f_b4, 0),
+			(int) (key = *(int*) (q + 1), who = ((HE_ACTION_RECORD*) event)->f_b4.s32, 0),
 			1,
 			"HAUCH DES VERFALLS"
 		);
-		((EventRec*) event)->f_70 = ((EventRec*) event)->f_70 + 1;
+		((HE_ACTION_RECORD*) event)->action_state = ((HE_ACTION_RECORD*) event)->action_state + 1;
 		return;
 	case 2:
-		gm_StartFilteredEntitySearch(1, 1, ((EventRec*) event)->f_ac);
-		p = (char*) gm_LookupEntityRecordById(((EventRec*) event)->f_b4);
+		gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_ac.s32);
+		p = (char*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b4.s32);
 		if (p == 0) {
-			((EventRec*) event)->f_70 = s;
+			((HE_ACTION_RECORD*) event)->action_state = s;
 			return;
 		}
 		r = (char*) ((EntityRec*) p)->f_184;
 		if (*(int*) (r + 0x128) != 0) {
-			*(Time14*) (event + 0x52) = *(Time14*) &gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) &((HE_ACTION_RECORD*) event)->due_year = gm_ClockTimestampNow;
 			gm_AddTime((void*) (event + 0x52), 0, 4, 0);
 			return;
 		}
-		*(Time14*) (event + 0x52) = *(Time14*) &gm_ClockTimestampNow;
+		*(GM_CLOCK_TIMESTAMP*) &((HE_ACTION_RECORD*) event)->due_year = gm_ClockTimestampNow;
 		gm_AddTime((void*) (event + 0x52), 1, 0, 0);
-		n = (char*) gm_LookupEntityRecordById(((EventRec*) event)->f_b0);
-		m = (char*) gm_LookupEntityRecordById(((EventRec*) event)->f_b4);
+		n = (char*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b0);
+		m = (char*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b4.s32);
 		t = gm_CalcSkillDuelScore(m, n, 2);
 		if (n != 0) {
 			if (t + gm_RandomFloat01() > 1.0) {
 				o = (char*) ((EntityRec*) m)->home;
 				tbl = (char*) &((CrimeProto*) gm_QueryBaseRegistry.lpGebaeudePROT)[((BuildingRec*) o)->type];
-				((EventRec*) event)->f_bc = 1;
+				((HE_ACTION_RECORD*) event)->f_bc = 1;
 				s = (unsigned short) gm_RandomMod(3) + ((CrimeProto*) tbl)->f_247 * 2 + ((BuildingRec*) o)->f_5c / 50;
 				gm_IncreaseEntityStat((ENTITY_SLOT*) n, s);
 				he_NotifyFriedhof12(n);
-				((EventRec*) event)->f_70 = ((EventRec*) event)->f_70 + 1;
+				((HE_ACTION_RECORD*) event)->action_state = ((HE_ACTION_RECORD*) event)->action_state + 1;
 				return;
 			}
 			he_NotifyFriedhof13(n);
-			((EventRec*) event)->f_bc = 0;
+			((HE_ACTION_RECORD*) event)->f_bc = 0;
 		}
-		((EventRec*) event)->f_70 = ((EventRec*) event)->f_70 + 1;
+		((HE_ACTION_RECORD*) event)->action_state = ((HE_ACTION_RECORD*) event)->action_state + 1;
 		return;
 	case 3:
-		m = (char*) gm_LookupEntityRecordById(((EventRec*) event)->f_b4);
+		m = (char*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b4.s32);
 		if (m != 0 && (q = (char*) ((EntityRec*) m)->home) != 0) {
 			ch_StartMovement(
 				who,
 				key,
 				s,
-				(int) (key = *(int*) (q + 1), who = ((EventRec*) event)->f_b4, 0),
+				(int) (key = *(int*) (q + 1), who = ((HE_ACTION_RECORD*) event)->f_b4.s32, 0),
 				0,
 				"HAUCH DES VERFALLS"
 			);
-			((EventRec*) event)->f_70 = ((EventRec*) event)->f_70 + 1;
+			((HE_ACTION_RECORD*) event)->action_state = ((HE_ACTION_RECORD*) event)->action_state + 1;
 			return;
 		}
-		((EventRec*) event)->f_70 = s;
+		((HE_ACTION_RECORD*) event)->action_state = s;
 		return;
 	case 4:
-		m = (char*) gm_LookupEntityRecordById(((EventRec*) event)->f_b4);
+		m = (char*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b4.s32);
 		if (m == 0 || (q = (char*) ((EntityRec*) m)->home) == 0) {
-			((EventRec*) event)->f_70 = s;
+			((HE_ACTION_RECORD*) event)->action_state = s;
 			return;
 		}
 		r = (char*) ((EntityRec*) m)->f_184;
 		if (*(int*) (r + 0x128) != 0) {
-			*(Time14*) (event + 0x52) = *(Time14*) &gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) &((HE_ACTION_RECORD*) event)->due_year = gm_ClockTimestampNow;
 			gm_AddTime((void*) (event + 0x52), 0, 4, 0);
 			return;
 		}
-		gm_StartFilteredEntitySearch(1, 1, ((EventRec*) event)->f_ac);
-		n = (char*) gm_LookupEntityRecordById(((EventRec*) event)->f_b0);
-		tbl = (char*) ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + ((EventRec*) event)->house * 540);
-		m = (char*) gm_LookupEntityRecordById(((EventRec*) event)->f_b4);
+		gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_ac.s32);
+		n = (char*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b0);
+		tbl = (char*) ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + ((HE_ACTION_RECORD*) event)->house * 540);
+		m = (char*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b4.s32);
 		if (n != 0 && tbl != 0 && m != 0) {
-			if (((EventRec*) event)->f_bc != 0) {
+			if (((HE_ACTION_RECORD*) event)->f_bc != 0) {
 				t = 1.0f - gm_GetEntitySkill(m, 1);
 				if (!(t + gm_RandomFloat01() > 1.0)) {
 					inc = 1;
@@ -755,7 +734,7 @@ void he_RunHauchDesVerfalls(char* event)
 				he_ShowFriedhofMessage(tbl, m, n);
 			}
 		}
-		((EventRec*) event)->f_70 = -1;
+		((HE_ACTION_RECORD*) event)->action_state = -1;
 		return;
 	}
 	return;

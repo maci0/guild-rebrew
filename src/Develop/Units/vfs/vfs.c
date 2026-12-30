@@ -17,36 +17,7 @@ struct M_POOL_BLOCK;
 
 int unzCloseCurrentFile(char*);
 int unzClose(char*);
-typedef struct VFS_INFLATE {
-	void* inbuf;
-	char* next_in;
-	unsigned int avail_in;
-	char pad_00c[4];
-	char* next_out;
-	unsigned int avail_out;
-	unsigned int total_out;
-	char pad_01c[0x20];
-	int in_off;
-	char pad_040[0x10];
-	unsigned int crc;
-	char pad_054[4];
-	unsigned int remaining;
-	unsigned int cap;
-	void* file;
-	int flag;
-	int base_off;
-} VFS_INFLATE;
-/* SIZE 0x6c */
-#ifndef __clang__
-extern unsigned int crc32(unsigned int crc, unsigned char* buf, unsigned int len);
-extern int inflate(void* zstrm, int flush);
-#endif
-
 #include "../../DieGildeAddOn/game/entity.h"
-
-#ifndef __clang__
-int gzclose(int);
-#endif
 
 #include <string.h>
 #ifdef REBREW_SERVER
@@ -62,25 +33,33 @@ int gzclose(int);
 #define REBREW_VFS_LAYOUT_LOG(file, line, msg, level) ((void) 0)
 #endif
 extern int unzReadCurrentFile(int zstrm, char* buf, unsigned int total);
-#ifndef __clang__
-extern int gzread(void* handle, char* buf, unsigned int total);
-#endif
 
 #include <ctype.h>
 
 typedef struct {
 	unsigned char read : 1;
-	unsigned char b1 : 1;
-	unsigned char b2 : 1;
+	unsigned char binary : 1;
+	unsigned char unknown_bit2 : 1;
 	unsigned char compressed : 1;
-	unsigned char b4 : 1;
-	unsigned char b5 : 1;
-	unsigned char b6 : 1;
-	unsigned char b7 : 1;
+	unsigned char zip_member : 1;
+	unsigned char memory : 1;
+	unsigned char unknown_bit6 : 1;
+	unsigned char unknown_bit7 : 1;
 } vfs_mode_bits;
 
-/* Reads a single byte from a VFS stream. Advances the read
- * position and returns the byte value, or error on EOF. */
+/* A pooled open stream. The backend is a file handle or an in-memory zlib stream. */
+typedef struct VFS_STREAM {
+	char path[0x100];
+	union {
+		void* handle;
+		z_stream codec;
+	} backend;
+	unsigned int gzip_crc;
+	union {
+		unsigned char flags;
+		vfs_mode_bits bits;
+	} mode;
+} VFS_STREAM;
 
 /* The servers name the open mode at 0x1002944c, which loadsave.c and spiel.c share; the clients pool it. */
 #if defined(REBREW_SERVER)
@@ -143,7 +122,7 @@ typedef struct VFS_DIR {
 	char loaded;
 } VFS_DIR;
 
-/* The servers hold these variables in src/bss_layout. */
+/* The servers allocate these globals in the bss_layout units. */
 #if defined(REBREW_SERVER)
 extern void* vfs_ItemPool;
 extern void* vfs_StreamPool;
@@ -1426,8 +1405,8 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 					goto close;
 				}
 				stream = (char*) m_pool_alloc(&vfs_StreamPool, 0x140, 0x10);
-				((vfs_mode_bits*) (stream + 0x13c))->b2 = 1;
-				((vfs_mode_bits*) (stream + 0x13c))->b4 = 1;
+				((vfs_mode_bits*) (stream + 0x13c))->unknown_bit2 = 1;
+				((vfs_mode_bits*) (stream + 0x13c))->zip_member = 1;
 				*(char**) (stream + 0x100) = zip;
 				goto opened;
 			}
@@ -1463,13 +1442,13 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 		}
 		stream = (char*) m_pool_alloc(&vfs_StreamPool, 0x140, 0x10);
 		*(void**) (stream + 0x100) = h;
-		((vfs_mode_bits*) (stream + 0x13c))->b4 = 0;
+		((vfs_mode_bits*) (stream + 0x13c))->zip_member = 0;
 	opened:
 		strcpy(stream, path);
-		((vfs_mode_bits*) (stream + 0x13c))->b5 = 0;
+		((vfs_mode_bits*) (stream + 0x13c))->memory = 0;
 		((vfs_mode_bits*) (stream + 0x13c))->read = 1;
 	set_mode:
-		((vfs_mode_bits*) (stream + 0x13c))->b1 = binary;
+		((vfs_mode_bits*) (stream + 0x13c))->binary = binary;
 		((vfs_mode_bits*) (stream + 0x13c))->compressed = packed;
 		vfs_OpenStreamCount++;
 		return stream;
@@ -1519,7 +1498,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 	*(void**) (stream + 0x100) = h;
 	strcpy(stream, path);
 	((vfs_mode_bits*) (stream + 0x13c))->read = 0;
-	((vfs_mode_bits*) (stream + 0x13c))->b5 = 0;
+	((vfs_mode_bits*) (stream + 0x13c))->memory = 0;
 	goto set_mode;
 done:
 	return stream;
@@ -1611,8 +1590,8 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 					goto close;
 				}
 				stream = (char*) m_pool_alloc(&vfs_StreamPool, 0x140, 0x10);
-				((vfs_mode_bits*) (stream + 0x13c))->b2 = 1;
-				((vfs_mode_bits*) (stream + 0x13c))->b4 = 1;
+				((vfs_mode_bits*) (stream + 0x13c))->unknown_bit2 = 1;
+				((vfs_mode_bits*) (stream + 0x13c))->zip_member = 1;
 				*(char**) (stream + 0x100) = zip;
 				goto opened;
 			}
@@ -1642,12 +1621,12 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 			if (h != 0) {
 				stream = (char*) m_pool_alloc(&vfs_StreamPool, 0x140, 0x10);
 				*(void**) (stream + 0x100) = h;
-				((vfs_mode_bits*) (stream + 0x13c))->b4 = 0;
+				((vfs_mode_bits*) (stream + 0x13c))->zip_member = 0;
 			opened:
 				strcpy(stream, path);
-				((vfs_mode_bits*) (stream + 0x13c))->b5 = 0;
+				((vfs_mode_bits*) (stream + 0x13c))->memory = 0;
 				((vfs_mode_bits*) (stream + 0x13c))->read = 1;
-				((vfs_mode_bits*) (stream + 0x13c))->b1 = binary;
+				((vfs_mode_bits*) (stream + 0x13c))->binary = binary;
 				((vfs_mode_bits*) (stream + 0x13c))->compressed = packed;
 				goto count_stream;
 			}
@@ -1693,8 +1672,8 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 		*(void**) (stream + 0x100) = h;
 		strcpy(stream, path);
 		((vfs_mode_bits*) (stream + 0x13c))->read = 0;
-		((vfs_mode_bits*) (stream + 0x13c))->b5 = 0;
-		((vfs_mode_bits*) (stream + 0x13c))->b1 = binary;
+		((vfs_mode_bits*) (stream + 0x13c))->memory = 0;
+		((vfs_mode_bits*) (stream + 0x13c))->binary = binary;
 		((vfs_mode_bits*) (stream + 0x13c))->compressed = packed;
 	}
 	else {
@@ -1714,8 +1693,9 @@ count_stream:
 /* ADDRESS: GOLDDE 0x00430aa0 */
 /* ADDRESS: GOLDTL 0x00430580 */
 /* ADDRESS: GOLDDETL 0x00429d90 */
-int vfs_fclose(void* stream)
+int vfs_fclose(void* stream_ptr)
 {
+	VFS_STREAM* stream = stream_ptr;
 	int result;
 	int n;
 	unsigned int value;
@@ -1723,52 +1703,51 @@ int vfs_fclose(void* stream)
 
 	result = 0;
 	if (stream != 0) {
-		if (*(unsigned char*) ((char*) stream + 0x13c) & 0x20) {
-			if (*(unsigned char*) ((char*) stream + 0x13c) & 8) {
-				if (*(unsigned char*) ((char*) stream + 0x13c) & 1) {
-					inflateEnd((z_streamp) ((char*) stream + 0x100));
+		if (stream->mode.flags & 0x20) {
+			if (stream->mode.flags & 8) {
+				if (stream->mode.flags & 1) {
+					inflateEnd(&stream->backend.codec);
 				}
 				else {
-					deflate((z_streamp) ((char*) stream + 0x100), 4);
-					deflateEnd((z_streamp) ((char*) stream + 0x100));
-					if (*(unsigned int*) ((char*) stream + 0x110) >= 8) {
-						write_cursor = *(char**) ((char*) stream + 0x10c);
-						value = *(unsigned int*) ((char*) stream + 0x138);
+					deflate(&stream->backend.codec, 4);
+					deflateEnd(&stream->backend.codec);
+					if (stream->backend.codec.avail_out >= 8) {
+						write_cursor = (char*) stream->backend.codec.next_out;
+						value = stream->gzip_crc;
 						n = 4;
 						do {
 							*write_cursor = (char) value;
 							value >>= 8;
 							write_cursor++;
 						} while (--n != 0);
-						value = *(unsigned int*) ((char*) stream + 0x108);
+						value = stream->backend.codec.total_in;
 						n = 4;
 						do {
 							*write_cursor = (char) value;
 							value >>= 8;
 							write_cursor++;
 						} while (--n != 0);
-						*(unsigned int*) ((char*) stream + 0x114) += 8;
-						*(char**) ((char*) stream + 0x10c) += 8;
-						*(unsigned int*) ((char*) stream + 0x110) -= 8;
+						stream->backend.codec.total_out += 8;
+						stream->backend.codec.next_out += 8;
+						stream->backend.codec.avail_out -= 8;
 					}
 				}
 			}
-			if (!(*(unsigned char*) ((char*) stream + 0x13c) & 1)) {
-				result = *(unsigned int*) ((char*) stream + 0x114);
+			if (!(stream->mode.flags & 1)) {
+				result = stream->backend.codec.total_out;
 			}
 		}
 		else {
-			if (*(void**) ((char*) stream + 0x100) != 0) {
-				if ((*(unsigned char*) ((char*) stream + 0x13c) & 1) &&
-					(*(unsigned char*) ((char*) stream + 0x13c) & 0x10)) {
-					unzCloseCurrentFile(*(void**) ((char*) stream + 0x100));
-					unzClose(*(void**) ((char*) stream + 0x100));
+			if (stream->backend.handle != 0) {
+				if ((stream->mode.flags & 1) && (stream->mode.flags & 0x10)) {
+					unzCloseCurrentFile(stream->backend.handle);
+					unzClose(stream->backend.handle);
 				}
-				else if (*(unsigned char*) ((char*) stream + 0x13c) & 8) {
-					gzclose(*(void**) ((char*) stream + 0x100));
+				else if (stream->mode.flags & 8) {
+					gzclose(stream->backend.handle);
 				}
 				else {
-					fclose(*(void**) ((char*) stream + 0x100));
+					fclose(stream->backend.handle);
 				}
 			}
 		}
@@ -1920,8 +1899,8 @@ int vfs_fread(char* buf, int size, int count, char* stream)
 			goto done;
 		}
 		*(unsigned char*) (stream + 0x13c) = (unsigned char) (flags & ~4);
-		if ((unsigned int) *(unsigned char*) buf != *(unsigned int*) &g_gzip_magic_1f ||
-			(unsigned int) *(unsigned char*) (buf + 1) != *(unsigned int*) &g_gzip_magic_8b) {
+		if ((unsigned int) *(unsigned char*) buf != g_gzip_magic_1f ||
+			(unsigned int) *(unsigned char*) (buf + 1) != g_gzip_magic_8b) {
 			goto done;
 		}
 		sprintf(name, "vfs: gz-compressed file (\"%s\") in zip found!", stream);
@@ -2056,8 +2035,7 @@ int vfs_fread(char* buf, int size, int count, char* stream)
 			goto done;
 		}
 		*(unsigned char*) (stream + 0x13c) = (unsigned char) (flags & ~4);
-		if (*(unsigned char*) buf != *(int*) &g_gzip_magic_1f ||
-			*((unsigned char*) buf + 1) != *(int*) &g_gzip_magic_8b) {
+		if (*(unsigned char*) buf != (int) g_gzip_magic_1f || *((unsigned char*) buf + 1) != (int) g_gzip_magic_8b) {
 			goto done;
 		}
 		sprintf(name, "vfs: gz-compressed file (\"%s\") in zip found!", stream);
@@ -2190,35 +2168,22 @@ done:
 /* Client-only stream helpers (TL client 0x430870..0x430c50, between vfs_fread and vfs_mopen;
  * discarded). */
 
-#if defined(REBREW_SERVER)
-/* Reads one byte; -1 at the end or on error. */
-int vfs_GetChar(char* stream)
-{
-	char c;
-
-	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1431, "vfs_fgetc(): enter", 1);
-	if (vfs_fread(&c, 1, 1, stream) == 1) {
-		return c;
-	}
-	return -1;
-}
-
-#else
+/* Returns the byte as a char, or -1 if the read fails. */
 /* ADDRESS: GOLD 0x00430d90 */
 /* ADDRESS: GOLDTL 0x00430870 */
 /* ADDRESS: GOLDDETL 0x0042a080 */
 /* ADDRESS: GOLDDE 0x00430d90 */
 int vfs_GetChar(void* stream)
 {
-	char c;
+	char byte;
 
-	if (vfs_fread(&c, 1, 1, stream) == 1) {
-		return c;
+	/* Inferred English server diagnostic retained for link layout. */
+	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1431, "vfs_fgetc(): enter", 1);
+	if (vfs_fread(&byte, 1, 1, stream) == 1) {
+		return byte;
 	}
 	return -1;
 }
-#endif
 
 /* Reads one line of at most max characters into buf, dropping the line end. */
 /* ADDRESS: GOLDDETL 0x0042a0b0 */
@@ -2440,95 +2405,45 @@ int vfs_fseek(char* s, int off, int whence)
 	return r;
 }
 
-#if defined(REBREW_SERVER) /* GOLDTL, linked without /OPT:REF, lacks this function. */
-/* Position in a memory, zip-member, gzip or plain stream; -1 on error. */
-long vfs_ftell(char* a)
-{
-	void* h;
-	long r;
-
-	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1634, "vfs_ftell(): enter", 1);
-	r = -1;
-	if (a != 0) {
-		h = *(void**) (a + 0x100);
-		if (h != 0 || ((vfs_mode_bits*) (a + 0x13c))->b5) {
-			if (((vfs_mode_bits*) (a + 0x13c))->b5) {
-				r = *(long*) (a + 0x108);
-			}
-			else if (((vfs_mode_bits*) (a + 0x13c))->read) {
-				if (((vfs_mode_bits*) (a + 0x13c))->b4) {
-					r = unztell(h);
-				}
-				else if (((vfs_mode_bits*) (a + 0x13c))->compressed) {
-					r = gztell(h);
-				}
-				else {
-					r = ftell(h);
-				}
-			}
-			else if (((vfs_mode_bits*) (a + 0x13c))->compressed) {
-				r = gztell(h);
-			}
-			else {
-				r = ftell(h);
-			}
-		}
-	}
-	return r;
-}
-#else
-typedef struct VfsFlags {
-	unsigned char plain : 1;
-	unsigned char b1 : 1;
-	unsigned char b2 : 1;
-	unsigned char gz : 1;
-	unsigned char zip : 1;
-	unsigned char mem : 1;
-	unsigned char b6 : 1;
-	unsigned char b7 : 1;
-} VfsFlags;
-/* SIZE 0x1 */
-
-long unztell(void* file);
-
 /* ADDRESS: GOLDTL 0x00430c50 */
 /* ADDRESS: GOLDDETL 0x0042a460 */
 /* ADDRESS: GOLDDE 0x00431170 */
-long vfs_ftell(char* a)
+long vfs_ftell(char* stream_bytes)
 {
-	void* h;
-	long r;
+	VFS_STREAM* stream = (VFS_STREAM*) stream_bytes;
+	void* handle;
+	long position;
 
-	r = -1;
-	if (a != 0) {
-		h = *(void**) (a + 0x100);
-		if (h != 0 || ((VfsFlags*) (a + 0x13c))->mem) {
-			if (((VfsFlags*) (a + 0x13c))->mem) {
-				r = *(long*) (a + 0x108);
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
+	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1634, "vfs_ftell(): enter", 1);
+	position = -1;
+	if (stream != 0) {
+		handle = stream->backend.handle;
+		if (handle != 0 || stream->mode.bits.memory) {
+			if (stream->mode.bits.memory) {
+				position = (long) stream->backend.codec.total_in;
 			}
-			else if (((VfsFlags*) (a + 0x13c))->plain) {
-				if (((VfsFlags*) (a + 0x13c))->zip) {
-					r = unztell(h);
+			else if (stream->mode.bits.read) {
+				if (stream->mode.bits.zip_member) {
+					position = unztell(handle);
 				}
-				else if (((VfsFlags*) (a + 0x13c))->gz) {
-					r = gztell(h);
+				else if (stream->mode.bits.compressed) {
+					position = gztell(handle);
 				}
 				else {
-					r = ftell((FILE*) (h));
+					position = ftell(handle);
 				}
 			}
-			else if (((VfsFlags*) (a + 0x13c))->gz) {
-				r = gztell(h);
+			else if (stream->mode.bits.compressed) {
+				position = gztell(handle);
 			}
 			else {
-				r = ftell((FILE*) (h));
+				position = ftell(handle);
 			}
 		}
 	}
-	return r;
+	return position;
 }
-#endif
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x100089c0 */
@@ -2537,32 +2452,32 @@ void* vfs_mopen(unsigned char* buf, unsigned int size, char* mode_flags)
 	char* stream;
 	char* path_cursor;
 	void* result;
-	int mode14;
-	unsigned char mode13;
-	unsigned char mode18;
+	int read_mode;
+	unsigned char detect_gzip;
+	unsigned char gzip_mode;
 
 	result = 0;
-	*(unsigned char*) &mode14 = 1;
-	mode18 = 1;
-	mode13 = 1;
+	*(unsigned char*) &read_mode = 1;
+	gzip_mode = 1;
+	detect_gzip = 1;
 	if (buf == 0 || size <= 0) {
 		goto done;
 	}
 	for (path_cursor = mode_flags; *path_cursor != 0; path_cursor++) {
 		switch (toupper(*path_cursor)) {
 		case 'N':
-			mode18 = 0;
-			mode13 = 0;
+			gzip_mode = 0;
+			detect_gzip = 0;
 			break;
 		case 'R':
-			*(unsigned char*) &mode14 = 1;
+			*(unsigned char*) &read_mode = 1;
 			break;
 		case 'W':
-			*(unsigned char*) &mode14 = 0;
+			*(unsigned char*) &read_mode = 0;
 			break;
 		case 'Z':
-			mode18 = 1;
-			mode13 = 0;
+			gzip_mode = 1;
+			detect_gzip = 0;
 			break;
 		default:
 			break;
@@ -2570,21 +2485,21 @@ void* vfs_mopen(unsigned char* buf, unsigned int size, char* mode_flags)
 	}
 	stream = (char*) m_pool_alloc(&vfs_StreamPool, 0x140, 0x10);
 	*(unsigned char*) (stream + 0x13c) = (unsigned char) ((*(unsigned char*) (stream + 0x13c) & 0xeb) | 0x22);
-	if (*(unsigned char*) &mode14 != 0) {
-		if (mode13 != 0) {
+	if (*(unsigned char*) &read_mode != 0) {
+		if (detect_gzip != 0) {
 			/* Preserve the native gzip header branch order. */
 			if (size <= 10) { /* NOLINT(bugprone-branch-clone) */
-				mode18 = 0;
+				gzip_mode = 0;
 			}
-			else if (buf[0] == *(int*) &g_gzip_magic_1f && buf[1] == *(int*) &g_gzip_magic_8b) {
-				mode18 = 1;
+			else if (buf[0] == (int) g_gzip_magic_1f && buf[1] == (int) g_gzip_magic_8b) {
+				gzip_mode = 1;
 				goto inflate_setup;
 			}
 			else {
-				mode18 = 0;
+				gzip_mode = 0;
 			}
 		}
-		else if (mode18 != 0) {
+		else if (gzip_mode != 0) {
 			goto inflate_setup;
 		}
 		*(char**) (stream + 0x100) = (char*) buf;
@@ -2603,7 +2518,7 @@ void* vfs_mopen(unsigned char* buf, unsigned int size, char* mode_flags)
 		}
 		goto cleanup;
 	}
-	if (mode18 != 0) {
+	if (gzip_mode != 0) {
 		if (size < 0x12) {
 			goto cleanup;
 		}
@@ -2637,9 +2552,16 @@ void* vfs_mopen(unsigned char* buf, unsigned int size, char* mode_flags)
 finalize:
 	if (stream != 0) {
 		vfs_OpenStreamCount = vfs_OpenStreamCount + 1;
-		((vfs_mode_bits*) (stream + 0x13c))->read = *(unsigned char*) &mode14;
-		((vfs_mode_bits*) (stream + 0x13c))->compressed = mode18;
-		sprintf(stream, "0x%08X -> length: %u, read: %u compressed: %u", buf, size, (unsigned char) mode14, mode18);
+		((vfs_mode_bits*) (stream + 0x13c))->read = *(unsigned char*) &read_mode;
+		((vfs_mode_bits*) (stream + 0x13c))->compressed = gzip_mode;
+		sprintf(
+			stream,
+			"0x%08X -> length: %u, read: %u compressed: %u",
+			buf,
+			size,
+			(unsigned char) read_mode,
+			gzip_mode
+		);
 	}
 	result = stream;
 done:
@@ -2650,17 +2572,6 @@ cleanup:
 	goto done;
 }
 #else
-typedef struct {
-	unsigned char read : 1;
-	unsigned char b1 : 1;
-	unsigned char b2 : 1;
-	unsigned char compressed : 1;
-	unsigned char b4 : 1;
-	unsigned char b5 : 1;
-	unsigned char b6 : 1;
-	unsigned char b7 : 1;
-} vfs_mode_bits_tl;
-
 /* ADDRESS: GOLDTL 0x00430cb0 */
 /* ADDRESS: GOLDDETL 0x0042a4c0 */
 /* ADDRESS: GOLD 0x004311d0 */
@@ -2670,32 +2581,32 @@ void* vfs_mopen(unsigned char* buf, unsigned int size, char* mode_flags)
 	char* stream;
 	char* path_cursor;
 	void* result;
-	int mode14;
-	unsigned char mode13;
-	unsigned char mode18;
+	int read_mode;
+	unsigned char detect_gzip;
+	unsigned char gzip_mode;
 
 	result = 0;
-	*(unsigned char*) &mode14 = 1;
-	mode18 = 1;
-	mode13 = 1;
+	*(unsigned char*) &read_mode = 1;
+	gzip_mode = 1;
+	detect_gzip = 1;
 	if (buf == 0 || size <= 0) {
 		goto done;
 	}
 	for (path_cursor = mode_flags; *path_cursor != 0; path_cursor++) {
 		switch (toupper(*path_cursor)) {
 		case 'N':
-			mode18 = 0;
-			mode13 = 0;
+			gzip_mode = 0;
+			detect_gzip = 0;
 			break;
 		case 'R':
-			*(unsigned char*) &mode14 = 1;
+			*(unsigned char*) &read_mode = 1;
 			break;
 		case 'W':
-			*(unsigned char*) &mode14 = 0;
+			*(unsigned char*) &read_mode = 0;
 			break;
 		case 'Z':
-			mode18 = 1;
-			mode13 = 0;
+			gzip_mode = 1;
+			detect_gzip = 0;
 			break;
 		default:
 			break;
@@ -2703,21 +2614,21 @@ void* vfs_mopen(unsigned char* buf, unsigned int size, char* mode_flags)
 	}
 	stream = (char*) m_pool_alloc(&vfs_StreamPool, 0x140, 0x10);
 	*(unsigned char*) (stream + 0x13c) = (unsigned char) ((*(unsigned char*) (stream + 0x13c) & 0xeb) | 0x22);
-	if (*(unsigned char*) &mode14 != 0) {
-		if (mode13 != 0) {
+	if (*(unsigned char*) &read_mode != 0) {
+		if (detect_gzip != 0) {
 			/* Preserve the native gzip header branch order. */
 			if (size <= 10) { /* NOLINT(bugprone-branch-clone) */
-				mode18 = 0;
+				gzip_mode = 0;
 			}
-			else if (buf[0] == *(int*) ((int) &g_gzip_magic_1f) && buf[1] == *(int*) ((int) &g_gzip_magic_8b)) {
-				mode18 = 1;
+			else if (buf[0] == (int) g_gzip_magic_1f && buf[1] == (int) g_gzip_magic_8b) {
+				gzip_mode = 1;
 				goto inflate_setup;
 			}
 			else {
-				mode18 = 0;
+				gzip_mode = 0;
 			}
 		}
-		else if (mode18 != 0) {
+		else if (gzip_mode != 0) {
 			goto inflate_setup;
 		}
 		*(unsigned char**) (stream + 0x100) = buf;
@@ -2736,12 +2647,12 @@ void* vfs_mopen(unsigned char* buf, unsigned int size, char* mode_flags)
 		}
 		goto cleanup;
 	}
-	if (mode18 != 0) {
+	if (gzip_mode != 0) {
 		if (size < 0x12) {
 			goto cleanup;
 		}
-		buf[0] = *(unsigned char*) ((int) &g_gzip_magic_1f);
-		buf[1] = *(unsigned char*) ((int) &g_gzip_magic_8b);
+		buf[0] = *(unsigned char*) &g_gzip_magic_1f;
+		buf[1] = *(unsigned char*) &g_gzip_magic_8b;
 		buf[2] = 8;
 		buf[8] = 0;
 		buf[7] = 0;
@@ -2769,9 +2680,9 @@ void* vfs_mopen(unsigned char* buf, unsigned int size, char* mode_flags)
 	}
 finalize:
 	vfs_OpenStreamCount = vfs_OpenStreamCount + 1;
-	((vfs_mode_bits_tl*) (stream + 0x13c))->read = *(unsigned char*) &mode14;
-	((vfs_mode_bits_tl*) (stream + 0x13c))->compressed = mode18;
-	sprintf(stream, "0x%08X -> length: %u, read: %u compressed: %u", buf, size, (unsigned char) mode14, mode18);
+	((vfs_mode_bits*) (stream + 0x13c))->read = *(unsigned char*) &read_mode;
+	((vfs_mode_bits*) (stream + 0x13c))->compressed = gzip_mode;
+	sprintf(stream, "0x%08X -> length: %u, read: %u compressed: %u", buf, size, (unsigned char) read_mode, gzip_mode);
 	result = stream;
 done:
 	return result;

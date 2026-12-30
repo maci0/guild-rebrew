@@ -298,7 +298,6 @@ char io_NetSyncMouseState3[4];
 
 #if defined(REBREW_GOLD)
 short io_PolledCursorX;
-#else
 #endif
 
 /* ADDRESS: GOLDDETL 0x004101f0 */
@@ -459,13 +458,7 @@ int io_AcquireKeyboard(int acquire)
 {
 	int* obj;
 
-#ifdef REBREW_GOLD
 	obj = *(int**) &io_MouseTable.io_MouseDevice;
-#elif defined(REBREW_GOLDDETL)
-	obj = *(int**) &io_MouseTable.io_MouseDevice;
-#else
-	obj = *(int**) &io_MouseTable.io_MouseDevice;
-#endif
 	if (obj == 0) {
 		return 0;
 	}
@@ -486,13 +479,7 @@ int ctr_AcquireMouse(int enable)
 {
 	INPUT_DEVICE* obj;
 
-#ifdef REBREW_GOLD
 	obj = io_MouseTable.io_KeyboardDevice;
-#elif defined(REBREW_GOLDDETL)
-	obj = io_MouseTable.io_KeyboardDevice;
-#else
-	obj = io_MouseTable.io_KeyboardDevice;
-#endif
 	if (obj == 0) {
 		return 0;
 	}

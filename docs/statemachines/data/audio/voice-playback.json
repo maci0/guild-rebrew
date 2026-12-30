@@ -367,7 +367,7 @@
         "sfx_SetSampleVolume",
         "sfx_StartSample"
       ],
-      "src": "sb_Play:92",
+      "src": "sb_Play:91",
       "doc": "The sound starts at its set loudness."
     },
     {

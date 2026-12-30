@@ -5,12 +5,12 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0040c3b0 */
-float sinus(float* value)
+float sinus(float* angle)
 {
 	float result;
 
-	result = sin(*value);
-	script_Storage.evt_NativeMathResultBits = *(int*) (&result);
+	result = sin(*angle);
+	script_Storage.evt_NativeMathResultBits = *(int*) &result;
 	return result;
 }
 

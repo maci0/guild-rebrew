@@ -184,7 +184,7 @@
         "gm_RandomMod"
       ],
       "doc": "A recent pamphleteer goes on only when the roll is 0 (1 in 4).",
-      "src": "am_PssblPamphlet:13"
+      "src": "am_PssblPamphlet:15"
     },
     {
       "from": "*",

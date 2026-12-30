@@ -157,7 +157,6 @@ int d3_LastRenderedVertexCount = 0;
 unsigned int d3_SceneFrameRate = 0;
 unsigned int d3_SceneShortFrameRate = 0;
 #if defined(REBREW_GOLD)
-extern int d3_FrameUpdatedObjectCount;
 int d3_FrameTestedObjectCount = 0;
 int d3_FrameVisibleObjectCount = 0;
 #else
@@ -404,18 +403,11 @@ char d3_EnumObjectsUniverseNoUserData(char* scene, char* node, unsigned int flag
 /* --- TransformPoints.c --- */
 #ifdef REBREW_GOLD
 extern unsigned char d3_HardwareRendering;
-#if defined(REBREW_GOLD)
 volatile float d3_FogVertexDistSquared;
 D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
 extern char d3_MirrorClipContext[];
 void* d3_PolyList1;
 void* d3_PolyList2;
-#else
-extern volatile float d3_FogVertexDistSquared;
-extern D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
-extern char d3_MirrorClipContext[];
-extern void* d3_PolyList2;
-#endif
 
 /* ADDRESS: GOLD 0x00438f60 */
 /* ADDRESS: GOLDDE 0x00438f60 */
@@ -3387,18 +3379,13 @@ void d3_SetObjectAngleDirect(int object, int x, int y, int z)
 	buf[0] = x;
 	buf[1] = y;
 	buf[2] = z;
-	d3_SetObjectAngle((char*) object, (int*) buf);
+	d3_SetObjectAngle((char*) object, buf);
 }
 
 /* --- d3_SetViewVolume.c --- */
 #ifdef REBREW_GOLD
-#if defined(REBREW_GOLD)
 int d3_ViewportBottomFixed16;
 float d3_ViewportAspectScale;
-#else
-extern int d3_ViewportBottomFixed16;
-extern float d3_ViewportAspectScale;
-#endif
 
 void d3d_SetViewport(float, float, float, float, float, float);
 void SetupClippingPlanes(void);
@@ -3628,7 +3615,6 @@ void d3_SetHardwareStatus(int on);
 void d3_SetViewVolume(float, float, float, float, float, float, float, int, int);
 void d3ps_Init(void);
 
-extern char d3_ModelListTailSentinel[];
 #else
 #pragma intrinsic(atan2)
 
@@ -4213,7 +4199,6 @@ int d3_SceneResourceCount;
 void* d3_SceneResourceTable;
 #else
 extern char* d3_SceneRenderListHead;
-extern char d3_ModelListTailSentinel[516];
 extern char d3_AnimListTailSentinel[360];
 extern int d3_SceneResourceCount;
 extern void* d3_SceneResourceTable;

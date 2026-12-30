@@ -36,80 +36,44 @@ int ecmd_LoadScene(char** filename);
 
 #ifndef REBREW_SERVER
 char init_SelectUpgradeSet(char* obj, unsigned char* ent);
-#endif
 
-#ifndef REBREW_SERVER
 char d3_ClassifySceneRenderNode(char* node, char* cam);
-#endif
 
-#ifndef REBREW_SERVER
 char cmb_GetNearestEscapeHelper(char* name, char** arr);
-#endif
 
-#ifndef REBREW_SERVER
 char d3_CollectObjectCallback(int v, int* list);
-#endif
 
-#ifndef REBREW_SERVER
 void init_ObjectDestroyCallback(int sceneSlotId);
-#endif
 
-#ifndef REBREW_SERVER
 char* d3_GetStock(const char* name);
-#endif
 
-#ifndef REBREW_SERVER
 int d3_GetTextureMemorySize(char* a, int unused);
-#endif
 
-#ifndef REBREW_SERVER
 typedef struct D3_TERRAIN_TEX D3_TERRAIN_TEX;
 int d3_GetTerrainMemorySize(D3_TERRAIN_TEX* terrain, char flag);
-#endif
 
-#ifndef REBREW_SERVER
 void ts_CreateLoadValues(unsigned char* a, unsigned char* o1, unsigned char* o2);
-#endif
 
-#ifndef REBREW_SERVER
 char SelectAllTextureSetsHelper(void* self, void* other);
-#endif
 
-#ifndef REBREW_SERVER
 void d3_SetNodeScale(char* p, int* v);
-#endif
 
-#ifndef REBREW_SERVER
 char d3_SetupD3DLight(int index, char* e, float scale, float* m4, float* m7);
-#endif
 
-#ifndef REBREW_SERVER
 int d3_SpawnBlutlacheEffect(char* e);
-#endif
 
-#ifndef REBREW_SERVER
 char d3t_PartUpdSphereFlow(unsigned char* P, int pos);
-#endif
 
-#ifndef REBREW_SERVER
 int sv_ChangeBookPage(void* book, signed char dir);
-#endif
 
-#ifndef REBREW_SERVER
 void d3_ParseTextBlock(void* stream, void* tbl, int count, int user);
-#endif
 
-#ifndef REBREW_SERVER
 void d3_ReloadFloorTextureSlots(void* o);
-#endif
 
-#ifndef REBREW_SERVER
 struct D3_SCENE_CTX;
 struct D3_SCENE_OBJ;
 char d3_MoveObject2Universe(struct D3_SCENE_OBJ* o, struct D3_SCENE_CTX* from, struct D3_SCENE_CTX* to);
-#endif
 
-#ifndef REBREW_SERVER
 struct Box;
 struct Corner;
 struct Corner* d3q_GetBBox(struct Box* b, float* o, float* m);

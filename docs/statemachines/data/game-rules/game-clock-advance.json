@@ -81,7 +81,7 @@
         "gm_AddTime"
       ],
       "doc": "The synchronised game time gains (speed * 0.00625 + 0.5) * gm_BaseGameSpeedStep seconds, split into hours, minutes and seconds.",
-      "src": "main_TimerEvent:13"
+      "src": "main_TimerEvent:17"
     },
     {
       "from": "running",
@@ -99,7 +99,7 @@
         "gm_AddTime"
       ],
       "doc": "A new day has begun and both hour values are below 23 again, so the clock runs.",
-      "src": "main_TimerEvent:13"
+      "src": "main_TimerEvent:17"
     },
     {
       "from": "day-over",

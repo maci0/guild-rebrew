@@ -405,8 +405,6 @@ typedef struct Tint {
 } Tint;
 
 void err_Inform(char*);
-char* gfx_CreateSurface(int*, int);
-int gfx_LockSurface(char*);
 void d2_UpdateTextureBytes(char*);
 void gfx_KillSurface(char*);
 long __stdcall D3DXLoadSurfaceFromSurface(int, int, int*, int, int, int*, int, unsigned int);
@@ -604,7 +602,7 @@ unsigned int d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char* surface
 		if (*(u16*) (shape + 10) > rowIndex) {
 			do {
 				runIndex = 0;
-				destinationPixel = (u16*) (((D2_SURFACE_RECORD*) surface)->bits.s32 +
+				destinationPixel = (u16*) (((D2_SURFACE_RECORD*) surface)->bits +
 										   ((rowIndex + y) * ((D2_SURFACE_RECORD*) surface)->pitch + x) * 2);
 				if (*rowRunCounts > 0) {
 					do {
@@ -656,7 +654,7 @@ unsigned int d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char* surface
 	rowsRemaining = *(u16*) (shape + 10);
 	rowIndex = *(u16*) (shape + 6);
 	sourceColorBytes = (u8*) (((D2_SURFACE_RECORD*) surface)->pitch * y + x);
-	destinationRow = (u16*) (((D2_SURFACE_RECORD*) surface)->bits.s32 + (int) sourceColorBytes * 2);
+	destinationRow = (u16*) (((D2_SURFACE_RECORD*) surface)->bits + (int) sourceColorBytes * 2);
 	sourceColorBytes = (u8*) (shape + 0x32);
 	while (rowsRemaining > 0) {
 		if (rowIndex > 0) {
@@ -860,10 +858,10 @@ char* d2_BuildShapeBank(char* list)
 			hdr[1] = sz > shape->f_6 ? sz : shape->f_6;
 			hdr[2] = sz > shape->f_a ? sz : shape->f_a;
 			hdr[0xa] = 0x15;
-			surface = (D2_SURFACE_RECORD*) gfx_CreateSurface(hdr, 0x20);
-			gfx_LockSurface((char*) surface);
+			surface = gfx_CreateSurface((GFX_SURFACE*) hdr, 0x20);
+			gfx_LockSurface(surface);
 			d2_DrawShapeToArgbSurface(0, 0, (char*) shape, (Surface*) surface);
-			gfx_UnlockSurface((char*) surface);
+			gfx_UnlockSurface(surface);
 			y = 0;
 			for (j = 0; j < sheets; j++) {
 				D2_SURFACE_RECORD* surf;
@@ -879,7 +877,7 @@ char* d2_BuildShapeBank(char* list)
 				else {
 					hdr[0xa] = d2_DefaultShapeSurfaceFmt;
 				}
-				surf = (D2_SURFACE_RECORD*) gfx_CreateSurface(hdr, 0);
+				surf = gfx_CreateSurface((GFX_SURFACE*) hdr, 0);
 				srcRect.top = (j / sourceCols) * sz;
 				srcRect.bottom = srcRect.top + sz;
 				srcRect.left = (j % sourceCols) * sz;
@@ -901,10 +899,10 @@ char* d2_BuildShapeBank(char* list)
 						srcRect.left = (y % sourceCols) * sz;
 						srcRect.right = srcRect.left + sz;
 						D3DXLoadSurfaceFromSurface(
-							surf->level.s32,
+							(int) surf->level,
 							0,
 							(int*) &dstRect,
-							surface->level.s32,
+							(int) surface->level,
 							0,
 							(int*) &srcRect,
 							-1,
@@ -917,10 +915,10 @@ char* d2_BuildShapeBank(char* list)
 				}
 				else {
 					D3DXLoadSurfaceFromSurface(
-						surf->level.s32,
+						(int) surf->level,
 						0,
 						0,
-						surface->level.s32,
+						(int) surface->level,
 						0,
 						(int*) &srcRect,
 						-1,
@@ -962,13 +960,13 @@ char* d2_BuildShapeBank(char* list)
 			hdr[0xa] = d2_DefaultShapeSurfaceFmt;
 			hdr[1] = sz;
 			hdr[2] = sz;
-			surface = (D2_SURFACE_RECORD*) gfx_CreateSurface(hdr, 0);
+			surface = gfx_CreateSurface((GFX_SURFACE*) hdr, 0);
 			d2_TextureSurfaceCount++;
 			if (surface == 0) {
 				m_free_debug(bank);
 				return 0;
 			}
-			if (gfx_LockSurface((char*) surface) != 0) {
+			if (gfx_LockSurface(surface) != 0) {
 				int cols = sz / bank->width;
 				int rows = sz / bank->height;
 				int cells = rows * cols;
@@ -1000,7 +998,7 @@ char* d2_BuildShapeBank(char* list)
 					node->tile_size.u32 = shape->f_6;
 					d2_AppendShapeNode((D2_SHAPE_NODE*) node, (D2_SHAPE_BANK_d2_AppendShapeNode*) bank);
 				}
-				gfx_UnlockSurface((char*) surface);
+				gfx_UnlockSurface(surface);
 				sprintf(path, "d:\\develop\\d2_test\\textures\\surf%02i.bmp", d2_TextureSurfaceCount);
 				if (d2_UseDxt5Textures != 0 && bank->use_dxt5 != 0) {
 					D2_SURFACE_RECORD* base;
@@ -1009,8 +1007,8 @@ char* d2_BuildShapeBank(char* list)
 					hdr[1] = surface->width;
 					hdr[2] = surface->height;
 					hdr[0xa] = 0x35545844;
-					base = (D2_SURFACE_RECORD*) gfx_CreateSurface(hdr, 0);
-					D3DXLoadSurfaceFromSurface(base->level.s32, 0, 0, surface->level.s32, 0, 0, -1, 0xff000000);
+					base = gfx_CreateSurface((GFX_SURFACE*) hdr, 0);
+					D3DXLoadSurfaceFromSurface((int) base->level, 0, 0, (int) surface->level, 0, 0, -1, 0xff000000);
 					for (k = firstShape; k < x; k++) {
 						D2_SHAPE_ENTRY* entry = (D2_SHAPE_ENTRY*) d2_GetBankEntry((char*) bank, k);
 
@@ -1100,14 +1098,14 @@ Tiles* d2_CreateTiledSurface(int x, int y, int w, int h, Img* img, int size)
 		d.w = tile;
 		d.h = tile;
 		d.fmt = img->fmt;
-		t = (Tex*) gfx_CreateSurface((int*) &d, 0);
+		t = (Tex*) gfx_CreateSurface((GFX_SURFACE*) &d, 0);
 		d2_TextureSurfaceCount++;
 		gfx_CopySurface(i % cols * tile + x, i / cols * tile + y, tile, tile, (int) img, 0, 0, (int) t);
 		if (shp_Storage.shp_KeyColor.r || (unsigned char) (*(unsigned short*) &shp_Storage.shp_KeyColor.g) ||
 			shp_Storage.shp_KeyColor.b) {
 			RGB_COLOR px;
 
-			gfx_LockSurface((char*) t);
+			gfx_LockSurface((GFX_SURFACE*) t);
 			for (px_y = 0; px_y < tile; px_y++) {
 				for (px_x = 0; px_x < tile; px_x++) {
 					gfx_GetPixel(px_x, px_y, t, &px);
@@ -1117,7 +1115,7 @@ Tiles* d2_CreateTiledSurface(int x, int y, int w, int h, Img* img, int size)
 					}
 				}
 			}
-			gfx_UnlockSurface(t);
+			gfx_UnlockSurface((GFX_SURFACE*) t);
 		}
 		memset(&d, 0, sizeof(d));
 		d.w = tile;
@@ -1128,7 +1126,7 @@ Tiles* d2_CreateTiledSurface(int x, int y, int w, int h, Img* img, int size)
 		else {
 			d.fmt = d2_DefaultShapeSurfaceFmt;
 		}
-		t2 = (Tex*) gfx_CreateSurface((int*) &d, 0);
+		t2 = (Tex*) gfx_CreateSurface((GFX_SURFACE*) &d, 0);
 		D3DXLoadSurfaceFromSurface((int) t2->surf, 0, 0, (int) t->surf, 0, 0, -1, 0xff000000);
 		gfx_KillSurface((char*) t);
 		d2_UpdateTextureBytes((char*) t2);

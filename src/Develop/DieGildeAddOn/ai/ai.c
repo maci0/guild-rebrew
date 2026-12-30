@@ -97,14 +97,6 @@ typedef struct {
 	char pad1d0[0x21c - 0x1d0];
 } AI_STEP_ENTITY;
 
-typedef struct Ent {
-	unsigned short id;
-	unsigned char kind;
-	char pad3;
-	unsigned int seed;
-	char pad8[0x21c - 8];
-} Ent;
-
 /* SIZE 0x24 */
 typedef struct {
 	int unk_00;
@@ -199,16 +191,16 @@ void ch_AssignHeadIcon(unsigned short*);
 float ai_DifficultyFactor = 1.0f;
 float ai_DifficultyRate = 0.5f;
 char* ai_FeudTargetEntity = 0;
-#if !defined(REBREW_SERVER)
 AI_STORAGE ai_Storage;
 AI_GEARDATA ai_GearData;
 AI_WEAPONENTRIES ai_WeaponEntries;
 #endif
-#endif
 
-#if defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLD 0x0047d9d0 */
 /* ADDRESS: GOLDDE 0x0047d9e0 */
+/* ADDRESS: GOLDTL 0x0047ce90 */
+/* ADDRESS: GOLDDETL 0x0046be50 */
 int ai_Open(void)
 {
 	ai_NextTurnEntityIndex.entity_index = 0;
@@ -221,66 +213,29 @@ int ai_Open(void)
 
 	ai_WeaponEntries.ai_WeaponGoodsEnd = 0;
 	ai_GearData.ai_ArmorGoodsEnd = 0;
-	(*(int*) ((char*) ai_WeaponEntries.ai_WeaponGoodsIds + 0x4)) = 0x154;
+	ai_WeaponEntries.ai_WeaponGoodsIds[1] = 0x154;
 	ai_WeaponEntries.ai_WeaponGoodsIds[0] = 0x156;
-	(*(int*) ((char*) ai_WeaponEntries.ai_WeaponGoodsIds + 0x8)) = 0x158;
-	(*(int*) ((char*) ai_WeaponEntries.ai_WeaponGoodsIds + 0xc)) = 0x172;
-	(*(int*) ((char*) ai_WeaponEntries.ai_WeaponGoodsIds + 0x10)) = 0x16e;
+	ai_WeaponEntries.ai_WeaponGoodsIds[2] = 0x158;
+	ai_WeaponEntries.ai_WeaponGoodsIds[3] = 0x172;
+	ai_WeaponEntries.ai_WeaponGoodsIds[4] = 0x16e;
 	ai_GearData.ai_ArmorGoodsIds[0] = 0x174;
 	ai_GearData.ai_ArmorGoodsIds[1] = 0x176;
-	(*(int*) ((char*) ai_GearData.ai_ArmorGoodsIds + 0x8)) = 0x15e;
-	(*(int*) ((char*) ai_GearData.ai_ArmorGoodsIds + 0xc)) = 0x160;
+	ai_GearData.ai_ArmorGoodsIds[2] = 0x15e;
+	ai_GearData.ai_ArmorGoodsIds[3] = 0x160;
 
-	return 1;
-}
-#elif !defined(REBREW_SERVER)
-/* ADDRESS: GOLDTL 0x0047ce90 */
-/* ADDRESS: GOLDDETL 0x0046be50 */
-int ai_Open(void)
-{
-	ai_NextTurnEntityIndex.entity_index = 0;
-	ai_NextTurnEntityIndex.last_timestamp.unit_0 = 0;
-	((void (*)(void*, int, int, int)) gm_SetTime)(&ai_NextTurnEntityIndex.last_timestamp, 6, 0, 0);
-	ai_NextTurnEntityIndex.carry_accumulator = 0;
-	if (!am_Open()) {
-		return 0;
-	}
-	ai_WeaponEntries.ai_WeaponGoodsEnd = 0;
-	ai_GearData.ai_ArmorGoodsEnd = 0;
-	(*(int*) ((char*) ai_WeaponEntries.ai_WeaponGoodsIds + 0x4)) = 0x154;
-	((int*) ai_WeaponEntries.ai_WeaponGoodsIds)[0] = 0x156;
-	(*(int*) ((char*) ai_WeaponEntries.ai_WeaponGoodsIds + 0x8)) = 0x158;
-	(*(int*) ((char*) ai_WeaponEntries.ai_WeaponGoodsIds + 0xc)) = 0x172;
-	(*(int*) ((char*) ai_WeaponEntries.ai_WeaponGoodsIds + 0x10)) = 0x16e;
-	ai_GearData.ai_ArmorGoodsIds[0] = 0x174;
-	(*(int*) ((char*) ai_GearData.ai_ArmorGoodsIds + 0x4)) = 0x176;
-	(*(int*) ((char*) ai_GearData.ai_ArmorGoodsIds + 0x8)) = 0x15e;
-	(*(int*) ((char*) ai_GearData.ai_ArmorGoodsIds + 0xc)) = 0x160;
 	return 1;
 }
 #endif
 
-#if defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLD 0x0047da70 */
 /* ADDRESS: GOLDDE 0x0047da80 */
-void ai_BeduerfnisUpdate(void)
-{
-	int p;
-	for (p = (int) spiel_ActorSlots.gm_EntitySlotTable; p < ((int) spiel_ActorSlots.gm_EntitySlotTable + 0x65400);
-		 p += 0x21c) {
-		if (*(unsigned short*) p != 0xffff) {
-			ai_CalcBeduerfnisByTime((char*) p);
-		}
-	}
-}
-#elif !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x0047cf30 */
 /* ADDRESS: GOLDDETL 0x0046bef0 */
 void ai_BeduerfnisUpdate(void)
 {
 	int p;
-	for (p = (int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable));
-		 p < ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) + 0x65400);
+	for (p = (int) spiel_ActorSlots.gm_EntitySlotTable; p < ((int) spiel_ActorSlots.gm_EntitySlotTable + 0x65400);
 		 p += 0x21c) {
 		if (*(unsigned short*) p != 0xffff) {
 			ai_CalcBeduerfnisByTime((char*) p);
@@ -808,21 +763,21 @@ int ai_IsNPCActive(char* entity)
 /* ADDRESS: GOLDTL 0x0047dcf0 */
 /* ADDRESS: GOLDDETL 0x0046ccb0 */
 /* ADDRESS: GOLDDE 0x0047e840 */
-int ai_IsDummyNPCActive(unsigned short* e_arg)
+int ai_IsDummyNPCActive(unsigned short* entity_record)
 {
-	char* e = (char*) e_arg;
-	char* o;
-	char* p;
+	ENTITY_SLOT* entity = (ENTITY_SLOT*) entity_record;
+	ENTITY_SLOT* shard_entity;
+	BUILDING_RECORD* home;
 
-	if (e[2] != 0 && e[2] != 1) {
+	if (entity->entity_state.c != 0 && entity->entity_state.c != 1) {
 		return 0;
 	}
-	o = e;
-	p = *(char**) (e + 0x16c);
-	if (p && *(unsigned short*) (p + 0x27) != 0xffff) {
-		o = (char*) &((Ent*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[*(unsigned short*) (p + 0x27)];
+	shard_entity = entity;
+	home = (BUILDING_RECORD*) entity->home_building.p;
+	if (home && home->slot_index.u16 != 0xffff) {
+		shard_entity = &((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[home->slot_index.u16];
 	}
-	if (nt_ClientSocket != -1 && *(unsigned int*) (o + 4) % gm_PlayerCount != nt_LocalShardIndex) {
+	if (nt_ClientSocket != -1 && shard_entity->entity_id.u32 % gm_PlayerCount != nt_LocalShardIndex) {
 		return 0;
 	}
 	return 1;
@@ -850,11 +805,12 @@ int ai_IsMeister(ENTITY_SLOT* e)
 	if (idx == 0xffff) {
 		return 0;
 	}
-	if (((Ent*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx].kind == 7) {
+	if (((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[idx].entity_state.c == 7) {
 		return 0;
 	}
-	if (nt_ClientSocket != -1 && ((Ent*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx].kind != 6 &&
-		((Ent*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx].seed % gm_PlayerCount != nt_LocalShardIndex) {
+	if (nt_ClientSocket != -1 && ((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[idx].entity_state.c != 6 &&
+		((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[idx].entity_id.u32 % gm_PlayerCount !=
+			nt_LocalShardIndex) {
 		return 0;
 	}
 	return 1;

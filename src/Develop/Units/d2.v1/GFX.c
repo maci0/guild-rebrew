@@ -138,12 +138,12 @@ typedef struct Quad {
 } Quad;
 
 #if defined(REBREW_GOLD)
-typedef struct CreateSurfaceLocals {
+typedef struct GFX_CREATE_SURFACE_LOCALS {
 	GFX_HANDLE* dd_DDSOne;
 	DDCOLORKEY ddck;
 	DDSURFACEDESC2 ddsd;
 	DDSURFACEDESC2 ddsd2;
-} CreateSurfaceLocals;
+} GFX_CREATE_SURFACE_LOCALS;
 
 #else
 /* SIZE 0x1c */
@@ -239,9 +239,8 @@ typedef void(__stdcall* D2_COM_RESET_FN)(void*);
 #endif
 
 #if defined(REBREW_GOLD)
+#include "Develop/Units/d3/client_d3_dialog.h"
 #include "Develop/Units/dd_vesa/dd_vesa.h"
-
-extern int DialogArgument1;
 extern int dd_DisplayMode;
 extern int dd_SurfacePitchPixels;
 int dd_Colword(unsigned char r, unsigned char g, unsigned char b);
@@ -885,9 +884,9 @@ void d2_FillSurfaceConst(int dst_x, int dst_y, int w, int h, int src, int src_x,
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00478cb0 */
 /* ADDRESS: GOLDDE 0x00478cc0 */
-GFX_SURFACE* gfx_CreateSurface(GFX_SURFACE* pSrc, int flags)
+GFX_SURFACE* gfx_CreateSurface(GFX_SURFACE* source, int flags)
 {
-	CreateSurfaceLocals loc;
+	GFX_CREATE_SURFACE_LOCALS loc;
 	GFX_SURFACE* s;
 	DWORD memory;
 
@@ -899,7 +898,7 @@ GFX_SURFACE* gfx_CreateSurface(GFX_SURFACE* pSrc, int flags)
 		return 0;
 	}
 
-	*s = *pSrc;
+	*s = *source;
 
 	if ((flags & 4) != 0) {
 		s->borrowed = 1;
@@ -1002,9 +1001,9 @@ GFX_SURFACE* gfx_CreateSurface(GFX_SURFACE* pSrc, int flags)
 
 	s->clip_left = 0;
 	s->pitch = s->pitch_bytes / (s->bpp >> 3);
-	s->clip_right = pSrc->width;
+	s->clip_right = source->width;
 	s->clip_top = 0;
-	s->clip_bottom = pSrc->height;
+	s->clip_bottom = source->height;
 	return s;
 }
 
@@ -1137,8 +1136,10 @@ int gfx_LockSurface(GFX_SURFACE* surface)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004790d0 */
 /* ADDRESS: GOLDDE 0x004790e0 */
-int gfx_UnlockSurface(GFX_SURFACE* surface)
+int gfx_UnlockSurface(void* object)
 {
+	GFX_SURFACE* surface = object;
+
 	if (surface->locked == 0) {
 		return 0;
 	}
@@ -1153,8 +1154,10 @@ int gfx_UnlockSurface(GFX_SURFACE* surface)
 #else
 /* ADDRESS: GOLDTL 0x00476060 */
 /* ADDRESS: GOLDDETL 0x00468410 */
-int gfx_UnlockSurface(GFX_SURFACE* surface)
+int gfx_UnlockSurface(void* object)
 {
+	GFX_SURFACE* surface = object;
+
 	if (surface->locked == 0) {
 		return 0;
 	}

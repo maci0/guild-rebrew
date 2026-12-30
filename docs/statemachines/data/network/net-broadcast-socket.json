@@ -121,7 +121,7 @@
         "datagrams++"
       ],
       "doc": "One record goes out to every machine on the local network.",
-      "src": "bc_Send:17"
+      "src": "bc_Send:7-14"
     },
     {
       "from": "closed",

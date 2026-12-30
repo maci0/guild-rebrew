@@ -295,7 +295,7 @@ int ai_RunVerfluchen(char* actor, char* action)
 	char msg[0xf8];
 
 	cm_RequestChangeBits(*(int*) (actor + 4), 0x1cc, 4, 0x10, 0);
-	cm_RequestTransferCurrencyNoKill(-1, *(int*) (actor + 4), ((char) gm_ActiveTownIndex), -*(int*) (action + 0x10));
+	cm_RequestTransferCurrencyNoKill(-1, *(int*) (actor + 4), (gm_ActiveTownIndex), -*(int*) (action + 0x10));
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x9d;
 	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (actor + 4);
@@ -490,24 +490,24 @@ int ai_RunEhrerbietung(char* entity, char* action)
 /* ADDRESS: GOLDTL 0x004abff0 */
 /* ADDRESS: GOLDDETL 0x0049a330 */
 /* ADDRESS: GOLDDE 0x004abed0 */
-int ai_RegisterSocialMethods(char* e)
+int ai_RegisterSocialMethods(char* read_profile)
 {
-	AM_METHOD d;
+	AM_METHOD method;
 
 	{
-		char* p;
-		int len;
+		char* method_bytes;
+		int method_size;
 
-		len = sizeof(d);
-		p = (char*) &d;
+		method_size = sizeof(method);
+		method_bytes = (char*) &method;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 #ifdef NOASM
 		{
-			char* fill_dst_ = (char*) (p);
-			int fill_len_ = (int) (len);
+			char* destination = (char*) (method_bytes);
+			int remaining = (int) (method_size);
 
-			while (fill_len_-- > 0) {
-				*fill_dst_++ = 0;
+			while (remaining-- > 0) {
+				*destination++ = 0;
 			}
 		}
 #else
@@ -518,8 +518,8 @@ int ai_RegisterSocialMethods(char* e)
 		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
-			mov edi, p           ; edi = destination
-			mov ebx, len         ; ebx = byte count
+			mov edi, method_bytes           ; edi = destination
+			mov ebx, method_size         ; ebx = byte count
 			xor eax, eax         ; fill value 0
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
 			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -537,29 +537,29 @@ int ai_RegisterSocialMethods(char* e)
 		/* clang-format on */
 #endif
 	}
-	d.type = 0x44;
-	strcpy(d.name, "Blutrache");
-	d.score = amt_EvalDesireStd;
-	d.start = ai_StartBlutrache;
-	d.run = ai_RunBlutrache;
-	d.flags = 0x1c3;
-	if (am_RegisterMethod(&d, e) == 0) {
+	method.type = 0x44;
+	strcpy(method.name, "Blutrache");
+	method.score = amt_EvalDesireStd;
+	method.start = ai_StartBlutrache;
+	method.run = ai_RunBlutrache;
+	method.flags = 0x1c3;
+	if (am_RegisterMethod(&method, read_profile) == 0) {
 		return 0;
 	}
 	{
-		char* p;
-		int len;
+		char* method_bytes;
+		int method_size;
 
-		len = sizeof(d);
-		p = (char*) &d;
+		method_size = sizeof(method);
+		method_bytes = (char*) &method;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 #ifdef NOASM
 		{
-			char* fill_dst_ = (char*) (p);
-			int fill_len_ = (int) (len);
+			char* destination = (char*) (method_bytes);
+			int remaining = (int) (method_size);
 
-			while (fill_len_-- > 0) {
-				*fill_dst_++ = 0;
+			while (remaining-- > 0) {
+				*destination++ = 0;
 			}
 		}
 #else
@@ -570,8 +570,8 @@ int ai_RegisterSocialMethods(char* e)
 		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
-			mov edi, p           ; edi = destination
-			mov ebx, len         ; ebx = byte count
+			mov edi, method_bytes           ; edi = destination
+			mov ebx, method_size         ; ebx = byte count
 			xor eax, eax         ; fill value 0
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
 			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -589,29 +589,29 @@ int ai_RegisterSocialMethods(char* e)
 		/* clang-format on */
 #endif
 	}
-	d.type = 0x45;
-	strcpy(d.name, "Verfluchen");
-	d.score = amt_EvalDesireStd;
-	d.start = ai_StartVerfluchen;
-	d.run = ai_RunVerfluchen;
-	d.flags = 0x1c3;
-	if (am_RegisterMethod(&d, e) == 0) {
+	method.type = 0x45;
+	strcpy(method.name, "Verfluchen");
+	method.score = amt_EvalDesireStd;
+	method.start = ai_StartVerfluchen;
+	method.run = ai_RunVerfluchen;
+	method.flags = 0x1c3;
+	if (am_RegisterMethod(&method, read_profile) == 0) {
 		return 0;
 	}
 	{
-		char* p;
-		int len;
+		char* method_bytes;
+		int method_size;
 
-		len = sizeof(d);
-		p = (char*) &d;
+		method_size = sizeof(method);
+		method_bytes = (char*) &method;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 #ifdef NOASM
 		{
-			char* fill_dst_ = (char*) (p);
-			int fill_len_ = (int) (len);
+			char* destination = (char*) (method_bytes);
+			int remaining = (int) (method_size);
 
-			while (fill_len_-- > 0) {
-				*fill_dst_++ = 0;
+			while (remaining-- > 0) {
+				*destination++ = 0;
 			}
 		}
 #else
@@ -622,8 +622,8 @@ int ai_RegisterSocialMethods(char* e)
 		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
-			mov edi, p           ; edi = destination
-			mov ebx, len         ; ebx = byte count
+			mov edi, method_bytes           ; edi = destination
+			mov ebx, method_size         ; ebx = byte count
 			xor eax, eax         ; fill value 0
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
 			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -641,29 +641,29 @@ int ai_RegisterSocialMethods(char* e)
 		/* clang-format on */
 #endif
 	}
-	d.type = 0x46;
-	strcpy(d.name, "Theater");
-	d.score = amt_EvalDesireStd;
-	d.start = ai_StartTheater;
-	d.run = ai_RunTheater;
-	d.flags = 1;
-	if (am_RegisterMethod(&d, e) == 0) {
+	method.type = 0x46;
+	strcpy(method.name, "Theater");
+	method.score = amt_EvalDesireStd;
+	method.start = ai_StartTheater;
+	method.run = ai_RunTheater;
+	method.flags = 1;
+	if (am_RegisterMethod(&method, read_profile) == 0) {
 		return 0;
 	}
 	{
-		char* p;
-		int len;
+		char* method_bytes;
+		int method_size;
 
-		len = sizeof(d);
-		p = (char*) &d;
+		method_size = sizeof(method);
+		method_bytes = (char*) &method;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 #ifdef NOASM
 		{
-			char* fill_dst_ = (char*) (p);
-			int fill_len_ = (int) (len);
+			char* destination = (char*) (method_bytes);
+			int remaining = (int) (method_size);
 
-			while (fill_len_-- > 0) {
-				*fill_dst_++ = 0;
+			while (remaining-- > 0) {
+				*destination++ = 0;
 			}
 		}
 #else
@@ -674,8 +674,8 @@ int ai_RegisterSocialMethods(char* e)
 		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
-			mov edi, p           ; edi = destination
-			mov ebx, len         ; ebx = byte count
+			mov edi, method_bytes           ; edi = destination
+			mov ebx, method_size         ; ebx = byte count
 			xor eax, eax         ; fill value 0
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
 			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -693,11 +693,11 @@ int ai_RegisterSocialMethods(char* e)
 		/* clang-format on */
 #endif
 	}
-	d.type = 0x47;
-	strcpy(d.name, "Ehrerbietung");
-	d.score = amt_EvalDesireStd;
-	d.start = ai_StartEhrerbietung;
-	d.run = ai_RunEhrerbietung;
-	d.flags = 3;
-	return am_RegisterMethod(&d, e) != 0;
+	method.type = 0x47;
+	strcpy(method.name, "Ehrerbietung");
+	method.score = amt_EvalDesireStd;
+	method.start = ai_StartEhrerbietung;
+	method.run = ai_RunEhrerbietung;
+	method.flags = 3;
+	return am_RegisterMethod(&method, read_profile) != 0;
 }

@@ -55,8 +55,8 @@ stateDiagram-v2
 | 6 | Select back end | automatic | `(mode & 0x28) == 0x28` | Idle | Compressed memory stream: zlib inflates into the destination and the result is the number of bytes produced. | `backend = 1`<br>`ret = total` | `inflate` | `vfs_fread:44` |
 | 7 | Select back end | automatic | `mode & 0x20` | Idle | Raw memory stream: bytes are copied out of the buffer, at most as many as are left. | `backend = 2`<br>`ret = min(total, avail)` |  | `vfs_fread:49` |
 | 8 | Select back end | automatic | `mode & 0x10` | Idle | Archive member. On its first read of 2 bytes or more the data is checked for the gzip magic and a text "vfs: gz-compressed file ... in zip found!" is formatted when it matches. The first-read bit is cleared. | `backend = 3`<br>`ret = total`<br>`probed = (mode & 4) != 0` | `unzReadCurrentFile` | `vfs_fread:99` |
-| 9 | Select back end | automatic | `mode & 8` | Idle | A file on disk is read and unpacked by the gzip layer. | `backend = 4`<br>`ret = total` | `gzread` | `vfs_fread:116` |
-| 10 | Select back end | automatic |  | Idle | Plain C file. The result is the item count returned by fread. | `backend = 5`<br>`ret = total` | `fread` | `vfs_fread:119` |
+| 9 | Select back end | automatic | `mode & 8` | Idle | A file on disk is read and unpacked by the gzip layer. | `backend = 4`<br>`ret = total` | `gzread` | `vfs_fread:115` |
+| 10 | Select back end | automatic |  | Idle | Plain C file. The result is the item count returned by fread. | `backend = 5`<br>`ret = total` | `fread` | `vfs_fread:118` |
 
 ## Events
 

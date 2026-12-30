@@ -39,14 +39,14 @@ char msx_rootPath[256];
 MSX_TRACK_CHANNEL msx_DummyTrack;
 CRITICAL_SECTION msx_cs;
 
-void sfx_CloseAllStreams(void);
+int sfx_CloseAllStreams(void);
 int sfx_GetDelayPeak(void);
 
 /* ADDRESS: GOLD 0x00423770 */
 /* ADDRESS: GOLDTL 0x0041fa10 */
 /* ADDRESS: GOLDDETL 0x0041ca60 */
 /* ADDRESS: GOLDDE 0x00423770 */
-void msx_ThreadFunc(void* arg)
+void msx_ThreadFunc(void* unused)
 {
 	LARGE_INTEGER counter;
 
@@ -73,13 +73,13 @@ int msx_Init(int channels, int bits_per_sample, int sample_rate)
 {
 	DWORD thread_id;
 
-	memset(((char*) &msx_DummyTrack), 0, sizeof(char[0x128]));
+	memset(&msx_DummyTrack, 0, sizeof(msx_DummyTrack));
 	InitializeCriticalSection(&msx_cs);
 	if (sfx_OpenDigOutput(&msx_TrackDriver, channels, bits_per_sample, sample_rate) != 0 ||
 		sfx_OpenDigOutput(&msx_AmbientDriver, channels, bits_per_sample, sample_rate) != 0) {
 		return -1;
 	}
-	if (!QueryPerformanceFrequency(&(*(LARGE_INTEGER*) &msx_PerfCounterFreq))) {
+	if (!QueryPerformanceFrequency((LARGE_INTEGER*) &msx_PerfCounterFreq)) {
 		sfx_CloseDigOutput((int*) msx_TrackDriver);
 		msx_TrackDriver = 0;
 		return -1;
@@ -113,13 +113,13 @@ void msx_Exit(void)
 /* ADDRESS: GOLDTL 0x0041fbd0 */
 void SetTrackVolume(const char* name, int volume)
 {
-	MSX_TRACK_CHANNEL* p;
+	MSX_TRACK_CHANNEL* track;
 
 	if (msx_TrackDriver != 0) {
 		EnterCriticalSection(&msx_cs);
-		p = msx_FindTrack(name);
-		if (p != 0) {
-			msx_SetTrackVolumeByHandle(p, volume);
+		track = msx_FindTrack(name);
+		if (track != 0) {
+			msx_SetTrackVolumeByHandle(track, volume);
 		}
 		LeaveCriticalSection(&msx_cs);
 	}

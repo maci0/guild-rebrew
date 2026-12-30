@@ -8,10 +8,10 @@
 #include "Develop/Units/d3/client_scene_loader.h"
 /* clang-format on */
 
-typedef struct Link {
-	char* e;
-	struct Link* next;
-} Link;
+typedef struct D3_QUADTREE_LINK {
+	char* objekt;
+	struct D3_QUADTREE_LINK* next;
+} D3_QUADTREE_LINK;
 
 typedef struct Box {
 	char pad0[0x10];
@@ -28,21 +28,21 @@ typedef struct Corner {
 } Corner;
 /* SIZE 0x50 */
 
-typedef struct Res {
+typedef struct D3_BOUNDS_VISIBILITY {
 	unsigned char lo : 6;
 	unsigned char b6 : 1;
 	unsigned char b7 : 1;
-} Res;
+} D3_BOUNDS_VISIBILITY;
 /* SIZE 0x1 */
 
-typedef struct Cell {
-	struct Cell* child[4];
+typedef struct D3_QUADTREE_CELL {
+	struct D3_QUADTREE_CELL* child[4];
 	int pad[8];
 	int count;
 	int pad2[2];
-	Link* head;
-	Link* tail;
-} Cell;
+	D3_QUADTREE_LINK* head;
+	D3_QUADTREE_LINK* tail;
+} D3_QUADTREE_CELL;
 /* SIZE 0x44 */
 
 Corner d3_TransformedBoundsCorners[8] = {0};
@@ -55,7 +55,7 @@ char* d3r_BoundingBox(char* e, int h, char* p);
 void d3_EnumObjectsUniverse(int scene, int node, int flags, void* callback, void* context);
 #endif
 void d3q_SplitNode(unsigned int* node, unsigned int splitLimit, unsigned int depth, unsigned int maxDepth);
-Res d3_IsBBoxVisible(int, char*, char*);
+D3_BOUNDS_VISIBILITY d3_IsBBoxVisible(int, char*, char*);
 
 /* ADDRESS: GOLD 0x00457c20 */
 /* ADDRESS: GOLDTL 0x00454560 */
@@ -90,7 +90,7 @@ void d3q_Delete(char** n)
 char d3q_AddObject2Node(char* e, char* ctx)
 {
 	char* d;
-	Link* n;
+	D3_QUADTREE_LINK* n;
 
 	d = *(char**) (e + 0x1ec);
 #ifdef REBREW_GOLD
@@ -100,15 +100,15 @@ char d3q_AddObject2Node(char* e, char* ctx)
 #endif
 	if (D3Q_HAS_ACTIVE_MESH) {
 		(((D3_QUADTREE_RECORD*) ctx)->object_count)++;
-		n = m_pool_alloc(&d3q_marker_root, 8, 0x80);
-		n->e = e;
-		if (*(Link**) (ctx + 0x40) != 0) {
-			(*(Link**) (ctx + 0x40))->next = n;
+		n = m_pool_alloc(&d3q_marker_root, sizeof(D3_QUADTREE_LINK), 0x80);
+		n->objekt = e;
+		if (((D3_QUADTREE_CELL*) ctx)->tail != 0) {
+			(((D3_QUADTREE_CELL*) ctx)->tail)->next = n;
 		}
 		else {
-			*(Link**) (ctx + 0x3c) = n;
+			((D3_QUADTREE_CELL*) ctx)->head = n;
 		}
-		*(Link**) (ctx + 0x40) = n;
+		((D3_QUADTREE_CELL*) ctx)->tail = n;
 	}
 #undef D3Q_HAS_ACTIVE_MESH
 	return 1;
@@ -121,15 +121,15 @@ char d3q_AddObject2Node(char* e, char* ctx)
 char* d3q_AddAllInside(char* src, float* lo, float* hi)
 {
 	char* ctx;
-	Link* l;
+	D3_QUADTREE_LINK* l;
 	char* d;
 
-	ctx = m_pool_alloc(&d3_QuadtreeNodePool, 0x48, 0x40);
-	for (l = *(Link**) (src + 0x3c); l != 0; l = l->next) {
-		d = *(char**) (l->e + 0x1ec);
+	ctx = m_pool_alloc(&d3_QuadtreeNodePool, sizeof(D3_QUADTREE_RECORD), 0x40);
+	for (l = ((D3_QUADTREE_CELL*) src)->head; l != 0; l = l->next) {
+		d = *(char**) (l->objekt + 0x1ec);
 		if (*(float*) (d + 0x90) <= hi[0] && *(float*) (d + 0xa0) >= lo[0] && *(float*) (d + 0x98) <= hi[2] &&
 			*(float*) (d + 0xa8) >= lo[2]) {
-			d3q_AddObject2Node(l->e, ctx);
+			d3q_AddObject2Node(l->objekt, ctx);
 		}
 	}
 	if (((D3_QUADTREE_RECORD*) ctx)->object_count == 0) {
@@ -319,9 +319,9 @@ void d3q_SplitNode(unsigned int* node, unsigned int splitLimit, unsigned int dep
 char* d3q_Create(int node, int mask, int split_limit, int max_depth)
 {
 	char* ctx;
-	Link* l;
+	D3_QUADTREE_LINK* l;
 
-	ctx = m_pool_alloc(&d3_QuadtreeNodePool, 0x48, 0x40);
+	ctx = m_pool_alloc(&d3_QuadtreeNodePool, sizeof(D3_QUADTREE_RECORD), 0x40);
 	((D3_QUADTREE_RECORD*) ctx)->scene_object_mask = mask;
 	((D3_QUADTREE_RECORD*) ctx)->split_limit = split_limit;
 	((D3_QUADTREE_RECORD*) ctx)->max_depth = max_depth;
@@ -331,8 +331,8 @@ char* d3q_Create(int node, int mask, int split_limit, int max_depth)
 		m_pool_free(&d3_QuadtreeNodePool, ctx);
 		return 0;
 	}
-	for (l = *(Link**) (ctx + 0x3c); l != 0; l = l->next) {
-		*(int*) (*(char**) (l->e + 0x1ec) + 0xb0) = -1;
+	for (l = ((D3_QUADTREE_CELL*) ctx)->head; l != 0; l = l->next) {
+		*(int*) (*(char**) (l->objekt + 0x1ec) + 0xb0) = -1;
 	}
 	return ctx;
 }
@@ -381,10 +381,10 @@ Corner* d3q_GetBBox(Box* b, float* o, float* m)
 
 /* ADDRESS: GOLDDETL 0x0044a830 */
 /* ADDRESS: GOLDDE 0x00458650 */
-void d3q_MarkHidden(Cell* c, char* e, int v)
+void d3q_MarkHidden(D3_QUADTREE_CELL* c, char* e, int v)
 {
-	Res r;
-	Link* l;
+	D3_BOUNDS_VISIBILITY r;
+	D3_QUADTREE_LINK* l;
 	unsigned int i;
 	int t;
 
@@ -395,8 +395,8 @@ void d3q_MarkHidden(Cell* c, char* e, int v)
 	r = d3_IsBBoxVisible(t, 0, 0);
 	if (r.b6) {
 		for (l = c->head; l != 0; l = l->next) {
-			if (*(char**) (l->e + 0x1ec) != 0) {
-				*(int*) (*(char**) (l->e + 0x1ec) + 0xb0) = v;
+			if (*(char**) (l->objekt + 0x1ec) != 0) {
+				*(int*) (*(char**) (l->objekt + 0x1ec) + 0xb0) = v;
 			}
 		}
 	}
@@ -412,16 +412,16 @@ void d3q_MarkHidden(Cell* c, char* e, int v)
 /* ADDRESS: GOLD 0x004586c0 */
 /* ADDRESS: GOLDDE 0x004586d0 */
 /* ADDRESS: GOLDDETL 0x0044a8b0 */
-char d3q_RemoveObject(char* e, Cell* c)
+char d3q_RemoveObject(char* e, D3_QUADTREE_CELL* c)
 {
-	Link* l;
-	Link* prev;
+	D3_QUADTREE_LINK* l;
+	D3_QUADTREE_LINK* prev;
 	unsigned int i;
-	Cell* ch;
+	D3_QUADTREE_CELL* ch;
 
 	prev = 0;
 	for (l = c->head; l != 0; l = l->next) {
-		if (l->e == e) {
+		if (l->objekt == e) {
 			break;
 		}
 		prev = l;

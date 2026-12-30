@@ -64,31 +64,29 @@ static const float flt_1_2 = 1.2f;
 static const float flt_0_1_2 = 0.1f;
 const float flt_60_0 = 60.0f;
 
-#if defined(REBREW_GOLD)
-#if !defined(REBREW_GOLD_PSDK_DXGUID)
+#if defined(REBREW_GOLD) && !defined(REBREW_GOLD_PSDK_DXGUID)
 const GUID IID_IDirect3DTexture2 = {0x93281502, 0x8cf8, 0x11d0, {0x89, 0xab, 0x00, 0xa0, 0xc9, 0x05, 0x41, 0x29}};
 const GUID IID_IDirect3D3 = {0xbb223240, 0xe72b, 0x11d0, {0xa9, 0xb4, 0x00, 0xaa, 0x00, 0xc0, 0x99, 0x3e}};
 /* DirectX 6 */
 const GUID IID_IDirectDraw4 = {0x9c59509a, 0x39bd, 0x11d1, {0x8c, 0x4a, 0x00, 0xc0, 0x4f, 0xd9, 0x30, 0xc5}};
 #endif
-#endif
 
 /* ADDRESS: GOLDTL 0x005e8de0 */
 /* ADDRESS: GOLDDETL 0x005ca090 */
 /* ADDRESS: GOLDDE 0x005dc1a0 */
-int d3_CalcParticleSphereMass(float a, float b, float* out)
+int d3_CalcParticleSphereMass(float density, float radius, float* out)
 {
-	float b2;
+	float radiusSquared;
 
-	if (a < 0.0f || b < 0.0f) {
+	if (density < 0.0f || radius < 0.0f) {
 		return 0;
 	}
-	out[0] = a;
-	out[1] = b;
-	b2 = b * b;
-	out[2] = 6.2831855f * b2;
-	out[3] = b2 * b * 4.1887903f;
-	out[4] = out[3] * a;
+	out[0] = density;
+	out[1] = radius;
+	radiusSquared = radius * radius;
+	out[2] = 6.2831855f * radiusSquared;
+	out[3] = radiusSquared * radius * 4.1887903f;
+	out[4] = out[3] * density;
 	return 1;
 }
 
@@ -103,33 +101,40 @@ void d3_CalcSpeedRangeFromMass(float x, float y, char* s, float* out)
 /* ADDRESS: GOLDTL 0x005e8e80 */
 /* ADDRESS: GOLDDETL 0x005ca130 */
 /* ADDRESS: GOLDDE 0x005dc240 */
-int d3_SpawnPhysicsParticle(Particle* o, VECTOR3* pos, VECTOR3* dir, float speed, float b, float a)
+int d3_SpawnPhysicsParticle(
+	Particle* particle,
+	VECTOR3* position,
+	VECTOR3* direction,
+	float speed,
+	float radius,
+	float density
+)
 {
 	float info[5];
-	VECTOR4* c;
-	float v;
+	VECTOR4* wind;
+	float windStrength;
 
-	c = d3_GetDefaultParticleColor();
-	d3_CalcParticleSphereMass(a, b, info);
-	*(VECTOR3*) &o->cur = *dir;
-	o->cur.w = speed / info[4] * flt_0_1_2;
-	o->cur.x *= o->cur.w;
-	o->cur.y *= o->cur.w;
-	o->cur.z *= o->cur.w;
-	o->start = o->cur;
-	o->color = *c;
-	v = MAX(MIN(o->color.w, flt_60_0), 0.0f);
-	o->color.w = v;
-	o->color.x *= v;
-	o->color.y *= v;
-	o->color.z *= v;
-	o->pos = *pos;
-	o->origin = *pos;
-	o->mass = info[4];
-	o->area = info[2];
-	o->active = 1;
-	o->time = gm_GameTicks;
-	o->age = 0;
+	wind = d3_GetDefaultParticleColor();
+	d3_CalcParticleSphereMass(density, radius, info);
+	*(VECTOR3*) &particle->cur = *direction;
+	particle->cur.w = speed / info[4] * flt_0_1_2;
+	particle->cur.x *= particle->cur.w;
+	particle->cur.y *= particle->cur.w;
+	particle->cur.z *= particle->cur.w;
+	particle->start = particle->cur;
+	particle->color = *wind;
+	windStrength = MAX(MIN(particle->color.w, flt_60_0), 0.0f);
+	particle->color.w = windStrength;
+	particle->color.x *= windStrength;
+	particle->color.y *= windStrength;
+	particle->color.z *= windStrength;
+	particle->pos = *position;
+	particle->origin = *position;
+	particle->mass = info[4];
+	particle->area = info[2];
+	particle->active = 1;
+	particle->time = gm_GameTicks;
+	particle->age = 0;
 	return 1;
 }
 
@@ -137,35 +142,37 @@ int d3_SpawnPhysicsParticle(Particle* o, VECTOR3* pos, VECTOR3* dir, float speed
 /* ADDRESS: GOLDDE 0x005dc3a0 */
 int d3_PerturbParticleVelocity(float* p, float spread, float* dir, float lift, float* up, float scale)
 {
-	float b[3];
-	float a[3];
-	float s;
-	float t;
-	float u;
+	Particle* particle;
+	float lift_velocity[3];
+	float spread_velocity[3];
+	float speed_factor;
+	float spread_amount;
+	float lift_factor;
 
-	if (*(int*) (p + 25) != 0) {
+	particle = (Particle*) p;
+	if (particle->age != 0) {
 		return 0;
 	}
-	s = (gm_RandomFloat01() * 1.5f - 1.0f) * scale + 1.0f;
-	p[0] *= s;
-	p[1] *= s;
-	p[2] *= s;
-	p[3] *= s;
-	t = spread * ((gm_RandomFloat01() * 2.0f - 1.0f) * p[3]);
-	a[0] = t * dir[0];
-	a[1] = t * dir[1];
-	a[2] = t * dir[2];
-	u = lift * ((gm_RandomFloat01() * 2.0f - 1.0f) * p[3]) + 1.0f;
-	b[0] = u * up[0];
-	b[1] = u * up[1];
-	b[2] = u * up[2];
-	p[0] = b[0] + p[0] + a[0];
-	p[1] = (b[1] + p[1]) + a[1];
-	p[2] = (b[2] + p[2]) + a[2];
-	p[4] = p[0];
-	p[5] = p[1];
-	p[6] = p[2];
-	p[7] = p[3];
+	speed_factor = (gm_RandomFloat01() * 1.5f - 1.0f) * scale + 1.0f;
+	particle->cur.x *= speed_factor;
+	particle->cur.y *= speed_factor;
+	particle->cur.z *= speed_factor;
+	particle->cur.w *= speed_factor;
+	spread_amount = spread * ((gm_RandomFloat01() * 2.0f - 1.0f) * particle->cur.w);
+	spread_velocity[0] = spread_amount * dir[0];
+	spread_velocity[1] = spread_amount * dir[1];
+	spread_velocity[2] = spread_amount * dir[2];
+	lift_factor = lift * ((gm_RandomFloat01() * 2.0f - 1.0f) * particle->cur.w) + 1.0f;
+	lift_velocity[0] = lift_factor * up[0];
+	lift_velocity[1] = lift_factor * up[1];
+	lift_velocity[2] = lift_factor * up[2];
+	particle->cur.x = lift_velocity[0] + particle->cur.x + spread_velocity[0];
+	particle->cur.y = (lift_velocity[1] + particle->cur.y) + spread_velocity[1];
+	particle->cur.z = (lift_velocity[2] + particle->cur.z) + spread_velocity[2];
+	particle->start.x = particle->cur.x;
+	particle->start.y = particle->cur.y;
+	particle->start.z = particle->cur.z;
+	particle->start.w = particle->cur.w;
 	return 1;
 }
 

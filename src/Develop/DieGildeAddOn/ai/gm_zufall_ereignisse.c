@@ -238,9 +238,6 @@ int gm_ApplyWealthPercentDebit(void*);
 #if !defined(REBREW_GOLD)
 int gm_HandleDebitPercentMsg(void*);
 int gm_ApplyWealthPercentCredit(void*);
-#endif
-
-#if !defined(REBREW_GOLD)
 int rndm_ExUmlandDiebstahl(void);
 int gm_HandleStaffRiot(void);
 int gm_HandleLeisureBuildingStockEvent(void);

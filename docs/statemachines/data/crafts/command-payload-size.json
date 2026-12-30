@@ -373,7 +373,7 @@
         "bytes = 0x28"
       ],
       "doc": "Command 0x1b is cmdt_COPY_ENTITY_DATA (inferred name: copy entity data (also used for messages between characters)). Its packet is always 0x28 (40) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:224"
+      "src": "ahm_GetCommandPayloadSize:225"
     },
     {
       "from": "decode",
@@ -602,8 +602,8 @@
       "actions": [
         "bytes = 0x30"
       ],
-      "doc": "Command 0x32 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x30 (48) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:168"
+      "doc": "Command 0x32 has no established purpose. Its packet is 0x30 (48) bytes in the clients and 0x34 (52) bytes in both servers.",
+      "src": "ahm_GetCommandPayloadSize:169"
     },
     {
       "from": "decode",
@@ -633,7 +633,7 @@
         "bytes = 0x5d"
       ],
       "doc": "Command 0x35 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x5d (93) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:171"
+      "src": "ahm_GetCommandPayloadSize:172"
     },
     {
       "from": "decode",
@@ -653,7 +653,7 @@
         "bytes = 0x45"
       ],
       "doc": "Command 0x37 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x45 (69) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:173"
+      "src": "ahm_GetCommandPayloadSize:174"
     },
     {
       "from": "decode",
@@ -723,7 +723,7 @@
         "bytes = 0x34"
       ],
       "doc": "Command 0x3e is unnamed; command_ids.h does not give its purpose. Its packet is always 0x34 (52) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:179"
+      "src": "ahm_GetCommandPayloadSize:180"
     },
     {
       "from": "decode",
@@ -733,7 +733,7 @@
         "bytes = 0x2f"
       ],
       "doc": "Command 0x40 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x2f (47) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:187"
+      "src": "ahm_GetCommandPayloadSize:188"
     },
     {
       "from": "decode",
@@ -743,7 +743,7 @@
         "bytes = 0x4a"
       ],
       "doc": "Command 0x41 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x4a (74) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:191"
+      "src": "ahm_GetCommandPayloadSize:192"
     },
     {
       "from": "decode",
@@ -773,7 +773,7 @@
         "bytes = 0x17"
       ],
       "doc": "Command 0x44 is cmdt_ASSIGN_OFFICE (inferred name: assign an office (Amt)). Its packet is always 0x17 (23) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:193"
+      "src": "ahm_GetCommandPayloadSize:194"
     },
     {
       "from": "decode",
@@ -793,7 +793,7 @@
         "bytes = 0x19"
       ],
       "doc": "Command 0x46 is cmdt_SET_LAW (inferred name: set a law). Its packet is always 0x19 (25) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:195"
+      "src": "ahm_GetCommandPayloadSize:196"
     },
     {
       "from": "decode",
@@ -813,7 +813,7 @@
         "bytes = 0x15"
       ],
       "doc": "Command 0x48 is cmdt_SET_ENTITY_LEVEL (inferred name: set an entity's level). Its packet is always 0x15 (21) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:197"
+      "src": "ahm_GetCommandPayloadSize:198"
     },
     {
       "from": "decode",
@@ -823,7 +823,7 @@
         "bytes = 0x36"
       ],
       "doc": "Command 0x49 is cmdt_ALLOC_CHARACTER (inferred name: create a character). Its packet is always 0x36 (54) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:199"
+      "src": "ahm_GetCommandPayloadSize:200"
     },
     {
       "from": "decode",
@@ -843,7 +843,7 @@
         "bytes = 0x90"
       ],
       "doc": "Command 0x4b is unnamed; command_ids.h does not give its purpose. Its packet is always 0x90 (144) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:201"
+      "src": "ahm_GetCommandPayloadSize:202"
     },
     {
       "from": "decode",
@@ -853,7 +853,7 @@
         "bytes = 0x35"
       ],
       "doc": "Command 0x4c is cmdt_CREATE_GEB (inferred name: create a building). Its packet is always 0x35 (53) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:205"
+      "src": "ahm_GetCommandPayloadSize:206"
     },
     {
       "from": "decode",
@@ -873,7 +873,7 @@
         "bytes = 0x40"
       ],
       "doc": "Command 0x4e is unnamed; command_ids.h does not give its purpose. Its packet is always 0x40 (64) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:207"
+      "src": "ahm_GetCommandPayloadSize:208"
     },
     {
       "from": "decode",
@@ -883,7 +883,7 @@
         "bytes = 0x34"
       ],
       "doc": "Command 0x4f is unnamed; command_ids.h does not give its purpose. Its packet is always 0x34 (52) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:181"
+      "src": "ahm_GetCommandPayloadSize:182"
     },
     {
       "from": "decode",
@@ -893,7 +893,7 @@
         "bytes = 0x44"
       ],
       "doc": "Command 0x50 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x44 (68) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:209"
+      "src": "ahm_GetCommandPayloadSize:210"
     },
     {
       "from": "decode",
@@ -903,7 +903,7 @@
         "bytes = 0x44"
       ],
       "doc": "Command 0x51 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x44 (68) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:211"
+      "src": "ahm_GetCommandPayloadSize:212"
     },
     {
       "from": "decode",
@@ -943,7 +943,7 @@
         "bytes = 0x61"
       ],
       "doc": "Command 0x55 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x61 (97) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:213"
+      "src": "ahm_GetCommandPayloadSize:214"
     },
     {
       "from": "decode",
@@ -953,7 +953,7 @@
         "bytes = 0x38"
       ],
       "doc": "Command 0x56 is cmdt_COND_WRITE2 (inferred name: conditional write). Its packet is always 0x38 (56) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:215"
+      "src": "ahm_GetCommandPayloadSize:216"
     },
     {
       "from": "decode",
@@ -1003,7 +1003,7 @@
         "bytes = 0x1a"
       ],
       "doc": "Command 0x5c is cmdt_SIM_COMMAND (inferred name: simulation command). Its packet is always 0x1a (26) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:217"
+      "src": "ahm_GetCommandPayloadSize:218"
     },
     {
       "from": "decode",
@@ -1023,7 +1023,7 @@
         "bytes = 0x34"
       ],
       "doc": "Command 0x5e is cmdt_ALLOC_WAR_EVENT (inferred name: create a war event). Its packet is always 0x34 (52) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:183"
+      "src": "ahm_GetCommandPayloadSize:184"
     },
     {
       "from": "decode",
@@ -1033,7 +1033,7 @@
         "bytes = 0x80"
       ],
       "doc": "Command 0x5f is unnamed; command_ids.h does not give its purpose. Its packet is always 0x80 (128) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:229"
+      "src": "ahm_GetCommandPayloadSize:230"
     },
     {
       "from": "decode",
@@ -1043,7 +1043,7 @@
         "bytes = 0x2f"
       ],
       "doc": "Command 0x60 is cmdt_PRODUCTION (inferred name: production command). Its packet is always 0x2f (47) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:189"
+      "src": "ahm_GetCommandPayloadSize:190"
     },
     {
       "from": "decode",
@@ -1053,7 +1053,7 @@
         "bytes = 0x29"
       ],
       "doc": "Command 0x61 is cmdt_MOVE_SLOT (inferred name: move a slot entry (graveyard)). Its packet is always 0x29 (41) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:219"
+      "src": "ahm_GetCommandPayloadSize:220"
     },
     {
       "from": "decode",
@@ -1063,7 +1063,7 @@
         "bytes = 0x29"
       ],
       "doc": "Command 0x62 is cmdt_ALLOC_GRAVEYARD_WORKER (inferred name: hire a graveyard worker). Its packet is always 0x29 (41) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:221"
+      "src": "ahm_GetCommandPayloadSize:222"
     },
     {
       "from": "decode",
@@ -1073,7 +1073,7 @@
         "bytes = 0x34"
       ],
       "doc": "Command 0x63 is cmdt_ALLOC_ALCHEMIST (inferred name: hire an alchemist). Its packet is always 0x34 (52) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:185"
+      "src": "ahm_GetCommandPayloadSize:186"
     },
     {
       "from": "decode",
@@ -1083,7 +1083,7 @@
         "bytes = 0x28"
       ],
       "doc": "Command 0x64 is cmdt_SIM_SPECIAL_ACTION (inferred name: special simulation action). Its packet is always 0x28 (40) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:226"
+      "src": "ahm_GetCommandPayloadSize:227"
     },
     {
       "from": "decode",
@@ -1103,7 +1103,7 @@
         "bytes = 0x90"
       ],
       "doc": "Command 0x67 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x90 (144) bytes long.",
-      "src": "ahm_GetCommandPayloadSize:203"
+      "src": "ahm_GetCommandPayloadSize:204"
     },
     {
       "from": "decode",
@@ -1132,7 +1132,7 @@
         "bytes = 0x91"
       ],
       "doc": "Any command id without its own case is given the maximum packet length of 0x91 bytes.",
-      "src": "ahm_GetCommandPayloadSize:231"
+      "src": "ahm_GetCommandPayloadSize:232"
     },
     {
       "from": "list",

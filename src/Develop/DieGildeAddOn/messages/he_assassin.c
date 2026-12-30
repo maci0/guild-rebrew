@@ -541,9 +541,9 @@ int gm_FindMatchingLawEntry(int x)
 }
 
 #if !defined(REBREW_GOLD)
-int gm_HasMatchingLawEntry(int a)
+int gm_HasMatchingLawEntry(int severity_index)
 {
-	return gm_FindMatchingLawEntry(a) >= 0;
+	return gm_FindMatchingLawEntry(severity_index) >= 0;
 }
 
 #endif

@@ -89,8 +89,8 @@ extern int d3_RasterLeftStepZ;
 #if defined(REBREW_GOLD)
 #define RASTERIZE_ROWS d3_RasterizeHeightRows
 #define CEIL16(v) ((int) ((unsigned int) (v) + 65535U) >> 16)
-#define NEXT_VERTEX_INDEX(i) (((int*) d3_TriangleVertexNeighbors)[(i) * 2])
-#define PREVIOUS_VERTEX_INDEX(i) (((int*) d3_TriangleVertexNeighbors)[(i) * 2 + 1])
+#define NEXT_VERTEX_INDEX(i) (d3_TriangleVertexNeighbors[(i)].next)
+#define PREVIOUS_VERTEX_INDEX(i) (d3_TriangleVertexNeighbors[(i)].previous)
 #define STEP_Z d3_RasterLeftStepZ
 #define GRID (*(char**) &D3_RASTER_HEIGHT_GRID)
 #define HEIGHTS (*(unsigned char**) &d3_ScanHeadStorage.d3_RasterRowOffset)

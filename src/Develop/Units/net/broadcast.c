@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "Develop/Units/net/net.h"
+#include "Develop/DieGildeAddOn/command/lobbycommands.h"
 /* sockaddr_in layout; GOLDTL 0x1552000 is the UDP broadcast destination,
  * 0x1552010 the bound local address. */
 struct NT_SOCKADDR_IN {
@@ -25,24 +26,6 @@ RENDER_QUAD d2_QueuedQuads[0x400];
 /* clang-format on */
 
 #if !defined(REBREW_SERVER)
-/* SIZE 0x10 */
-typedef struct {
-	short family;
-	unsigned short port;
-	unsigned long addr;
-	char zero[8];
-} SockAddr;
-
-/* SIZE 0x80 */
-typedef struct {
-	char name[0x10];
-	char info[0x6c];
-	int size;
-} Host;
-
-#endif
-
-#if !defined(REBREW_SERVER)
 __declspec(dllimport) int __stdcall WSAStartup(unsigned short, void*);
 __declspec(dllimport) int __stdcall socket(int, int, int);
 __declspec(dllimport) int __stdcall setsockopt(int, int, int, const char*, int);
@@ -61,7 +44,8 @@ __declspec(dllimport) unsigned long __stdcall FormatMessageA(
 );
 __declspec(dllimport) void* __stdcall LocalFree(void*);
 __declspec(dllimport) int __stdcall closesocket(int);
-__declspec(dllimport) int __stdcall sendto(int, int, int, int, int, int);
+struct sockaddr;
+__declspec(dllimport) int __stdcall sendto(int, const char*, int, int, const struct sockaddr*, int);
 __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 __declspec(dllimport) int __stdcall WSAGetLastError(void);
 __declspec(dllimport) int __stdcall WSACleanup(void);
@@ -190,18 +174,14 @@ void bc_Send(int packetBuffer, int packetLength)
 
 	socketHandle = nt_BroadcastSocket;
 	if (socketHandle != -1) {
-#if defined(REBREW_SERVERDE)
 		sendto(
 			socketHandle,
 			(const char*) packetBuffer,
 			packetLength,
 			0,
-			(struct sockaddr*) &bc_saUdpServ,
+			(const struct sockaddr*) &bc_saUdpServ,
 			sizeof(bc_saUdpServ)
 		);
-#else
-		sendto(socketHandle, packetBuffer, packetLength, 0, (int) &bc_saUdpServ, 0x10);
-#endif
 	}
 }
 #endif
@@ -211,19 +191,19 @@ void bc_Send(int packetBuffer, int packetLength)
  * expires or max hosts are listed; returns the host count. */
 /* ADDRESS: GOLDDETL 0x00401ce0 */
 /* ADDRESS: GOLDDE 0x00401ea0 */
-int bc_LookupServer(unsigned short port, unsigned long timeout, Host* hosts, int max)
+int bc_LookupServer(unsigned short port, unsigned long timeout, struct LB_SELECTED_SESSION* hosts, int max)
 {
 	char wsa[0x190];
 	char announcementPacket[0x100];
-	SockAddr from;
-	SockAddr local;
+	struct NT_SOCKADDR_IN from;
+	struct NT_SOCKADDR_IN local;
 	unsigned long startTick;
 	int peerAddressLength;
 	unsigned long nonBlockingMode;
 	int socketHandle;
 	int hostCount;
 	int hostIndex;
-	Host* nextHostSlot;
+	struct LB_SELECTED_SESSION* nextHostSlot;
 
 	nonBlockingMode = 1;
 	startTick = timeGetTime();
@@ -234,8 +214,7 @@ int bc_LookupServer(unsigned short port, unsigned long timeout, Host* hosts, int
 	{
 		int len;
 
-		len = max << 7;
-		/* Block-fill prelude no msvc6 C spelling emits (docs/codegen-walls.md 6b). */
+		len = max * sizeof(*hosts);
 #ifdef NOASM
 		{
 			char* fill_dst_ = (char*) (hosts);
@@ -299,28 +278,29 @@ int bc_LookupServer(unsigned short port, unsigned long timeout, Host* hosts, int
 		if ((unsigned int) recvfrom(socketHandle, announcementPacket, 0x100, 0, &from, &peerAddressLength) < 6) {
 			continue;
 		}
-		if (*(short*) (announcementPacket + 4) != 0x6a) {
+		if (((struct NT_SESSION_INFO*) announcementPacket)->record_size != 0x6a) {
 			continue;
 		}
-		if (*(short*) (announcementPacket + 2) != 1 && *(short*) (announcementPacket + 2) != 4) {
+		if (((struct NT_SESSION_INFO*) announcementPacket)->b != 1 &&
+			((struct NT_SESSION_INFO*) announcementPacket)->b != 4) {
 			continue;
 		}
-		if (*(short*) announcementPacket != 1) {
+		if (((struct NT_SESSION_INFO*) announcementPacket)->a != 1) {
 			continue;
 		}
 		for (hostIndex = 0; hostIndex < hostCount; hostIndex++) {
-			if (strcmp(hosts[hostIndex].name, inet_ntoa(from.addr)) == 0) {
+			if (strcmp(hosts[hostIndex].address, inet_ntoa(from.addr)) == 0) {
 				goto next;
 			}
 		}
-		strcpy(nextHostSlot->name, inet_ntoa(from.addr));
-		if (*(short*) (announcementPacket + 2) == 1) {
-			memcpy(nextHostSlot->info, announcementPacket, 0x2a);
-			nextHostSlot->size = 0x3f;
+		strcpy(nextHostSlot->address, inet_ntoa(from.addr));
+		if (((struct NT_SESSION_INFO*) announcementPacket)->b == 1) {
+			memcpy(&nextHostSlot->info, announcementPacket, 0x2a);
+			nextHostSlot->slot_state = 0x3f;
 		}
 		else {
-			memcpy(nextHostSlot->info, announcementPacket, 0x6a);
-			nextHostSlot->size = 0x7f;
+			memcpy(&nextHostSlot->info, announcementPacket, 0x6a);
+			nextHostSlot->slot_state = 0x7f;
 		}
 		hostCount++;
 		nextHostSlot++;

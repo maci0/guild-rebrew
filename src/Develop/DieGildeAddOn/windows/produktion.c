@@ -51,11 +51,7 @@
 #include "Develop/DieGildeAddOn/game/client_placement.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 
-#if defined(REBREW_GOLD)
 #include "Develop/Units/d3/d3_object_view.h"
-#else
-#include "Develop/Units/d3/d3_object_view.h"
-#endif
 #include "Develop/Units/d3/client_scene_transform.h"
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -3940,7 +3936,6 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 			r->item_quantity,
 			txt_TextTable.txt_TextEntries[16360]
 		);
-#if defined(REBREW_GOLD)
 		if (r->icon >= 0) {
 			d2_PositionControl(D2_WIN_LEFT(w) + r->x + 0xf, D2_WIN_TOP(w) + r->y + 6, r->icon);
 		}
@@ -3959,26 +3954,6 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 		if (r->obj >= 0) {
 			d2_PositionControl(D2_WIN_LEFT(w) + r->x + 0xf, D2_WIN_TOP(w) + r->y + 6, D2_WIN_SLOT_ID(r->obj));
 		}
-#else
-		if (r->icon >= 0) {
-			d2_PositionControl(D2_WIN_LEFT(w) + r->x + 0xf, D2_WIN_TOP(w) + r->y + 6, r->icon);
-		}
-		if (r->icon2 >= 0) {
-			d2_PositionControl(D2_WIN_LEFT(w) + r->x + 0xf, D2_WIN_TOP(w) + r->y + 0x3a, r->icon2);
-		}
-		if (r->text1 >= 0) {
-			d2_PositionControl(D2_WIN_LEFT(w) + r->x + 0x12, D2_WIN_TOP(w) + r->y + 0x3f, r->text1);
-		}
-		if (r->text2 >= 0) {
-			d2_PositionControl(D2_WIN_LEFT(w) + r->x + 0x12, D2_WIN_TOP(w) + r->y + 0x49, r->text2);
-		}
-		if (r->title >= 0) {
-			d2_PositionControl(D2_WIN_LEFT(w) + r->x + 6, D2_WIN_TOP(w) + r->y, r->title);
-		}
-		if (r->obj >= 0) {
-			d2_PositionControl(D2_WIN_LEFT(w) + r->x + 0xf, D2_WIN_TOP(w) + r->y + 6, D2_WIN_SLOT_ID(r->obj));
-		}
-#endif
 		return;
 	}
 	if (r->icon != -1) {
@@ -7023,11 +6998,7 @@ int d2_RunMetalProduktionDialog(char* building)
 							if (row && (*row == 4) && (*(int*) (row + 0x10) == *(int*) (building + 1)) &&
 								(*(unsigned short*) (row + 0xac) ==
 								 produktion_Storage.d2_ProductionPanels[k].product_id)) {
-#if defined(REBREW_GOLD)
 								((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x188)[*p * 0x21c] = 1;
-#else
-								((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x188)[*p * 0x21c] = 1;
-#endif
 							}
 							p += 10;
 						} while ((int) p < PROD_WORKER_END);

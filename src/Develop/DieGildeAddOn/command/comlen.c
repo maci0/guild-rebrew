@@ -1,6 +1,3 @@
-/* clang-format off */
-/* clang-format on */
-
 /* ADDRESS: GOLD 0x004c3180 */
 /* ADDRESS: GOLDTL 0x004c3a50 */
 /* ADDRESS: GOLDDETL 0x004b1500 */
@@ -169,12 +166,13 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 		return 0x3c;
 	case 0x30:
 		return 0x3c;
+#if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)
+	case 0x32:
 #if defined(REBREW_SERVERDE)
-	case 0x32:
 		return 0x34;
-#elif !defined(REBREW_SERVER)
-	case 0x32:
+#else
 		return 0x30;
+#endif
 #endif
 	case 0x35:
 		return 0x5d;

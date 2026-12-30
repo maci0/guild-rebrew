@@ -15,11 +15,14 @@
 #include "../game_structs.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
+#include "Develop/DieGildeAddOn/loadsave/server_save_header.h"
 #include "Develop/Units/net/net.h"
 /* clang-format on */
 
-extern unsigned char g_host_flags; /* 0x101de464 */
 #include "../download_state.h"
+
+#define srv_FirstConnectionSocket (*(unsigned int*) (srv_ConnectionSlots + 0x14))
+#define srv_OverflowConnectionFlags (*(unsigned int*) (srv_ConnectionSlots + 8 * 0x264264))
 
 int cm_ClosePlayerConnection(unsigned int* player_slot);
 int srv_AcceptConnections(void);
@@ -433,7 +436,7 @@ send_start_commands:
 	sleep_count = 0;
 #endif
 	err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x1f9, "Initializing Client(s)\n", 1);
-	if ((*(unsigned char*) &g_host_flags & 4) == 0) {
+	if ((g_save_info.host_flags & 4) == 0) {
 		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x1ff, "Sending data...", 1);
 		phase_complete = 0;
 		while (phase_complete == 0) {
@@ -513,7 +516,7 @@ send_start_commands:
 	}
 
 	m_free_debug(*(void**) &srv_DownloadState.buffer);
-	host_flags = *(unsigned char*) &g_host_flags;
+	host_flags = g_save_info.host_flags;
 
 	/* the reference stores 0x101deae8 before 0x101deac0 (0x10009931,
 	 * 0x10009937); the store order follows the source order here */

@@ -560,11 +560,11 @@ void AddObjectDrawData(char* o);
 void d3_AttachStockHelper();
 
 #if !defined(REBREW_GOLD)
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 StockPlane* __stdcall D3DXPlaneFromPoints(StockPlane* out, StockVec3* a, StockVec3* b, StockVec3* c);
 StockPlane* __stdcall D3DXPlaneNormalize(StockPlane* out, StockPlane* in);
 long __stdcall D3DXCreateMeshFVF(int a, int b, int c, int d, int e, int* f);
 long __stdcall D3DXWeldVertices(void* mesh, void* eps, int* adj_in, int* adj_out, int* face_remap, void** vert_remap);
-extern void* d3_Direct3DDevice8;
 #endif
 
 void bio_wr_int(void* s, int v);
@@ -624,14 +624,14 @@ void d3_SetObjectBasePath(int path)
 #endif
 /* ADDRESS: GOLDDETL 0x004401a0 */
 /* ADDRESS: GOLDDE 0x0044c530 */
-void d3_FindObjectOnDisk(char* a, char* b)
+char* d3_FindObjectOnDisk(char* basename, char* extension)
 {
 	char buf[0x100];
 
 	strcpy(buf, "*");
-	strcat(buf, a);
-	strcat(buf, b);
-	vfs_TFindFileName(buf, d3_ObjectBasePathDir, (int) ((VFS_DIR*) vfs_RootDir), d3_ResolvedAssetPath);
+	strcat(buf, basename);
+	strcat(buf, extension);
+	return (char*) vfs_TFindFileName(buf, d3_ObjectBasePathDir, (int) vfs_RootDir, d3_ResolvedAssetPath);
 }
 
 /* ADDRESS: GOLDTL 0x00449b60 */
@@ -906,7 +906,7 @@ char d3_GetObjLODName(char* baseName, int altName, int mode, char* key, char* va
 						strcpy(val, (char*) altName);
 					}
 				}
-				if (((int (*)(char*, char*)) d3_FindObjectOnDisk)(key, ".bgf")) {
+				if (d3_FindObjectOnDisk(key, ".bgf")) {
 					return 1;
 				}
 			} while (--i >= 0);
@@ -1682,7 +1682,7 @@ void d3_WriteTxsFile(char* o)
 	if (o == 0 || *(TXS_TILE_NAME**) (o + 0x200) == 0 || *(int*) (o + 0x1e4) <= 0 || *(int*) (o + 0x1e8) <= 0) {
 		return;
 	}
-	p = ((char* (*)(char*, char*) ) d3_FindObjectOnDisk)(o, ".BGF");
+	p = d3_FindObjectOnDisk(o, ".BGF");
 	if (p == 0) {
 		return;
 	}
@@ -1716,7 +1716,7 @@ void d3_LoadTextureSet(char* name, char** tex, int* width, int* height)
 	int h;
 
 	if (name != 0) {
-		f = ((char* (*)(char*, char*) ) d3_FindObjectOnDisk)(name, ".TXS");
+		f = d3_FindObjectOnDisk(name, ".TXS");
 		if (f != 0) {
 			f = vfs_Tfopen((char*) f, "rb", (struct VFS_DIR*) vfs_RootDir);
 			if (f != 0) {
@@ -2282,7 +2282,7 @@ char* d3_LoadObjHelper(char* path, char* name)
 	char buffer[0x100];
 
 	model = 0;
-	file = ((char* (*)(char*, char*) ) d3_FindObjectOnDisk)(path, ".bgf");
+	file = d3_FindObjectOnDisk(path, ".bgf");
 	if (file != 0) {
 		width = 0;
 		height = 0;
@@ -2442,7 +2442,7 @@ char* d3_LoadObjectAnim(char* path, char* object, char loop)
 	if (*(char**) (object + 0x1d0)) {
 		d3a_DeleteObject(object);
 	}
-	p = ((char* (*)(char*, char*) ) d3_FindObjectOnDisk)(path, ".oam");
+	p = d3_FindObjectOnDisk(path, ".oam");
 	if ((p && *(int*) (object + 0x218) == 4) || *(int*) (object + 0x218) == 3) {
 		h = vfs_Tfopen(p, "rb", vfs_RootDir);
 		READ_DWORD(h, &hdr);

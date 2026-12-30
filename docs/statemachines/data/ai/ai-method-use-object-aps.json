@@ -280,13 +280,13 @@
       "to": "rejected",
       "guard": "busy != 0",
       "returns": "0",
-      "src": "am_PssblUseObjAPS:14",
+      "src": "am_PssblUseObjAPS:16",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-busy",
       "to": "c-slots",
-      "src": "am_PssblUseObjAPS:14",
+      "src": "am_PssblUseObjAPS:16",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -297,7 +297,7 @@
         "amt_GetPlayerInventoryInfo"
       ],
       "returns": "0",
-      "src": "am_PssblUseObjAPS:19",
+      "src": "am_PssblUseObjAPS:21",
       "doc": "The inventory is full without one of the two objects, or both are blocked, so the method is refused."
     },
     {
@@ -306,7 +306,7 @@
       "calls": [
         "amt_GetPlayerInventoryInfo"
       ],
-      "src": "am_PssblUseObjAPS:20",
+      "src": "am_PssblUseObjAPS:22",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -316,7 +316,7 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "am_PssblUseObjAPS:21",
+      "src": "am_PssblUseObjAPS:23",
       "doc": "The actor owns none and has a free slot, so it plans to buy one."
     },
     {
@@ -326,14 +326,14 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "am_PssblUseObjAPS:40",
+      "src": "am_PssblUseObjAPS:42",
       "doc": "The actor owns a usable object and picks one at random."
     },
     {
       "from": "c-own",
       "to": "rejected",
       "returns": "0",
-      "src": "am_PssblUseObjAPS:65",
+      "src": "am_PssblUseObjAPS:67",
       "doc": "Neither a usable object nor a free slot."
     },
     {
@@ -346,7 +346,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "src": "am_PssblUseObjAPS:32",
+      "src": "am_PssblUseObjAPS:34",
       "doc": "Another method can provide the prerequisite. That method and its request records are returned in place of this one."
     },
     {
@@ -356,7 +356,7 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "am_PssblUseObjAPS:37",
+      "src": "am_PssblUseObjAPS:39",
       "doc": "No method can obtain the missing object right now, so the plan is dropped for this turn."
     },
     {
@@ -368,7 +368,7 @@
       ],
       "returns": "0x1d",
       "doc": "Object 0x15b is used directly.",
-      "src": "am_PssblUseObjAPS:61"
+      "src": "am_PssblUseObjAPS:63"
     },
     {
       "from": "c-use",
@@ -381,7 +381,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "Object 0x173 goes through a sub-method with request code 4.",
-      "src": "am_PssblUseObjAPS:52"
+      "src": "am_PssblUseObjAPS:54"
     },
     {
       "from": "c-use",
@@ -390,7 +390,7 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "am_PssblUseObjAPS:57",
+      "src": "am_PssblUseObjAPS:59",
       "doc": "No method takes the use request for object 0x173."
     },
     {

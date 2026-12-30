@@ -621,11 +621,7 @@ void ts_Delete(D3_TEXTURE* texture)
 			}
 		}
 		if (candidate_index == D3_TEXTURE_BANK_COUNT) {
-#ifdef REBREW_GOLD
 			ts_DeallocData(texture);
-#else
-			ts_DeallocData(texture);
-#endif
 		}
 	}
 	texture->reference_count = 0;

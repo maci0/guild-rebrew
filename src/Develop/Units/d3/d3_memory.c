@@ -4,18 +4,13 @@
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/d3_floor.h"
+#include "Develop/Units/d3/d3_mesh.h"
 #include "Develop/Units/d3/d3_object_view.h"
 #include "Develop/Units/d3/d3_texture.h"
 /* clang-format on */
 
 #if !defined(REBREW_GOLD)
-
-/* SIZE 0x70 */
-typedef struct Item {
-	char pad[0x54];
-	unsigned char flags;
-	char pad2[0x1b];
-} Item;
 
 /* SIZE 0x1 */
 typedef struct Bits8 {
@@ -41,40 +36,17 @@ typedef struct D3_TEXTURE_MEMORY_FLAGS {
 	unsigned char b7 : 1;
 } D3_TEXTURE_MEMORY_FLAGS;
 
-/* SIZE 0x1f4 */
-typedef struct {
-	int used;
-	char pad04[0x1f4 - 0x4];
-} D3_TERRAIN_CELL;
-
-/* SIZE 0x158 */
-typedef struct {
+/* Only the texture reference is needed from this water-region record. */
+typedef struct D3_WATER_REGION_MEMORY {
 	char* texture;
-	char pad04[0x158 - 0x4];
-} D3_TERRAIN_PART;
-
-/* SIZE 0x8038 */
-struct D3_TERRAIN_TEX {
-	int size;
-	int size2;
-	char pad08[0x10 - 0x8];
-	int f10;
-	int f14;
-	int f18;
-	int f1c;
-	int pad20;
-	int mips[3];
-	char pad30[0x258 - 0x30];
-	D3_TERRAIN_CELL cells[8][8];
-	char pad7f58[0x8035 - 0x7f58];
-	unsigned char nparts;
-};
+	unsigned char unbekannt_04[0x154];
+} D3_WATER_REGION_MEMORY;
 
 /* SIZE 0x8 */
-typedef struct Count {
-	int n;
+typedef struct D3_MEMORY_COUNT {
+	int bytes;
 	int flags;
-} Count;
+} D3_MEMORY_COUNT;
 
 void d3_EnumObjectsUniverse(int scene, int node, int flags, void* callback, void* context);
 
@@ -83,7 +55,7 @@ void d3_EnumObjectsUniverse(int scene, int node, int flags, void* callback, void
 void d3_ResetMemoryCountFlags(unsigned int flags)
 {
 	char* p;
-	Item* it;
+	D3_TEXTURE_TL* texture_bank;
 	unsigned int i;
 
 	if ((flags & 4) == 0) {
@@ -102,9 +74,9 @@ void d3_ResetMemoryCountFlags(unsigned int flags)
 		}
 	}
 	if ((flags & 0x100) == 0) {
-		it = ((Item*) d3_TextureBank);
+		texture_bank = (D3_TEXTURE_TL*) d3_TextureBank;
 		for (; i < D3_TEXTURE_BANK_COUNT; i++) {
-			it[i].flags &= 0xbf;
+			texture_bank[i].texture_flags &= 0xbf;
 		}
 	}
 }
@@ -117,11 +89,11 @@ int d3_GetMeshMemorySize(char* a)
 
 	r = 0;
 	if (a != 0 && !((Bits8*) (a + 0x2a1))->b0) {
-		r = *(int*) (a + 0x1e8) * *(int*) (a + 0x1e4) + 0x2a4;
-		if (*(int*) (a + 0x44) > 0) {
-			r += (*(int*) (a + 0x44) * 3 + 0x18) * 8;
+		r = ((D3_MESH*) a)->textureSetCount.s32 * ((D3_MESH*) a)->textureCount + 0x2a4;
+		if (((D3_MESH*) a)->vertexCount > 0) {
+			r += (((D3_MESH*) a)->vertexCount * 3 + 0x18) * 8;
 		}
-		r += *(int*) (a + 0x4c) * 0x38;
+		r += ((D3_MESH*) a)->triangleCount * 0x38;
 		((Bits8*) (a + 0x2a1))->b0 = 1;
 	}
 	return r;
@@ -189,8 +161,9 @@ int d3sm_GetMemorySize(int ptr)
 
 /* --- d3_GetTerrainMemorySize.c --- */
 /* ADDRESS: GOLDTL 0x00459d90 */
-int d3_GetTerrainMemorySize(D3_TERRAIN_TEX* t, char flag)
+int d3_GetTerrainMemorySize(D3_TERRAIN_TEX* terrain, char reset_counts)
 {
+	D3_FLOOR_TL* floor = (D3_FLOOR_TL*) terrain;
 	int r;
 	int sq;
 	int i;
@@ -198,42 +171,44 @@ int d3_GetTerrainMemorySize(D3_TERRAIN_TEX* t, char flag)
 	int s;
 
 	r = 0;
-	if (t != 0) {
-		sq = t->size * t->size;
-		if (flag) {
+	if (floor != 0) {
+		sq = floor->heightGridSide * floor->heightGridSide;
+		if (reset_counts) {
 			d3_ResetMemoryCountFlags(0x14);
 		}
-		r = 0x8038;
-		if (t->f10 != 0) {
-			r = sq + 0x8038;
+		r = sizeof(D3_FLOOR_TL);
+		if (floor->heightMap.vp != 0) {
+			r = sq + sizeof(D3_FLOOR_TL);
 		}
-		if (t->f14 != 0) {
+		if (floor->textureMap.vp != 0) {
 			r += sq;
 		}
-		if (t->f18 != 0) {
+		if (floor->waterHeightMap.vp != 0) {
 			r += sq;
 		}
-		if (t->f1c != 0) {
+		if (floor->lightMask != 0) {
 			r += sq;
 		}
 		for (i = 0; i < 3; i++) {
-			if (t->mips[i] != 0) {
-				s = t->size >> i;
+			/* The native counter reads three slots starting at +0x24.
+			 * Only the first slot has a named field in the shared layout. */
+			if (*(const int*) ((const char*) floor + 0x24 + i * sizeof(int)) != 0) {
+				s = floor->heightGridSide >> i;
 				r += s * s;
 			}
 		}
-		if ((*(D3_TERRAIN_PART**) ((char*) (t) + 0x7da0)) != 0) {
-			r += t->nparts * sizeof(D3_TERRAIN_PART);
-			for (i = 0; i < t->nparts; i++) {
-				if ((*(D3_TERRAIN_PART**) ((char*) (t) + 0x7da0))[i].texture != 0) {
-					r += d3_GetTextureMemorySize((*(D3_TERRAIN_PART**) ((char*) (t) + 0x7da0))[i].texture, 1);
+		if (((D3_WATER_REGION_MEMORY*) floor->waterRegions) != 0) {
+			r += floor->waterRegionCount * sizeof(D3_WATER_REGION_MEMORY);
+			for (i = 0; i < floor->waterRegionCount; i++) {
+				if (((D3_WATER_REGION_MEMORY*) floor->waterRegions)[i].texture != 0) {
+					r += d3_GetTextureMemorySize(((D3_WATER_REGION_MEMORY*) floor->waterRegions)[i].texture, 1);
 				}
 			}
 		}
 		for (i = 0; i < 8; i++) {
 			for (j = 0; j < 8; j++) {
-				if (t->cells[i][j].used != 0) {
-					r += t->size2 * t->size2 / 2 * 20;
+				if (floor->cells[i][j].waterSpanMap != 0) {
+					r += floor->floorCellSpan * floor->floorCellSpan / 2 * 20;
 				}
 			}
 		}
@@ -268,7 +243,7 @@ unsigned char d3_CalculateObjectMemorySize(D3_OBJECT_VIEW_TL* o, unsigned int fl
 				for (i = 0; i < *(unsigned char*) (o->zeichendaten.p + 0x163c); i++) {
 					if (*(int*) (o->zeichendaten.p + i * 0x4a4 + 0x410) != 0 &&
 						(p = *(char**) (o->zeichendaten.p + i * 0x4a4 + 0x40c)) != 0) {
-						*size += *(int*) (p + 0x1e4) * 4;
+						*size += ((D3_MESH*) p)->textureCount * 4;
 					}
 				}
 			}
@@ -301,7 +276,7 @@ unsigned char d3_CalculateObjectMemorySize(D3_OBJECT_VIEW_TL* o, unsigned int fl
 					n = 0;
 					if ((p = *(char**) (o->zeichendaten.p + i * 0x4a4 + 0x40c)) != 0 &&
 						*(int*) (o->zeichendaten.p + i * 0x4a4 + 0x410) != 0) {
-						n = *(int*) (p + 0x1e4);
+						n = ((D3_MESH*) p)->textureCount;
 					}
 					for (j = 0; j < n; j++) {
 						*size += d3_GetTextureMemorySize((*(char***) (o->zeichendaten.p + i * 0x4a4 + 0x410))[j], 1);
@@ -389,20 +364,20 @@ char d3_AccumulateObjectMemorySize(int object, int* state)
 /* ADDRESS: GOLDTL 0x0045a230 */
 int d3_GetSceneMemorySize(int mask, int flags, char keep)
 {
-	Count c;
+	D3_MEMORY_COUNT count;
 
 	if (keep == 0) {
 		d3_ResetMemoryCountFlags(0);
 	}
-	c.flags = flags | 0x114;
-	c.n = 0;
-	d3_EnumObjectsUniverse(d3_ActiveScene, 0, mask, d3_AccumulateObjectMemorySize, &c);
+	count.flags = flags | 0x114;
+	count.bytes = 0;
+	d3_EnumObjectsUniverse(d3_ActiveScene, 0, mask, d3_AccumulateObjectMemorySize, &count);
 	if ((flags & 0x200) != 0 && d3_CurrentFloor != 0) {
-		c.n += d3_GetTerrainMemorySize((D3_TERRAIN_TEX*) d3_CurrentFloor, 1);
+		count.bytes += d3_GetTerrainMemorySize((D3_TERRAIN_TEX*) d3_CurrentFloor, 1);
 	}
 	if ((flags & 0x400) != 0 && *(int*) (d3_ActiveScene + 0xb0) != 0) {
-		c.n += d3sm_GetMemorySize(*(int*) (d3_ActiveScene + 0xb0));
+		count.bytes += d3sm_GetMemorySize(*(int*) (d3_ActiveScene + 0xb0));
 	}
-	return c.n;
+	return count.bytes;
 }
 #endif

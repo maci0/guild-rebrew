@@ -87,7 +87,7 @@ stateDiagram-v2
 | 2 | Waiting to repeat | alloc |  | Allocated | A voice that waits for its repeat is not playing, so the pool may reuse it. | `flags = 0`<br>`repeat_interval = 0`<br>`loop_count = 1` | `sfx_InitSample` | `sb_GetFreePlaybackHandle:27` |
 | 3 | Allocated | start | `!start_ok` | Allocated | The sample could not be loaded or prepared. No sound is heard and the caller gets -1. | returns `-1` |  | `sb_Play:26` |
 | 4 | Allocated | start | `fade_in` | Fading in | The sound starts silent and rises to its loudness over the sample fade time. | `flags = (flags \| 1) & ~8`<br>`repeat_interval = (flags & 4) == 0 ? interval : 0` | `sfx_SetNamedSample` `sfx_SetSampleVolume` `sfx_StartSample` | `sb_Play:71` |
-| 5 | Allocated | start |  | Playing | The sound starts at its set loudness. | `flags = flags & ~8`<br>`repeat_interval = (flags & 4) == 0 ? interval : 0` | `sfx_SetNamedSample` `sfx_SetSampleVolume` `sfx_StartSample` | `sb_Play:92` |
+| 5 | Allocated | start |  | Playing | The sound starts at its set loudness. | `flags = flags & ~8`<br>`repeat_interval = (flags & 4) == 0 ? interval : 0` | `sfx_SetNamedSample` `sfx_SetSampleVolume` `sfx_StartSample` | `sb_Play:91` |
 | 6 | Playing | stop-fade |  | Fading out | The game asks the sound to fade away, for example an ambience loop when the player leaves. | `flags \|= 2` |  | `sb_Stop:7` |
 | 7 | Fading in | stop-fade |  | Fading out | A fade out is requested while the sound is still fading in. It ends when the fade time is over. | `flags \|= 2` |  | `sb_Stop:7` |
 | 8 | Playing | stop-now |  | Ended | The sound is cut off at once. | `flags \|= 8` | `sfx_EndSample` | `sb_Stop:12` |

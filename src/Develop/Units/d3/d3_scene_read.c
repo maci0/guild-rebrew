@@ -7,7 +7,6 @@
 #include "Develop/Units/d3/object_kinds.h"
 #include "Develop/Units/vfs/vfs.h"
 #include "Develop/Units/d3/d3_floor.h"
-#include "Develop/Units/d3/d3_floor.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_lighting.h"
@@ -20,8 +19,15 @@ extern int d3_MegaCamera;
 extern VECTOR3 d3_SceneLightingVec;
 
 /* --- rd_object.c --- */
-#define RD_DRAW(o) (*(char**) ((o) + 0x1ec))
-#define RD_LIGHTS(o) (*(char**) ((o) + 0x1e8))
+#include "Develop/Units/d3/d3_object_view.h"
+
+#if defined(REBREW_GOLD)
+#define RD_OBJECT_VIEW D3_OBJECT_VIEW_GOLD
+#else
+#define RD_OBJECT_VIEW D3_OBJECT_VIEW_TL
+#endif
+#define RD_DRAW(o) (((RD_OBJECT_VIEW*) (o))->zeichendaten.p)
+#define RD_LIGHTS(o) (((RD_OBJECT_VIEW*) (o))->lightInfo.p)
 
 #define RD_LIGHT_NINE(dst, src)                                                                                        \
 	*(int*) (RD_LIGHTS(object) + (dst) + 0x28) = *(int*) (RD_LIGHTS(object) + (src) + 0x28);                           \
@@ -35,7 +41,6 @@ extern VECTOR3 d3_SceneLightingVec;
 	*(int*) (RD_LIGHTS(object) + (dst) + 0x08) = *(int*) (RD_LIGHTS(object) + (src) + 0x08);
 
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_object_view.h"
 int bio_rd_byte(void* stream, void* dst);
 int bio_rd_int(void* stream, void* dst);
 void bio_rd_vec(void* stream, void* dst);
@@ -438,7 +443,6 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 	return object;
 }
 #else
-#include "Develop/Units/d3/d3_object_view.h"
 void err_Inform(const char* msg);
 void d3_SetObjectPosition(char* object, void* vector);
 void d3_SetObjectAngle(char* object, void* vector);
@@ -1461,13 +1465,12 @@ float d3_FreeCameraScaleDiscarded(float a, float b)
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_d3d_device.h"
-#include "Develop/Units/d3/d3_object_view.h"
 
 #include <math.h>
 
 typedef struct {
-	char pad_000[0x1fc];
-	void* kinder;
+	unsigned char unbekannt_000[0x1fc];
+	void* eltern;
 } D3_SCENE_ITEM_VIEW;
 typedef unsigned char u8;
 typedef struct STEP_VEC4 {
@@ -1515,48 +1518,48 @@ void vMatGetAngle(float*, float*);
 /* ADDRESS: GOLDTL 0x00448a00 */
 void SaveGroup(void* name, int count, D3_SCENE_ITEM_VIEW** list)
 {
-	void* cont;
-	D3_SCENE_ITEM_VIEW* p;
+	void* stream;
+	D3_SCENE_ITEM_VIEW* obj;
 	int i;
-	char found;
-	void* kinder;
+	char parent_found;
+	void* parent;
 
 	if (count <= 0) {
 		return;
 	}
-	found = 0;
+	parent_found = 0;
 	for (i = 0; i < count; i++) {
-		p = list[i];
-		if (found != 0) {
-			if (kinder != p->kinder) {
+		obj = list[i];
+		if (parent_found != 0) {
+			if (parent != obj->eltern) {
 				err_Inform("SaveGroup is not possible, because root-objects have different parents!");
 				return;
 			}
 		}
 		else {
-			kinder = p->kinder;
-			found = 1;
+			parent = obj->eltern;
+			parent_found = 1;
 		}
 	}
-	if (kinder == 0) {
-		cont = vfs_Tfopen(name, "wb", vfs_RootDir);
-		bio_wr_int((int) cont, 0x3a6c00bb);
-		bio_wr_int((int) cont, count);
+	if (parent == 0) {
+		stream = vfs_Tfopen(name, "wb", vfs_RootDir);
+		bio_wr_int((int) stream, 0x3a6c00bb);
+		bio_wr_int((int) stream, count);
 		for (i = 0; i < count; i++) {
-			wr_object((int) cont, (struct Node*) list[i]);
+			wr_object((int) stream, (struct Node*) list[i]);
 		}
-		vfs_fclose(cont);
+		vfs_fclose(stream);
 		return;
 	}
 	for (i = 0; i < count; i++) {
 		d3_EntangleObject((D3_OBJECT*) list[i]);
-		d3_AddSubObject((char*) kinder, (char*) list[i]);
+		d3_AddSubObject((char*) parent, (char*) list[i]);
 	}
-	cont = vfs_Tfopen(name, "wb", vfs_RootDir);
-	bio_wr_int((int) cont, 0x3a6c00bb);
-	bio_wr_int((int) cont, 1);
-	wr_object((int) cont, (struct Node*) list[0]);
-	vfs_fclose(cont);
+	stream = vfs_Tfopen(name, "wb", vfs_RootDir);
+	bio_wr_int((int) stream, 0x3a6c00bb);
+	bio_wr_int((int) stream, 1);
+	wr_object((int) stream, (struct Node*) list[0]);
+	vfs_fclose(stream);
 }
 
 /* --- d3_HandleDebugCameraHotkeys.c --- */

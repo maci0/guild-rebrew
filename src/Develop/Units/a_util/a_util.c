@@ -9,30 +9,8 @@ typedef struct VFS_FILE VFS_FILE;
 
 typedef struct VFS_DIR VFS_DIR;
 
-typedef struct {
-	unsigned int biSize;
-	int biWidth;
-	int biHeight;
-	unsigned short biPlanes;
-	unsigned short biBitCount;
-	unsigned int biCompression;
-	unsigned int biSizeImage;
-	int biXPelsPerMeter;
-	int biYPelsPerMeter;
-	unsigned int biClrUsed;
-	unsigned int biClrImportant;
-} BmpInfoHeader;
-
-VFS_FILE* vfs_TFindFileAndDir(char*, VFS_DIR*, VFS_DIR**);
-char* vfs_fgets(char* buf, int size, void* f);
-int vfs_fread(char* buf, int size, int count, char* stream);
-void vfs_WriteInt32(int, int);
-void bio_wr_int(int, int);
-void bio_wr_byte(int, int);
-void vfs_fseek(void* f, int off, int whence);
-void* m_alloc(int size, const char* tag);
-void m_free_debug(void* p);
-int dl1quant(void* dst, void* src, int w, int h, int mode, int pitch, void* fmt);
+VFS_FILE* vfs_TFindFileAndDir(char* path, VFS_DIR* root, VFS_DIR** found_dir);
+char* vfs_fgets(char* buffer, int size, char* stream);
 
 const unsigned int vfs_Crc32Table[256] = {
 	0,          0x77073096, 0xee0e612c, 0x990951ba, 0x76dc419,  0x706af48f, 0xe963a535, 0x9e6495a3, 0xedb8832,
@@ -94,23 +72,23 @@ unsigned int bio_crc32(unsigned char* buf, unsigned int n)
 /* ADDRESS: GOLDDE 0x00401040 */
 char* bio_strip(char* path)
 {
-	char* p;
-	char* q;
+	char* basename;
+	char* separator;
 
-	q = strrchr(path, '\\');
-	p = q + 1;
-	if (q == 0) {
-		p = path;
+	separator = strrchr(path, '\\');
+	basename = separator + 1;
+	if (separator == 0) {
+		basename = path;
 	}
-	q = strrchr(p, '/');
-	if (q != 0) {
-		p = q + 1;
+	separator = strrchr(basename, '/');
+	if (separator != 0) {
+		basename = separator + 1;
 	}
-	q = strrchr(path, '.');
-	if (q != 0) {
-		*q = 0;
+	separator = strrchr(path, '.');
+	if (separator != 0) {
+		*separator = 0;
 	}
-	return p;
+	return basename;
 }
 
 /* ADDRESS: GOLDDETL 0x00401090 */
@@ -129,26 +107,26 @@ int bio_fileexists(char* path)
 /* ADDRESS: GOLDDE 0x004010b0 */
 char* vfs_ReadConfigLine(void* stream)
 {
-	int i;
-	char* p;
+	int last;
+	char* line;
 
-	while (vfs_fgets(vfs_ConfigLineBuffer, 0x100, stream)) {
-		i = strlen(vfs_ConfigLineBuffer) - 1;
-		while (i > -1 && (vfs_ConfigLineBuffer[i] == '\n' || vfs_ConfigLineBuffer[i] == '\r' ||
-						  vfs_ConfigLineBuffer[i] == '\t' || vfs_ConfigLineBuffer[i] == ' ')) {
-			i--;
+	while (vfs_fgets(vfs_ConfigLineBuffer, sizeof(vfs_ConfigLineBuffer), stream)) {
+		last = strlen(vfs_ConfigLineBuffer) - 1;
+		while (last > -1 && (vfs_ConfigLineBuffer[last] == '\n' || vfs_ConfigLineBuffer[last] == '\r' ||
+							 vfs_ConfigLineBuffer[last] == '\t' || vfs_ConfigLineBuffer[last] == ' ')) {
+			last--;
 		}
-		if (i < 0) {
+		if (last < 0) {
 			continue;
 		}
-		vfs_ConfigLineBuffer[i + 1] = 0;
-		p = vfs_ConfigLineBuffer;
-		while (*p != 0 && (*p == '\n' || *p == '\r' || *p == '\t' || *p == ' ')) {
-			p++;
+		vfs_ConfigLineBuffer[last + 1] = 0;
+		line = vfs_ConfigLineBuffer;
+		while (*line != 0 && (*line == '\n' || *line == '\r' || *line == '\t' || *line == ' ')) {
+			line++;
 		}
-		if (*p != 0 && *p != ';') {
-			strupr(p);
-			return p;
+		if (*line != 0 && *line != ';') {
+			strupr(line);
+			return line;
 		}
 	}
 	return 0;

@@ -95,15 +95,6 @@ extern unsigned char d3_HardwareRendering;
 int ahm_ReloadProtoParam_2;
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern int main_MessageHook;
-#endif
-extern HWND main_GameWindow;
-extern char main_WindowActivated;
-extern int main_WindowMinimized;
-extern int main_ScreenWidth;
-extern int main_ScreenHeight;
-
 #pragma data_seg(".data")
 int cut_PendingCutscenesReady = 1;
 int gm_DebugSetupLogFlag = 1;
@@ -367,12 +358,6 @@ typedef struct rec5 {
 
 /* Shared externs */
 
-extern int main_FrameLoopDepth;
-extern int main_BaseFrameLoopDepth;
-extern char d2_FormsPath[256];
-extern int d2_CurrentElementId;
-extern int d2_SuppressOverlay;
-extern int d3e_EventHandlerResolver;
 extern ScreenSize main_ScreenSizes[3];
 
 extern char* d2_CurrentWindow;
@@ -381,19 +366,10 @@ extern unsigned char hst_HistoryTextActive;
 extern char* sv_ClickedObjekt;
 
 extern int d2_GroundplanDirtyFlag;
-extern int cut_SkipMode;
-extern int d3snd_FootstepSampleBank;
-extern char d3_FloorFogClampEnabled;
-extern char* SonnenstrahlenObjekt;
-extern int d2_InfoPanelFormId;
-extern int hst_DueHistoryScrollActive;
 extern float gm_BuildingOpenHours[];
 extern float gm_BuildingCloseHours[];
 extern unsigned short* gm_CityEntity;
 extern unsigned char ls_SaveSlotIndex;
-extern int d2_SceneOverlayModalCount;
-extern int cm_SessionQuitEntityId;
-extern float msx_MasterFadeTarget;
 
 #if defined(REBREW_GOLD)
 extern char* d2_GoldUiDrawingSurface;
@@ -759,21 +735,21 @@ void hst_SetHistoryScrollModeFlag(unsigned char v);
 void main_SetLanguageByName(char* language);
 
 /* ADDRESS: GOLDTL 0x00537fe0 */
-int __stdcall main_FilterMenuMessageHook(int nCode, int wParam, void* lParam)
+int CALLBACK main_FilterMenuMessageHook(int nCode, int wParam, void* lParam)
 {
-	int x;
-	int s;
+	int controlState;
+	int controlDown;
 
 	if (nCode == 0) {
-		x = GetAsyncKeyState(0x11);
-		s = (short) x >> 15;
-		if (*(int*) lParam == 0x1b && s) {
+		controlState = GetAsyncKeyState(VK_CONTROL);
+		controlDown = (short) controlState >> 15;
+		if (*(int*) lParam == VK_ESCAPE && controlDown) {
 			return 1;
 		}
-		if (*(int*) lParam == 9 && (*(unsigned char*) ((char*) lParam + 8) & 0x20)) {
+		if (*(int*) lParam == VK_TAB && (*(unsigned char*) ((char*) lParam + 8) & 0x20)) {
 			return 1;
 		}
-		if (*(int*) lParam == 0x1b && (*(unsigned char*) ((char*) lParam + 8) & 0x20)) {
+		if (*(int*) lParam == VK_ESCAPE && (*(unsigned char*) ((char*) lParam + 8) & 0x20)) {
 			return 1;
 		}
 	}
@@ -784,21 +760,26 @@ int __stdcall main_FilterMenuMessageHook(int nCode, int wParam, void* lParam)
 /* ADDRESS: GOLDDE 0x005315c0 */
 void main_TimerEvent(void)
 {
-	int t;
-	int h;
-	int m;
+	int elapsedSeconds;
+	int hours;
+	int minutes;
 
-	if (((*(unsigned short*) ((char*) &app_RuntimeRecords.gm_SyncGameTime + 0x4)) < 0x17 &&
-		 (*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4)) < 0x17) ||
+	if ((((GAME_TIMESTAMP*) &app_RuntimeRecords.gm_SyncGameTime)->hour < 0x17 &&
+		 ((GAME_TIMESTAMP*) &gm_ClockTimestampNow)->hour < 0x17) ||
 		(gm_ClientModeFlags & 0x80) != 0) {
-		t = ((io_GameOptions.io_OptGameSpeed * 0.00625f + 0.5) * gm_BaseGameSpeedStep);
-		h = t / 3600;
-		m = (t - h * 3600) / 60;
-		gm_AddTime((char*) &app_RuntimeRecords.gm_SyncGameTime, h, m, t - (h * 60 + m) * 60);
+		elapsedSeconds = ((io_GameOptions.io_OptGameSpeed * 0.00625f + 0.5) * gm_BaseGameSpeedStep);
+		hours = elapsedSeconds / 3600;
+		minutes = (elapsedSeconds - hours * 3600) / 60;
+		gm_AddTime(
+			(char*) &app_RuntimeRecords.gm_SyncGameTime,
+			hours,
+			minutes,
+			elapsedSeconds - (hours * 60 + minutes) * 60
+		);
 	}
 }
 
-int __stdcall main_ToggleSiblingWindowCallback(int window, int enable)
+int CALLBACK main_ToggleSiblingWindowCallback(int window, int enable)
 {
 	if (window != (int) main_GameWindow) {
 		if (IsWindowVisible((HWND) window) != 0) {
@@ -1892,11 +1873,10 @@ int main_OpenGameEngine(void)
 }
 #endif
 
-#if defined(REBREW_GOLD)
 #define WINDOW_VERSION_BUF main_ConnEntries.main_WindowVersionBuf
+#if defined(REBREW_GOLD)
 #define WINDOW_FULLSCREEN_MODE 3
 #else
-#define WINDOW_VERSION_BUF main_ConnEntries.main_WindowVersionBuf
 #define WINDOW_FULLSCREEN_MODE 0
 #endif
 /* ADDRESS: GOLDDETL 0x00520890 */
@@ -1973,9 +1953,7 @@ int main_OpenWindow(HINSTANCE inst, int unused, int windowed)
 	}
 	return 1;
 }
-#if defined(REBREW_GOLD)
 #undef WINDOW_VERSION_BUF
-#endif
 #undef WINDOW_FULLSCREEN_MODE
 
 /* ADDRESS: GOLDDETL 0x00520aa0 */
@@ -2230,20 +2208,19 @@ int main_JoinNetworkGame(void)
  * Network game browser: poll the advertised sessions, build one list row per
  * compatible host (name, map, players, ping) and drive the modal dialog.
  */
+#define BROWSER_RADIO_SELECTION ((int) d2_FramePool.d2_RadioGroups + 0x8)
 #if defined(REBREW_GOLD)
 #define BROWSER_CONTROL_STRIDE 0x2ec
 #define BROWSER_CONTROL_FLAGS 0x4c
 #define BROWSER_CONTROL_KIND 0x1c0
 #define BROWSER_WINDOW_STRIDE 0x3c4
 #define BROWSER_WINDOW_FONT ((int) ((D2_WINDOW_ENTRY_VIEW*) (&d2_FramePool.d2_Windows)) + 0x26c)
-#define BROWSER_RADIO_SELECTION ((int) d2_FramePool.d2_RadioGroups + 0x8)
 #else
 #define BROWSER_CONTROL_STRIDE 0x2f4
 #define BROWSER_CONTROL_FLAGS 0x5c
 #define BROWSER_CONTROL_KIND 0x1d0
 #define BROWSER_WINDOW_STRIDE 0x3cc
 #define BROWSER_WINDOW_FONT ((int) ((char*) &d2_FramePool.d2_Windows + 0x27c))
-#define BROWSER_RADIO_SELECTION ((int) d2_FramePool.d2_RadioGroups + 0x8)
 #endif
 
 /* One announced session, as bc_LookupServer fills it. */
@@ -3339,9 +3316,7 @@ void main_Menue(void)
 #undef WM_MOUSEHWHEEL_VALUE
 #undef WM_GETMINMAXINFO_VALUE
 #undef D3DERR_DEVICELOST_VALUE
-#ifdef d2_ReleaseQuadVertexBufferThunk
 #undef d2_ReleaseQuadVertexBufferThunk
-#endif
 
 /* 1. gm_InitCivicBuildings (GOLDTL 0x0053abe0) */
 
@@ -4046,11 +4021,7 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 					(int) pos[2],
 					0x28,
 					0x5a,
-#if defined(REBREW_GOLD)
 					""
-#else
-					""
-#endif
 				);
 			}
 			if (character != 0) {
@@ -4062,11 +4033,7 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 				} while (((CH_CHARACTER_RECORD*) character)->active_action.s32 != 0);
 				ch_Kill(character);
 			}
-#if defined(REBREW_GOLD)
 			if ((*(char*) ((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0x8)) == 0) {
-#else
-			if ((*(char*) ((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0x8)) == 0) {
-#endif
 				idx = idx % maenner_count;
 				if (idx < 0) {
 					idx = maenner_count - 1;
@@ -4086,11 +4053,7 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 				(d2_NewGameSlots.d2_MenuPlayerSetup + 0x55)[i] = c;
 				i++;
 			} while (c != 0);
-#if defined(REBREW_GOLD)
 			(*(int*) ((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0x88)) = gm_FindHeadIconIndex(name) + 0x639;
-#else
-			(*(int*) ((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0x88)) = gm_FindHeadIconIndex(name) + 0x639;
-#endif
 			character = ch_Load(name, pos);
 			ch_MoveToDummy(character, dummy_spieler);
 			ch_SetVisible(character, 0);
@@ -4740,11 +4703,10 @@ unsigned int main_ChoosePlayer(int flags)
 #define PLAYER_CONTROL_RESOURCE(id) (((D2_CONTROL_TL*) d2_GuiElementTable)[id].resource_id)
 #endif
 
-#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 #define PLAYER_RADIO_SELECTED ((int) d2_FramePool.d2_RadioGroups + 0x8)
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 #define PLAYER_RADIO_IDS ((int) d2_FramePool.d2_RadioGroups + 0xc)
 #else
-#define PLAYER_RADIO_SELECTED ((int) d2_FramePool.d2_RadioGroups + 0x8)
 #define PLAYER_RADIO_IDS ((int) &d2_FramePool.d2_RadioGroups + 0xc)
 #endif
 /* ADDRESS: GOLD 0x00536430 */
@@ -6211,17 +6173,10 @@ void main_LoadingFormAppears(void)
 	d2_ClearScreen();
 	d2_UpdateViewportCenter(0x24087);
 	d2_SetBackdropResource(gm_RandomMod(2) == 1 ? 0x78e : 0x791);
-#if defined(REBREW_GOLD)
 	d2_BoundsBlock.d2_DirtyMaxX = -1;
 	d2_BoundsBlock.d2_DirtyMinX = -1;
 	d2_BoundsBlock.d2_DirtyMaxY = -1;
 	d2_BoundsBlock.d2_DirtyMinY = -1;
-#else
-	d2_BoundsBlock.d2_DirtyMaxX = -1;
-	d2_BoundsBlock.d2_DirtyMinX = -1;
-	d2_BoundsBlock.d2_DirtyMaxY = -1;
-	d2_BoundsBlock.d2_DirtyMinY = -1;
-#endif
 	d3_SetViewVolume(
 		(float) d2_ViewportWidth,
 		(float) (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)),
@@ -7496,20 +7451,17 @@ void main_HotseatCleanUp(int idx)
 
 /* Black editor panel for the current 0x7f4ca0 entity: prints the building
  * and unit counters, then runs the modal 0x24087 message loop. */
-#if defined(REBREW_GOLD)
 #define SUMMARY_GAME_TIME ((char*) &gm_ClockTimestampNow)
 #define SUMMARY_ENTITY_ID_FIELD (((char*) (&spiel_ActorSlots.gm_EntitySlotTable)) + 4)
 #define SUMMARY_VOICE "RollenKurz_s_01"
+#if defined(REBREW_GOLD)
 #define SUMMARY_WINDOW_STRIDE 0x3c4
 #define SUMMARY_SCROLL_FIELD ((int) d2_FramePool.d2_Windows + 0x264)
 #define SUMMARY_ACCEPT_ACTION 0
 #define SUMMARY_TAX_FORMAT "$L%s %i%%:$R-%T$A"
 #else
-#define SUMMARY_VOICE "RollenKurz_s_01"
 #define SUMMARY_WINDOW_STRIDE 0x3cc
 #define SUMMARY_ACCEPT_ACTION 2
-#define SUMMARY_GAME_TIME ((char*) &gm_ClockTimestampNow)
-#define SUMMARY_ENTITY_ID_FIELD (((char*) (&spiel_ActorSlots.gm_EntitySlotTable)) + 4)
 #define SUMMARY_TAX_FORMAT ((int) "$L%s %i%%:$R-%T$A")
 #define SUMMARY_SCROLL_FIELD ((int) d2_FramePool.d2_Windows + 0x274)
 #endif
@@ -9588,26 +9540,16 @@ void main_ShowOutro(void)
 	}
 }
 
-#ifdef d2_ClearBackdropResource
 #undef d2_ClearBackdropResource
-#endif
-#ifdef d2_LoadingScreenTimerCallback
 #undef d2_LoadingScreenTimerCallback
-#endif
-#ifdef gm_SessionInitNoop
 #undef gm_SessionInitNoop
-#endif
-#ifdef gm_ClearMissionJobs
 #undef gm_ClearMissionJobs
-#endif
 #undef SLOTPTR
 #undef SLOT4
 #undef ENTTYPE
 #undef ENTCLASS
 #undef OBJBYTE
-#ifdef TURN_TRACE_NAME
 #undef TURN_TRACE_NAME
-#endif
 #undef TURN_ACCEPT_ACTION
 #undef TURN_WINDOW_STRIDE
 #undef TURN_WINDOW_FLAGS_BASE
@@ -9623,9 +9565,7 @@ void main_ShowOutro(void)
 #undef SUMMARY_TITLE_A
 #undef SUMMARY_TITLE_B
 #undef gm_CheckRoundDisc
-#ifdef gm_RunRoundPostActionsNoop
 #undef gm_RunRoundPostActionsNoop
-#endif
 #undef str_player_left_terminated
 #undef str_network_error_terminated
 #undef main_CheckDisc

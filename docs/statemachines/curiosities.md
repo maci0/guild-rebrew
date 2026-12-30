@@ -248,7 +248,7 @@ Machine: [Method selection for one entity](machines/ai/ai-method-selection.md) �
 
 When assigning workers, product order lookup compares against a zero-initialized slot field, missing nonzero active orders and allowing duplicates.
 
-Machine: [Holzfaeller interior HUD](machines/ui/ui-d2-holzfaeller-interior-hud.md) · Evidence: `GOLDTL 0x0059c000`, `lc_InitSlotInfo:33`, `d2_RunMetalProduktionDialog:117`, `d2_RunMetalProduktionDialog:146` · Basis: byte-verified C source
+Machine: [Holzfaeller interior HUD](machines/ui/ui-d2-holzfaeller-interior-hud.md) · Evidence: `GOLDTL 0x0059c000`, `lc_InitSlotInfo:33`, `d2_RunMetalProduktionDialog:113`, `d2_RunMetalProduktionDialog:142` · Basis: byte-verified C source
 
 ### Last rumor reads past array
 
@@ -942,7 +942,7 @@ Machine: [Action 0x97 alchemist essence boost](machines/actions/action-0x97-ahm-
 
 Forward and bidirectional pathfinding share a 16-bit generation counter, stamped on the starting node.
 
-Machine: [Grid path search](machines/game-rules/grid-path-search.md) · Evidence: `GOLDTL 0x00421890`, `GOLDTL 0x004214c0`, `RunForwardPathSearch:25`, `pf_DoFindPath:27` · Basis: byte-verified C source
+Machine: [Grid path search](machines/game-rules/grid-path-search.md) · Evidence: `GOLDTL 0x00421890`, `GOLDTL 0x004214c0`, `pf_DoFindPathForward:25`, `pf_DoFindPath:27` · Basis: byte-verified C source
 
 ### Foreign market drains command queue
 
@@ -1002,7 +1002,7 @@ Machine: [Rain effect option list](machines/engine3d/d3-rain-effect-options.md) 
 
 `upd_particle` adds velocity directly per callback; elapsed time affects vertical velocity and size.
 
-Machine: [Blood spray burst](machines/engine3d/d3-blood-spray-particles.md) · Evidence: `GOLDTL 0x0040fb80`, `GOLDTL 0x0040f9d0`, `ecmd_CreateParticle:12`, `upd_particle:9` · Basis: byte-verified C source
+Machine: [Blood spray burst](machines/engine3d/d3-blood-spray-particles.md) · Evidence: `GOLDTL 0x0040fb80`, `GOLDTL 0x0040f9d0`, `ecmd_CreateParticle:12`, `upd_particle:10` · Basis: byte-verified C source
 
 ### Law book uses mismatched keys
 
@@ -1020,7 +1020,7 @@ Machine: [Council vote dialog](machines/ui/ui-d2-council-vote-dialog.md) · Evid
 
 After the normal cost check, planner rejects cannon shots if 1/4 of actor cash cannot cover the cost.
 
-Machine: [Cannon shot solution cache](machines/game-rules/cannon-shot-solution.md) · Evidence: `GOLDTL 0x004a6210`, `gm_ComputeCannonShot:85`, `gm_ComputeCannonShot:89` · Basis: byte-verified C source
+Machine: [Cannon shot solution cache](machines/game-rules/cannon-shot-solution.md) · Evidence: `GOLDTL 0x004a6210`, `gm_ComputeCannonShot:79-86`, `gm_ComputeCannonShot:90` · Basis: byte-verified C source
 
 ### Upgrade sets pending bit twice
 
@@ -1056,7 +1056,7 @@ Machine: [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) · Ev
 
 `d2_UpdateKanoneDialog` writes settings locally to shared cache (`0x009a921c`), not via command.
 
-Machine: [Kanone (cannon) aiming screen](machines/ui/ui-d2-kanone-ui.md) · Evidence: `GOLDTL 0x00588200`, `GOLDTL 0x009a921c`, `d2_UpdateKanoneDialog:107` · Basis: byte-verified C source
+Machine: [Kanone (cannon) aiming screen](machines/ui/ui-d2-kanone-ui.md) · Evidence: `GOLDTL 0x00588200`, `GOLDTL 0x009a921c`, `d2_UpdateKanoneDialog:81` · Basis: byte-verified C source
 
 ### Skipping birth skips RNG draws
 
@@ -1122,7 +1122,7 @@ Machine: [Turn round of a cutscene](machines/cutscenes/cut-combat-turn-round.md)
 
 Adds 0.5 before truncating; cell may start past sample point, evaluating with negative fraction.
 
-Machine: [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) · Evidence: `GOLDTL 0x00441720`, `d3fl_Project:35`, `d3fl_Project:56` · Basis: byte-verified C source
+Machine: [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) · Evidence: `GOLDTL 0x00441720`, `d3fl_Project:35`, `d3fl_Project:57` · Basis: byte-verified C source
 
 ### AI profession change grants +8 AP
 
@@ -1134,7 +1134,7 @@ Machine: [Run: change profession](machines/ai/ai-run-change-profession.md) · Ev
 
 Missing ware becomes subgoal only if `market_price >= hall_cash`; lower prices take the separate funding path.
 
-Machine: [AI method 0x39 Upgrade Zunft (pick)](machines/ai/ai-start-upgrade-zunft.md) · Evidence: `GOLDTL 0x004a04b0`, `am_PssblUpgradeZunft:46`, `am_PssblUpgradeZunft:95`, `am_PssblUpgradeZunft:114` · Basis: byte-verified C source
+Machine: [AI method 0x39 Upgrade Zunft (pick)](machines/ai/ai-start-upgrade-zunft.md) · Evidence: `GOLDTL 0x004a04b0`, `am_PssblUpgradeZunft:48`, `am_PssblUpgradeZunft:97`, `am_PssblUpgradeZunft:116` · Basis: byte-verified C source
 
 ### Buildings share scene slot by category
 
@@ -1176,7 +1176,7 @@ Machine: [Night watchman announcements (action 0x73)](machines/actions/action-ni
 
 Closes oldest popup started before now; if all started now, new message gets no popup.
 
-Machine: [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md) · Evidence: `GOLDTL 0x005455b0`, `GOLDTL 0x00545670`, `d2_EvictOldestActionPopupSlot:13-22`, `he_OpenForm:20` · Basis: byte-verified C source
+Machine: [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md) · Evidence: `GOLDTL 0x005455b0`, `GOLDTL 0x00545670`, `d2_EvictOldestActionPopupSlot:13-23`, `he_OpenForm:22` · Basis: byte-verified C source
 
 ### Room bind clears item bits locally
 

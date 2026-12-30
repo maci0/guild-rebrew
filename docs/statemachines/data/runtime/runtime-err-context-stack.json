@@ -290,7 +290,7 @@
         "err_DoLog"
       ],
       "doc": "Walks from the top frame down to the base and logs each one at severity 0x400 (___tracker.log).",
-      "src": "tr_log:8"
+      "src": "tr_log:8-13"
     },
     {
       "from": "unallocated",

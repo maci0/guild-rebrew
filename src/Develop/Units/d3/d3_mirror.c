@@ -136,7 +136,6 @@ extern int* d3_PolyListWritePtr;
 extern int d3_PolyListCount;
 extern void* d3_MirrorObject;
 
-void m_free_debug(void* block);
 unsigned char d3_ObjectMirrorVisible(char* object, char* context);
 
 void d3r_CamNormal(Object*, char*, Vec3*, Vec3*);
@@ -201,15 +200,15 @@ unsigned char CreateOutlineFromPoints(float** points, unsigned int count, unsign
 	unsigned char* used;
 	float* start;
 	float* end;
-	float* a;
-	float* b;
+	float* candidate_start;
+	float* candidate_end;
 	unsigned int outline_count;
 	unsigned int first;
 	unsigned int last;
 	unsigned int i;
 	unsigned int k;
 	D3_OUTLINE_VEC direction;
-	D3_OUTLINE_VEC v;
+	D3_OUTLINE_VEC candidate_direction;
 	D3_OUTLINE_VEC reversed;
 
 	if (count < 3) {
@@ -236,7 +235,7 @@ unsigned char CreateOutlineFromPoints(float** points, unsigned int count, unsign
 			}
 #else
 			/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of
-			 * eax), bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax,
+			 * eax), bytewise up to candidate_start 4-byte boundary, then dwords, then the tail. Clobbers eax,
 			 * ebx, ecx and edi; the compiler saves the ebx and edi it sees used. Asm because the
 			 * original likely used an inline asm fill macro, and no MSVC 6 memset spelling emits
 			 * this sequence (docs/handwritten-asm.md). */
@@ -249,14 +248,14 @@ unsigned char CreateOutlineFromPoints(float** points, unsigned int count, unsign
 				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
 				sub ebx, ecx         ; bytes left after the head
 				jle short FillTail1  ; too short for the aligned path: do it all bytewise
-				rep stosb            ; fill one byte at a time
+				rep stosb            ; fill one byte at candidate_start time
 				mov ecx, ebx         ; ecx = bytes after the head
 				and ebx, 3           ; ebx = tail bytes
 				shr ecx, 2           ; ecx = whole dwords
-				rep stosd            ; fill four bytes at a time
+				rep stosd            ; fill four bytes at candidate_start time
 			FillTail1:
 				add ecx, ebx         ; ecx = remaining bytes
-				rep stosb            ; fill one byte at a time
+				rep stosb            ; fill one byte at candidate_start time
 			}
 			/* clang-format on */
 #endif
@@ -274,16 +273,16 @@ unsigned char CreateOutlineFromPoints(float** points, unsigned int count, unsign
 		do {
 			for (i = 0; i < edge_count; i += 2) {
 				if (tried[i] == 0 && edges[i] == end) {
-					a = edges[i];
-					b = edges[i + 1];
-					v.x = a[0] - b[0];
-					v.y = a[1] - b[1];
-					v.z = a[2] - b[2];
-					vNormalize(&v.x);
-					reversed.x = -v.x;
-					reversed.y = -v.y;
-					reversed.z = -v.z;
-					if (vCmp(&direction.x, &v.x, 0.001f) || vCmp(&direction.x, &reversed.x, 0.001f)) {
+					candidate_start = edges[i];
+					candidate_end = edges[i + 1];
+					candidate_direction.x = candidate_start[0] - candidate_end[0];
+					candidate_direction.y = candidate_start[1] - candidate_end[1];
+					candidate_direction.z = candidate_start[2] - candidate_end[2];
+					vNormalize(&candidate_direction.x);
+					reversed.x = -candidate_direction.x;
+					reversed.y = -candidate_direction.y;
+					reversed.z = -candidate_direction.z;
+					if (vCmp(&direction.x, &candidate_direction.x, 0.001f) || vCmp(&direction.x, &reversed.x, 0.001f)) {
 						tried[i] = 1;
 						used[last] = 1;
 						last = i;
@@ -292,16 +291,16 @@ unsigned char CreateOutlineFromPoints(float** points, unsigned int count, unsign
 					}
 				}
 				if (tried[i] == 0 && edges[i + 1] == start) {
-					a = edges[i + 1];
-					b = edges[i];
-					v.x = a[0] - b[0];
-					v.y = a[1] - b[1];
-					v.z = a[2] - b[2];
-					vNormalize(&v.x);
-					reversed.x = -v.x;
-					reversed.y = -v.y;
-					reversed.z = -v.z;
-					if (vCmp(&direction.x, &v.x, 0.001f) || vCmp(&direction.x, &reversed.x, 0.001f)) {
+					candidate_start = edges[i + 1];
+					candidate_end = edges[i];
+					candidate_direction.x = candidate_start[0] - candidate_end[0];
+					candidate_direction.y = candidate_start[1] - candidate_end[1];
+					candidate_direction.z = candidate_start[2] - candidate_end[2];
+					vNormalize(&candidate_direction.x);
+					reversed.x = -candidate_direction.x;
+					reversed.y = -candidate_direction.y;
+					reversed.z = -candidate_direction.z;
+					if (vCmp(&direction.x, &candidate_direction.x, 0.001f) || vCmp(&direction.x, &reversed.x, 0.001f)) {
 						tried[i] = 1;
 						used[first] = 1;
 						first = i;
@@ -336,7 +335,7 @@ unsigned char CreateOutlineFromPoints(float** points, unsigned int count, unsign
 					}
 #else
 					/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte
-					 * of eax), bytewise up to a 4-byte boundary, then dwords, then the tail.
+					 * of eax), bytewise up to candidate_start 4-byte boundary, then dwords, then the tail.
 					 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees
 					 * used. Asm because the original likely used an inline asm fill macro, and no
 					 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
@@ -349,14 +348,14 @@ unsigned char CreateOutlineFromPoints(float** points, unsigned int count, unsign
 						and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
 						sub ebx, ecx         ; bytes left after the head
 						jle short FillTail2  ; too short for the aligned path: do it all bytewise
-						rep stosb            ; fill one byte at a time
+						rep stosb            ; fill one byte at candidate_start time
 						mov ecx, ebx         ; ecx = bytes after the head
 						and ebx, 3           ; ebx = tail bytes
 						shr ecx, 2           ; ecx = whole dwords
-						rep stosd            ; fill four bytes at a time
+						rep stosd            ; fill four bytes at candidate_start time
 					FillTail2:
 						add ecx, ebx         ; ecx = remaining bytes
-						rep stosb            ; fill one byte at a time
+						rep stosb            ; fill one byte at candidate_start time
 					}
 					/* clang-format on */
 #endif

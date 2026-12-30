@@ -22,27 +22,23 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 /* clang-format on */
 
-#ifndef max
-#define max(a, b) ((a) > (b) ? (a) : (b))
-#endif
-#ifndef min
-#define min(a, b) ((a) < (b) ? (a) : (b))
-#endif
+#define AI_MAX(a, b) ((a) > (b) ? (a) : (b))
+#define AI_MIN(a, b) ((a) < (b) ? (a) : (b))
 
 typedef struct {
 	unsigned short id;
 	char pad2[2];
 	int entity_id;
 	char pad8[0x54];
-	int x5c;
+	int spouse_entity_id;
 	char pad60[0xd0];
-	unsigned char x130;
+	unsigned char current_drive_id;
 	char pad131[0x35];
-	unsigned char x166;
-	unsigned char x167;
-	unsigned char x168;
+	unsigned char office_type;
+	unsigned char unknown_167;
+	unsigned char applied_office_type;
 	char pad169[0xb3];
-} Ent;
+} AI_PRIVILEGE_ENTITY_VIEW;
 
 /* SIZE 0x21c */
 typedef struct {
@@ -58,7 +54,7 @@ typedef struct {
 typedef struct {
 	int kind;
 	char pad4[0x218];
-	Ent* ent;
+	AI_PRIVILEGE_ENTITY_VIEW* ent;
 } Req;
 
 /* SIZE 0x220 */
@@ -212,9 +208,9 @@ static int ai_PrivTargetIds[3] = {0, 3, 7};
 /* ADDRESS: GOLDDETL 0x00496bd0 */
 /* ADDRESS: GOLD 0x004a8760 */
 /* ADDRESS: GOLDDE 0x004a8760 */
-int ai_CheckAction012Predicate(int unused1, Ent* e, Req* req, int unused4, Order* out)
+int ai_CheckAction012Predicate(int unused1, AI_PRIVILEGE_ENTITY_VIEW* e, Req* req, int unused4, Order* out)
 {
-	Ent* candidate_entity;
+	AI_PRIVILEGE_ENTITY_VIEW* candidate_entity;
 	int entity_id;
 	int role_kind;
 	int i;
@@ -222,25 +218,25 @@ int ai_CheckAction012Predicate(int unused1, Ent* e, Req* req, int unused4, Order
 	int cnt;
 	int tries;
 	float score;
-	Ent* p;
-	Ent* list[6];
+	AI_PRIVILEGE_ENTITY_VIEW* p;
+	AI_PRIVILEGE_ENTITY_VIEW* list[6];
 	Rec info;
 	Rec other;
 	OFFICE_SLOT recs[6];
 
 	candidate_entity = 0;
 	if (req->kind == 1) {
-		if (e->x168 != 0) {
+		if (e->applied_office_type != 0) {
 			return 0;
 		}
 		entity_id = e->entity_id;
-		role_kind = e->x166;
+		role_kind = e->office_type;
 	}
 	else if (req->kind == 2) {
 		if (req->ent == 0) {
 			return 0;
 		}
-		role_kind = req->ent->x166;
+		role_kind = req->ent->office_type;
 		entity_id = req->ent->entity_id;
 	}
 	else {
@@ -276,7 +272,7 @@ int ai_CheckAction012Predicate(int unused1, Ent* e, Req* req, int unused4, Order
 		}
 		tries--;
 	}
-	if (candidate_entity != 0 && e->x5c != candidate_entity->entity_id) {
+	if (candidate_entity != 0 && e->spouse_entity_id != candidate_entity->entity_id) {
 		out->type = 7;
 		out->entity_id = candidate_entity->entity_id;
 		return 1;
@@ -284,14 +280,14 @@ int ai_CheckAction012Predicate(int unused1, Ent* e, Req* req, int unused4, Order
 	if (info.x8 == 3 || info.x8 == 6 || info.x8 == 9) {
 		return 0;
 	}
-	if (e->x130 != 7) {
+	if (e->current_drive_id != 7) {
 		return 0;
 	}
 	i = gm_RandomMod(6);
 	for (tries = 6; tries != 0; i = (i + 1) % 6) {
 		p = list[i];
 		if (p != 0 && entity_id != p->entity_id) {
-			if (amt_GetAmtProtByAmtType(p->x166, &other) == 0) {
+			if (amt_GetAmtProtByAmtType(p->office_type, &other) == 0) {
 				return 0;
 			}
 			if (other.x8 > info.x8 && recs[i].status == 1) {
@@ -304,7 +300,7 @@ int ai_CheckAction012Predicate(int unused1, Ent* e, Req* req, int unused4, Order
 		}
 		tries--;
 	}
-	if (candidate_entity != 0 && e->x5c != candidate_entity->entity_id) {
+	if (candidate_entity != 0 && e->spouse_entity_id != candidate_entity->entity_id) {
 		out->type = 7;
 		out->entity_id = candidate_entity->entity_id;
 		return 1;
@@ -347,7 +343,7 @@ int ai_CheckAction01cPredicate(char* unused1, char* actor, char* ctx, char* unus
 	out[0] = 7;
 	*(int*) (out + 4) =
 		((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[(unsigned short) idx].entity_id;
-	*(int*) (out + 8) = min(max(gm_RandomMod(*(int*) (actor + 0x194) / 2), 1), 5);
+	*(int*) (out + 8) = AI_MIN(AI_MAX(gm_RandomMod(*(int*) (actor + 0x194) / 2), 1), 5);
 	return 1;
 }
 
@@ -375,9 +371,8 @@ int ai_PrivilegeAction33AlwaysAllowed(void);
 /* ADDRESS: GOLDDE 0x004a8c20 */
 int ai_CheckUseTrankPredicate(int unused, char* entity)
 {
-	if (*(unsigned int*) (entity + 4) % 4 == (unsigned int) ((*(int*) &gm_ClockTimestampNow) % 4) &&
-		*(unsigned int*) (entity + 4) % 8 ==
-			(unsigned int) ((unsigned short) (*(int*) ((char*) &gm_ClockTimestampNow + 0x4)) % 8)) {
+	if (*(unsigned int*) (entity + 4) % 4 == (gm_ClockTimestampNow.a % 4) &&
+		*(unsigned int*) (entity + 4) % 8 == ((unsigned short) gm_ClockTimestampNow.b % 8)) {
 		return gm_RandomMod(4) == 0;
 	}
 	return 0;
@@ -474,9 +469,9 @@ int ai_CheckAction028Predicate(char* unused1, char* actor, char* unused3, char* 
 /* ADDRESS: GOLDTL 0x004a9000 */
 /* ADDRESS: GOLDDETL 0x00497340 */
 /* ADDRESS: GOLDDE 0x004a8ee0 */
-int ai_CheckAction029Predicate(int unused, char* e)
+int ai_CheckAction029Predicate(int unused, char* actor)
 {
-	if (gm_MapEntityStatRange(*(unsigned char*) (e + 0x164)) == 7 && gm_RandomMod(3) != 0) {
+	if (gm_MapEntityStatRange(*(unsigned char*) (actor + 0x164)) == 7 && gm_RandomMod(3) != 0) {
 		return 1;
 	}
 	return gm_RandomMod(4) == 0;
@@ -577,8 +572,7 @@ int ai_CheckAction02cPredicate(int unused1, char* e, int unused3, int unused4, c
 /* ADDRESS: GOLDDE 0x004a9150 */
 int ai_CheckAction02dPredicate(int unused, char* actor)
 {
-	if (*(int*) (actor + 0x194) >= 8 &&
-		*(unsigned int*) (actor + 4) % 4 == (unsigned int) ((*(int*) &gm_ClockTimestampNow) % 4) &&
+	if (*(int*) (actor + 0x194) >= 8 && *(unsigned int*) (actor + 4) % 4 == (gm_ClockTimestampNow.a % 4) &&
 		gm_RandomMod(4) == 0) {
 		return 1;
 	}
@@ -596,15 +590,14 @@ int ai_PreparePrivWerbung(int unused1, char* actor, int ctx, int unused4, char* 
 	int n;
 	int kind;
 
-	if ((*(int*) &gm_ClockTimestampNow) % 4 == (*(int*) (actor + 4) & 3) &&
-		!gm_LookupEntityRecordById(*(int*) (actor + 0x5c))) {
+	if (gm_ClockTimestampNow.a % 4 == (*(int*) (actor + 4) & 3) && !gm_LookupEntityRecordById(*(int*) (actor + 0x5c))) {
 		for (p = he_ff_Handlung(1, 0, 0x41); p; p = he_fn_Handlung()) {
 			if (p->f_b0 == *(int*) (actor + 4) || p->f_ac.s32 == *(int*) (actor + 4)) {
 				return 0;
 			}
 		}
 		kind = (actor[9] ? -1 : 0) + 0xc0140a;
-		n = amt_SelectPlayerWerbung((unsigned short*) actor, 0xc, kind, 30.0f, 100.0f, (unsigned short*) ids);
+		n = amt_SelectPlayerWerbung((unsigned short*) actor, 0xc, kind, 30.0f, 100.0f, ids);
 		if (n) {
 			out[0] = 7;
 			*(int*) (out + 4) =
@@ -1158,7 +1151,7 @@ int ai_ExecuteAmtAction(char* entity, char* cmd, char* params)
 	default:
 		return 0;
 	}
-	return !(prv_EvalPriv(k, (void*) entity, (int) &query) & 0x60);
+	return !(prv_EvalPriv(k, entity, (int) &query) & 0x60);
 }
 
 /* ADDRESS: GOLDTL 0x004aa240 */
@@ -1335,7 +1328,7 @@ int aimp_ExecActivePrivs(unsigned short* actor, char* request, char* context)
 	default:
 		return 0;
 	}
-	sprintf(npc_selection_text, "NPC %s <%i> w\xe4hlt %s", actor + 0x18, (int) *actor, privilege_label);
+	sprintf(npc_selection_text, "NPC %s <%i> w\xe4hlt %s", actor + 0x18, *actor, privilege_label);
 	privilege_result = prv_EvalPriv(*(int*) (request + 4), actor, (int) privilege_query);
 	return 0 == (privilege_result & 0x60);
 }
@@ -1418,7 +1411,7 @@ int ai_SelectDrohenTarget(char* entity, char* res, char* out)
 		}
 		*(double*) vb = gm_CalcEntityFavor(*(unsigned short*) entity, target->entity_index.u16, 1);
 		r = gm_RandomMod(0x3d) & 0xffff;
-		if ((double) r + 20.0 > *(double*) vb) {
+		if (r + 20.0 > *(double*) vb) {
 			r = gm_RandomMod(4) & 0xffff;
 			if (d[i] < r + 2) {
 				out[0] = 7;
@@ -1454,15 +1447,7 @@ int ai_SelectAnschwaerzenTargets(short* entity, int unused, char* result)
 		return 0;
 	}
 	ids[0] = *entity;
-	if (amt_SelectPlayerFilteredCsh(
-			entity,
-			0xf00500,
-			4,
-			(char*) ids,
-			0.0f,
-			(float) (gm_RandomMod(0x10) + 33.0),
-			&src
-		) == 0) {
+	if (amt_SelectPlayerFilteredCsh(entity, 0xf00500, 4, (char*) ids, 0.0f, (gm_RandomMod(0x10) + 33.0), &src) == 0) {
 		return 0;
 	}
 	ids[1] = src;
@@ -1507,10 +1492,10 @@ int aip_ExecPamphlet(char* actor, int unused, char* x)
 	msg[0x36] = 2;
 	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (actor + 4);
 	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (actor + 4);
-	((HE_MESSAGE_35*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
-	((HE_MESSAGE_35*) msg)->game_time_hour = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
-	((HE_MESSAGE_35*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
-	((HE_MESSAGE_35*) msg)->game_time_tail = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
+	((HE_MESSAGE_35*) msg)->game_time = gm_ClockTimestampNow.a;
+	((HE_MESSAGE_35*) msg)->game_time_hour = gm_ClockTimestampNow.b;
+	((HE_MESSAGE_35*) msg)->game_time_slice = gm_ClockTimestampNow.c;
+	((HE_MESSAGE_35*) msg)->game_time_tail = gm_ClockTimestampNow.d;
 	msg[0x6d] = gm_RandomMod(0x1d);
 	((HE_MESSAGE_35*) msg)->target_entity_id = target->entity_id.s32;
 	cm_SendLogAction("aip_ExecPamphlet");
@@ -1566,13 +1551,13 @@ int aip_ExecAnschwaerzen(char* actor, int unused, char* x)
 	*(int*) (msg + 0x5c) = *(int*) (actor + 4);
 	*(int*) (msg + 0x58) = *(int*) (x + 4);
 	*(int*) (msg + 0x60) = *(int*) (x + 8);
-	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
+	((HE_MESSAGE_HEADER*) msg)->game_time = gm_ClockTimestampNow.a;
 	msg[4] = 0x2f;
 	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 	msg[0x36] = 1;
-	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
-	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
-	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
+	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_ClockTimestampNow.b;
+	((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_ClockTimestampNow.c;
+	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_ClockTimestampNow.d;
 	cm_SendLogAction("aip_ExecAnschwaerzen");
 	cm_SendCopyEntityData(msg);
 	cm_RequestModifyHealth(*(int*) (actor + 4), -3);
@@ -1734,19 +1719,19 @@ int ai_FindDunkleEckeTarget(unsigned short* actor, AM_METHOD_RESULT* first_out, 
 /* ADDRESS: GOLDDE 0x004aafb0 */
 int ai_DispatchDunkleEcke(char* actor, char* target, char* secondary)
 {
-	MsgF8 m;
-	int flen;
-	MsgF8* fdest;
+	MsgF8 message;
+	int message_size;
+	MsgF8* message_dest;
 
-	flen = sizeof(m);
-	fdest = &m;
+	message_size = sizeof(message);
+	message_dest = &message;
 #ifdef NOASM
 	{
-		char* fill_dst_ = (char*) (fdest);
-		int fill_len_ = (int) (flen);
+		char* destination = (char*) (message_dest);
+		int remaining = (int) (message_size);
 
-		while (fill_len_-- > 0) {
-			*fill_dst_++ = 0;
+		while (remaining-- > 0) {
+			*destination++ = 0;
 		}
 	}
 #else
@@ -1757,8 +1742,8 @@ int ai_DispatchDunkleEcke(char* actor, char* target, char* secondary)
 	 * (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
-		mov edi, fdest       ; edi = destination
-		mov ebx, flen        ; ebx = byte count
+		mov edi, message_dest       ; edi = destination
+		mov ebx, message_size        ; ebx = byte count
 		xor eax, eax         ; fill value 0
 		lea ecx, [edi+edi*2] ; ecx = 3 * destination
 		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -1775,17 +1760,17 @@ int ai_DispatchDunkleEcke(char* actor, char* target, char* secondary)
 	}
 	/* clang-format on */
 #endif
-	m.type = 0x74;
-	m.mode = 2;
-	m.from = *(int*) (actor + 4);
-	m.to = *(int*) (target + 4);
-	m.stamp.a = (*(int*) &gm_ClockTimestampNow);
-	m.stamp.b = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
-	m.stamp.c = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
-	m.stamp.d = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
-	m.to2 = *(int*) (target + 4);
-	m.with = *(int*) (secondary + 4);
-	cm_SendCopyEntityData((char*) &m);
+	message.type = 0x74;
+	message.mode = 2;
+	message.from = *(int*) (actor + 4);
+	message.to = *(int*) (target + 4);
+	message.stamp.a = gm_ClockTimestampNow.a;
+	message.stamp.b = gm_ClockTimestampNow.b;
+	message.stamp.c = gm_ClockTimestampNow.c;
+	message.stamp.d = gm_ClockTimestampNow.d;
+	message.to2 = *(int*) (target + 4);
+	message.with = *(int*) (secondary + 4);
+	cm_SendCopyEntityData((char*) &message);
 	gm_ModifyHealth(*(int*) (actor + 4), -1);
 	return 1;
 }
@@ -1848,7 +1833,7 @@ int ai_FindDunkleEckeStraftat(unsigned short* subject, AM_METHOD_RESULT* firstMe
 								(unsigned short*) &out2,
 								&out1
 							) != 0 &&
-							!((float) total * 0.05f < (float) val)) {
+							!(total * 0.05f < val)) {
 							amt_GetAmtProtByAmtType(
 								*(unsigned char*) ((out2 & 0xffff) * 0x21c +
 												   ((int) ((char*) &gm_ClockTimestampNow + 0x4) + 0x202)),

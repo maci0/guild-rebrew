@@ -35,7 +35,6 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/plant_record.h"
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
-#include "Develop/DieGildeAddOn/game/object_prototype.h" /* NOLINT(readability-duplicate-include): declares OBJECT_PROTOTYPE for the native build. */
 #include "Develop/DieGildeAddOn/game/plant_info.h"
 #include "Develop/DieGildeAddOn/game/season_slots.h"
 #include "Develop/Units/vfs/txt_text_ids.h"
@@ -10078,8 +10077,6 @@ typedef union {
 	Stats stats;
 	unsigned char msg[0x114];
 } MsgBuf;
-
-extern int gm_AllEntitiesControllable;
 
 extern void* cut_FindCutscene(int, int);
 /* ADDRESS: GOLDTL 0x0056b700 */

@@ -181,7 +181,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The file and function are named he_RunStreife, but the handler is registered for kind 67 together with he_AllocStreife (he_Open1:77) and all its strings say Streife (patrol).
+- The file and function are named he_RunStreife, but the handler is registered for kind 67 together with he_AllocStreife (he_Open1:75) and all its strings say Streife (patrol).
 - A -2 abort is handled by running state 1 with a flag that frees the record before the payment. If +0xd4 is set at that moment the abort is lost: the function overwrites action_state with 0x400 first (he_RunStreife:45-51).
 - he_AllocStreife: GOLD 0x005458c0, GOLDDE 0x00545670, GOLDTL 0x0054d840 and GOLDDETL 0x00533ce0.
 - The sprintf calls that build GOTO_START, GOTO_TARGET and GOTO_NEXT texts have no consumer in the function.

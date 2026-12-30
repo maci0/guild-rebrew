@@ -187,7 +187,7 @@
     "functions": ["pf_EvalFlds"],
     "verdict": "part-of",
     "machine": "grid-path-search",
-    "reason": "Expands one node of the path search into its eight neighbours, updating g, h, f, parent and the sorted open list. Native GOLDTL 0x00421ba0 computes the step cost as cost[type] times a direction factor (0x678c30) plus the parent's g and sums the column and row offset tables; the current C (pf_EvalFlds:24-33) does the same, so the machine needs no finding."
+    "reason": "Expands one node of the path search into its eight neighbours, updating g, h, f, parent and the sorted open list. Native GOLDTL 0x00421ba0 computes the step cost as cost[type] times a direction factor (0x678c30) plus the parent's g and sums the column and row offset tables; the current C (pf_EvalFlds:24-34) does the same, so the machine needs no finding."
   },
   {
     "functions": ["pf_FindPath"],

@@ -163,7 +163,7 @@
         "d3_InitUniverse"
       ],
       "doc": "The target has no object list, so d3_InitUniverse spawns its MegaCam and default lighting before the globals are loaded from the slot.",
-      "src": "d3_SelectUniverse:159"
+      "src": "d3_SelectUniverse:167"
     },
     {
       "from": "parked",
@@ -174,7 +174,7 @@
         "switched = quiet ? switched : 1"
       ],
       "doc": "Globals are loaded from the slot and d3_CurrentContextIndex and d3_ActiveScene are updated.",
-      "src": "d3_SelectUniverse:171"
+      "src": "d3_SelectUniverse:179"
     },
     {
       "from": "current",
@@ -185,7 +185,7 @@
         "switched = quiet ? switched : 1"
       ],
       "doc": "Selecting the current index does no work apart from the switched flag.",
-      "src": "d3_SelectUniverse:317"
+      "src": "d3_SelectUniverse:326"
     },
     {
       "from": "current",

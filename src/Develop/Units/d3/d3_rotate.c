@@ -4,7 +4,6 @@
 #include "Develop/Units/d3/client_scene_transform.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_object_view.h"
-#include "Develop/Units/d3/d3_object_view.h"
 #include <math.h>
 /* clang-format on */
 
@@ -68,8 +67,6 @@ struct Node {
 	char p1cc[0x30];
 	Node* parent;
 };
-
-struct Node;
 
 #if defined(REBREW_GOLD)
 /* SIZE 0x7c */
@@ -373,12 +370,20 @@ void d3r_World(char* object, float* in, float* out)
 }
 
 #endif
+/* These transforms use fields shared by both object views. */
+#ifdef REBREW_GOLD
+typedef D3_OBJECT_VIEW_GOLD D3_ROTATION_OBJECT;
+#else
+typedef D3_OBJECT_VIEW_TL D3_ROTATION_OBJECT;
+#endif
+
 /* ADDRESS: GOLD 0x00458b10 */
 /* ADDRESS: GOLDDETL 0x0044ad00 */
 /* ADDRESS: GOLDDE 0x00458b20 */
 void d3r_Cam(char* node, char* ref, Vec3* point, Vec3* out)
 {
 	float t[4];
+	const D3_ROTATION_OBJECT* camera = (const D3_ROTATION_OBJECT*) ref;
 
 	if ((node[OBJECT_FLAGS_OFF] & OBJECT_WORLD_SPACE_FLAG) == 0 && ref != 0) {
 #if defined(REBREW_GOLD)
@@ -386,15 +391,15 @@ void d3r_Cam(char* node, char* ref, Vec3* point, Vec3* out)
 #else
 		d3r_World(node, (float*) point, t);
 #endif
-		t[0] -= *(float*) (ref + 0x4c);
-		t[1] -= *(float*) (ref + 0x50);
-		t[2] -= *(float*) (ref + 0x54);
-		t[0] -= *(float*) (ref + 0x78);
-		t[1] -= *(float*) (ref + 0x7c);
-		t[2] -= *(float*) (ref + 0x80);
-		out->x = t[0] * *(float*) (ref + 0x18c) + t[1] * *(float*) (ref + 0x19c) + t[2] * *(float*) (ref + 0x1ac);
-		out->y = t[0] * *(float*) (ref + 0x190) + t[1] * *(float*) (ref + 0x1a0) + t[2] * *(float*) (ref + 0x1b0);
-		out->z = t[0] * *(float*) (ref + 0x194) + t[1] * *(float*) (ref + 0x1a4) + t[2] * *(float*) (ref + 0x1b4);
+		t[0] -= camera->positionX.f32;
+		t[1] -= camera->positionY.f32;
+		t[2] -= camera->positionZ.f32;
+		t[0] -= camera->positionOffsetX.f32;
+		t[1] -= camera->positionOffsetY.f32;
+		t[2] -= camera->positionOffsetZ.f32;
+		out->x = t[0] * camera->transformXX + t[1] * camera->transformYX + t[2] * camera->transformZX;
+		out->y = t[0] * camera->transformXY + t[1] * camera->transformYY + t[2] * camera->transformZY;
+		out->z = t[0] * camera->transformXZ + t[1] * camera->transformYZ + t[2] * camera->transformZZ;
 	}
 	else {
 #if defined(REBREW_GOLD)
@@ -413,19 +418,20 @@ void d3r_WorldMember(char* o, float* v, float* out)
 	float a;
 	float b;
 	float c;
+	const D3_ROTATION_OBJECT* object = (const D3_ROTATION_OBJECT*) o;
 
-	a = v[0] + *(float*) (o + 0x6c);
-	b = v[1] + *(float*) (o + 0x70);
-	c = v[2] + *(float*) (o + 0x74);
-	t[0] = a * *(float*) (o + 0x18c) + b * *(float*) (o + 0x19c) + c * *(float*) (o + 0x1ac);
-	t[1] = a * *(float*) (o + 0x190) + b * *(float*) (o + 0x1a0) + c * *(float*) (o + 0x1b0);
-	t[2] = a * *(float*) (o + 0x194) + b * *(float*) (o + 0x1a4) + c * *(float*) (o + 0x1b4);
-	t[0] -= *(float*) (o + 0x6c);
-	t[1] -= *(float*) (o + 0x70);
-	t[2] -= *(float*) (o + 0x74);
-	t[0] += *(float*) (o + 0x4c);
-	t[1] += *(float*) (o + 0x50);
-	t[2] += *(float*) (o + 0x54);
+	a = v[0] + object->transformOffsetX.f32;
+	b = v[1] + object->transformOffsetY.f32;
+	c = v[2] + object->transformOffsetZ.f32;
+	t[0] = a * object->transformXX + b * object->transformYX + c * object->transformZX;
+	t[1] = a * object->transformXY + b * object->transformYY + c * object->transformZY;
+	t[2] = a * object->transformXZ + b * object->transformYZ + c * object->transformZZ;
+	t[0] -= object->transformOffsetX.f32;
+	t[1] -= object->transformOffsetY.f32;
+	t[2] -= object->transformOffsetZ.f32;
+	t[0] += object->positionX.f32;
+	t[1] += object->positionY.f32;
+	t[2] += object->positionZ.f32;
 #if defined(REBREW_GOLD)
 	d3r_World((D3_OBJECT_VIEW_GOLD*) o, t, out);
 #else

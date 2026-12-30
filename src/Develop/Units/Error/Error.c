@@ -28,9 +28,7 @@ void (*err_PanicCallback)(void) = 0;
 void* g_crash_callback = 0;
 unsigned int err_LogOutputFlags = 0;
 char g_crash_dump_all_frames = 0;
-#if !defined(REBREW_SERVER)
 ERROR_STORAGE Error_Storage;
-#endif
 char err_LogPath[260];
 HANDLE err_conout;
 int WINAPI err_CrashHandler(EXCEPTION_POINTERS* pExceptionPointers);
@@ -925,7 +923,7 @@ found:
 		memcpy(arrow, "--> ", 5);
 
 		st4 = st[4];
-		flag = *(char*) &g_crash_dump_all_frames;
+		flag = g_crash_dump_all_frames;
 		extra = 0;
 		if (st4 == 0) {
 			st[4] = entry[1];

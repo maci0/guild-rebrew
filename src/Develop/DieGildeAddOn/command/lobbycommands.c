@@ -1,13 +1,28 @@
 #include "DieGildeAddOn/ai/ai_storage.h"
 #if defined(REBREW_SERVER)
-extern unsigned char
-	srv_ConnectionSlots[22566276]; /* 9 slots of stride 0x264264; owner bss_late.c, ends at srv_MaxPlayers */
 #include "../../Units/Error/error.h"
+#include "Develop/rebrew_globals.h"
 #include "command.h"
 
 #include <stdio.h>
 #include <string.h>
 
+#else
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/command/lb_lobby_player_id_table.h"
+#include "Develop/DieGildeAddOn/command/lobbycommands.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/text_log_record.h"
+#include "Develop/Units/d3/d3_object.h"
+
+#include <stdio.h>
+#include <string.h>
+
+#endif
+
+#if defined(REBREW_SERVER)
 /* SIZE 0x24 */
 typedef struct {
 	int count;
@@ -97,8 +112,6 @@ int lb_ExPlayerReadyStatus(unsigned int* player, unsigned char* msg)
 	err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x28c, "Got lb_ExPlayerReadyStatus", 1);
 	return 0;
 }
-
-extern int srv_MaxPlayers;
 
 /* Lobby handler: sends the current player list to a client.
  * Iterates player slots and writes connection info into the
@@ -485,27 +498,22 @@ int lb_ExLobbyServerCommand(unsigned int* player, unsigned char* msg)
 
 #else
 
-/* The client side of the lobby. */
-#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
-#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
-#include "Develop/DieGildeAddOn/command/command.h"
-#include "Develop/DieGildeAddOn/command/lb_lobby_player_id_table.h"
-#include "Develop/DieGildeAddOn/command/lobbycommands.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d2.v1/text_log_record.h"
-#include "Develop/Units/d3/d3_object.h"
-
-#include <stdio.h>
-#include <string.h>
-
+/* Client lobby handlers. */
 #pragma intrinsic(memcpy, memset)
 
-/* A lobby player: client id, ready flag, title at +0x12, name at +0x22. */
+/* Lobby player record shared with the network lobby UI. */
 #pragma pack(push, 1)
 typedef struct {
-	int v[21];
-	short w;
-	char b;
+	int client_id;
+	int ready;
+	unsigned char unknown_08[3];
+	unsigned char profession;
+	int coat_of_arms;
+	unsigned char gender;
+	unsigned char faith;
+	char first_name[16];
+	char last_name[16];
+	unsigned char unknown_32[0x25];
 } LB_PLAYER_RECORD;
 /* SIZE 0x57 */
 #pragma pack(pop)
@@ -607,20 +615,25 @@ char* lb_FindPlayerRecord(int id)
 /* ADDRESS: GOLDTL 0x004cdf40 */
 /* ADDRESS: GOLDDETL 0x004bb720 */
 /* ADDRESS: GOLDDE 0x004cd3c0 */
-void lb_AppendChatLog(int a, int b, char* s)
+void lb_AppendChatLog(int client_id, int channel, char* message)
 {
-	char* r;
+	LB_PLAYER_RECORD* player;
 
-	r = lb_GetPlayerRecord(a);
-	if (r != 0) {
-		sprintf(lobby_ChatLineStorage.lb_ChatLogRecords[lb_ChatWriteIndex].text, "%s %s", r + 0x12, r + 0x22);
+	player = (LB_PLAYER_RECORD*) lb_GetPlayerRecord(client_id);
+	if (player != 0) {
+		sprintf(
+			lobby_ChatLineStorage.lb_ChatLogRecords[lb_ChatWriteIndex].text,
+			"%s %s",
+			player->first_name,
+			player->last_name
+		);
 	}
 	else {
 		strcpy(lobby_ChatLineStorage.lb_ChatLogRecords[lb_ChatWriteIndex].text, "???????");
 	}
-	lobby_ChatLineStorage.lb_ChatLogRecords[lb_ChatWriteIndex].scene_entry_id = a;
-	lobby_ChatLineStorage.lb_ChatLogRecords[lb_ChatWriteIndex].b = b;
-	strcpy(lobby_ChatLineStorage.lb_ChatLogRecords[lb_ChatWriteIndex].name, s);
+	lobby_ChatLineStorage.lb_ChatLogRecords[lb_ChatWriteIndex].scene_entry_id = client_id;
+	lobby_ChatLineStorage.lb_ChatLogRecords[lb_ChatWriteIndex].b = channel;
+	strcpy(lobby_ChatLineStorage.lb_ChatLogRecords[lb_ChatWriteIndex].name, message);
 	lb_ChatWriteIndex++;
 	if (lb_ChatWriteIndex >= 15) {
 		lb_ChatWriteIndex = 0;
@@ -710,7 +723,7 @@ int lb_AreAllPlayersReady(void)
 			if (r == 0) {
 				return 0;
 			}
-			if (*(int*) (r + 4) == 1) {
+			if (((LB_PLAYER_RECORD*) r)->ready == 1) {
 				cnt++;
 			}
 		}

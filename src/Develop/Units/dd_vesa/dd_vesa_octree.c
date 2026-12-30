@@ -1,7 +1,7 @@
 /* clang-format off */
 #include <stdlib.h>
 #include <string.h>
-/* Colour quantiser: d3_OctreeLevelNodes[level] points to that level's nodes
+/* Colour quantiser: d3_OctreeLevels[level] points to that level's nodes
  * (8^level of them), d3_OctreeHeap is a heap of node references ordered by key,
  * and the palette it builds is d3_OctreePalette[3][0x100] (r, g, b planes). */
 typedef struct {
@@ -25,8 +25,6 @@ typedef struct {
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 
-extern COLOR_OCTREE_NODE* d3_OctreeLevels[6];
-extern OctRef* d3_OctreeHeap;
 void d3_SiftDownOctreeHeap();
 unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int width, int height, int dither);
 
@@ -106,7 +104,7 @@ void d3_InitOctreeTables(void)
 	for (i = -0xff; i <= 0xff; i++) {
 		(d3_OctreeSqDist + 0xff)[i] = i * i;
 	}
-	(*(int**) &d3_OctreeSqDiffTable) = d3_OctreeSqDist + 0xff;
+	d3_OctreeSqDiffTable = d3_OctreeSqDist + 0xff;
 }
 
 /* ADDRESS: GOLDDETL 0x00419b10 */

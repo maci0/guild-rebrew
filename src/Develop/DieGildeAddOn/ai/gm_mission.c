@@ -217,10 +217,6 @@ double gm_GetCityStatsSummary(float*);
 char* gm_LookupEntityRecordById(int id);
 void main_ExitToFrameHandler(void* handler_fn);
 void main_PlayGame(int skipBuildingInit);
-#if defined(REBREW_GOLD)
-extern unsigned char gm_PlayerCount;
-#endif
-extern int d2_HistoryMissionVoiceBank;
 int cm_RequestSysMessage(int a, void* b);
 void cm_StepCommandQueue(void);
 int d2_DispatchMissionBriefing(void);
@@ -240,7 +236,7 @@ void mis_ShowMasterNoncooperative(int flags);
 
 #if defined(REBREW_SERVER)
 signed char gm_SelectedMissionIndex = -2;
-#else
+#elif defined(REBREW_GOLD)
 extern signed char gm_SelectedMissionIndex;
 #endif
 

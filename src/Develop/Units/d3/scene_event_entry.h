@@ -1,7 +1,7 @@
-#ifndef G_67A470_H
-#define G_67A470_H
+#ifndef SCENE_EVENT_ENTRY_H
+#define SCENE_EVENT_ENTRY_H
 
-/* GOLDTL 0x67a470: 8 name/value pairs. */
+/* The event-name table is defined in d3_event.c. */
 typedef struct SCENE_EVENT_ENTRY {
 	char name[0x20];
 	int value;

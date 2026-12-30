@@ -216,7 +216,7 @@ int ai_PlanGraveyardAction0x90(char* actor, BUILDING_RECORD* building, char* req
 	h = gm_RandomMod(3);
 	*(int*) (req + 0x10) = 1;
 	*(int*) (req + 0xc) = building->entity_id.s32;
-	if ((unsigned int) ((h + 2) * (w + 2)) > ((ENTITY_SLOT*) actor)->action_points.u32) {
+	if (((h + 2) * (w + 2)) > ((ENTITY_SLOT*) actor)->action_points.u32) {
 		return 0;
 	}
 	if (!gm_ff_Objekt(building->object_list_head.s32, 2, 0, 0x211, 6)) {
@@ -572,7 +572,7 @@ int ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* out1, int
 		if (targetSlot != 0) {
 			out = gv_CalcGraveUpgradePrice((int) actorEntity, *graveSlot, targetSlot->slot_type, &busy);
 			treasury = gm_GetSeasonTreasury((int) actorEntity, gm_ActiveTownIndex);
-			if ((int) ((float) treasury * 0.22f) <= out) {
+			if ((int) (treasury * 0.22f) <= out) {
 				return 0;
 			}
 			out1[4] = 5;
@@ -591,7 +591,7 @@ int ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* out1, int
 			int price, dummy;
 			price = gv_CalcGravePrice((int) actorEntity, 0xff, targetSlot->slot_type, 1, &dummy);
 			treasury = gm_GetSeasonTreasury((int) actorEntity, gm_ActiveTownIndex);
-			if ((int) ((float) treasury * 0.22f) < price) {
+			if ((int) (treasury * 0.22f) < price) {
 				return 0;
 			}
 			out1[4] = 4;
@@ -650,24 +650,24 @@ int ai_RunUseSeance(void)
 /* ADDRESS: GOLDTL 0x004901d0 */
 /* ADDRESS: GOLDDETL 0x0047f080 */
 /* ADDRESS: GOLDDE 0x00490c10 */
-int ai_RegisterGraveyardMethods(char* e)
+int ai_RegisterGraveyardMethods(char* read_profile)
 {
-	AM_METHOD d;
+	AM_METHOD method;
 
 	{
-		char* p;
-		int len;
+		char* method_bytes;
+		int method_size;
 
-		len = sizeof(d);
-		p = (char*) &d;
+		method_size = sizeof(method);
+		method_bytes = (char*) &method;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 #ifdef NOASM
 		{
-			char* fill_dst_ = (char*) (p);
-			int fill_len_ = (int) (len);
+			char* destination = (char*) (method_bytes);
+			int remaining = (int) (method_size);
 
-			while (fill_len_-- > 0) {
-				*fill_dst_++ = 0;
+			while (remaining-- > 0) {
+				*destination++ = 0;
 			}
 		}
 #else
@@ -678,8 +678,8 @@ int ai_RegisterGraveyardMethods(char* e)
 		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
-			mov edi, p           ; edi = destination
-			mov ebx, len         ; ebx = byte count
+			mov edi, method_bytes           ; edi = destination
+			mov ebx, method_size         ; ebx = byte count
 			xor eax, eax         ; fill value 0
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
 			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -697,29 +697,29 @@ int ai_RegisterGraveyardMethods(char* e)
 		/* clang-format on */
 #endif
 	}
-	d.type = 0x3d;
-	strcpy(d.name, "Graveyard Owner");
-	d.score = amt_EvalDesireStd;
-	d.start = ai_StartGraveyardOwner;
-	d.run = ai_RunGraveyardOwner;
-	d.flags = 0x1c3;
-	if (am_RegisterMethod(&d, e) == 0) {
+	method.type = 0x3d;
+	strcpy(method.name, "Graveyard Owner");
+	method.score = amt_EvalDesireStd;
+	method.start = ai_StartGraveyardOwner;
+	method.run = ai_RunGraveyardOwner;
+	method.flags = 0x1c3;
+	if (am_RegisterMethod(&method, read_profile) == 0) {
 		return 0;
 	}
 	{
-		char* p;
-		int len;
+		char* method_bytes;
+		int method_size;
 
-		len = sizeof(d);
-		p = (char*) &d;
+		method_size = sizeof(method);
+		method_bytes = (char*) &method;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 #ifdef NOASM
 		{
-			char* fill_dst_ = (char*) (p);
-			int fill_len_ = (int) (len);
+			char* destination = (char*) (method_bytes);
+			int remaining = (int) (method_size);
 
-			while (fill_len_-- > 0) {
-				*fill_dst_++ = 0;
+			while (remaining-- > 0) {
+				*destination++ = 0;
 			}
 		}
 #else
@@ -730,8 +730,8 @@ int ai_RegisterGraveyardMethods(char* e)
 		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
-			mov edi, p           ; edi = destination
-			mov ebx, len         ; ebx = byte count
+			mov edi, method_bytes           ; edi = destination
+			mov ebx, method_size         ; ebx = byte count
 			xor eax, eax         ; fill value 0
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
 			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -749,29 +749,29 @@ int ai_RegisterGraveyardMethods(char* e)
 		/* clang-format on */
 #endif
 	}
-	d.type = 0x3e;
-	strcpy(d.name, "Handle Grave");
-	d.score = amt_EvalDesireStd;
-	d.start = ai_StartHandleGrave;
-	d.run = ai_RunHandleGrave;
-	d.flags = 1;
-	if (am_RegisterMethod(&d, e) == 0) {
+	method.type = 0x3e;
+	strcpy(method.name, "Handle Grave");
+	method.score = amt_EvalDesireStd;
+	method.start = ai_StartHandleGrave;
+	method.run = ai_RunHandleGrave;
+	method.flags = 1;
+	if (am_RegisterMethod(&method, read_profile) == 0) {
 		return 0;
 	}
 	{
-		char* p;
-		int len;
+		char* method_bytes;
+		int method_size;
 
-		len = sizeof(d);
-		p = (char*) &d;
+		method_size = sizeof(method);
+		method_bytes = (char*) &method;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 #ifdef NOASM
 		{
-			char* fill_dst_ = (char*) (p);
-			int fill_len_ = (int) (len);
+			char* destination = (char*) (method_bytes);
+			int remaining = (int) (method_size);
 
-			while (fill_len_-- > 0) {
-				*fill_dst_++ = 0;
+			while (remaining-- > 0) {
+				*destination++ = 0;
 			}
 		}
 #else
@@ -782,8 +782,8 @@ int ai_RegisterGraveyardMethods(char* e)
 		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
-			mov edi, p           ; edi = destination
-			mov ebx, len         ; ebx = byte count
+			mov edi, method_bytes           ; edi = destination
+			mov ebx, method_size         ; ebx = byte count
 			xor eax, eax         ; fill value 0
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
 			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -801,11 +801,11 @@ int ai_RegisterGraveyardMethods(char* e)
 		/* clang-format on */
 #endif
 	}
-	d.type = 0x3f;
-	strcpy(d.name, "Use Seance");
-	d.score = amt_EvalDesireStd;
-	d.start = ai_StartUseSeance;
-	d.run = ai_RunUseSeance;
-	d.flags = 1;
-	return am_RegisterMethod(&d, e) != 0;
+	method.type = 0x3f;
+	strcpy(method.name, "Use Seance");
+	method.score = amt_EvalDesireStd;
+	method.start = ai_StartUseSeance;
+	method.run = ai_RunUseSeance;
+	method.flags = 1;
+	return am_RegisterMethod(&method, read_profile) != 0;
 }

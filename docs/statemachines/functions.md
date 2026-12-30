@@ -3020,6 +3020,7 @@ Game functions cited as the source of a machine.
 | `PauseVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
 | `pf_DoFindPath` | [Fights and movement](machines/game-rules/map-game-rules-combat.md) | source | EXACT |
 | `pf_DoFindPath` | [Grid path search](machines/game-rules/grid-path-search.md) | source | EXACT |
+| `pf_DoFindPathForward` | [Grid path search](machines/game-rules/grid-path-search.md) | source | EXACT |
 | `PlayCharacterAni` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
 | `PlayVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
 | `plt_ExecutePlantSlotCommand` | [Plant slot command executor](machines/plants/plant-slot-command.md) | source | EXACT |
@@ -3167,7 +3168,6 @@ Game functions cited as the source of a machine.
 | `rndv_ExecEvent` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
 | `rndv_ExFunc` | [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) | native | UNKNOWN |
 | `rndv_ExFunc` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | native | UNKNOWN |
-| `RunForwardPathSearch` | [Grid path search](machines/game-rules/grid-path-search.md) | source | EXACT |
 | `RunScriptInt` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
 | `RunScriptInt` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
 | `RunSimKrankheiten` | [Accident and illness sweep, kinds 0x66 and 0x70](machines/actions/action-sim-unfall-krankheiten.md) | source | EXACT |

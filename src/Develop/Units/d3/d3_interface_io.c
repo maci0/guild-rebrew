@@ -6,7 +6,6 @@
 #include "Develop/Units/d3/object_kinds.h"
 #include "Develop/Units/vfs/vfs.h"
 #include "Develop/Units/d3/d3_floor.h"
-#include "Develop/Units/d3/d3_floor.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_lighting.h"
@@ -14,6 +13,8 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/d3/client_scene_loader.h"
 /* clang-format on */
+
+extern VECTOR3 d3_SceneLightingVec;
 
 char d3_DebugMouseAxisXEnabled = 1;
 char d3_DebugMouseAxisYEnabled = 1;
@@ -702,8 +703,6 @@ typedef struct {
 } D3_CAM;
 /* SIZE 0x60 */
 
-extern VECTOR3 d3_SceneLightingVec;
-
 void d3_EnumObjectsUniverse(int scene, int node, int kind, void* callback, void* ctx);
 
 /* ADDRESS: GOLDTL 0x00446cd0 */
@@ -834,7 +833,6 @@ typedef struct {
 
 extern int d3_MegaCamera;
 #ifdef REBREW_GOLD
-extern VECTOR3 d3_SceneLightingVec;
 void wr_object(int, Node*);
 #endif
 

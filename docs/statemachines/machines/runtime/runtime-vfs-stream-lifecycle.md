@@ -104,10 +104,10 @@ stateDiagram-v2
 | 22 | Writing a plain file | close |  | No stream | The written file is flushed and closed. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 0` | `fclose` `m_pool_free` | `vfs_fclose:55` |
 | 23 | Writing through gzip | close |  | No stream | The gzip file is finished and closed. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 0` | `gzclose` `m_pool_free` | `vfs_fclose:52` |
 | 24 | Reading a raw memory buffer | close |  | No stream | The caller keeps its buffer. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 0` | `m_pool_free` | `vfs_fclose:59` |
-| 25 | Inflating a memory buffer | close |  | No stream | The inflate state is released. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 0` | `inflateEnd` `m_pool_free` | `vfs_fclose:13` |
-| 26 | Writing a raw memory buffer | close |  | No stream | The close call returns how many bytes were written into the buffer. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 1` | `m_pool_free` | `vfs_fclose:41` |
-| 27 | Deflating into a memory buffer | close |  | No stream | Deflate is finished, the checksum and the uncompressed length are appended when 8 bytes are left, and the close call returns the compressed size. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 1` | `deflate` `deflateEnd` `m_pool_free` | `vfs_fclose:16` |
-| 28 | No stream | close |  | No stream | Closing a null stream does nothing. | `ret = 0` |  | `vfs_fclose:9` |
+| 25 | Inflating a memory buffer | close |  | No stream | The inflate state is released. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 0` | `inflateEnd` `m_pool_free` | `vfs_fclose:14` |
+| 26 | Writing a raw memory buffer | close |  | No stream | The close call returns how many bytes were written into the buffer. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 1` | `m_pool_free` | `vfs_fclose:42` |
+| 27 | Deflating into a memory buffer | close |  | No stream | Deflate is finished, the checksum and the uncompressed length are appended when 8 bytes are left, and the close call returns the compressed size. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 1` | `deflate` `deflateEnd` `m_pool_free` | `vfs_fclose:17` |
+| 28 | No stream | close |  | No stream | Closing a null stream does nothing. | `ret = 0` |  | `vfs_fclose:10` |
 
 ## Events
 

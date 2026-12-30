@@ -69,7 +69,7 @@ typedef struct {
 	int idx;
 	int pad2;
 	int base;
-} F4dRec;
+} D3_BIN_MAT_FLAGS_CTX;
 
 typedef struct {
 	char pad00[0xc8];
@@ -235,8 +235,8 @@ void BFGetBumpMap(void* stream, int* material_context);
 void BFGetEnvironmentMap(void* stream, D3_BIN_MAT_ENV_CTX* c);
 void BFGetAlphaType(void* stream, D3_BIN_MAT_ALPHA_CTX* ctx);
 int BFGetAlphaValue(void* stream, D3_BIN_MAT_ALPHA_VAL_CTX* material_context);
-void BFGetColorKeying(void* stream, F4dRec* r);
-void BFGetNoMipMap(void* stream, F4dRec* record);
+void BFGetColorKeying(void* stream, D3_BIN_MAT_FLAGS_CTX* material_context);
+void BFGetNoMipMap(void* stream, D3_BIN_MAT_FLAGS_CTX* record);
 void BFGetScrollX(void* stream, D3_BIN_MAT_SCROLL_CTX* ctx);
 int BFGetScrollY(void* stream, D3_MAT_CHUNK_CTX* c);
 int BFGetUTile(int stream, int* material_context);
@@ -331,11 +331,7 @@ D3_CHUNK_ENTRY BFfacetable[5] = {
 /* ADDRESS: GOLD 0x005fc818 */
 /* ADDRESS: GOLDDE 0x005fc818 */
 D3_CHUNK_ENTRY BFmeshtable[6] = {
-#if defined(REBREW_GOLD)
 	{0x18, (void*) BFGetTimeIndex, 0},
-#else
-	{0x18, (void*) BFGetTimeIndex, 0},
-#endif
 	{0x19, (void*) BFGetNumVertices, 0},
 	{0x1a, (void*) BFGetNumFaces, 0},
 	{0x1b, (void*) BFGetVertices, 0},
@@ -607,19 +603,23 @@ int BFGetAlphaValue(void* stream, D3_BIN_MAT_ALPHA_VAL_CTX* material_context)
 /* ADDRESS: GOLDTL 0x0044da90 */
 /* ADDRESS: GOLDDETL 0x004437d0 */
 /* ADDRESS: GOLDDE 0x0044f1c0 */
-void BFGetColorKeying(void* stream, F4dRec* r)
+void BFGetColorKeying(void* stream, D3_BIN_MAT_FLAGS_CTX* material_context)
 {
 	bio_rd_byte(stream, &stream);
-	*(unsigned char*) ((char*) r->base + r->idx * 0xe0 + 0xc2) = *(unsigned char*) &stream & 1;
-	*(unsigned char*) ((char*) r->base + r->idx * 0xe0 + 0xc5) = (*(unsigned char*) &stream >> 1) & 1;
-	*(unsigned char*) ((char*) r->base + r->idx * 0xe0 + 0xc6) = (*(unsigned char*) &stream >> 2) & 0xf;
-	*(unsigned char*) ((char*) r->base + r->idx * 0xe0 + 0xc3) = (*(unsigned char*) &stream >> 6) & 1;
+	*(unsigned char*) ((char*) material_context->base + material_context->idx * 0xe0 + 0xc2) =
+		*(unsigned char*) &stream & 1;
+	*(unsigned char*) ((char*) material_context->base + material_context->idx * 0xe0 + 0xc5) =
+		(*(unsigned char*) &stream >> 1) & 1;
+	*(unsigned char*) ((char*) material_context->base + material_context->idx * 0xe0 + 0xc6) =
+		(*(unsigned char*) &stream >> 2) & 0xf;
+	*(unsigned char*) ((char*) material_context->base + material_context->idx * 0xe0 + 0xc3) =
+		(*(unsigned char*) &stream >> 6) & 1;
 }
 
 /* SIZE 0x14 */
 /* ADDRESS: GOLDDETL 0x00443880 */
 /* ADDRESS: GOLDDE 0x0044f270 */
-void BFGetNoMipMap(void* stream, F4dRec* record)
+void BFGetNoMipMap(void* stream, D3_BIN_MAT_FLAGS_CTX* record)
 {
 	bio_rd_byte(stream, (char*) &stream);
 	*(unsigned char*) ((char*) record->base + record->idx * 0xe0 + 0xc4) = *(unsigned char*) &stream & 1;
@@ -986,6 +986,32 @@ void LoadBF(void* magic, int info)
 	}
 }
 
+/* Inferred animation tag names follow each payload and the EXP_DONE/EXP_EOCHUNK diagnostics. */
+enum {
+	d3_ANIM_VERSION = 0x01,
+	d3_ANIM_FRAME_TIME = 0x18,
+	d3_ANIM_VERTEX_COUNT = 0x19,
+	d3_ANIM_UV_FACE_COUNT = 0x1a,
+	d3_ANIM_VERTICES = 0x21,
+	d3_ANIM_UV_FACES = 0x22,
+	d3_ANIM_FRAME_COUNT = 0x23,
+	d3_ANIM_HAS_UV_FACES = 0x24,
+	d3_ANIM_DONE = 0x28,
+	d3_ANIM_FIRST_FRAME = 0x29,
+	d3_ANIM_LAST_FRAME = 0x2a,
+	d3_ANIM_EOCHUNK = 0x2f,
+	d3_ANIM_HEADER = 0x30,
+	d3_ANIM_FRAME_TRANSFORM = 0x31,
+	d3_ANIM_HAS_VERTICES = 0x33,
+	d3_ANIM_VERTEX_COUNT_OVERRIDE = 0x34,
+	d3_ANIM_UV_FACE_COUNT_OVERRIDE = 0x35,
+	d3_ANIM_MESH_COUNT = 0x36,
+	d3_ANIM_ATTACHMENT_COUNT = 0x37,
+	d3_ANIM_ATTACHMENT_NAME = 0x38,
+	d3_ANIM_ATTACHMENT_POSITION = 0x39,
+	d3_ANIM_ATTACHMENT_ROTATION = 0x3a
+};
+
 /* ADDRESS: GOLDTL 0x0044e1e0 */
 /* ADDRESS: GOLD 0x0044f8b0 */
 /* ADDRESS: GOLDDETL 0x00443ed0 */
@@ -994,7 +1020,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 {
 	int i;
 	int vertex_count;
-	int frameCount;
+	int frame_count;
 	int attachment_count;
 	int vertex_count_override;
 	int vertex_base;
@@ -1022,7 +1048,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 	vertex_count_override = -1;
 	animation = 0;
 	uv_face_count_override = -1;
-	frameCount = 0;
+	frame_count = 0;
 	mesh_chunk_count = 1;
 	attachment_count = 0;
 	has_uv_face_chunks = 0;
@@ -1031,9 +1057,9 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 	if (stream != 0) {
 		vfs_fread(stream_header_bytes, 4, 1, stream);
 		token = GetTag(stream);
-		if (token == 0x30) {
+		if (token == d3_ANIM_HEADER) {
 			vfs_ReadDwordTL(stream, &i);
-			if (GetTag(stream) == 1) {
+			if (GetTag(stream) == d3_ANIM_VERSION) {
 				vfs_ReadDwordTL(stream, &i);
 				if ((unsigned int) i > 0xabcd0001) {
 					vfs_fclose(stream);
@@ -1041,12 +1067,12 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 				}
 			}
 			token = GetTag(stream);
-			if (token == 0x23) {
-				vfs_ReadDwordTL(stream, &frameCount);
-				if (frameCount > 0) {
-					animation = m_alloc(0x16c, ANIM_RECORD_ALLOC_TAG);
+			if (token == d3_ANIM_FRAME_COUNT) {
+				vfs_ReadDwordTL(stream, &frame_count);
+				if (frame_count > 0) {
+					animation = m_alloc(sizeof(*animation), ANIM_RECORD_ALLOC_TAG);
 					strncpy((char*) animation, name, 0x3f);
-					animation->frame_count = frameCount;
+					animation->frame_count = frame_count;
 					animation->first_frame = 0;
 					animation->last_frame = animation->frame_count - 1;
 					animation->normals_calculated = 0;
@@ -1056,41 +1082,41 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 				}
 				token = GetTag(stream);
 			}
-			if (token == 0x33) {
+			if (token == d3_ANIM_HAS_VERTICES) {
 				bio_rd_byte(stream, &has_vertex_chunks);
 				token = GetTag(stream);
 			}
-			if (token == 0x24) {
+			if (token == d3_ANIM_HAS_UV_FACES) {
 				bio_rd_byte(stream, &has_uv_face_chunks);
 				token = GetTag(stream);
 			}
-			if (token == 0x37) {
+			if (token == d3_ANIM_ATTACHMENT_COUNT) {
 				vfs_ReadDwordTL(stream, &attachment_count);
 				if (animation != 0) {
 					animation->attachment_count = attachment_count;
 				}
 				token = GetTag(stream);
 			}
-			if (token == 0x36) {
+			if (token == d3_ANIM_MESH_COUNT) {
 				vfs_ReadDwordTL(stream, &mesh_chunk_count);
 				token = GetTag(stream);
 			}
-			if (token == 0x34) {
+			if (token == d3_ANIM_VERTEX_COUNT_OVERRIDE) {
 				vfs_ReadDwordTL(stream, &vertex_count_override);
 				token = GetTag(stream);
 			}
-			if (token == 0x35) {
+			if (token == d3_ANIM_UV_FACE_COUNT_OVERRIDE) {
 				vfs_ReadDwordTL(stream, &uv_face_count_override);
 				token = GetTag(stream);
 			}
-			if (token == 0x29) {
+			if (token == d3_ANIM_FIRST_FRAME) {
 				vfs_ReadDwordTL(stream, &first_frame_override);
 				if (animation != 0) {
 					animation->first_frame = first_frame_override;
 				}
 				token = GetTag(stream);
 			}
-			if (token == 0x2a) {
+			if (token == d3_ANIM_LAST_FRAME) {
 				vfs_ReadDwordTL(stream, &last_frame_override);
 				if (animation != 0) {
 					animation->last_frame = last_frame_override;
@@ -1102,11 +1128,11 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 				animation->last_frame = animation->first_frame;
 				animation->first_frame = i;
 			}
-			for (i = 0; i < frameCount; i++) {
+			for (i = 0; i < frame_count; i++) {
 				frame_time = -1;
 				vertex_base = 0;
 				for (mesh = 0; mesh < mesh_chunk_count; mesh++) {
-					if (token == 0x18) {
+					if (token == d3_ANIM_FRAME_TIME) {
 						vfs_ReadDwordTL(stream, &frame_time);
 						if (animation != 0) {
 							ANIM_FRAMES(animation)[i].time = frame_time;
@@ -1114,7 +1140,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 						token = GetTag(stream);
 					}
 					vertex_count = 0;
-					if (has_vertex_chunks != 0 && token == 0x19) {
+					if (has_vertex_chunks != 0 && token == d3_ANIM_VERTEX_COUNT) {
 						vfs_ReadDwordTL(stream, &vertex_count);
 						if (animation != 0) {
 							if (animation->vertex_count == 0) {
@@ -1131,7 +1157,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 						}
 						token = GetTag(stream);
 					}
-					if (token == 0x21) {
+					if (token == d3_ANIM_VERTICES) {
 						if (animation != 0 && vertex_base == 0) {
 							if (vertex_count_override > 0) {
 								j = (int) (ANIM_FRAMES(animation)[i].points = m_alloc(
@@ -1170,24 +1196,24 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 						}
 						vertex_base += vertex_count;
 						token = GetTag(stream);
-						if (token != 0x28) {
+						if (token != d3_ANIM_DONE) {
 							err_Inform(ANIM_VERTEX_END_TOKEN_ERROR);
 						}
 						else {
 							token = GetTag(stream);
 						}
 					}
-					if (has_uv_face_chunks != 0 && token == 0x1a) {
+					if (has_uv_face_chunks != 0 && token == d3_ANIM_UV_FACE_COUNT) {
 						vfs_ReadDwordTL(stream, &uv_face_count);
 						token = GetTag(stream);
-						if (token == 0x22) {
+						if (token == d3_ANIM_UV_FACES) {
 							for (j = 0; j < uv_face_count; j++) {
 								bio_rd_vec(stream, &vec);
 								bio_rd_vec(stream, &vec2);
 							}
 							token = GetTag(stream);
 						}
-						if (token != 0x28) {
+						if (token != d3_ANIM_DONE) {
 							err_Inform(ANIM_UV_END_TOKEN_ERROR);
 						}
 						else {
@@ -1195,7 +1221,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 						}
 					}
 				}
-				if (token == 0x31) {
+				if (token == d3_ANIM_FRAME_TRANSFORM) {
 					bio_rd_vec(stream, &vec);
 					bio_rd_vec(stream, &vec2);
 					if (animation != 0) {
@@ -1209,15 +1235,15 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 					token = GetTag(stream);
 				}
 				for (j = 0; j < attachment_count; j++) {
-					if (token == 0x38) {
+					if (token == d3_ANIM_ATTACHMENT_NAME) {
 						bio_rd_string(stream, (char*) animation + 0x40 + j * 0x40);
 						token = GetTag(stream);
 					}
-					if (token == 0x39) {
+					if (token == d3_ANIM_ATTACHMENT_POSITION) {
 						bio_rd_vec(stream, &ANIM_FRAMES(animation)[i].attachments[j].position);
 						token = GetTag(stream);
 					}
-					if (token == 0x3a) {
+					if (token == d3_ANIM_ATTACHMENT_ROTATION) {
 						bio_rd_vec(stream, &ANIM_FRAMES(animation)[i].attachments[j].rotation);
 						token = GetTag(stream);
 					}
@@ -1228,7 +1254,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 				bio_rd_vec(stream, &vec2);
 				token = GetTag(stream);
 			}
-			if (token != 0x2f) {
+			if (token != d3_ANIM_EOCHUNK) {
 				err_Inform(ANIM_CHUNK_END_TOKEN_ERROR);
 			}
 			if (animation != 0) {
@@ -1250,12 +1276,12 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 				if (animation->last_frame >= animation->frame_count) {
 					animation->last_frame = animation->frame_count - 1;
 				}
-				for (i = 0; i < frameCount - 1; i++) {
+				for (i = 0; i < frame_count - 1; i++) {
 					ANIM_FRAMES(animation)
 					[i].duration = ANIM_FRAMES(animation)[i + 1].time - ANIM_FRAMES(animation)[i].time;
 				}
-				ANIM_FRAMES(animation)[frameCount - 1].duration = ANIM_FRAMES(animation)[frameCount - 2].duration;
-				for (i = 1; i < frameCount; i++) {
+				ANIM_FRAMES(animation)[frame_count - 1].duration = ANIM_FRAMES(animation)[frame_count - 2].duration;
+				for (i = 1; i < frame_count; i++) {
 					ANIM_FRAMES(animation)[i].position.x -= ANIM_FRAMES(animation)[0].position.x;
 					ANIM_FRAMES(animation)[i].position.y -= ANIM_FRAMES(animation)[0].position.y;
 					ANIM_FRAMES(animation)[i].position.z -= ANIM_FRAMES(animation)[0].position.z;
@@ -1274,7 +1300,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 					ANIM_FRAMES(animation)[0].points[i].y = 0;
 					ANIM_FRAMES(animation)[0].points[i].z = 0;
 				}
-				for (i = 0; i < frameCount; i++) {
+				for (i = 0; i < frame_count; i++) {
 					if (animation->loop != 0) {
 						for (j = 0; j < animation->vertex_count; j++) {
 							ANIM_FRAMES(animation)[i].points[j].x -= ANIM_FRAMES(animation)[i].position.x;

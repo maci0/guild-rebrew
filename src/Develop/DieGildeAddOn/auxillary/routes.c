@@ -124,24 +124,10 @@ typedef struct LS_SAVED_ROUTE_POINT {
 /* Opt in only after verifying the current translation unit's declaration. */
 #if !defined(REBREW_GOLD)
 extern int d2_CityScrollMapDragEnabled;
-#endif
-#if !defined(REBREW_GOLD)
-#if !defined(REBREW_GOLD)
 void cm_AppendCommandSyncField(int, int, int, char*);
-#endif
-#endif
-#if !defined(REBREW_GOLD)
-#if !defined(REBREW_GOLD)
 void cm_SendSetObjektRoute(int, void*);
-#endif
-#endif
-#if !defined(REBREW_GOLD)
 void cm_SendClearObjektResources(int);
-#endif
-#if !defined(REBREW_GOLD)
 void d2_LayoutCenteredButtonRow(int, int, void*, int, int, int, int);
-#endif
-#if !defined(REBREW_GOLD)
 void d2_BuildCityScrollMap(void*);
 #endif
 int d2_InitLandkarteDialog(void*);

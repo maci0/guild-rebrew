@@ -92,7 +92,8 @@ typedef int(__stdcall* SurfRestore)(void*);
 typedef int(__stdcall* DD_PRESENT_BLT)(void*, RECT*, void*, RECT*, unsigned int, void*);
 typedef int(__stdcall* DD_PRESENT_FLIP)(void*, void*, unsigned int);
 
-extern char dd_SoftwareClipRect[];
+/* Early declarations preserve the native compiler's COMMON symbol order. */
+extern RECT dd_SoftwareClipRect;
 extern int dd_DisplayMode;
 extern int dd_FlipParity;
 extern int dd_SoftwareBufferSize;
@@ -359,7 +360,7 @@ int dd_DisplayMode;
 /* ADDRESS: GOLD 0x014635b0 */
 int dd_DriverCount;
 
-char dd_SoftwareClipRect[16];
+RECT dd_SoftwareClipRect;
 
 /* ADDRESS: GOLD 0x014635e0 */
 DD_DEVICE dd_Devices[8];
@@ -2266,10 +2267,10 @@ char dd_CreateDD(int mode, int dialog_argument, HWND owner, int dialog_option)
 /* ADDRESS: GOLDDE 0x0041d190 */
 void dd_SetClippingWindow(int left, int top, int right, int bottom)
 {
-	*(int*) dd_SoftwareClipRect = left;
-	*(int*) ((char*) dd_SoftwareClipRect + 0x4) = top;
-	*(int*) ((char*) dd_SoftwareClipRect + 0x8) = right;
-	*(int*) ((char*) dd_SoftwareClipRect + 0xc) = bottom;
+	dd_SoftwareClipRect.left = left;
+	dd_SoftwareClipRect.top = top;
+	dd_SoftwareClipRect.right = right;
+	dd_SoftwareClipRect.bottom = bottom;
 }
 
 /* ADDRESS: GOLD 0x0041d1c0 */

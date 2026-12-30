@@ -54,8 +54,8 @@ typedef struct AlphaRenderNode {
 	char* world;
 	D3MeshObject* mesh;
 	unsigned char* mat;
-	float f10;
-	float f14;
+	float light_radius;
+	float light_scale;
 	int idx;
 	int f1c;
 	int f20;
@@ -83,26 +83,26 @@ void d3_SelectActiveObjectLights(float a, float b, char* c, SceneMatrix* d, Scen
 
 /* ADDRESS: GOLDTL 0x00451df0 */
 /* ADDRESS: GOLDDETL 0x004476a0 */
-void d3_RenderPlanarReflections(Ent* e)
+void d3_RenderPlanarReflections(Ent* object)
 {
-	Plane p;
-	Mat m;
-	Mat big;
+	Plane plane;
+	Mat inverse_transpose;
+	Mat world_reflection;
 
-	if (e == 0 || e->inst == 0 || e->inst->model == 0 || !(e->inst->model->flags & 4)) {
+	if (object == 0 || object->inst == 0 || object->inst->model == 0 || !(object->inst->model->flags & 4)) {
 		return;
 	}
-	if (!(e->flags & 0x20) || !(e->flags & 0x40)) {
-		d3_UpdateObjectMatrices(e, d3_ActiveCamera, 0);
+	if (!(object->flags & 0x20) || !(object->flags & 0x40)) {
+		d3_UpdateObjectMatrices(object, d3_ActiveCamera, 0);
 	}
-	D3DXMatrixInverse(&m, 0, &e->xf->a);
-	D3DXMatrixTranspose(&m, &m);
-	D3DXPlaneTransform(&p, &e->inst->model->plane, &m);
-	D3DXMatrixReflect(&big, &p);
-	D3DXMatrixInverse(&m, 0, &e->xf->b);
-	D3DXMatrixTranspose(&m, &m);
-	D3DXPlaneTransform(&p, &e->inst->model->plane, &m);
-	D3DXMatrixReflect((Mat*) d3_mirror_reflection_Storage.d3_ReflectionMatrix, &p);
+	D3DXMatrixInverse(&inverse_transpose, 0, &object->xf->a);
+	D3DXMatrixTranspose(&inverse_transpose, &inverse_transpose);
+	D3DXPlaneTransform(&plane, &object->inst->model->plane, &inverse_transpose);
+	D3DXMatrixReflect(&world_reflection, &plane);
+	D3DXMatrixInverse(&inverse_transpose, 0, &object->xf->b);
+	D3DXMatrixTranspose(&inverse_transpose, &inverse_transpose);
+	D3DXPlaneTransform(&plane, &object->inst->model->plane, &inverse_transpose);
+	D3DXMatrixReflect((Mat*) d3_mirror_reflection_Storage.d3_ReflectionMatrix, &plane);
 	D3DXMatrixInverse(
 		(Mat*) d3_mirror_reflection_Storage.d3_ReflectionNormalMatrix,
 		0,
@@ -114,65 +114,80 @@ void d3_RenderPlanarReflections(Ent* e)
 	);
 	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x16, 2);
 	d3_ReflectionPassActive = 1;
-	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x40, d3_VisitRenderSceneNode, &big);
+	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x40, d3_VisitRenderSceneNode, &world_reflection);
 	d3_ReflectionPassActive = 0;
 	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x16, 3);
 }
 
 /* ADDRESS: GOLDDETL 0x00447830 */
 /* ADDRESS: GOLDTL 0x00451f80 */
-char d3_VisitRenderSceneNode(char* e, void* parent)
+char d3_VisitRenderSceneNode(char* object, void* world_reflection)
 {
-	char* o;
-	unsigned char* mat;
+	char* model_instance;
+	unsigned char* material;
 	AlphaRenderNode* node;
 	AlphaRenderNode* prev;
 	D3MeshObject* mesh;
-	SceneMatrix t;
-	float f;
-	float g;
-	int i;
-	char set;
+	SceneMatrix camera_translation;
+	float light_radius;
+	float light_scale;
+	int subset_index;
+	char object_state_set;
 	char* detail;
 
-	o = *(char**) (e + 0x1cc);
-	if (*(char**) (o + 0x318) != 0 && ((D3_MESH*) *(char**) (o + 0x318))->originalMesh != 0 &&
-		*(int*) (e + 0x1ec) != 0) {
-		mesh = d3_GetObjectMesh(o, &f);
+	model_instance = ((D3_OBJECT*) object)->kontext;
+	if (*(char**) (model_instance + 0x318) != 0 && ((D3_MESH*) *(char**) (model_instance + 0x318))->originalMesh != 0 &&
+		((D3_OBJECT*) object)->zeichendaten != 0) {
+		mesh = d3_GetObjectMesh(model_instance, &light_radius);
 		prev = 0;
-		set = 0;
-		if (!(e[0x216] & 0x20)) {
-			d3_UpdateObjectMatrices(e, d3_ActiveCamera, 0);
+		object_state_set = 0;
+		if (!(((D3_OBJECT*) object)->flags2 & 0x20)) {
+			d3_UpdateObjectMatrices(object, d3_ActiveCamera, 0);
 		}
-		D3DXMatrixMultiply(*(char**) (e + 0x1ec) + 0x15fc, *(char**) (e + 0x1ec) + 8, parent);
+		D3DXMatrixMultiply(
+			(char*) ((D3_OBJECT*) object)->zeichendaten + 0x15fc,
+			(char*) ((D3_OBJECT*) object)->zeichendaten + 8,
+			world_reflection
+		);
 		D3DXMatrixTranslation(
-			&t,
+			&camera_translation,
 			-*(float*) (d3_ActiveCamera + 0x4c),
 			-*(float*) (d3_ActiveCamera + 0x50),
 			-*(float*) (d3_ActiveCamera + 0x54)
 		);
-		D3DXMatrixMultiply(*(char**) (e + 0x1ec) + 0x15fc, *(char**) (e + 0x1ec) + 0x15fc, &t);
-		D3DXMatrixMultiply(*(char**) (e + 0x1ec) + 0x15fc, *(char**) (e + 0x1ec) + 0x15fc, d3_ActiveCamera + 0x18c);
-		if (!(ObjectRemove(e, o, *(char**) (e + 0x1ec) + 0x15fc) & 0x40)) {
-			detail = *(char**) (o + 0x318);
-			f += *(float*) (detail + 0x1dc);
-			g = *(float*) (*(char**) (e + 0x1ec) + 0x15f8);
-			if (((D3_OBJECT*) e)->scene_kind == 1) {
-				g = -g;
+		D3DXMatrixMultiply(
+			(char*) ((D3_OBJECT*) object)->zeichendaten + 0x15fc,
+			(char*) ((D3_OBJECT*) object)->zeichendaten + 0x15fc,
+			&camera_translation
+		);
+		D3DXMatrixMultiply(
+			(char*) ((D3_OBJECT*) object)->zeichendaten + 0x15fc,
+			(char*) ((D3_OBJECT*) object)->zeichendaten + 0x15fc,
+			d3_ActiveCamera + 0x18c
+		);
+		if (!(ObjectRemove(object, model_instance, (char*) ((D3_OBJECT*) object)->zeichendaten + 0x15fc) & 0x40)) {
+			detail = *(char**) (model_instance + 0x318);
+			light_radius += ((D3_MESH*) detail)->f_1dc;
+			light_scale = *(float*) ((char*) ((D3_OBJECT*) object)->zeichendaten + 0x15f8);
+			if (((D3_OBJECT*) object)->scene_kind == 1) {
+				light_scale = -light_scale;
 			}
-			for (i = 0; i < *(int*) (detail + 0x1e4); detail = *(char**) (o + 0x318), i++) {
-				mat = (*(unsigned char***) (o + 0x31c))[*(int*) (detail + 0x1e4) + i];
-				if (mesh != (D3MeshObject*) ((D3_MESH*) detail)->blendedMesh && (mat[0x58] < 0xff || (mat[0x5a] & 1))) {
+			for (subset_index = 0; subset_index < ((D3_MESH*) detail)->textureCount;
+				 detail = *(char**) (model_instance + 0x318), subset_index++) {
+				material =
+					(*(unsigned char***) (model_instance + 0x31c))[((D3_MESH*) detail)->textureCount + subset_index];
+				if (mesh != (D3MeshObject*) ((D3_MESH*) detail)->blendedMesh &&
+					(material[0x58] < 0xff || (material[0x5a] & 1))) {
 					node = m_pool_alloc(&d3_RenderNodePool, 0x2c, 0x10);
-					node->e = e;
-					node->world = *(char**) (e + 0x1ec) + 0x15fc;
+					node->e = object;
+					node->world = (char*) ((D3_OBJECT*) object)->zeichendaten + 0x15fc;
 					node->mesh = mesh;
-					node->mat = (char*) mat;
-					node->f10 = f;
-					node->f14 = g;
-					node->idx = i | 0x80000000;
-					node->f1c = (e[0x215] & 0x20) ? *(int*) (o + 0x49c) : *(int*) (mat + 0x58);
-					node->f20 = *(int*) (o + 0x324) | *(int*) (mat + 0x6c);
+					node->mat = (char*) material;
+					node->light_radius = light_radius;
+					node->light_scale = light_scale;
+					node->idx = subset_index | 0x80000000;
+					node->f1c = (object[0x215] & 0x20) ? *(int*) (model_instance + 0x49c) : *(int*) (material + 0x58);
+					node->f20 = *(int*) (model_instance + 0x324) | *(int*) (material + 0x6c);
 					node->prev = prev;
 					if (prev != 0) {
 						node->next = prev->next;
@@ -184,34 +199,37 @@ char d3_VisitRenderSceneNode(char* e, void* parent)
 					}
 				}
 				else {
-					if (!set) {
+					if (!object_state_set) {
 						d3_SelectActiveObjectLights(
-							f,
-							g,
-							o + 0x280,
+							light_radius,
+							light_scale,
+							model_instance + 0x280,
 							(SceneMatrix*) d3_mirror_reflection_Storage.d3_ReflectionMatrix,
 							(SceneMatrix*) d3_mirror_reflection_Storage.d3_ReflectionNormalMatrix
 						);
-						((SetTransformFn) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
-							 ->vtbl->SetTransform)(d3_Direct3DDevice8, 0x100, *(char**) (e + 0x1ec) + 0x15fc);
-						set = 1;
+						((SetTransformFn) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTransform)(
+							d3_Direct3DDevice8,
+							0x100,
+							(char*) ((D3_OBJECT*) object)->zeichendaten + 0x15fc
+						);
+						object_state_set = 1;
 					}
 					((SetTextureFn) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
-						 ->vtbl->before_texture_stage_state[10])(d3_Direct3DDevice8, 0, *(int*) (mat + 0x50));
+						 ->vtbl->before_texture_stage_state[10])(d3_Direct3DDevice8, 0, *(int*) (material + 0x50));
 					d3_SetRenderMaterialState(
-						mat[0x58],
-						((mat[0x54] & 1) << 1) | (mat[0x5a] & 1),
-						*(int*) (mat + 0x6c),
-						(mat[0x5a] >> 1) & 1,
-						(mat[0x54] >> 3) & 1
+						material[0x58],
+						((material[0x54] & 1) << 1) | (material[0x5a] & 1),
+						*(int*) (material + 0x6c),
+						(material[0x5a] >> 1) & 1,
+						(material[0x54] >> 3) & 1
 					);
-					mesh->vtbl->DrawSubset(mesh, i);
+					mesh->vtbl->DrawSubset(mesh, subset_index);
 				}
 			}
 		}
 	}
-	d3_SceneCtxData.d3_RenderedVertexCount += *(int*) (o + 0x310);
-	d3_ModelListTables.d3_RenderedFaceCount += *(int*) (o + 0x314);
+	d3_SceneCtxData.d3_RenderedVertexCount += *(int*) (model_instance + 0x310);
+	d3_ModelListTables.d3_RenderedFaceCount += *(int*) (model_instance + 0x314);
 	return 1;
 }
 

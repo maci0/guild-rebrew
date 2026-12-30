@@ -548,14 +548,14 @@ void he_ChargeOrCurseZigeuner(char* o, int lvl)
 
 /* ADDRESS: GOLDDETL 0x00562550 */
 /* ADDRESS: GOLDDE 0x00573f20 */
-void he_InitEvent09e(char* o)
+void he_InitEvent09e(char* action)
 {
-	*(int*) (o + 0x70) = 0;
-	*(GM_CLOCK_TIMESTAMP*) (o + 0x44) = gm_ClockTimestampNow;
-	*(GM_CLOCK_TIMESTAMP*) (o + 0x52) = gm_ClockTimestampNow;
-	gm_AddTime((GM_CLOCK_TIMESTAMP*) (o + 0x52), 0x18, 0, 0);
-	*(short*) (o + 0x56) = 6;
-	*(int*) (o + 0x58) = gm_RandomMod(0x10) + 5;
+	((HE_ACTION_RECORD*) action)->action_state = 0;
+	*(GM_CLOCK_TIMESTAMP*) (action + 0x44) = gm_ClockTimestampNow;
+	*(GM_CLOCK_TIMESTAMP*) (action + 0x52) = gm_ClockTimestampNow;
+	gm_AddTime((GM_CLOCK_TIMESTAMP*) (action + 0x52), 0x18, 0, 0);
+	((HE_ACTION_RECORD*) action)->due_hour.s16 = 6;
+	((HE_ACTION_RECORD*) action)->due_minute = gm_RandomMod(0x10) + 5;
 }
 
 /* ADDRESS: GOLDTL 0x0057c7b0 */

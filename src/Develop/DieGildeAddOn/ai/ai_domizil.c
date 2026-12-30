@@ -1151,24 +1151,24 @@ int ai_RunAlchemistryItems(char* e, char* p, char* q)
 /* ADDRESS: GOLDTL 0x0048f110 */
 /* ADDRESS: GOLDDETL 0x0047dfe0 */
 /* ADDRESS: GOLDDE 0x0048fb70 */
-int ai_RegisterDomizilMethods(char* e)
+int ai_RegisterDomizilMethods(char* read_profile)
 {
-	AM_METHOD d;
+	AM_METHOD method;
 
 	{
-		char* p;
-		int len;
+		char* method_bytes;
+		int method_size;
 
-		len = sizeof(d);
-		p = (char*) &d;
+		method_size = sizeof(method);
+		method_bytes = (char*) &method;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 #ifdef NOASM
 		{
-			char* fill_dst_ = (char*) (p);
-			int fill_len_ = (int) (len);
+			char* destination = (char*) (method_bytes);
+			int remaining = (int) (method_size);
 
-			while (fill_len_-- > 0) {
-				*fill_dst_++ = 0;
+			while (remaining-- > 0) {
+				*destination++ = 0;
 			}
 		}
 #else
@@ -1179,8 +1179,8 @@ int ai_RegisterDomizilMethods(char* e)
 		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
-			mov edi, p           ; edi = destination
-			mov ebx, len         ; ebx = byte count
+			mov edi, method_bytes           ; edi = destination
+			mov ebx, method_size         ; ebx = byte count
 			xor eax, eax         ; fill value 0
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
 			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -1198,29 +1198,29 @@ int ai_RegisterDomizilMethods(char* e)
 		/* clang-format on */
 #endif
 	}
-	d.type = 0x40;
-	strcpy(d.name, "Build Domizil");
-	d.score = amt_EvalDesireStd;
-	d.start = ai_StartDomizil;
-	d.run = ai_RunDomizil;
-	d.flags = 0x1c3;
-	if (am_RegisterMethod(&d, e) == 0) {
+	method.type = 0x40;
+	strcpy(method.name, "Build Domizil");
+	method.score = amt_EvalDesireStd;
+	method.start = ai_StartDomizil;
+	method.run = ai_RunDomizil;
+	method.flags = 0x1c3;
+	if (am_RegisterMethod(&method, read_profile) == 0) {
 		return 0;
 	}
 	{
-		char* p;
-		int len;
+		char* method_bytes;
+		int method_size;
 
-		len = sizeof(d);
-		p = (char*) &d;
+		method_size = sizeof(method);
+		method_bytes = (char*) &method;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 #ifdef NOASM
 		{
-			char* fill_dst_ = (char*) (p);
-			int fill_len_ = (int) (len);
+			char* destination = (char*) (method_bytes);
+			int remaining = (int) (method_size);
 
-			while (fill_len_-- > 0) {
-				*fill_dst_++ = 0;
+			while (remaining-- > 0) {
+				*destination++ = 0;
 			}
 		}
 #else
@@ -1231,8 +1231,8 @@ int ai_RegisterDomizilMethods(char* e)
 		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
-			mov edi, p           ; edi = destination
-			mov ebx, len         ; ebx = byte count
+			mov edi, method_bytes           ; edi = destination
+			mov ebx, method_size         ; ebx = byte count
 			xor eax, eax         ; fill value 0
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
 			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -1250,29 +1250,29 @@ int ai_RegisterDomizilMethods(char* e)
 		/* clang-format on */
 #endif
 	}
-	d.type = 0x41;
-	strcpy(d.name, "UseSecretRoom");
-	d.score = amt_EvalDesireStd;
-	d.start = ai_StartSecretRoom;
-	d.run = ai_RunSecretRoom;
-	d.flags = 0x1c3;
-	if (am_RegisterMethod(&d, e) == 0) {
+	method.type = 0x41;
+	strcpy(method.name, "UseSecretRoom");
+	method.score = amt_EvalDesireStd;
+	method.start = ai_StartSecretRoom;
+	method.run = ai_RunSecretRoom;
+	method.flags = 0x1c3;
+	if (am_RegisterMethod(&method, read_profile) == 0) {
 		return 0;
 	}
 	{
-		char* p;
-		int len;
+		char* method_bytes;
+		int method_size;
 
-		len = sizeof(d);
-		p = (char*) &d;
+		method_size = sizeof(method);
+		method_bytes = (char*) &method;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 #ifdef NOASM
 		{
-			char* fill_dst_ = (char*) (p);
-			int fill_len_ = (int) (len);
+			char* destination = (char*) (method_bytes);
+			int remaining = (int) (method_size);
 
-			while (fill_len_-- > 0) {
-				*fill_dst_++ = 0;
+			while (remaining-- > 0) {
+				*destination++ = 0;
 			}
 		}
 #else
@@ -1283,8 +1283,8 @@ int ai_RegisterDomizilMethods(char* e)
 		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
-			mov edi, p           ; edi = destination
-			mov ebx, len         ; ebx = byte count
+			mov edi, method_bytes           ; edi = destination
+			mov ebx, method_size         ; ebx = byte count
 			xor eax, eax         ; fill value 0
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
 			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -1302,29 +1302,29 @@ int ai_RegisterDomizilMethods(char* e)
 		/* clang-format on */
 #endif
 	}
-	d.type = 0x42;
-	strcpy(d.name, "UseCannonTower");
-	d.score = amt_EvalDesireStd;
-	d.start = ai_StartCannonTower;
-	d.run = ai_RunCannonTower;
-	d.flags = 0x1c1;
-	if (am_RegisterMethod(&d, e) == 0) {
+	method.type = 0x42;
+	strcpy(method.name, "UseCannonTower");
+	method.score = amt_EvalDesireStd;
+	method.start = ai_StartCannonTower;
+	method.run = ai_RunCannonTower;
+	method.flags = 0x1c1;
+	if (am_RegisterMethod(&method, read_profile) == 0) {
 		return 0;
 	}
 	{
-		char* p;
-		int len;
+		char* method_bytes;
+		int method_size;
 
-		len = sizeof(d);
-		p = (char*) &d;
+		method_size = sizeof(method);
+		method_bytes = (char*) &method;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 #ifdef NOASM
 		{
-			char* fill_dst_ = (char*) (p);
-			int fill_len_ = (int) (len);
+			char* destination = (char*) (method_bytes);
+			int remaining = (int) (method_size);
 
-			while (fill_len_-- > 0) {
-				*fill_dst_++ = 0;
+			while (remaining-- > 0) {
+				*destination++ = 0;
 			}
 		}
 #else
@@ -1335,8 +1335,8 @@ int ai_RegisterDomizilMethods(char* e)
 		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
-			mov edi, p           ; edi = destination
-			mov ebx, len         ; ebx = byte count
+			mov edi, method_bytes           ; edi = destination
+			mov ebx, method_size         ; ebx = byte count
 			xor eax, eax         ; fill value 0
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
 			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -1354,29 +1354,29 @@ int ai_RegisterDomizilMethods(char* e)
 		/* clang-format on */
 #endif
 	}
-	d.type = 0x43;
-	strcpy(d.name, "BuildSculpture");
-	d.score = amt_EvalDesireStd;
-	d.start = ai_StartSculpture;
-	d.run = ai_RunSculpture;
-	d.flags = 3;
-	if (am_RegisterMethod(&d, e) == 0) {
+	method.type = 0x43;
+	strcpy(method.name, "BuildSculpture");
+	method.score = amt_EvalDesireStd;
+	method.start = ai_StartSculpture;
+	method.run = ai_RunSculpture;
+	method.flags = 3;
+	if (am_RegisterMethod(&method, read_profile) == 0) {
 		return 0;
 	}
 	{
-		char* p;
-		int len;
+		char* method_bytes;
+		int method_size;
 
-		len = sizeof(d);
-		p = (char*) &d;
+		method_size = sizeof(method);
+		method_bytes = (char*) &method;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 #ifdef NOASM
 		{
-			char* fill_dst_ = (char*) (p);
-			int fill_len_ = (int) (len);
+			char* destination = (char*) (method_bytes);
+			int remaining = (int) (method_size);
 
-			while (fill_len_-- > 0) {
-				*fill_dst_++ = 0;
+			while (remaining-- > 0) {
+				*destination++ = 0;
 			}
 		}
 #else
@@ -1387,8 +1387,8 @@ int ai_RegisterDomizilMethods(char* e)
 		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
-			mov edi, p           ; edi = destination
-			mov ebx, len         ; ebx = byte count
+			mov edi, method_bytes           ; edi = destination
+			mov ebx, method_size         ; ebx = byte count
 			xor eax, eax         ; fill value 0
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
 			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -1406,11 +1406,11 @@ int ai_RegisterDomizilMethods(char* e)
 		/* clang-format on */
 #endif
 	}
-	d.type = 0x48;
-	strcpy(d.name, "UseAlchemistryItems");
-	d.score = amt_EvalDesireStd;
-	d.start = ai_StartAlchemistryItems;
-	d.run = ai_RunAlchemistryItems;
-	d.flags = 0x1c3;
-	return am_RegisterMethod(&d, e) != 0;
+	method.type = 0x48;
+	strcpy(method.name, "UseAlchemistryItems");
+	method.score = amt_EvalDesireStd;
+	method.start = ai_StartAlchemistryItems;
+	method.run = ai_RunAlchemistryItems;
+	method.flags = 0x1c3;
+	return am_RegisterMethod(&method, read_profile) != 0;
 }

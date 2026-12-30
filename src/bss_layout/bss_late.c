@@ -1,6 +1,7 @@
 #define REBREW_BSS_LATE_CLOCK
 #include "../Develop/DieGildeAddOn/auxillary/bk_box.h"
 #include "../Develop/DieGildeAddOn/game/game_storage.h"
+#include "../Develop/DieGildeAddOn/loadsave/server_save_header.h"
 #include "../Develop/Units/m_alloc/group_node.h"
 #include "../Develop/Units/units_storage.h"
 /* Game .bss that follows the CRT's. Historical gen_bss_layout.py output; generator removed. See docs/tooling-upstream.md. */
@@ -39,12 +40,7 @@ SPIEL_DIPLOMACYDELTASTORE spiel_DiplomacyDeltaStore = {0};
 char* lpObjektePROT = 0;
 int g_aux_entity_count = 0;
 char g_gap_101de458[8] = {0};
-int g_save_info[1] = {0};
-unsigned char g_host_flags = 0;
-char g_save_info_layout_at_5 = 0;
-char g_save_info_layout_at_6 = 0;
-char g_save_info_layout_at_7 = 0;
-char g_save_info_layout_at_8[244] = {0};
+LS_SAVE_HEADER g_save_info = {0};
 BK_BOX* gm_AuxEntityBuffer = 0;
 int g_recv_game_buffer = 0;
 char g_gap_101de564[28] = {0};
@@ -58,15 +54,8 @@ char srv_DownloadState[44] = {0};
 int srv_ListenSocket = 0;
 unsigned int srv_NextSimulationTickTime = 0;
 char g_gap_101deaf4[12] = {0};
-unsigned char srv_ConnectionSlots[20] = {0};
-unsigned int srv_FirstConnectionSocket = 0;
-char g_connections_layout_at_24[20058888] = {0};
-unsigned int srv_OverflowConnectionFlags = 0;
-#if defined(REBREW_SERVERDE)
-char g_gap_114fca08[2507356] = {0};
-#else
-char g_connections_layout_at_20058916[2507360] = {0};
-#endif
+/* Eight player slots and one overflow slot, each 0x264264 bytes. */
+unsigned char srv_ConnectionSlots[9 * 0x264264] = {0};
 int srv_MaxPlayers = 0;
 int srv_ListenPort = 0;
 int cm_NextActionChainId = 0;

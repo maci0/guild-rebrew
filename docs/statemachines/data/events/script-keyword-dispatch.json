@@ -122,7 +122,7 @@
       "id": "multistep",
       "label": "#multistep",
       "value": "8",
-      "doc": "The #multistep directive. The script runs statement after statement inside a single step until it changes mode or stops; a command that sets the wait field does not end the step (evt_ExecuteScript:30-33).",
+      "doc": "The #multistep directive. The script runs statement after statement inside a single step until it changes mode or stops; a command that sets the wait field does not end the step (evt_ExecuteScript:32-35).",
       "kind": "final"
     },
     {

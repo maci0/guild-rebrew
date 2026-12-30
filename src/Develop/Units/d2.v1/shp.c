@@ -98,63 +98,6 @@ typedef struct Tex {
 } Tex;
 #endif
 
-typedef struct SHP_SHAPE_HEADER_shp_EncodeSpriteBlock {
-	union {
-		int s32;
-		unsigned int u32;
-	} byte_size;
-	union {
-		short s16;
-		unsigned short u16;
-	} min_x;
-	union {
-		short s16;
-		unsigned short u16;
-	} width;
-	union {
-		short s16;
-		unsigned short u16;
-	} min_y;
-	union {
-		short s16;
-		unsigned short u16;
-	} height;
-	unsigned char pixel_format;
-	char sprite_mode;
-	union {
-		short s16;
-		unsigned short u16;
-	} clip_left;
-	union {
-		short s16;
-		unsigned short u16;
-	} clip_top;
-	union {
-		short s16;
-		unsigned short u16;
-	} clip_right;
-	union {
-		short s16;
-		unsigned short u16;
-	} clip_bottom;
-	union {
-		short s16;
-		unsigned short u16;
-	} marker_left;
-	union {
-		short s16;
-		unsigned short u16;
-	} marker_top;
-	union {
-		short s16;
-		unsigned short u16;
-	} marker_right;
-	union {
-		short s16;
-		unsigned short u16;
-	} marker_bottom;
-} SHP_SHAPE_HEADER_shp_EncodeSpriteBlock;
-
 typedef struct Block {
 	char pad_000[0x0a];
 	unsigned short row_count;
@@ -225,9 +168,6 @@ extern unsigned char dd_BlueLoss;
 extern unsigned char dd_RedShift;
 extern unsigned char dd_GreenShift;
 extern unsigned char dd_BlueShift;
-#if !defined(REBREW_GOLD)
-extern unsigned int shp_FillColor32;
-#endif
 void shp_ShowShapeBit16Clipped(int, int, int, Spr*);
 void shp_ShowShapeBit8(int, int, int, Spr*);
 int shp_ShowShapeFromBank(int x, int y, int dst, char* rec, unsigned char frame);
@@ -753,34 +693,34 @@ char* shp_GrabBit16(
 		maxy = 0;
 		miny = 0;
 	}
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->min_x.u16 = minx;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->width.u16 = maxx + 1;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->min_y.u16 = miny;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->height.u16 = maxy + 1;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->clip_left.u16 = minx;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->clip_top.u16 = miny;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->clip_right.u16 = maxx + 1;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->clip_bottom.u16 = maxy + 1;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->marker_left.u16 = minx;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->marker_top.u16 = miny;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->marker_right.u16 = maxx;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->marker_bottom.u16 = maxy;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32 = 0x32;
+	((SHP_SHAPE_HEADER*) b)->min_x.u16 = minx;
+	((SHP_SHAPE_HEADER*) b)->width.u16 = maxx + 1;
+	((SHP_SHAPE_HEADER*) b)->min_y.u16 = miny;
+	((SHP_SHAPE_HEADER*) b)->height.u16 = maxy + 1;
+	((SHP_SHAPE_HEADER*) b)->clip_left.u16 = minx;
+	((SHP_SHAPE_HEADER*) b)->clip_top.u16 = miny;
+	((SHP_SHAPE_HEADER*) b)->clip_right.u16 = maxx + 1;
+	((SHP_SHAPE_HEADER*) b)->clip_bottom.u16 = maxy + 1;
+	((SHP_SHAPE_HEADER*) b)->marker_left.u16 = minx;
+	((SHP_SHAPE_HEADER*) b)->marker_top.u16 = miny;
+	((SHP_SHAPE_HEADER*) b)->marker_right.u16 = maxx;
+	((SHP_SHAPE_HEADER*) b)->marker_bottom.u16 = maxy;
+	((SHP_SHAPE_HEADER*) b)->byte_size.s32 = 0x32;
 	color = ((unsigned int (*)(unsigned char, unsigned char, unsigned char))
 				 dd_Colword)(SHP_KEY_COLOR.r, (unsigned char) (*(unsigned short*) &SHP_KEY_COLOR.g), SHP_KEY_COLOR.b);
 	g = (unsigned short*) sourcePixels;
-	for (i = 0; i < ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->height.u16; i++) {
-		block = b + ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32;
+	for (i = 0; i < ((SHP_SHAPE_HEADER*) b)->height.u16; i++) {
+		block = b + ((SHP_SHAPE_HEADER*) b)->byte_size.s32;
 		total = 0;
-		((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32 += 4;
-		q = (unsigned short*) (b + ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32);
+		((SHP_SHAPE_HEADER*) b)->byte_size.s32 += 4;
+		q = (unsigned short*) (b + ((SHP_SHAPE_HEADER*) b)->byte_size.s32);
 		offs[i] = block - b;
-		for (j = 0; j < ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->width.u16; j++) {
+		for (j = 0; j < ((SHP_SHAPE_HEADER*) b)->width.u16; j++) {
 			*(int*) q = 0;
 			*(int*) (q + 2) = 0;
 			if (g[(originY + i) * rowStride + originX + j] == color) {
 				while (1) {
-					if (j >= ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->width.u16) {
+					if (j >= ((SHP_SHAPE_HEADER*) b)->width.u16) {
 						break;
 					}
 					j++;
@@ -791,7 +731,7 @@ char* shp_GrabBit16(
 				}
 			}
 			*(int*) q = *(int*) q * 2;
-			while ((unsigned int) (j + *(int*) (q + 2)) < ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->width.u16 &&
+			while ((unsigned int) (j + *(int*) (q + 2)) < ((SHP_SHAPE_HEADER*) b)->width.u16 &&
 				   g[(originY + i) * rowStride + originX + j + *(int*) (q + 2)] != color) {
 				(*(int*) (q + 2))++;
 			}
@@ -804,22 +744,21 @@ char* shp_GrabBit16(
 				j = j + count;
 			}
 			*(int*) (b + 0x2e) += count;
-			((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32 += *(int*) (q + 2) * 2 + 8;
-			q = (unsigned short*) (b + ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32);
+			((SHP_SHAPE_HEADER*) b)->byte_size.s32 += *(int*) (q + 2) * 2 + 8;
+			q = (unsigned short*) (b + ((SHP_SHAPE_HEADER*) b)->byte_size.s32);
 			runs++;
 			total++;
 		}
 		*(int*) block = total;
 	}
-	*(int*) (b + 0x2a) = ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32 +=
-		((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->height.u16 << 2;
+	((SHP_SHAPE_HEADER*) b)->row_table_offset.s32 = ((SHP_SHAPE_HEADER*) b)->byte_size.s32;
+	((SHP_SHAPE_HEADER*) b)->byte_size.s32 += ((SHP_SHAPE_HEADER*) b)->height.u16 << 2;
 	shp_WriteFrameOffsets(&offs[0], b);
 	b[0xd] = spriteMode;
 	*(int*) (b + 0x26) = runs;
-	out = (char*) m_alloc(((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32, "shp_t:ShapeHeader");
+	out = (char*) m_alloc(((SHP_SHAPE_HEADER*) b)->byte_size.s32, "shp_t:ShapeHeader");
 	r = b;
-	memcpy(out, r, ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32);
+	memcpy(out, r, ((SHP_SHAPE_HEADER*) b)->byte_size.s32);
 	m_free_debug(b);
 	return out;
 #else
@@ -887,38 +826,38 @@ char* shp_GrabBit16(
 		maxy = 0;
 		miny = 0;
 	}
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->min_x.u16 = minx;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->width.u16 = maxx + 1;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->min_y.u16 = miny;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->height.u16 = maxy + 1;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->clip_left.u16 = minx;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->clip_top.u16 = miny;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->clip_right.u16 = maxx + 1;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->clip_bottom.u16 = maxy + 1;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->marker_left.u16 = minx;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->marker_top.u16 = miny;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->marker_right.u16 = maxx;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->marker_bottom.u16 = maxy;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32 = 0x32;
+	((SHP_SHAPE_HEADER*) b)->min_x.u16 = minx;
+	((SHP_SHAPE_HEADER*) b)->width.u16 = maxx + 1;
+	((SHP_SHAPE_HEADER*) b)->min_y.u16 = miny;
+	((SHP_SHAPE_HEADER*) b)->height.u16 = maxy + 1;
+	((SHP_SHAPE_HEADER*) b)->clip_left.u16 = minx;
+	((SHP_SHAPE_HEADER*) b)->clip_top.u16 = miny;
+	((SHP_SHAPE_HEADER*) b)->clip_right.u16 = maxx + 1;
+	((SHP_SHAPE_HEADER*) b)->clip_bottom.u16 = maxy + 1;
+	((SHP_SHAPE_HEADER*) b)->marker_left.u16 = minx;
+	((SHP_SHAPE_HEADER*) b)->marker_top.u16 = miny;
+	((SHP_SHAPE_HEADER*) b)->marker_right.u16 = maxx;
+	((SHP_SHAPE_HEADER*) b)->marker_bottom.u16 = maxy;
+	((SHP_SHAPE_HEADER*) b)->byte_size.s32 = 0x32;
 	color = ((unsigned int (*)(unsigned char, unsigned char, unsigned char))
 				 dd_Colword)(SHP_KEY_COLOR.r, (unsigned char) (*(unsigned short*) &SHP_KEY_COLOR.g), SHP_KEY_COLOR.b);
 	g = (char*) sourcePixels;
 	i = 0;
-	if (i < ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->height.u16) {
+	if (i < ((SHP_SHAPE_HEADER*) b)->height.u16) {
 		rowstride = originY * rowStride;
 		do {
-			bytes = ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32;
+			bytes = ((SHP_SHAPE_HEADER*) b)->byte_size.s32;
 			total = 0;
 			block = b + bytes;
-			((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32 = bytes + 4;
-			q = b + ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32;
+			((SHP_SHAPE_HEADER*) b)->byte_size.s32 = bytes + 4;
+			q = b + ((SHP_SHAPE_HEADER*) b)->byte_size.s32;
 			offs[i] = (block - b);
-			for (j = 0; j < ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->width.u16;) {
+			for (j = 0; j < ((SHP_SHAPE_HEADER*) b)->width.u16;) {
 				*(int*) q = 0;
 				*(int*) (q + 4) = 0;
 				if (*(unsigned short*) (g + (rowstride + originX + j) * 2) == (unsigned short) color) {
 					while (1) {
-						if (j >= ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->width.u16) {
+						if (j >= ((SHP_SHAPE_HEADER*) b)->width.u16) {
 							break;
 						}
 						j++;
@@ -929,8 +868,7 @@ char* shp_GrabBit16(
 					}
 				}
 				*(int*) q = *(int*) q * 2;
-				while ((unsigned int) (j + *(int*) (q + 4)) <
-						   ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->width.u16 &&
+				while ((unsigned int) (j + *(int*) (q + 4)) < ((SHP_SHAPE_HEADER*) b)->width.u16 &&
 					   *(unsigned short*) (g + (rowstride + originX + j + *(int*) (q + 4)) * 2) !=
 						   (unsigned short) color) {
 					(*(int*) (q + 4))++;
@@ -944,9 +882,9 @@ char* shp_GrabBit16(
 					j = j + count;
 				}
 				*(int*) (b + 0x2e) = *(int*) (b + 0x2e) + count;
-				((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32 =
-					((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32 + *(int*) (q + 4) * 2 + 8;
-				q = b + ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32;
+				((SHP_SHAPE_HEADER*) b)->byte_size.s32 =
+					((SHP_SHAPE_HEADER*) b)->byte_size.s32 + *(int*) (q + 4) * 2 + 8;
+				q = b + ((SHP_SHAPE_HEADER*) b)->byte_size.s32;
 				runs++;
 				total++;
 				j++;
@@ -954,19 +892,18 @@ char* shp_GrabBit16(
 			*(int*) block = total;
 			i++;
 			rowstride = rowstride + rowStride;
-		} while (i < ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->height.u16);
+		} while (i < ((SHP_SHAPE_HEADER*) b)->height.u16);
 	}
-	*(int*) (b + 0x2a) = ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32;
-	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32 =
-		((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32 +
-		(((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->height.u16 << 2);
+	((SHP_SHAPE_HEADER*) b)->row_table_offset.s32 = ((SHP_SHAPE_HEADER*) b)->byte_size.s32;
+	((SHP_SHAPE_HEADER*) b)->byte_size.s32 =
+		((SHP_SHAPE_HEADER*) b)->byte_size.s32 + (((SHP_SHAPE_HEADER*) b)->height.u16 << 2);
 	shp_WriteFrameOffsets(&offs[0], b);
 	b[0xd] = spriteMode;
 	*(int*) (b + 0x26) = runs;
-	out = (char*) m_alloc(((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32, "shp_t:ShapeHeader");
+	out = (char*) m_alloc(((SHP_SHAPE_HEADER*) b)->byte_size.s32, "shp_t:ShapeHeader");
 	q = out;
 	p = b;
-	memcpy(q, p, ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->byte_size.s32);
+	memcpy(q, p, ((SHP_SHAPE_HEADER*) b)->byte_size.s32);
 	m_free_debug(b);
 	return out;
 #endif
@@ -1919,7 +1856,7 @@ void shp_ShowShape16BitNoRS(int x, int y, int surface, short* shape)
  * compiler computes the frame values; the two row loops are inline assembly
  * blocks in the original (docs/handwritten-asm.md): `cmp ax, 0`, the
  * integer part read from ch/bh, `shl eax, 1` and `mul` on a frame slot are
- * not MSVC 6 /O2 output. NOASM builds a C version of the loops. */
+ * not MSVC 6 /O2 output. */
 /* ADDRESS: GOLDTL 0x00478eb0 */
 void d2_DrawScaledSprite16(int x, int y, char* surface, char* sprite, int xStep, int yStep, int transparent)
 {
@@ -1937,30 +1874,6 @@ void d2_DrawScaledSprite16(int x, int y, char* surface, char* sprite, int xStep,
 	sprH = sprite[0xa];
 	byteStride = *(int*) (surface + 0x10) * 2;
 	srcStep = *(unsigned short*) (sprite + 6) * 2;
-#ifdef NOASM
-	{
-		unsigned int row;
-		unsigned int col;
-		short* out;
-		short px;
-		row = 0;
-		do {
-			col = 0;
-			out = (short*) dest;
-			do {
-				px = *(short*) (src + ((col >> 8) & 0xff) * 2);
-				if (transparent == 0 || px != 0) {
-					*out = px;
-				}
-				col += xStep;
-				out++;
-			} while ((char) (col >> 8) < sprW);
-			dest += byteStride;
-			row += yStep;
-			src = srcBase + ((row >> 8) & 0xff) * srcStep;
-		} while ((char) (row >> 8) < sprH);
-	}
-#else
 	if (transparent == 0) {
 		/* Opaque copy. ebx = row position, ecx = column position (8.8),
 		 * edi = output pixel. Writes every source pixel of the row. */
@@ -2034,7 +1947,6 @@ void d2_DrawScaledSprite16(int x, int y, char* surface, char* sprite, int xStep,
 		jl keyed_row
 	}
 	/* clang-format on */
-#endif
 }
 
 /* ADDRESS: GOLDTL 0x00478fa0 */

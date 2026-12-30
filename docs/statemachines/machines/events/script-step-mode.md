@@ -36,7 +36,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Normal step | `0` | initial | One statement per step. Commands start an animation or a walk and the script goes on without waiting. |  |
 | Single step | `1` | normal | Scene commands such as PlayCharacterAni, the WalkTo family, SitDown and TakeObject store themselves as waiting command, so the script continues only when the actor has finished. |  |
-| Multi step | `2` | normal | A whole stretch of script runs in one frame, so the steps in between are not seen. evt_ExecuteScript repeats the statement loop while the mode stays 2 and the script is running. The wait field is tested only once before the loop, so a command that sets it during multi step (Sleep, for example) does not stop the following statements of the same step (evt_ExecuteScript:30-33). |  |
+| Multi step | `2` | normal | A whole stretch of script runs in one frame, so the steps in between are not seen. evt_ExecuteScript repeats the statement loop while the mode stays 2 and the script is running. The wait field is tested only once before the loop, so a command that sets it during multi step (Sleep, for example) does not stop the following statements of the same step (evt_ExecuteScript:32-35). |  |
 
 ## Transitions
 

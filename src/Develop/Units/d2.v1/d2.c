@@ -31,7 +31,6 @@
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 #include "Develop/Units/d3/d3_texture.h"
-#include "Develop/Units/d2.v1/d2_win_view.h"
 #include "Develop/Units/d3/client_scene_resources.h"
 #include <stddef.h>
 /* clang-format on */
@@ -6300,7 +6299,7 @@ void d2_RenderAllElements(int clearAll)
 	D2_CLIENT_VIEWPORT viewport;
 	D2_CONTROL_TL* e;
 	D2_CONTROL_TL* frame;
-	D2_WIN_VIEW_TL* win;
+	D2_WIN* win;
 	char* data;
 	int i;
 	int n;
@@ -6389,7 +6388,7 @@ void d2_RenderAllElements(int clearAll)
 			top = e->clip_top;
 			bottom = e->clip_bottom;
 			/* Stays unset for an element without a parent; the text clip below tests it. */
-			for (win = (D2_WIN_VIEW_TL*) e->parent; win; win = (D2_WIN_VIEW_TL*) frame->parent) {
+			for (win = (D2_WIN*) e->parent; win; win = (D2_WIN*) frame->parent) {
 				frame = &((D2_CONTROL_TL*) d2_GuiElementTable)[win->slot];
 				if (frame->clip_left > left) {
 					left = frame->clip_left;
@@ -6636,8 +6635,8 @@ void d2_RenderAllElements(int clearAll)
 					gfx_SetClipping(
 						e->clip_left,
 						e->clip_top,
-						((D2_WIN_VIEW_TL*) e->parent)->width,
-						((D2_WIN_VIEW_TL*) e->parent)->height,
+						((D2_WIN*) e->parent)->width,
+						((D2_WIN*) e->parent)->height,
 						(char*) d2_ScreenSurface
 					);
 				}
@@ -13157,11 +13156,6 @@ int d2_AddElementToWindow(int, int, int, int);
 #endif
 int txt_FindEntryIndex(const char*);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
-#if defined(REBREW_GOLD)
-void d2_PositionControl(short, short, int);
-
-#else
-#endif
 
 /* One window of a form file. Both file versions start with the same members. */
 typedef struct FORM_FILE_WINDOW {
@@ -16025,18 +16019,18 @@ int gfx_UnlockSurface(void* surf);
 /* ADDRESS: GOLDDETL 0x00466010 */
 void d2_ClearPaintbox(void)
 {
-	char* m;
+	D2_WIN* m;
 
-	m = ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)) + d2_CurrentWindowId * 0x3cc;
-	if (((D2_WIN_VIEW_TL*) m)->active == 0) {
+	m = &((D2_WIN*) d2_FramePool.d2_Windows)[d2_CurrentWindowId];
+	if (m->active == 0) {
 		err_Inform("d2_ClearPaintbox:Invalidate window!");
 		return;
 	}
-	if (((D2_WIN_VIEW_TL*) m)->surf.s32 == 0) {
+	if (m->surf == 0) {
 		err_Inform("d2_ClearPaintbox:Window has no paintbox!");
 		return;
 	}
-	gfx_Clear((void*) ((D2_WIN_VIEW_TL*) m)->surf.s32);
+	gfx_Clear(m->surf);
 }
 
 /* ADDRESS: GOLDTL 0x00472ea0 */

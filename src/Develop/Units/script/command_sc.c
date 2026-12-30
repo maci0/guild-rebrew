@@ -18,27 +18,12 @@ int gm_AlwaysAllowSpecialObjectUse();
 #endif
 
 #if !defined(REBREW_GOLD)
-int ecmd_Dummy();
-#endif
-
-#if !defined(REBREW_GOLD)
-int evt_PrintStub();
-int PrintInt();
-int ecmd_PrintFloat();
-#endif
-int ecmd_Random();
-int ecmd_GetTime();
-int ecmd_KillAllLocalScripts();
-
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0040c3f0 */
 int ecmd_Dummy(void)
 {
 	return 1;
 }
-#endif
 
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0040c400 */
 int evt_PrintStub(void)
 {
@@ -77,37 +62,37 @@ int ecmd_GetTime(void)
 
 /* ADDRESS: GOLDDETL 0x0040b2e0 */
 /* ADDRESS: GOLDDE 0x0040b5b0 */
-char* RunScript(int* scriptName)
+char* RunScript(int* script_name)
 {
-	EVT_SCRIPT_RECORD* p;
+	EVT_SCRIPT_RECORD* script;
 
-	p = evt_OpenScript(*scriptName);
-	if (p == 0) {
+	script = evt_OpenScript(*script_name);
+	if (script == 0) {
 		return 0;
 	}
-	p->context = *(int*) (evt_CurrentScript + 0x104);
-	p->f_c8c = *(int*) (evt_CurrentScript + 0xc8c);
-	p->scene_context = *(int*) (evt_CurrentScript + 0xc90);
-	evt_RunScript((char*) p);
-	return (char*) p;
+	script->context = ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->context;
+	script->f_c8c = ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->f_c8c;
+	script->scene_context = ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->scene_context;
+	evt_RunScript((char*) script);
+	return (char*) script;
 }
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0040b610 */
 /* ADDRESS: GOLDDE 0x0040b610 */
-char* RunScriptInt2(int* a, int* b, int* c)
+char* RunScriptInt2(int* script_name, int* first, int* second)
 {
-	EVT_SCRIPT_RECORD* o;
+	EVT_SCRIPT_RECORD* script;
 
-	o = evt_OpenScript(*a);
-	if (o == 0) {
+	script = evt_OpenScript(*script_name);
+	if (script == 0) {
 		return 0;
 	}
-	o->context = *(int*) (evt_CurrentScript + 0x104);
-	o->f_c8c = *(int*) (evt_CurrentScript + 0xc8c);
-	o->scene_context = *(int*) (evt_CurrentScript + 0xc90);
-	evt_RunScriptWithCommandline((char*) o, 2, *b, *c);
-	return (char*) o;
+	script->context = ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->context;
+	script->f_c8c = ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->f_c8c;
+	script->scene_context = ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->scene_context;
+	evt_RunScriptWithCommandline((char*) script, 2, *first, *second);
+	return (char*) script;
 }
 
 /* ADDRESS: GOLD 0x0040b680 */
@@ -120,9 +105,9 @@ char* RunScriptInt(int* script_name, int* argument)
 	if (script == 0) {
 		return 0;
 	}
-	script->context = *(int*) (evt_CurrentScript + 0x104);
-	script->f_c8c = *(int*) (evt_CurrentScript + 0xc8c);
-	script->scene_context = *(int*) (evt_CurrentScript + 0xc90);
+	script->context = ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->context;
+	script->f_c8c = ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->f_c8c;
+	script->scene_context = ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->scene_context;
 	evt_RunScriptWithCommandline((char*) script, 1, *argument);
 	return (char*) script;
 }
@@ -137,28 +122,28 @@ char* RunScriptInt(int* script_name, int* argument)
 	if (script == 0) {
 		return 0;
 	}
-	script->context = *(int*) (evt_CurrentScript + 0x104);
-	script->f_c8c = *(int*) (evt_CurrentScript + 0xc8c);
-	script->scene_context = *(int*) (evt_CurrentScript + 0xc90);
+	script->context = ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->context;
+	script->f_c8c = ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->f_c8c;
+	script->scene_context = ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->scene_context;
 	evt_RunScriptWithCommandline((char*) script, 1, *argument);
 	return (char*) script;
 }
 
 /* ADDRESS: GOLDTL 0x0040c530 */
 /* ADDRESS: GOLDDETL 0x0040b3b0 */
-char* RunScriptInt2(int* a, int* b, int* c)
+char* RunScriptInt2(int* script_name, int* first, int* second)
 {
-	EVT_SCRIPT_RECORD* o;
+	EVT_SCRIPT_RECORD* script;
 
-	o = evt_OpenScript(*a);
-	if (o == 0) {
+	script = evt_OpenScript(*script_name);
+	if (script == 0) {
 		return 0;
 	}
-	o->context = *(int*) (evt_CurrentScript + 0x104);
-	o->f_c8c = *(int*) (evt_CurrentScript + 0xc8c);
-	o->scene_context = *(int*) (evt_CurrentScript + 0xc90);
-	evt_RunScriptWithCommandline((char*) o, 2, *b, *c);
-	return (char*) o;
+	script->context = ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->context;
+	script->f_c8c = ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->f_c8c;
+	script->scene_context = ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->scene_context;
+	evt_RunScriptWithCommandline((char*) script, 2, *first, *second);
+	return (char*) script;
 }
 #endif
 
@@ -171,9 +156,9 @@ char* RunScriptString(int* a, int* b)
 	if (o == 0) {
 		return 0;
 	}
-	o->context = *(int*) (evt_CurrentScript + 0x104);
-	o->f_c8c = *(int*) (evt_CurrentScript + 0xc8c);
-	o->scene_context = *(int*) (evt_CurrentScript + 0xc90);
+	o->context = ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->context;
+	o->f_c8c = ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->f_c8c;
+	o->scene_context = ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->scene_context;
 	evt_RunScriptWithCommandline((char*) o, 1, *b);
 	return (char*) o;
 }
@@ -242,7 +227,7 @@ int ecmd_KillAllLocalScripts(void)
 		if ((*(unsigned char*) (obj + 0x124) & 1) == 0) {
 			continue;
 		}
-		if (*(int*) (obj + 0x104) != *(int*) (evt_CurrentScript + 0x104)) {
+		if (*(int*) (obj + 0x104) != ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->context) {
 			continue;
 		}
 		if (id == *(int*) (evt_CurrentScript + 0x100)) {

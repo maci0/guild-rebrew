@@ -261,7 +261,7 @@
       "actions": [
         "layer = 1"
       ],
-      "doc": "Building parts of other prototypes, and gb_ parts without a prototype whose name has no _TOR_, go on layer 1 (mask 0x8 cleared, mask 0x4 set).",
+      "doc": "Building parts of other prototypes, and gb_ parts without a prototype whose name has no _TOR_, go on layer 1. The callback updates the renderer-specific darstellungsflag field (Gold clears mask 0x8 and sets 0x4).",
       "src": "d3_ClassifyBuildingSceneObject:14,20"
     },
     {

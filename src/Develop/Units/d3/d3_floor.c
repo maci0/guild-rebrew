@@ -29,9 +29,7 @@
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_draw_part.h"
 #include "Develop/Units/d3/d3_object_view.h"
-#include "Develop/Units/d3/d3_object_view.h"
 #include "Develop/Units/d3/d3_scene_visit.h"
-#include "Develop/Units/d3/d3_floor.h"
 #include "Develop/Units/d3/d3_floor.h"
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d3/d3_sorted_triangles.h"
@@ -43,18 +41,11 @@
 #include "Develop/Units/d3/d3_floor_water.h"
 #include "Develop/Units/d3/d3_floor_material.h"
 #include "Develop/Units/d3/d3_floor_spec.h"
-#include "Develop/Units/d3/d3_floor.h"
 /* clang-format on */
-
-/* --- d3_floor.c --- */
 
 typedef struct D3_MESH_INTERFACE D3_MESH_INTERFACE;
 long __stdcall D3DXCreateMeshFVF(int nfaces, int nverts, int opts, int fvf, void* dev, D3_MESH_INTERFACE** out);
 float* __stdcall D3DXMatrixMultiply(float* out, const float* a, const float* b);
-
-#if !defined(REBREW_GOLDDETL)
-#include "Develop/Units/d3/d3_floor_chunk.h"
-#endif
 
 #if defined(REBREW_GOLD)
 #ifdef __clang__
@@ -66,22 +57,18 @@ __inline static void _mm_empty(void)
 #include <mmintrin.h>
 #endif
 
-extern int d3_CurrentTick;
-extern unsigned int d3_FloorCacheCapacity;
-extern int d3_FloorCacheSlots;
-
 /* SIZE 0x44 */
-typedef struct {
-	void* texture;
+typedef struct D3_FLOOR_CACHE_SLOT {
+	char* texture;
 	unsigned int last_used_tick;
 	unsigned int extent;
 	unsigned int checksum;
-	char pad10[0x14];
+	char unknown_10[0x14];
 	char patches[25];
-	char pad3d[3];
-	unsigned char f40;
-	char pad41[3];
-} FLOOR_TILE_SLOT;
+	char unknown_3d[3];
+	unsigned char unknown_flag_40;
+	char unknown_41[3];
+} D3_FLOOR_CACHE_SLOT;
 
 /* Sets up a water face over the grid corners a, b and c. */
 #define WATER_FACE(face, xa, ya, xb, yb, xc, yc, coords)                                                               \
@@ -127,12 +114,6 @@ typedef struct {
 
 typedef void (*BLIT_FN)(short*, int*, int**, unsigned int);
 
-typedef struct D3_FLOOR_CACHE_SLOT {
-	char* record;
-	char pad4[0x3c];
-	char flag;
-} D3_FLOOR_CACHE_SLOT;
-
 /* A fourth element pads each point to 16 bytes. */
 typedef struct D3_ATLAS_POINT {
 	float x;
@@ -146,7 +127,6 @@ typedef struct ColorKey {
 } ColorKey;
 #else
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
-#include "Develop/Units/d3/d3_floor_cell.h"
 #include "Develop/Units/d3/d3_texture.h"
 
 #define TILE_BOUNDS_AT 0x28c
@@ -526,27 +506,10 @@ typedef struct D3_PICK_VIEWPORT {
 	float max_z;
 } D3_PICK_VIEWPORT;
 
-typedef struct D3_FLOOR_PICK_CELL {
-	char pad[0x1ee];
-	unsigned char active;
-	char pad2[5];
-} D3_FLOOR_PICK_CELL;
-
-#endif
-/* SIZE 0x14 */
-typedef struct D3_WATER_TYPE_RUN {
-	int a;
-	int y;
-	int first_x;
-	int last_x;
-	unsigned char water_type;
-} D3_WATER_TYPE_RUN;
-
-#if !defined(REBREW_GOLD)
-typedef struct Nibbles {
+typedef struct D3_FLOOR_MIP_FLAGS {
 	unsigned char lo : 4;
 	unsigned char hi : 4;
-} Nibbles;
+} D3_FLOOR_MIP_FLAGS;
 
 #endif
 
@@ -572,7 +535,6 @@ int* ts_Alloc(
 	unsigned char frameDelay,
 	char noMipmaps
 );
-extern void dd_CreateRGBTables(unsigned int red, unsigned int green, unsigned int blue, unsigned int* table);
 #endif
 
 char* ts_Find(const char* name);
@@ -583,8 +545,6 @@ void ts_Validate(void* obj);
 #endif
 void ts_IncRefCount(void* tex, char all);
 
-/* forward decl removed: d3_RebuildFloorMeshes defined above */
-
 void d3r_World(char* object, float* in, float* out);
 extern float d3_UnitAxisVectors[3];
 void d3r_WorldNormal(char* node, float* input, float* output);
@@ -592,9 +552,7 @@ void d3r_WorldNormal(char* node, float* input, float* output);
 #if defined(REBREW_GOLD)
 /* Gold 44217a..4421a0 uses the resolver's result as a pathname pointer. */
 char* ts_FindOnDisk(char* name);
-#endif
 
-#if defined(REBREW_GOLD)
 char* vfs_TGetDirName(void* directory, void* root, char* path);
 extern D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
 extern volatile float d3_FogVertexDistSquared;
@@ -610,13 +568,9 @@ void vfs_TGetDirName(int, int, char*);
 void d3_InitFloorGrid(Grid*);
 /* SIZE 0x4 */
 int ts_FindOnDisk(char* name);
-#endif
 
-#if !defined(REBREW_GOLD)
 int d3_LoadFloorTexture(D3_FLOOR_TL*, char* name, int slot);
-#endif
 
-#if !defined(REBREW_GOLD)
 int ts_GetFrame(int, int);
 #endif
 
@@ -633,12 +587,8 @@ void DrawFloorWater(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk);
 
 #if !defined(REBREW_GOLD)
 float* __stdcall D3DXMatrixTranslation(float*, float, float, float);
-/* forward decl removed: _ftol */
-
 float* __stdcall D3DXVec3Project(float*, float*, D3_PICK_VIEWPORT*, float*, float*, float*);
-#endif
 
-#if !defined(REBREW_GOLD)
 char rd2s(char* floor, char* cell, int unused, int n);
 #endif
 
@@ -678,7 +628,7 @@ unsigned char d3_FloorRenderModeFlags = 0;
 float d3_FloorLightScale = 0;
 unsigned int d3_FloorCacheCapacity = 0;
 int d3_FloorTileTexResolution = 0;
-int d3_FloorCacheSlots = 0;
+struct D3_FLOOR_CACHE_SLOT* d3_FloorCacheSlots = 0;
 #if defined(REBREW_GOLD)
 unsigned char d3_FloorTileShift = 0;
 unsigned char d3_FloorTextureMipLevel = 0;
@@ -1085,15 +1035,15 @@ void fltx_Init(unsigned int count)
 	unsigned char flag;
 
 	d3_FloorCacheCapacity = count;
-	d3_FloorCacheSlots = (int) m_alloc(count * sizeof(FLOOR_TILE_SLOT), "d3_fl:TextureCache");
+	d3_FloorCacheSlots = m_alloc(count * sizeof(D3_FLOOR_CACHE_SLOT), "d3_fl:TextureCache");
 	for (i = 0; i < d3_FloorCacheCapacity; i++) {
-		((FLOOR_TILE_SLOT*) d3_FloorCacheSlots)[i].texture = 0;
-		((FLOOR_TILE_SLOT*) d3_FloorCacheSlots)[i].f40 = 0;
-		((FLOOR_TILE_SLOT*) d3_FloorCacheSlots)[i].last_used_tick = 0;
-		((FLOOR_TILE_SLOT*) d3_FloorCacheSlots)[i].extent = 0;
+		d3_FloorCacheSlots[i].texture = 0;
+		d3_FloorCacheSlots[i].unknown_flag_40 = 0;
+		d3_FloorCacheSlots[i].last_used_tick = 0;
+		d3_FloorCacheSlots[i].extent = 0;
 		{
-			char* dst = ((FLOOR_TILE_SLOT*) d3_FloorCacheSlots)[i].patches;
-			int n = sizeof(((FLOOR_TILE_SLOT*) d3_FloorCacheSlots)[i].patches);
+			char* dst = d3_FloorCacheSlots[i].patches;
+			int n = sizeof(d3_FloorCacheSlots[i].patches);
 #ifdef NOASM
 			{
 				char* fill_dst_ = dst;
@@ -1148,23 +1098,23 @@ void fltx_Done(void)
 	char* record;
 
 	count = d3_FloorCacheCapacity;
-	table = (D3_FLOOR_CACHE_SLOT*) d3_FloorCacheSlots;
+	table = d3_FloorCacheSlots;
 	slot_index = 0;
 	if (slot_index < count) {
 		do {
-			record = table[slot_index].record;
+			record = table[slot_index].texture;
 			if (record != 0) {
 				if (record[0] == 0x2a) {
 					while (*(int*) (record + 0x40) > 0) {
 						ts_Delete((SCENE_RESOURCE*) record);
-						table = (D3_FLOOR_CACHE_SLOT*) d3_FloorCacheSlots;
-						record = table[slot_index].record;
+						table = d3_FloorCacheSlots;
+						record = table[slot_index].texture;
 					}
 				}
-				table[slot_index].record = 0;
-				table = (D3_FLOOR_CACHE_SLOT*) d3_FloorCacheSlots;
-				table[slot_index].flag = 0;
-				table = (D3_FLOOR_CACHE_SLOT*) d3_FloorCacheSlots;
+				table[slot_index].texture = 0;
+				table = d3_FloorCacheSlots;
+				table[slot_index].unknown_flag_40 = 0;
+				table = d3_FloorCacheSlots;
 			}
 			slot_index++;
 			count = d3_FloorCacheCapacity;
@@ -1405,26 +1355,26 @@ void fltx_CacheInvalidate(void)
 	int fillCount;
 
 	for (slot_index = 0; slot_index < d3_FloorCacheCapacity; slot_index++) {
-		offset = slot_index * 0x44;
+		offset = slot_index * sizeof(D3_FLOOR_CACHE_SLOT);
 		base = (char*) d3_FloorCacheSlots;
-		resource = *(char**) (base + offset);
+		resource = ((D3_FLOOR_CACHE_SLOT*) (base + offset))->texture;
 		if (resource != 0) {
 			if (*resource == '*') {
 				while (*(int*) (resource + 0x40) > 0) {
 					ts_Delete((SCENE_RESOURCE*) resource);
 					base = (char*) d3_FloorCacheSlots;
-					resource = *(char**) (base + offset);
+					resource = ((D3_FLOOR_CACHE_SLOT*) (base + offset))->texture;
 				}
 			}
-			*(int*) (base + offset) = 0;
+			((D3_FLOOR_CACHE_SLOT*) (base + offset))->texture = 0;
 			base = (char*) d3_FloorCacheSlots;
 		}
-		*(base + offset + 0x40) = 0;
-		*(int*) ((char*) d3_FloorCacheSlots + offset + 4) = 0;
-		*(int*) ((char*) d3_FloorCacheSlots + offset + 8) = 0;
-		*(int*) ((char*) d3_FloorCacheSlots + offset + 0xc) = 0;
-		fillCount = 0x19;
-		fillDst = (char*) d3_FloorCacheSlots + offset + 0x24;
+		((D3_FLOOR_CACHE_SLOT*) (base + offset))->unknown_flag_40 = 0;
+		((D3_FLOOR_CACHE_SLOT*) ((char*) d3_FloorCacheSlots + offset))->last_used_tick = 0;
+		((D3_FLOOR_CACHE_SLOT*) ((char*) d3_FloorCacheSlots + offset))->extent = 0;
+		((D3_FLOOR_CACHE_SLOT*) ((char*) d3_FloorCacheSlots + offset))->checksum = 0;
+		fillCount = sizeof(d3_FloorCacheSlots->patches);
+		fillDst = ((D3_FLOOR_CACHE_SLOT*) ((char*) d3_FloorCacheSlots + offset))->patches;
 #ifdef NOASM
 		{
 			char* fill_dst_ = (char*) (fillDst);
@@ -1474,32 +1424,32 @@ void fltx_CacheInvalidate(void)
 /* ADDRESS: GOLDDE 0x0043faa0 */
 void* fltx_CacheGetFree(void)
 {
-	char* slot;
-	char* oldest;
+	D3_FLOOR_CACHE_SLOT* slot;
+	D3_FLOOR_CACHE_SLOT* oldest;
 	unsigned int count;
 	unsigned int now;
 	unsigned int stamp;
 	unsigned int slot_index;
 
-	slot = (char*) d3_FloorCacheSlots;
+	slot = d3_FloorCacheSlots;
 	count = d3_FloorCacheCapacity;
 	now = (unsigned int) d3_CurrentTick;
 	oldest = 0;
 	stamp = now;
-	for (slot_index = 0; slot_index < count; slot_index++, slot += 0x44) {
-		if (*(char**) slot == 0) {
-			*(unsigned int*) (slot + 4) = now;
+	for (slot_index = 0; slot_index < count; slot_index++, slot++) {
+		if (slot->texture == 0) {
+			slot->last_used_tick = now;
 			return slot;
 		}
-		if (*(unsigned int*) (slot + 4) < stamp) {
-			stamp = *(unsigned int*) (slot + 4);
+		if (slot->last_used_tick < stamp) {
+			stamp = slot->last_used_tick;
 			oldest = slot;
 		}
 	}
 	if (oldest) {
 		char* resource;
-		resource = *(char**) oldest;
-		*(unsigned int*) (oldest + 4) = now;
+		resource = oldest->texture;
+		oldest->last_used_tick = now;
 		if (resource) {
 			*(int*) (resource + 0x58) = 0;
 		}
@@ -1523,7 +1473,7 @@ char* fltx_CacheFind(
 	unsigned int patchSize;
 	unsigned char* patchPtr;
 	unsigned int row, column, mask, side, key, slot_index;
-	FLOOR_TILE_SLOT* slot;
+	D3_FLOOR_CACHE_SLOT* slot;
 	mask = dimension - 1;
 	side = extent + 1;
 	patchSize = 25;
@@ -1573,11 +1523,11 @@ char* fltx_CacheFind(
 	if (checksum) {
 		*checksum = key;
 	}
-	slot = (FLOOR_TILE_SLOT*) d3_FloorCacheSlots;
+	slot = d3_FloorCacheSlots;
 	for (slot_index = 0; slot_index < d3_FloorCacheCapacity; ++slot_index, ++slot) {
 		if (slot->texture != 0 && slot->extent == extent && slot->checksum == key) {
-			((FLOOR_TILE_SLOT*) d3_FloorCacheSlots)[slot_index].last_used_tick = (unsigned int) d3_CurrentTick;
-			return (char*) &((FLOOR_TILE_SLOT*) d3_FloorCacheSlots)[slot_index];
+			d3_FloorCacheSlots[slot_index].last_used_tick = (unsigned int) d3_CurrentTick;
+			return (char*) &d3_FloorCacheSlots[slot_index];
 		}
 	}
 	return 0;
@@ -1934,9 +1884,6 @@ void d3_RebuildFloorMeshes(char* terrainObject)
 	d3fl_CalcLight(terrainObject);
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
 void d3_ReloadFloorTextures(int floor)
 {
 	if (floor == 0) {
@@ -1945,9 +1892,6 @@ void d3_ReloadFloorTextures(int floor)
 	d3_ReloadFloorTextureSlots((D3_FLOOR_TL*) floor);
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0043bbf0 */
 /* ADDRESS: GOLDDETL 0x00434980 */
 void d3_SetFloorMipmapping(unsigned char v)
@@ -1963,9 +1907,6 @@ void d3_SetFloorRenderFlags(char a, char b)
 	*(char*) ((int) &d3_FloorMipmapEnabled + 1) = b;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0043bc20 */
 void d3_ShutdownNoop(void)
 {
@@ -5206,9 +5147,6 @@ void d3_InitializeGridCell(char* a)
 	}
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0043f690 */
 void d3_UniverseCleanupNoop(int floor)
 {
@@ -5221,9 +5159,6 @@ void d3_UniverseFloorInitNoop(int floor)
 	(void) floor;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
 __inline static void fill0_d3_InitFloorGrid(char* dst, int size)
 {
 	char* d;
@@ -5354,9 +5289,6 @@ int d3fl_ReplaceTexture(char* floor, int name, int idx)
 	return r;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0043f9d0 */
 void d3_ReloadFloorTextureSlots(void* o_ptr)
 {
@@ -5373,9 +5305,6 @@ void d3_ReloadFloorTextureSlots(void* o_ptr)
 	}
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
 /* Load one terrain patch: derive the two file names under boden/, read the
  * height and texture maps, clone or load the water maps and build the patch
  * object the renderer indexes. */
@@ -5601,9 +5530,6 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 }
 #pragma optimize("", on)
 
-#endif
-
-#if !defined(REBREW_GOLD)
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x004400b0 */
 int* d3_CreateFloor(
@@ -5705,9 +5631,6 @@ int* d3_CreateFloor(
 }
 #pragma optimize("", on)
 
-#endif
-
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00440260 */
 /* ADDRESS: GOLDDETL 0x00438c20 */
 unsigned int d3_ProjectFloorCellBounds(D3_FLOOR_TL* floor, int cell, int gridX, int gridY)
@@ -6932,9 +6855,6 @@ int d3fl_Precache(D3_FLOOR_GOLD* floor)
 	return created;
 }
 
-#endif
-
-#if defined(REBREW_GOLD)
 /* /OPT:REF-discarded literal-placement evidence: in GOLD/GOLDDE orig,
  * __real@40c00000 (6.0f, 0x5ebb1c) is emitted by d3_floor.c.obj between
  * 16.0f (0x5ebb18) and 1e10d (0x5ebb20), with 0 xrefs in d3_floor.c.
@@ -7415,9 +7335,6 @@ void d3_RenderFloorTerrain(Terrain* terrain)
 	((Device*) d3_Direct3DDevice8)->v->SetRenderState(((Device*) d3_Direct3DDevice8), 0xe, 1);
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004416e0 */
 void d3_SetFloorScale(char* floor, float scale)
 {
@@ -7429,11 +7346,11 @@ void d3_SetFloorScale(char* floor, float scale)
 }
 
 /* ADDRESS: GOLDTL 0x00441700 */
-void d3_SetFloorHeightScale(void* p, int v)
+void d3_SetFloorHeightScale(void* floor, int scale_bits)
 {
-	if (p) {
-		*(int*) ((char*) p + 0x84) = v;
-		d3fl_CalcDivision(p);
+	if (floor) {
+		((D3_FLOOR_TL*) floor)->cellZAxisY.s32 = scale_bits;
+		d3fl_CalcDivision(floor);
 	}
 }
 
@@ -7472,86 +7389,98 @@ unsigned char d3fl_Project(
 	float* heightOut
 )
 {
-	int ix;
-	int iz;
-	float pp[4];
-	float base;
-	float hx;
-	float hz;
-	unsigned char* data;
-	int b;
-	unsigned int s;
-	int gz;
-	int gx;
-	float diffX;
-	float diffZ;
+	int sample_x;
+	int sample_z;
+	float grid_pos[4];
+	float corner_height;
+	float fraction_x;
+	float fraction_z;
+	unsigned char* subdivision;
+	int chunk_step;
+	unsigned int step;
+	int corner_z;
+	int corner_x;
+	float height_delta_x;
+	float height_delta_z;
 
 	if (floor == 0) {
 		return 0;
 	}
-	pp[0] = worldPos[0] - *(float*) ((char*) floor + FLOOR_ORIGIN_X_OFF);
-	pp[2] = worldPos[2] - *(float*) ((char*) floor + FLOOR_ORIGIN_Z_OFF);
+	grid_pos[0] = worldPos[0] - *(float*) ((char*) floor + FLOOR_ORIGIN_X_OFF);
+	grid_pos[2] = worldPos[2] - *(float*) ((char*) floor + FLOOR_ORIGIN_Z_OFF);
 	if (*(float*) ((char*) floor + FLOOR_AXIS_X_OFF) != 0.0f) {
-		pp[0] = pp[0] / *(float*) ((char*) floor + FLOOR_AXIS_X_OFF);
+		grid_pos[0] = grid_pos[0] / *(float*) ((char*) floor + FLOOR_AXIS_X_OFF);
 	}
 	if (*(float*) ((char*) floor + FLOOR_AXIS_Z_OFF) != 0.0f) {
-		pp[2] = pp[2] / *(float*) ((char*) floor + FLOOR_AXIS_Z_OFF);
+		grid_pos[2] = grid_pos[2] / *(float*) ((char*) floor + FLOOR_AXIS_Z_OFF);
 	}
-	ix = (int) (pp[0] + 0.5f);
-	*gridX = ix;
-	iz = (int) (pp[2] + 0.5f);
-	*gridZ = iz;
+	sample_x = (int) (grid_pos[0] + 0.5f);
+	*gridX = sample_x;
+	sample_z = (int) (grid_pos[2] + 0.5f);
+	*gridZ = sample_z;
 	if ((int) *gridX < 0 || (int) *gridX >= floor[0] || (int) *gridZ < 0 || (int) *gridZ >= floor[0]) {
 		return 0;
 	}
 	if (heightOut == 0) {
 		goto success;
 	}
-	data = (unsigned char*) floor[9];
-	s = 1;
+	subdivision = (unsigned char*) floor[9];
+	step = 1;
 	if (coarse != 0) {
-		b = *(unsigned char*) ((char*) floor + ((iz / floor[1]) * 8 + ix / floor[1]) * FLOOR_COARSE_STRIDE +
+		chunk_step =
+			*(unsigned char*) ((char*) floor + ((sample_z / floor[1]) * 8 + sample_x / floor[1]) * FLOOR_COARSE_STRIDE +
 							   FLOOR_COARSE_OFF);
-		if (b == 2 || b == 4) {
-			s = b;
-			data = (unsigned char*) floor[(b >> 1) + 9];
+		if (chunk_step == 2 || chunk_step == 4) {
+			step = chunk_step;
+			subdivision = (unsigned char*) floor[(chunk_step >> 1) + 9];
 		}
 	}
-	gx = ix & ~(s - 1);
-	gz = iz & ~(s - 1);
-	hx = (pp[0] - (float) gx) / (float) s;
-	hz = (pp[2] - (float) gz) / (float) s;
-	if (data != 0 && (*(data + ((gz / s) * floor[0]) / s + gx / s) & 0x80) != 0) {
-		if (hz + hx > 1.0f) {
-			base = (float) ((unsigned char*) floor[4])[((gx + s) & floor[3]) + ((gz + s) & floor[3]) * floor[0]];
-			diffX = (float) ((unsigned char*) floor[4])[((gz + s) & floor[3]) * floor[0] + gx] - base;
-			diffZ = (float) ((unsigned char*) floor[4])[gz * floor[0] + ((gx + s) & floor[3])] - base;
-			hx = 1.0f - hx;
-			hz = 1.0f - hz;
+	corner_x = sample_x & ~(step - 1);
+	corner_z = sample_z & ~(step - 1);
+	fraction_x = (grid_pos[0] - (float) corner_x) / (float) step;
+	fraction_z = (grid_pos[2] - (float) corner_z) / (float) step;
+	if (subdivision != 0 && (*(subdivision + ((corner_z / step) * floor[0]) / step + corner_x / step) & 0x80) != 0) {
+		if (fraction_z + fraction_x > 1.0f) {
+			corner_height = (float) ((
+				unsigned char*
+			) floor[4])[((corner_x + step) & floor[3]) + ((corner_z + step) & floor[3]) * floor[0]];
+			height_delta_x = (float) ((unsigned char*) floor[4])[((corner_z + step) & floor[3]) * floor[0] + corner_x] -
+							 corner_height;
+			height_delta_z = (float) ((unsigned char*) floor[4])[corner_z * floor[0] + ((corner_x + step) & floor[3])] -
+							 corner_height;
+			fraction_x = 1.0f - fraction_x;
+			fraction_z = 1.0f - fraction_z;
 		}
 		else {
-			base = (float) ((unsigned char*) floor[4])[gz * floor[0] + gx];
-			diffX = (float) ((unsigned char*) floor[4])[gz * floor[0] + ((gx + s) & floor[3])] - base;
-			diffZ = (float) ((unsigned char*) floor[4])[((gz + s) & floor[3]) * floor[0] + gx] - base;
+			corner_height = (float) ((unsigned char*) floor[4])[corner_z * floor[0] + corner_x];
+			height_delta_x = (float) ((unsigned char*) floor[4])[corner_z * floor[0] + ((corner_x + step) & floor[3])] -
+							 corner_height;
+			height_delta_z = (float) ((unsigned char*) floor[4])[((corner_z + step) & floor[3]) * floor[0] + corner_x] -
+							 corner_height;
 		}
 	}
 	else {
-		if (1.0f - hz + hx > 1.0f) {
-			base = (float) ((unsigned char*) floor[4])[((gx + s) & floor[3]) + gz * floor[0]];
-			diffX = (float) ((unsigned char*) floor[4])[gz * floor[0] + gx] - base;
-			diffZ =
-				(float) ((unsigned char*) floor[4])[((gz + s) & floor[3]) * floor[0] + ((gx + s) & floor[3])] - base;
-			hx = 1.0f - hx;
+		if (1.0f - fraction_z + fraction_x > 1.0f) {
+			corner_height = (float) ((unsigned char*) floor[4])[((corner_x + step) & floor[3]) + corner_z * floor[0]];
+			height_delta_x = (float) ((unsigned char*) floor[4])[corner_z * floor[0] + corner_x] - corner_height;
+			height_delta_z = (float) ((
+								 unsigned char*
+							 ) floor[4])[((corner_z + step) & floor[3]) * floor[0] + ((corner_x + step) & floor[3])] -
+							 corner_height;
+			fraction_x = 1.0f - fraction_x;
 		}
 		else {
-			base = (float) ((unsigned char*) floor[4])[((gz + s) & floor[3]) * floor[0] + gx];
-			diffX =
-				(float) ((unsigned char*) floor[4])[((gz + s) & floor[3]) * floor[0] + ((gx + s) & floor[3])] - base;
-			diffZ = (float) ((unsigned char*) floor[4])[gz * floor[0] + gx] - base;
-			hz = 1.0f - hz;
+			corner_height = (float) ((unsigned char*) floor[4])[((corner_z + step) & floor[3]) * floor[0] + corner_x];
+			height_delta_x = (float) ((
+								 unsigned char*
+							 ) floor[4])[((corner_z + step) & floor[3]) * floor[0] + ((corner_x + step) & floor[3])] -
+							 corner_height;
+			height_delta_z = (float) ((unsigned char*) floor[4])[corner_z * floor[0] + corner_x] - corner_height;
+			fraction_z = 1.0f - fraction_z;
 		}
 	}
-	*heightOut = (diffX * hx + diffZ * hz + base) * *(float*) ((char*) floor + FLOOR_AXIS_Y_OFF) +
+	*heightOut = (height_delta_x * fraction_x + height_delta_z * fraction_z + corner_height) *
+					 *(float*) ((char*) floor + FLOOR_AXIS_Y_OFF) +
 				 *(float*) ((char*) floor + FLOOR_ORIGIN_Y_OFF);
 	goto success;
 success:
@@ -7685,7 +7614,7 @@ int d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, float* o
 
 	for (b = 0; b < 8; b++) {
 		for (a = 0; a < 8; a++) {
-			if (((D3_FLOOR_PICK_CELL*) (((char*) floor) + 0xa0))[b * 8 + a].active > 0) {
+			if (floor->cells[b][a].visible > 0) {
 				pos[0] = (float) (floor->floorCellSpan * b) * floor->cellYAxisX;
 				pos[1] = (float) (floor->floorCellSpan * b) * floor->cellYAxisY;
 				pos[2] = (float) (floor->floorCellSpan * b) * floor->cellYAxisZ.f32;
@@ -7748,33 +7677,30 @@ int d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, float* o
 
 #endif
 
-#if defined(REBREW_GOLD)
-#define WATER_RUN_OFF 0x114
-#else
-#define WATER_RUN_OFF 0x258
-#endif
 /* ADDRESS: GOLD 0x00446910 */
 /* ADDRESS: GOLDDE 0x00446910 */
 /* ADDRESS: GOLDTL 0x00441f10 */
 /* ADDRESS: GOLDDETL 0x0043a890 */
 int d3fl_GetWaterRegionIndex(int* floor, int x, int y)
 {
-	D3_WATER_TYPE_RUN* water_run;
+	D3_FLOOR_WATER_ROW* water_run;
 
 	if (x > 0 && y > 0 && x < floor[0] && y < floor[0]) {
-		water_run =
-			*(D3_WATER_TYPE_RUN**) ((char*) floor + WATER_RUN_OFF + ((y / floor[1]) * 8 + x / floor[1]) * TILE_SIZE);
+#if defined(REBREW_GOLD)
+		water_run = ((D3_FLOOR_CHUNK*) ((D3_FLOOR_GOLD*) floor)->chunks)[(y / floor[1]) * 8 + x / floor[1]].water_rows;
+#else
+		water_run = ((D3_FLOOR_CELL*) ((D3_FLOOR_TL*) floor)->cells)[(y / floor[1]) * 8 + x / floor[1]].waterSpanMap;
+#endif
 		if (water_run != 0) {
-			for (; water_run != 0 && water_run->y >= 0; water_run++) {
-				if (y == water_run->y && x >= water_run->first_x && x <= water_run->last_x) {
-					return water_run->water_type;
+			for (; water_run != 0 && water_run->row >= 0; water_run++) {
+				if (y == water_run->row && x >= water_run->first && x <= water_run->last) {
+					return water_run->material;
 				}
 			}
 		}
 	}
 	return -1;
 }
-#undef WATER_RUN_OFF
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00441f90 */
@@ -8193,8 +8119,8 @@ void d3fl_ChangeLOD(int obj, unsigned char tag, unsigned char flag)
 /* ADDRESS: GOLDDETL 0x0043ad20 */
 void d3_SetFloorDetailLevel(char* floor, unsigned char level, char update)
 {
-	if (((Nibbles*) (floor + 0x8037))->lo != level) {
-		((Nibbles*) (floor + 0x8037))->lo = level;
+	if (((D3_FLOOR_MIP_FLAGS*) (floor + 0x8037))->lo != level) {
+		((D3_FLOOR_MIP_FLAGS*) (floor + 0x8037))->lo = level;
 		if (update) {
 			d3fl_CalcLight(floor);
 		}

@@ -73,7 +73,9 @@ typedef struct player_slot {
 #if !defined(REBREW_LEGACY_SERVER_LAYOUT)
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+#if defined(REBREW_SERVERDE)
 #include "Develop/DieGildeAddOn/command/command_packets.h"
+#endif
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
@@ -248,10 +250,8 @@ typedef struct CM_CHARACTER_POSITION_VEC3 {
 	float z;
 } CM_CHARACTER_POSITION_VEC3;
 
-#endif
 #pragma pack(push, 1)
 
-#if !defined(REBREW_SERVER)
 typedef struct CH_START_MOVEMENT_PACKET {
 	unsigned char type;
 	unsigned short packet_size;
@@ -268,10 +268,8 @@ typedef struct CH_START_MOVEMENT_PACKET {
 	char rest[0x3c];
 } CH_START_MOVEMENT_PACKET;
 
-#endif
 #pragma pack(pop)
 
-#if !defined(REBREW_SERVER)
 typedef struct {
 	float v[4];
 } FLOAT4_PACK;
@@ -299,10 +297,8 @@ typedef struct {
 	int v[0x12];
 } CUTSCENE_READY_BODY;
 
-#endif
 #pragma pack(push, 1)
 
-#if !defined(REBREW_SERVER)
 typedef struct {
 	int entity_id;
 	unsigned char first_office_kind;
@@ -310,10 +306,8 @@ typedef struct {
 	int cost;
 } OFFICE_SWAP_BODY;
 
-#endif
 #pragma pack(pop)
 
-#if !defined(REBREW_SERVER)
 typedef struct CM_ALLOC_ALCHEMIST_BODY {
 	int payload[9];
 } CM_ALLOC_ALCHEMIST_BODY;
@@ -345,10 +339,8 @@ typedef struct {
 	unsigned short entity_id;
 } CM_FREE_ENTITY_CMD;
 
-#endif
 #pragma pack(push, 1)
 
-#if !defined(REBREW_SERVER)
 typedef struct CM_TRANSFER_CURRENCY_CMD {
 	char packet_header[0x10];
 	int destination_entity_id;
@@ -358,20 +350,16 @@ typedef struct CM_TRANSFER_CURRENCY_CMD {
 	int amount;
 } CM_TRANSFER_CURRENCY_CMD;
 
-#endif
 #pragma pack(pop)
 
-#if !defined(REBREW_SERVER)
 typedef struct {
 	float a;
 	float b;
 	float c;
 } tri12;
 
-#endif
 #pragma pack(push, 1)
 
-#if !defined(REBREW_SERVER)
 /* Relation-matrix command body at +0x10: source/target ids, delta, kind,
  * float factor and mode. Offsets and widths are the indexed reads below. */
 typedef struct {
@@ -384,16 +372,12 @@ typedef struct {
 	int mode;
 } CM_RELATION_MATRIX_CMD;
 
-#endif
 #pragma pack(pop)
 
-#if !defined(REBREW_SERVER)
 typedef CM_EVENT_MSG_RECORD CM_EVENT_REQUEST;
 
-#endif
 #pragma pack(push, 1)
 
-#if !defined(REBREW_SERVER)
 /* Chain handler: writes the next sequential chain ID at packet offset 0x10, then increments the global counter. */
 typedef struct HE_HDR14 {
 	int x0;
@@ -402,11 +386,9 @@ typedef struct HE_HDR14 {
 	short xc;
 } HE_HDR14;
 
-#endif
 #pragma pack(pop)
 #pragma pack(push, 2)
 
-#if !defined(REBREW_SERVER)
 /* 14-byte packed time stamp used by the set-time message. */
 typedef struct {
 	int day;
@@ -415,10 +397,8 @@ typedef struct {
 	unsigned short hour;
 } Stamp;
 
-#endif
 #pragma pack(pop)
 
-#if !defined(REBREW_SERVER)
 /* SIZE 0x2d */
 typedef struct Straftat {
 	int id;
@@ -444,10 +424,8 @@ struct CM_CUTSCENE_PARTICIPANT_VIEW {
 	int rest[210];
 };
 
-#endif
 #pragma pack(push, 1)
 
-#if !defined(REBREW_SERVER)
 /* SIZE 0xb, block copied to a record at +0xf0 */
 typedef struct {
 	int a;
@@ -456,10 +434,8 @@ typedef struct {
 	char d;
 } TLBLK11;
 
-#endif
 #pragma pack(pop)
 
-#if !defined(REBREW_SERVER)
 /* 18-byte block copied to record at +0xf0. */
 typedef struct {
 	int a;
@@ -488,10 +464,8 @@ typedef struct CM_WORKPLACE_COORDS {
 	int data[4];
 } CM_WORKPLACE_COORDS;
 
-#endif
 #pragma pack(push, 1)
 
-#if !defined(REBREW_SERVER)
 /* Execution handler: assigns the office described by the command
  * payload at offset 0x10 to the requesting player. Returns 1 on
  * success, 0 on failure. */
@@ -503,10 +477,8 @@ typedef struct {
 	int result;
 } CM_COMMAND_REPLY;
 
-#endif
 #pragma pack(pop)
 
-#if !defined(REBREW_SERVER)
 /* Round-536: ascending REF VA decl order (R521/R531–R535 mid-pocket lever; 2-string cluster). */
 struct ALLOC_CHAR_RECORD {
 	char pad0[2];
@@ -518,10 +490,8 @@ struct ALLOC_CHAR_RECORD {
 	char pad170[0xac];
 };
 
-#endif
 #pragma pack(push, 1)
 
-#if !defined(REBREW_SERVER)
 /* Sub-record at CH_CHARACTER_RECORD.active_action; only +0xf0/+0xf4 evidenced here. */
 typedef struct CH_SUB_RECORD_VIEW {
 	unsigned char pad_0[0xf0];
@@ -529,10 +499,8 @@ typedef struct CH_SUB_RECORD_VIEW {
 	char* entries_f4;
 } CH_SUB_RECORD_VIEW;
 
-#endif
 #pragma pack(pop)
 
-#if !defined(REBREW_SERVER)
 typedef struct {
 	char pad[0x10];
 	int action;
@@ -664,7 +632,6 @@ void main_ExitToFrameHandler(int);
 int gm_FindAndReserveEntity(int a, int b, int c);
 void* sim_LookForResidence(int a, int b);
 extern ENTITY_SLOT* gm_LookupEntityRecordIn32SlotTable(int id);
-extern int cm_PolledCommandCount;
 int cm_PollCommandQueue(void);
 void gm_KillSpieler(int entity_id, int flag);
 #endif
@@ -861,7 +828,6 @@ int gv_FindEntityGraveyardSlot(int h, char** obj, int** val);
 void gv_RequestAddCandidateToOfficePool(int h, char* obj, int v, int flag);
 char* he_AllocHandlungsEinheit(CM_EVENT_REQUEST*);
 HE_ACTION* he_ff_Handlung(int, ...);
-extern unsigned char gm_PlayerCount;
 extern signed char gm_SelectedMissionIndex;
 int tb_FunctionPaused(void* fn);
 int tb_PauseFunction(void* fn, int flag);
@@ -11914,16 +11880,13 @@ int cm_ExChrPlayAni(void* s, char* out)
 
 #endif
 
-#if !defined(REBREW_SERVERDE)
 /* Chain handler: no-op stub that always returns 0. */
-#if defined(REBREW_SERVER)
+#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 /* ADDRESS: SERVER 0x1000f3a0 */
 int cm_ChainNoop(void)
 {
 	return 0;
 }
-#endif
-
 #endif
 /* ADDRESS: GOLDTL 0x004cb650 */
 /* ADDRESS: GOLD 0x004caaa0 */
@@ -14208,8 +14171,7 @@ int cm_ExKillCutscene(int* command, unsigned char* result)
 
 #endif
 
-#if !defined(REBREW_SERVERDE)
-#if defined(REBREW_SERVER)
+#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 int cm_ExCondWrite(void* obj, char* buf)
 {
 	if (buf != (char*) 0) {
@@ -14219,8 +14181,6 @@ int cm_ExCondWrite(void* obj, char* buf)
 	}
 	return 0;
 }
-#endif
-
 #endif
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000ea10 */

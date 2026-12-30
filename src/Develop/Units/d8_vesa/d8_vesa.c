@@ -31,9 +31,9 @@ typedef struct {
 /* clang-format on */
 
 #define VTBL(off) (*(int*) (*(int*) d3_Direct3D8 + (off)))
-#define MODES ((int*) (*(int*) (((char*) d3_DisplayAdapterTable) + i * 0x508 + 0x504)))
-#define MODECOUNT (*(unsigned int*) (((char*) d3_DisplayAdapterTable) + i * 0x508 + 0x500))
-#define MODEAT(k) ((unsigned int*) ((char*) MODES + (k) * 0x10))
+#define MODES (d3_DisplayAdapterTable[i].modes)
+#define MODECOUNT (d3_DisplayAdapterTable[i].mode_count)
+#define MODEAT(k) (MODES[(k)])
 #define PRESENT ((PRESENT_PARAMETERS_VIEW*) d8_vesa_Globals.d3d_PresentParams)
 #define ADAPTER_CAPS(n) ((DEVICE_CAPS_VIEW*) (d3_DisplayAdapterTable[n].pad428 + 4))
 
@@ -184,10 +184,6 @@ typedef struct {
 	int unbekannt_0a4[12];
 } DEVICE_CAPS_VIEW;
 
-extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
-extern HWND d3_DisplaySetupModeCombo;
-extern int d3d_PresentWindow;
-extern D3D_DEVICE_CAPS d3d_DeviceCaps;
 void* __stdcall Direct3DCreate8(unsigned int version);
 long __stdcall D3DXCreateFont(Device* dev, HFONT font, Font** out);
 int cfg_GetString(int, const char*, char*);
@@ -287,82 +283,85 @@ int d3_EnumerateDisplayAdapters(unsigned int minWidth, unsigned int minHeight, u
 		d3_RemoveDisplayAdapter(0);
 	}
 	d3_DisplayAdapterCount = ((ADAPTERCOUNTFN) VTBL(0x10))((void*) d3_Direct3D8);
-	d3_DisplayAdapterTable = m_alloc(d3_DisplayAdapterCount * 0x508, "dd:AdapterInfo");
+	d3_DisplayAdapterTable = m_alloc(d3_DisplayAdapterCount * sizeof(*d3_DisplayAdapterTable), "dd:AdapterInfo");
 	i = 0;
 	if (i < d3_DisplayAdapterCount) {
 		do {
-			((ADAPTERIDENTFN) VTBL(0x14))((void*) d3_Direct3D8, i, 2, (((char*) d3_DisplayAdapterTable) + i * 0x508));
+			((ADAPTERIDENTFN) VTBL(0x14))((void*) d3_Direct3D8, i, 2, &d3_DisplayAdapterTable[i]);
 			((GETCAPSFN)
 				 VTBL(0x34))((void*) d3_Direct3D8, i, 1, (((char*) d3_DisplayAdapterTable) + i * 0x508 + 0x42c));
 			((DISPLAYMODEFN) VTBL(0x20))((void*) d3_Direct3D8, i, &cur);
 			reliable = (~(*(unsigned int*) (((char*) d3_DisplayAdapterTable) + i * 0x508 + 0x450) >> 15) & 1);
 			MODECOUNT = ((MODECOUNTFN) VTBL(0x18))((void*) d3_Direct3D8, i);
-			*(int*) (((char*) d3_DisplayAdapterTable) + i * 0x508 + 0x504) =
-				(int) m_alloc(MODECOUNT * 0x10, "dd:ModeInfo");
+			MODES = m_alloc(MODECOUNT * sizeof(*MODES), "dd:ModeInfo");
 			m = 0;
 			while (m < MODECOUNT) {
-				((ENUMMODEFN) VTBL(0x1c))((void*) d3_Direct3D8, i, m, (void*) MODEAT(m));
+				((ENUMMODEFN) VTBL(0x1c))((void*) d3_Direct3D8, i, m, &MODEAT(m));
 				m++;
 			}
 			for (i2 = 0; i2 < MODECOUNT; i2++) {
 				for (j = i2 + 1; j < MODECOUNT; j++) {
-					if (MODEAT(i2)[3] == MODEAT(j)[3] && MODEAT(i2)[0] == MODEAT(j)[0] &&
-						MODEAT(i2)[1] == MODEAT(j)[1]) {
+					if (MODEAT(i2).format == MODEAT(j).format && MODEAT(i2).width == MODEAT(j).width &&
+						MODEAT(i2).height == MODEAT(j).height) {
 						--MODECOUNT;
-						memmove((void*) MODEAT(j), (void*) (MODEAT(j) + 4), (MODECOUNT - j) * 0x10);
+						memmove(&MODEAT(j), &MODEAT(j + 1), (MODECOUNT - j) * sizeof(*MODES));
 						j--;
 					}
 				}
-				if (MODEAT(i2)[0] >= minWidth && MODEAT(i2)[1] >= minHeight &&
-					(fmt = MODEAT(i2)[3], ((CHECKTYPEFN) VTBL(0x24))((void*) d3_Direct3D8, i, 1, fmt, fmt, windowed)) >=
-						0 &&
-					(!windowed || MODEAT(i2)[3] == cur.format)) {
-					MODEAT(i2)[2] = 0;
+				if ((unsigned int) MODEAT(i2).width >= minWidth && (unsigned int) MODEAT(i2).height >= minHeight &&
+					(fmt = MODEAT(i2).format,
+					 ((CHECKTYPEFN) VTBL(0x24))((void*) d3_Direct3D8, i, 1, fmt, fmt, windowed)) >= 0 &&
+					(!windowed || MODEAT(i2).format == cur.format)) {
+					MODEAT(i2).depth_stencil_format = 0;
 					if (reliable) {
-						if (((CHECKFORMATFN) VTBL(0x28))((void*) d3_Direct3D8, i, 1, MODEAT(i2)[3], 2, 1, 0x47) >= 0 &&
+						if (((CHECKFORMATFN) VTBL(0x28))((void*) d3_Direct3D8, i, 1, MODEAT(i2).format, 2, 1, 0x47) >=
+								0 &&
 							((CHECKDSMATCHFN)
-								 VTBL(0x30))((void*) d3_Direct3D8, i, 1, MODEAT(i2)[3], MODEAT(i2)[3], 0x47) >= 0) {
-							MODEAT(i2)[2] = 0x47;
+								 VTBL(0x30))((void*) d3_Direct3D8, i, 1, MODEAT(i2).format, MODEAT(i2).format, 0x47) >=
+								0) {
+							MODEAT(i2).depth_stencil_format = 0x47;
 						}
 						else if (
-							((CHECKFORMATFN) VTBL(0x28))((void*) d3_Direct3D8, i, 1, MODEAT(i2)[3], 2, 1, 0x4d) >= 0 &&
-							((CHECKDSMATCHFN)
-								 VTBL(0x30))((void*) d3_Direct3D8, i, 1, MODEAT(i2)[3], MODEAT(i2)[3], 0x4d) >= 0
+							((CHECKFORMATFN) VTBL(0x28))((void*) d3_Direct3D8, i, 1, MODEAT(i2).format, 2, 1, 0x4d) >=
+								0 &&
+							((
+								CHECKDSMATCHFN
+							) VTBL(0x30))((void*) d3_Direct3D8, i, 1, MODEAT(i2).format, MODEAT(i2).format, 0x4d) >= 0
 						) {
-							MODEAT(i2)[2] = 0x4d;
+							MODEAT(i2).depth_stencil_format = 0x4d;
 						}
 						else if (
-							((CHECKFORMATFN) VTBL(0x28))((void*) d3_Direct3D8, i, 1, MODEAT(i2)[3], 2, 1, 0x50) >= 0
+							((CHECKFORMATFN) VTBL(0x28))((void*) d3_Direct3D8, i, 1, MODEAT(i2).format, 2, 1, 0x50) >= 0
 						) {
 							goto set50;
 						}
 						else if (
 							((CHECKDSMATCHFN)
-								 VTBL(0x30))((void*) d3_Direct3D8, i, 1, MODEAT(i2)[3], MODEAT(i2)[3], 0x50) < 0
+								 VTBL(0x30))((void*) d3_Direct3D8, i, 1, MODEAT(i2).format, MODEAT(i2).format, 0x50) < 0
 						) {
 						set50:
-							MODEAT(i2)[2] = 0x50;
+							MODEAT(i2).depth_stencil_format = 0x50;
 						}
 						else {
 							--MODECOUNT;
-							memmove((void*) MODEAT(i2), (void*) (MODEAT(i2) + 4), (MODECOUNT - i2) * 0x10);
+							memmove(&MODEAT(i2), &MODEAT(i2 + 1), (MODECOUNT - i2) * sizeof(*MODES));
 							i2--;
 						}
 					}
 				}
 				else {
 					--MODECOUNT;
-					memmove((void*) MODEAT(i2), (void*) (MODEAT(i2) + 4), (MODECOUNT - i2) * 0x10);
+					memmove(&MODEAT(i2), &MODEAT(i2 + 1), (MODECOUNT - i2) * sizeof(*MODES));
 					i2--;
 				}
 			}
-			qsort((void*) MODES, MODECOUNT, 0x10, (int (*)(const void*, const void*)) d3_CompareDisplayModes);
+			qsort(MODES, MODECOUNT, sizeof(*MODES), (int (*)(const void*, const void*)) d3_CompareDisplayModes);
 			i++;
 		} while (i < d3_DisplayAdapterCount);
 	}
 	for (i = 0; i < d3_DisplayAdapterCount; i++) {
 		if ((windowed && !(*(unsigned int*) (((char*) d3_DisplayAdapterTable) + i * 0x508 + 0x438) & 0x80000)) ||
-			*(unsigned int*) (((char*) d3_DisplayAdapterTable) + i * 0x508 + 0x500) <= 0) {
+			MODECOUNT <= 0) {
 			d3_RemoveDisplayAdapter(i);
 			i--;
 		}
@@ -721,7 +720,7 @@ BOOL CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM 
 		}
 		SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x14b, 0, 0);
 		for (i = 0; i < d3_DisplayAdapterCount; i++) {
-			row = (*(char**) &d3_DisplayAdapterTable + i * 0x508);
+			row = (char*) &d3_DisplayAdapterTable[i];
 			v = *(unsigned short*) (row + 0x400);
 			sprintf(
 				text,
@@ -734,7 +733,7 @@ BOOL CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM 
 				v
 			);
 			v = (int) SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x143, 0, (LPARAM) text);
-			r = (int) (*(char**) &d3_DisplayAdapterTable + i * 0x508 + 0x418);
+			r = (int) d3_DisplayAdapterTable[i].guid;
 			SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x151, v, (LPARAM) r);
 		}
 		SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x14e, 0, 0);

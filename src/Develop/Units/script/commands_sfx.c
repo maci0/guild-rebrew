@@ -4,6 +4,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/Msx/client_sound.h"
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 /* clang-format on */
 
 void sb_LoadSampleBank(int, int);
@@ -13,10 +14,6 @@ int sb_Play(int o, int a, int b);
 int sb_Stop(int, int);
 int* snd_SpeechQueued(int, int, int, int, int);
 int sb_IsSamplePlaying(int);
-int KillSampleBank();
-int PlaySampleHandle();
-int StopSample();
-int GetSampleBankHandle();
 void evt_AllocSymbol(const char*, void*, ...);
 
 int evt_SoundVarW2 = -1;
@@ -30,9 +27,9 @@ int evt_SoundVarVar = -8;
 
 /* ADDRESS: GOLDDETL 0x0040fcd0 */
 /* ADDRESS: GOLDDE 0x0040ffc0 */
-void LoadSampleBank(int* p)
+void LoadSampleBank(int* bank_name_address)
 {
-	sb_LoadSampleBank(*p, 1);
+	sb_LoadSampleBank(*bank_name_address, 1);
 }
 
 /* ADDRESS: GOLDTL 0x00410ef0 */
@@ -53,7 +50,7 @@ int PlaySampleHandle(int* bank_address, int* sample_name_address)
 {
 	int voice_handle;
 
-	if (*(int*) (evt_CurrentScript + 0x104) != evt_ActiveContextId) {
+	if (((EVT_SCRIPT_RECORD*) evt_CurrentScript)->context != evt_ActiveContextId) {
 		return 0;
 	}
 	voice_handle = sb_GetHandle(*bank_address, *sample_name_address);
@@ -71,7 +68,7 @@ void* PlaySample(int* sampleId, int* playbackControl)
 {
 	void* h;
 
-	if (*(int*) (evt_CurrentScript + 0x104) != evt_ActiveContextId) {
+	if (((EVT_SCRIPT_RECORD*) evt_CurrentScript)->context != evt_ActiveContextId) {
 		return 0;
 	}
 	h = (void*) sb_GetHandle(0, *sampleId);
@@ -91,7 +88,7 @@ int PlaySample3D(int* a, int* b, int* c, int* d)
 {
 	int o;
 
-	if (*(int*) (evt_CurrentScript + 0x104) != evt_ActiveContextId) {
+	if (((EVT_SCRIPT_RECORD*) evt_CurrentScript)->context != evt_ActiveContextId) {
 		return 0;
 	}
 	o = sb_GetHandle(0, *c);
@@ -141,7 +138,7 @@ int GetSampleHandle(int* bank_address, int* sample_name_address)
 /* ADDRESS: GOLD 0x00410180 */
 int* SpeechQueued(int* code, int* bank, int* sample_name, int* variation, int* delay)
 {
-	if (*(int*) (*(int*) &evt_CurrentScript + 0x104) != *&evt_ActiveContextId) {
+	if (((EVT_SCRIPT_RECORD*) evt_CurrentScript)->context != evt_ActiveContextId) {
 		return 0;
 	}
 	return snd_SpeechQueued(*code, *bank, *sample_name, *variation, *delay);
@@ -156,14 +153,13 @@ void WaitForSample(int* sample)
 	int handle;
 
 	handle = *sample;
-	if (((int*) evt_WaitingScriptTask) != 0 &&
-		*(int*) ((char*) ((int*) evt_WaitingScriptTask) + 0x44) == (int) WaitForSample) {
+	if (evt_WaitingScriptTask != 0 && *(int*) (evt_WaitingScriptTask + 0x44) == (int) WaitForSample) {
 		if (sb_IsSamplePlaying(handle) != 0) {
-			*(int*) ((char*) ((int*) evt_CurrentScript) + 0xc60) = (int) WaitForSample;
+			*(int*) (evt_CurrentScript + 0xc60) = (int) WaitForSample;
 		}
 	}
-	else if (*(int*) ((char*) ((int*) evt_CurrentScript) + 0xc84) == 1) {
-		*(int*) ((char*) ((int*) evt_CurrentScript) + 0xc60) = (int) WaitForSample;
+	else if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
+		*(int*) (evt_CurrentScript + 0xc60) = (int) WaitForSample;
 	}
 }
 

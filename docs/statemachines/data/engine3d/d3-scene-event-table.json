@@ -117,7 +117,7 @@
         "m_alloc"
       ],
       "doc": "The first set allocates the table and stores the handler and the name, truncated to 0x7f characters.",
-      "src": "d3e_RegisterSceneEvent:12"
+      "src": "d3e_RegisterSceneEvent:13"
     },
     {
       "from": "allocated",
@@ -128,7 +128,7 @@
         "used = used + 1"
       ],
       "doc": "An empty slot of the existing table gets a handler and name.",
-      "src": "d3e_RegisterSceneEvent:16"
+      "src": "d3e_RegisterSceneEvent:17"
     },
     {
       "from": "allocated",
@@ -136,7 +136,7 @@
       "event": "set",
       "guard": "idx != 0 && id != 0",
       "doc": "A set slot is overwritten with the new handler and name.",
-      "src": "d3e_RegisterSceneEvent:16"
+      "src": "d3e_RegisterSceneEvent:17"
     },
     {
       "from": "allocated",
@@ -147,7 +147,7 @@
         "used = used - 1"
       ],
       "doc": "Clearing a slot while other slots stay set only zeroes the handler; the name is kept.",
-      "src": "d3e_RegisterSceneEvent:22"
+      "src": "d3e_RegisterSceneEvent:23"
     },
     {
       "from": "allocated",
@@ -161,7 +161,7 @@
         "m_free_debug"
       ],
       "doc": "Clearing the last set slot frees the table.",
-      "src": "d3e_RegisterSceneEvent:29"
+      "src": "d3e_RegisterSceneEvent:30"
     },
     {
       "from": "none",

@@ -110,8 +110,6 @@ int d3_ActiveSky = 0;
 int d3_SceneLightingColors[6];
 
 extern const float d3_UnitAxisVectors[3];
-void vInterpolate(float* start, float* end, float t, float* out);
-void vNormalize(float* v);
 
 #ifdef REBREW_GOLD
 extern unsigned char d3_HardwareRendering;
@@ -613,65 +611,65 @@ void d3sky_Invalidate(char* sky, char flags)
 #else
 /* ADDRESS: GOLDTL 0x00459530 */
 /* ADDRESS: GOLDDETL 0x0044ecf0 */
-char d3sky_Draw(SKY_DOME* e)
+char d3sky_Draw(SKY_DOME* dome)
 {
-	SKY_LAYER* n;
-	SKY_LAYER* found;
-	float v;
-	int from;
-	int to;
-	int c;
-	int arg;
+	SKY_LAYER* layer;
+	SKY_LAYER* first_layer;
+	float alpha_progress;
+	int start_alpha;
+	int target_alpha;
+	int alpha;
+	int depth_mode;
 
-	if (e) {
-		if (e->vertex_count == -1) {
-			d3sky_RecalcVertices(e);
+	if (dome) {
+		if (dome->vertex_count == -1) {
+			d3sky_RecalcVertices(dome);
 		}
-		e->elapsed_ticks = ((unsigned long) gm_GameTicks - e->last_tick);
-		e->last_tick = gm_GameTicks;
-		n = e->layers;
-		if (n) {
+		dome->elapsed_ticks = ((unsigned long) gm_GameTicks - dome->last_tick);
+		dome->last_tick = gm_GameTicks;
+		layer = dome->layers;
+		if (layer) {
 			do {
-				v = n->alpha_progress + e->elapsed_ticks * n->alpha_rate;
-				n->alpha_progress = v;
-				if (v > 1.0) {
-					n->alpha_rate = 0;
-					n->alpha_progress = 1.0f;
+				alpha_progress = layer->alpha_progress + dome->elapsed_ticks * layer->alpha_rate;
+				layer->alpha_progress = alpha_progress;
+				if (alpha_progress > 1.0) {
+					layer->alpha_rate = 0;
+					layer->alpha_progress = 1.0f;
 				}
-				from = n->start_alpha;
-				to = n->target_alpha;
-				c = ((double) from + ((double) to - (double) from) * n->alpha_progress);
-				if (c > 0xff) {
-					c = 0xff;
+				start_alpha = layer->start_alpha;
+				target_alpha = layer->target_alpha;
+				alpha = ((double) start_alpha + ((double) target_alpha - (double) start_alpha) * layer->alpha_progress);
+				if (alpha > 0xff) {
+					alpha = 0xff;
 				}
-				n->alpha = c;
-				n->u_offset = fmod(n->u_offset + n->u_scroll_rate * e->elapsed_ticks, 1.0);
-				n = n->next;
-			} while (n);
-			found = e->layers;
-			for (n = found->next; n; n = n->next) {
-				if (n->alpha == 0xff && !(n->style.bytes[2] & 1) && !(n->style.bytes[2] & 2)) {
-					found = n;
+				layer->alpha = alpha;
+				layer->u_offset = fmod(layer->u_offset + layer->u_scroll_rate * dome->elapsed_ticks, 1.0);
+				layer = layer->next;
+			} while (layer);
+			first_layer = dome->layers;
+			for (layer = first_layer->next; layer; layer = layer->next) {
+				if (layer->alpha == 0xff && !(layer->style.bytes[2] & 1) && !(layer->style.bytes[2] & 2)) {
+					first_layer = layer;
 				}
 			}
-			if (found && e->vertex_count > 0 && d3_SceneRenderLock <= 1) {
+			if (first_layer && dome->vertex_count > 0 && d3_SceneRenderLock <= 1) {
 				SKY_DEVICE8->vtbl->SetRenderState(SKY_DEVICE8, 0x88, 0);
 				SKY_DEVICE8->vtbl->SetRenderState(SKY_DEVICE8, 7, 0);
 				SKY_DEVICE8->vtbl->SetVertexShader(SKY_DEVICE8, 0x1c4);
-				SKY_DEVICE8->vtbl->SetStreamSource(SKY_DEVICE8, 0, e->vertex_buffer, sizeof(SKY_VERTEX));
-				SKY_DEVICE8->vtbl->SetIndices(SKY_DEVICE8, e->index_buffer, 0);
+				SKY_DEVICE8->vtbl->SetStreamSource(SKY_DEVICE8, 0, dome->vertex_buffer, sizeof(SKY_VERTEX));
+				SKY_DEVICE8->vtbl->SetIndices(SKY_DEVICE8, dome->index_buffer, 0);
 				do {
-					d3sky_DrawLayer(e, found);
-					found = found->next;
-				} while (found);
+					d3sky_DrawLayer(dome, first_layer);
+					first_layer = first_layer->next;
+				} while (first_layer);
 				SKY_DEVICE8->vtbl->SetRenderState(SKY_DEVICE8, 0x88, 1);
 				if (d3_LightingEnabled) {
-					arg = (d3_WBufferEnabled != 0) + 1;
+					depth_mode = (d3_WBufferEnabled != 0) + 1;
 				}
 				else {
-					arg = 0;
+					depth_mode = 0;
 				}
-				SKY_DEVICE8->vtbl->SetRenderState(SKY_DEVICE8, 7, arg);
+				SKY_DEVICE8->vtbl->SetRenderState(SKY_DEVICE8, 7, depth_mode);
 			}
 		}
 		return 1;

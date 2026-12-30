@@ -10,7 +10,9 @@
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/d3_particle_emitter.h"
 #include "Develop/Units/d3/d3_building_anim_slot.h"
 #include "Develop/Units/vfs/vfs.h"
 #include "Develop/DieGildeAddOn/command/command.h"
@@ -39,21 +41,11 @@
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 #if defined(REBREW_GOLD)
-#define EMITTER_AMPLITUDE_OFFSET 0x40
-#define EMITTER_PHASESPEED_OFFSET 0x50
-#define EMITTER_ACCELERATION_OFFSET 0x90
-#define EMITTER_RANDOM_VELOCITY 0x84
 #define EMITTER_PLANE 0x9c
 #define EMITTER_FLAGS_OFFSET 0xcc
-#define EMITTER_MAX_TRIGGER 0xac
 #else
-#define EMITTER_AMPLITUDE_OFFSET 0x48
-#define EMITTER_PHASESPEED_OFFSET 0x58
-#define EMITTER_ACCELERATION_OFFSET 0x98
-#define EMITTER_RANDOM_VELOCITY 0x8c
 #define EMITTER_PLANE 0xa4
 #define EMITTER_FLAGS_OFFSET 0xd4
-#define EMITTER_MAX_TRIGGER 0xb4
 #endif
 
 /* SIZE 0xc4 */
@@ -116,21 +108,6 @@ typedef struct {
 	unsigned char alpha;
 	unsigned char unknown50[4];
 } PARTICLE;
-
-typedef struct {
-	unsigned char pad00[0x28];
-	PARTICLE* items;
-#if defined(REBREW_GOLD)
-	unsigned char pad2c[0xd0 - 0x2c];
-	int count;
-	unsigned char padd4[0xe4 - 0xd4];
-#else
-	unsigned char pad2c[0xd8 - 0x2c];
-	int count;
-	unsigned char pade0[0xe4 - 0xdc];
-#endif
-	int initial_point_size;
-} PARTICLE_CTX;
 
 typedef union {
 	unsigned int word;
@@ -316,7 +293,6 @@ int d3t_DeleteRain(int value);
 extern Emitter* d3ps_Create(int, const char*, Flags, float, int, void (*)(void));
 /* StopCameraFlight: d3_FreeObjectAnimation(d3_ActiveCamera); zero [0x6310e8] and [0x6310e4]. */
 void d3a_DeleteObject(void*);
-extern EMITTER_CONFIG emitter;
 void d3ps_CreateEmitter(int a, float* b, int c, int d, int tag, float e, EMITTER_CONFIG* buf);
 
 #if !defined(REBREW_GOLD)
@@ -353,7 +329,7 @@ int ecmd_GetObjectHandle(int* id)
 	r = (int) d3_FindObject(0, 0x140, 0, (char*) *id);
 	if (r == 0) {
 		sprintf(buf, "GetObjectHandle: Could not find object '%s'", *id);
-		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), buf);
+		evt_ScriptError(evt_CurrentScript, ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32, buf);
 		return 0;
 	}
 	return r;
@@ -395,21 +371,7 @@ int GetRndObjectHandle(char** name)
 	}
 	return q.list[rand() % q.count];
 }
-#if defined(REBREW_GOLD)
-#undef d3_EnumObjectsUniverse
-#endif
 
-#if defined(REBREW_GOLD)
-/* Gold 0x438d40 follows children at +0x1fc and siblings at +0x1f0. */
-#define d3_EnumObjectsUniverse(scene, node, flags, callback, context)                                                  \
-	d3_EnumObjectsUniverse(                                                                                            \
-		(char*) (scene),                                                                                               \
-		(char*) (node),                                                                                                \
-		(flags),                                                                                                       \
-		(char (*)(char*, void*))(callback),                                                                            \
-		(void*) (context)                                                                                              \
-	)
-#endif
 /* ADDRESS: GOLD 0x0040d7b0 */
 /* ADDRESS: GOLDTL 0x0040e6e0 */
 /* ADDRESS: GOLDDETL 0x0040d4e0 */
@@ -432,9 +394,6 @@ int GetRndSubObjectHandle(int* a, char** name)
 	}
 	return q.list[rand() % q.count];
 }
-#if defined(REBREW_GOLD)
-#undef d3_EnumObjectsUniverse
-#endif
 
 /* ADDRESS: GOLDDETL 0x0040d590 */
 /* ADDRESS: GOLDDE 0x0040d860 */
@@ -446,7 +405,7 @@ int ecmd_GetSubObjectHandle(int* parent, char** name)
 	handle = (int) d3_FindObject((char*) *parent, 0x140, 0, *name);
 	if (handle == 0) {
 		sprintf(buf, "GetSubObjectHandle: Could not find object '%s'", *name);
-		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), buf);
+		evt_ScriptError(evt_CurrentScript, ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32, buf);
 	}
 	return handle;
 }
@@ -552,7 +511,7 @@ int ecmd_KillObject(void* objectRef)
 	}
 	evt_ScriptError(
 		evt_CurrentScript,
-		*(int*) (evt_CurrentScript + 0x118),
+		((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 		"ecmd_KillObject: Could not find object to kill..."
 	);
 	return 1;
@@ -571,7 +530,7 @@ int ecmd_SetPos(char** objectRef, int* posX, int* posY, int* posZ)
 	}
 	evt_ScriptError(
 		evt_CurrentScript,
-		*(int*) (evt_CurrentScript + 0x118),
+		((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 		"ecmd_SetPos: Could not find object to set pos..."
 	);
 	return 0;
@@ -580,22 +539,18 @@ int ecmd_SetPos(char** objectRef, int* posX, int* posY, int* posZ)
 /* ADDRESS: GOLDTL 0x0040e9c0 */
 /* ADDRESS: GOLDDETL 0x0040d7c0 */
 /* ADDRESS: GOLDDE 0x0040dab0 */
-int ecmd_SetAngle(char** a, float* x, float* y, float* z)
+int ecmd_SetAngle(char** object_ref, float* x, float* y, float* z)
 {
-	if (*a != 0) {
-		*(float*) (*a + 0x84) = *x * 0.017453292f;
-		*(float*) (*a + 0x88) = *y * 0.017453292f;
-		*(float*) (*a + 0x8c) = *z * 0.017453292f;
-#if defined(REBREW_GOLD)
-		*(unsigned char*) (*a + 0x210) |= 4;
-#else
-		*(unsigned char*) (*a + 0x214) |= 4;
-#endif
+	if (*object_ref != 0) {
+		*(float*) (*object_ref + 0x84) = *x * 0.017453292f;
+		*(float*) (*object_ref + 0x88) = *y * 0.017453292f;
+		*(float*) (*object_ref + 0x8c) = *z * 0.017453292f;
+		((D3_OBJECT*) *object_ref)->flags0 |= 4;
 		return 0;
 	}
 	evt_ScriptError(
 		evt_CurrentScript,
-		*(int*) (evt_CurrentScript + 0x118),
+		((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 		"ecmd_SetAngle: Could not find object to set the angle..."
 	);
 	return 0;
@@ -613,7 +568,7 @@ int ecmd_MoveObject(char** a, int* x, int* y, int* z, int* w)
 	}
 	evt_ScriptError(
 		evt_CurrentScript,
-		*(int*) (evt_CurrentScript + 0x118),
+		((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 		"ecmd_MoveObject: Could not find object to move..."
 	);
 	return 0;
@@ -641,7 +596,7 @@ char** ecmd_RotateObject(char** a, int* x, int* y, int* z, int* w)
 	}
 	evt_ScriptError(
 		evt_CurrentScript,
-		*(int*) (evt_CurrentScript + 0x118),
+		((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 		"ecmd_RotateObject: Could not find object to rotate..."
 	);
 	return a;
@@ -669,7 +624,7 @@ int ecmd_MoveObjectRelative(char** a, int* x, int* y, int* z, int* w)
 	}
 	evt_ScriptError(
 		evt_CurrentScript,
-		*(int*) (evt_CurrentScript + 0x118),
+		((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 		"ecmd_MoveObjectRelative: Could not find object to move..."
 	);
 	return 0;
@@ -697,7 +652,7 @@ int ecmd_RotateObjectRelative(char** a, int* x, int* y, int* z, int* w)
 	}
 	evt_ScriptError(
 		evt_CurrentScript,
-		*(int*) (evt_CurrentScript + 0x118),
+		((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 		"ecmd_RotateObjectRelative: Could not find object to rotate..."
 	);
 	return 1;
@@ -734,7 +689,7 @@ int ecmd_ReplaceObject(char** a, int* v)
 	}
 	evt_ScriptError(
 		evt_CurrentScript,
-		*(int*) (evt_CurrentScript + 0x118),
+		((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 		"ecmd_ReplaceObject: Could not find object to replace..."
 	);
 	return 1;
@@ -749,7 +704,7 @@ int ecmd_LoadScene(char** filename)
 	if (!d3_LoadScene(*filename, 0, 0)) {
 		evt_ScriptError(
 			evt_CurrentScript,
-			*(unsigned int*) (evt_CurrentScript + 0x118),
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 			"ecmd_LoadScene: Could not find scene on disk..."
 		);
 	}
@@ -778,7 +733,7 @@ int ecmd_AttachAnim(char** character, char** animation, int* kind)
 
 	object = *character;
 	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) ecmd_AttachAnim) {
-		draw = *(char**) (object + 0x1ec);
+		draw = (char*) ((D3_OBJECT*) object)->zeichendaten;
 		i = 0;
 		slot = (char**) (draw + ATTACH_ANIM_SLOTS);
 		for (; i < 3; i++, slot = (char**) ((char*) slot + 0x7c)) {
@@ -871,7 +826,7 @@ int ecmd_AttachAnimLooped(char** character, char** animation, int* kind)
 
 	object = *character;
 	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) ecmd_AttachAnimLooped) {
-		draw = *(char**) (object + 0x1ec);
+		draw = (char*) ((D3_OBJECT*) object)->zeichendaten;
 		/* Native pointer-cell views; complete slot records remain unresolved. */
 #ifdef REBREW_GOLD
 		slot = (char**) (draw + 0x178);
@@ -912,7 +867,7 @@ int ecmd_AttachAnimLooped(char** character, char** animation, int* kind)
 		if (d3a_Attach(*(char**) (object + 0x1cc), name, options) == 0) {
 			evt_ScriptError(
 				evt_CurrentScript,
-				*(unsigned int*) (evt_CurrentScript + 0x118),
+				((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 				"AttachAnimLooped(): Could not find animation-file..."
 			);
 		}
@@ -979,17 +934,6 @@ char ecmd_AttachAnimLoopedToAllHelper(char* scene_object, char* motion_record)
 	return 1;
 }
 
-#if defined(REBREW_GOLD)
-/* Gold 0x438d40 follows children at +0x1fc and siblings at +0x1f0. */
-#define d3_EnumObjectsUniverse(scene, node, flags, callback, context)                                                  \
-	d3_EnumObjectsUniverse(                                                                                            \
-		(char*) (scene),                                                                                               \
-		(char*) (node),                                                                                                \
-		(flags),                                                                                                       \
-		(char (*)(char*, void*))(callback),                                                                            \
-		(void*) (context)                                                                                              \
-	)
-#endif
 /* ADDRESS: GOLDDETL 0x0040e140 */
 /* ADDRESS: GOLDDE 0x0040e430 */
 int ecmd_AttachAnimLoopedToAll(char** name, char** name2, int* a, int* b)
@@ -1005,9 +949,6 @@ int ecmd_AttachAnimLoopedToAll(char** name, char** name2, int* a, int* b)
 	}
 	return 0;
 }
-#if defined(REBREW_GOLD)
-#undef d3_EnumObjectsUniverse
-#endif
 
 /* ADDRESS: GOLDDETL 0x0040e1d0 */
 /* ADDRESS: GOLDDE 0x0040e4c0 */
@@ -1019,17 +960,6 @@ char ecmd_DetachAnimFromAllHelper(int a, int b)
 	return 1;
 }
 
-#if defined(REBREW_GOLD)
-/* Gold 0x438d40 follows children at +0x1fc and siblings at +0x1f0. */
-#define d3_EnumObjectsUniverse(scene, node, flags, callback, context)                                                  \
-	d3_EnumObjectsUniverse(                                                                                            \
-		(char*) (scene),                                                                                               \
-		(char*) (node),                                                                                                \
-		(flags),                                                                                                       \
-		(char (*)(char*, void*))(callback),                                                                            \
-		(void*) (context)                                                                                              \
-	)
-#endif
 /* Script command: runs the name query callback over every object of the
  * current room. */
 /* ADDRESS: GOLD 0x0040e4f0 */
@@ -1133,7 +1063,7 @@ int ecmd_CameraFlight(int* script_duration, int* waypoint_name_1, int* waypoint_
 	if (d3t_CameraFly(*script_duration / 17, 2, *waypoint_name_1, *waypoint_name_2) == 0) {
 		evt_ScriptError(
 			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 			"CameraFlight(): Could not find one or few dummies"
 		);
 	}
@@ -1174,7 +1104,7 @@ int ecmd_CameraFlight2(
 		)) {
 		evt_ScriptError(
 			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 			"CameraFlight(): Could not find one or few dummies"
 		);
 	}
@@ -1325,41 +1255,51 @@ int ecmd_DeleteRain(int* arg)
 /* ADDRESS: GOLDDETL 0x0040e7d0 */
 /* ADDRESS: GOLD 0x0040eac0 */
 /* ADDRESS: GOLDDE 0x0040eac0 */
-void upd_particle(PARTICLE_CTX* ctx, int current_time)
+void upd_particle(D3_PARTICLE_EMITTER* emitter_state, int current_time)
 {
 	int particle_index;
 
 	double elapsed_seconds;
 
-	for (particle_index = 0; particle_index < ctx->count; particle_index++) {
+	for (particle_index = 0; particle_index < emitter_state->particleCapacity; particle_index++) {
 
-		elapsed_seconds = (unsigned int) (current_time - ctx->items[particle_index].spawn_time) * 0.001;
-		ctx->items[particle_index].next_position_x =
-			ctx->items[particle_index].position_x + ctx->items[particle_index].velocity_x;
-		ctx->items[particle_index].next_position_y =
-			ctx->items[particle_index].position_y + ctx->items[particle_index].velocity_y;
-		ctx->items[particle_index].next_position_z =
-			ctx->items[particle_index].position_z + ctx->items[particle_index].velocity_z;
-		ctx->items[particle_index].point_size =
-			(elapsed_seconds + elapsed_seconds + ctx->items[particle_index].point_size);
-		ctx->items[particle_index].velocity_y = (ctx->items[particle_index].velocity_y - elapsed_seconds);
-		if (ctx->items[particle_index].next_position_y < 0.0) {
-			ctx->items[particle_index].next_position_x = 0.0f;
-			ctx->items[particle_index].next_position_y = 100.0f;
-			ctx->items[particle_index].next_position_z = 0.0f;
-			ctx->items[particle_index].velocity_x = (rand() * 3.051851e-05f * 0.2 - 0.1);
-			ctx->items[particle_index].velocity_y = (0.1 - (rand() * 3.051851e-05f + 1.0) * 0.2);
-			ctx->items[particle_index].velocity_z = (-0.5 - ctx->items[particle_index].velocity_y);
-			ctx->items[particle_index].spawn_time = current_time;
-			ctx->items[particle_index].point_size = *(float*) &ctx->initial_point_size;
+		elapsed_seconds =
+			(unsigned int) (current_time - ((PARTICLE*) emitter_state->particles)[particle_index].spawn_time) * 0.001;
+		((PARTICLE*) emitter_state->particles)[particle_index].next_position_x =
+			((PARTICLE*) emitter_state->particles)[particle_index].position_x +
+			((PARTICLE*) emitter_state->particles)[particle_index].velocity_x;
+		((PARTICLE*) emitter_state->particles)[particle_index].next_position_y =
+			((PARTICLE*) emitter_state->particles)[particle_index].position_y +
+			((PARTICLE*) emitter_state->particles)[particle_index].velocity_y;
+		((PARTICLE*) emitter_state->particles)[particle_index].next_position_z =
+			((PARTICLE*) emitter_state->particles)[particle_index].position_z +
+			((PARTICLE*) emitter_state->particles)[particle_index].velocity_z;
+		((PARTICLE*) emitter_state->particles)[particle_index].point_size =
+			(elapsed_seconds + elapsed_seconds + ((PARTICLE*) emitter_state->particles)[particle_index].point_size);
+		((PARTICLE*) emitter_state->particles)[particle_index].velocity_y =
+			(((PARTICLE*) emitter_state->particles)[particle_index].velocity_y - elapsed_seconds);
+		if (((PARTICLE*) emitter_state->particles)[particle_index].next_position_y < 0.0) {
+			((PARTICLE*) emitter_state->particles)[particle_index].next_position_x = 0.0f;
+			((PARTICLE*) emitter_state->particles)[particle_index].next_position_y = 100.0f;
+			((PARTICLE*) emitter_state->particles)[particle_index].next_position_z = 0.0f;
+			((PARTICLE*) emitter_state->particles)[particle_index].velocity_x = (rand() * 3.051851e-05f * 0.2 - 0.1);
+			((PARTICLE*) emitter_state->particles)[particle_index].velocity_y =
+				(0.1 - (rand() * 3.051851e-05f + 1.0) * 0.2);
+			((PARTICLE*) emitter_state->particles)[particle_index].velocity_z =
+				(-0.5 - ((PARTICLE*) emitter_state->particles)[particle_index].velocity_y);
+			((PARTICLE*) emitter_state->particles)[particle_index].spawn_time = current_time;
+			((PARTICLE*) emitter_state->particles)[particle_index].point_size = emitter_state->basePointSize.f32;
 		}
-		ctx->items[particle_index].position_x = ctx->items[particle_index].next_position_x;
-		ctx->items[particle_index].position_y = ctx->items[particle_index].next_position_y;
-		ctx->items[particle_index].position_z = ctx->items[particle_index].next_position_z;
-		ctx->items[particle_index].alpha =
-			(0.0 > ctx->items[particle_index].next_position_y * 1.5 - 20.0
+		((PARTICLE*) emitter_state->particles)[particle_index].position_x =
+			((PARTICLE*) emitter_state->particles)[particle_index].next_position_x;
+		((PARTICLE*) emitter_state->particles)[particle_index].position_y =
+			((PARTICLE*) emitter_state->particles)[particle_index].next_position_y;
+		((PARTICLE*) emitter_state->particles)[particle_index].position_z =
+			((PARTICLE*) emitter_state->particles)[particle_index].next_position_z;
+		((PARTICLE*) emitter_state->particles)[particle_index].alpha =
+			(0.0 > ((PARTICLE*) emitter_state->particles)[particle_index].next_position_y * 1.5 - 20.0
 				 ? 0.0
-				 : ctx->items[particle_index].next_position_y * 1.5 - 20.0);
+				 : ((PARTICLE*) emitter_state->particles)[particle_index].next_position_y * 1.5 - 20.0);
 	}
 }
 
@@ -1426,7 +1366,7 @@ int ecmd_KillParticle(int cmd)
 	else {
 		evt_ScriptError(
 			evt_CurrentScript,
-			*(unsigned int*) (evt_CurrentScript + 0x118),
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 			"ecmd_KillParticle: invalid handle..."
 		);
 	}
@@ -1450,11 +1390,12 @@ int emcd_SetCameraToDummy(char** name)
 		return 0;
 	}
 	sprintf(buf, "SetCameraToDummy(): Could not find Cameradummy '%s'!", *name);
-	evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), buf);
+	evt_ScriptError(evt_CurrentScript, ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32, buf);
 	return 0;
 }
 
-#if defined(REBREW_GOLD)
+/* ADDRESS: GOLDTL 0x0040fdb0 */
+/* ADDRESS: GOLDDETL 0x0040ebb0 */
 /* ADDRESS: GOLD 0x0040eea0 */
 /* ADDRESS: GOLDDE 0x0040eea0 */
 void StopCameraFlight(void)
@@ -1464,17 +1405,6 @@ void StopCameraFlight(void)
 	d3_CameraAnimating = 0;
 }
 
-#else
-/* ADDRESS: GOLDTL 0x0040fdb0 */
-/* ADDRESS: GOLDDETL 0x0040ebb0 */
-void StopCameraFlight(void)
-{
-	d3a_DeleteObject(d3_ActiveCamera);
-	d3_ActiveCameraAnimation = 0;
-	d3_CameraAnimating = 0;
-}
-
-#endif
 /* ADDRESS: GOLDDETL 0x0040ebd0 */
 /* ADDRESS: GOLDDE 0x0040eec0 */
 int ecmd_RenameObject(int* destinationNameRef, int* sourceNameRef)
@@ -1676,7 +1606,11 @@ int KillEmitter(int* allocation)
 		d3ps_Delete((char*) *allocation);
 	}
 	else {
-		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "KillEmitter: invalid handle...");
+		evt_ScriptError(
+			evt_CurrentScript,
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
+			"KillEmitter: invalid handle..."
+		);
 	}
 	return 0;
 }
@@ -1686,20 +1620,20 @@ int KillEmitter(int* allocation)
 /* ADDRESS: GOLD 0x0040f110 */
 /* ADDRESS: GOLDTL 0x00410020 */
 /* ADDRESS: GOLDDE 0x0040f110 */
-int SetEmitterAmplitude(char** a, int* x, int* y, int* z, int* w, int* v)
+int SetEmitterAmplitude(char** emitter_ref, int* x, int* y, int* z, int* w, int* v)
 {
-	char* e;
+	D3_PARTICLE_EMITTER* emitter_state;
 	float fx;
 	float fy;
 	float fz;
 	float fw;
 	float fv;
 
-	e = *a;
-	if (!m_is_valid_ptr(e)) {
+	emitter_state = (D3_PARTICLE_EMITTER*) *emitter_ref;
+	if (!m_is_valid_ptr(emitter_state)) {
 		evt_ScriptError(
 			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 			"SetEmitterAmplitude: invalid handle..."
 		);
 		return 0;
@@ -1709,11 +1643,11 @@ int SetEmitterAmplitude(char** a, int* x, int* y, int* z, int* w, int* v)
 	fz = *z * 0.01f;
 	fv = *v * 0.01f;
 	fw = *w * 0.01f;
-	*(float*) (e + EMITTER_AMPLITUDE_OFFSET) = fx;
-	*(float*) (e + EMITTER_AMPLITUDE_OFFSET + 4) = fy;
-	*(float*) (e + EMITTER_AMPLITUDE_OFFSET + 8) = fz;
-	*(float*) (e + EMITTER_AMPLITUDE_OFFSET + 12) = fw;
-	*(float*) (e + EMITTER_AMPLITUDE_OFFSET + 0x70) = fv;
+	emitter_state->positionAmplitudeX = fx;
+	emitter_state->positionAmplitudeY = fy;
+	emitter_state->positionAmplitudeZ = fz;
+	emitter_state->sizeAmplitude = fw;
+	emitter_state->opacityAmplitude = fv;
 	return 0;
 }
 
@@ -1721,20 +1655,20 @@ int SetEmitterAmplitude(char** a, int* x, int* y, int* z, int* w, int* v)
 /* ADDRESS: GOLDDETL 0x0040eec0 */
 /* ADDRESS: GOLD 0x0040f1b0 */
 /* ADDRESS: GOLDDE 0x0040f1b0 */
-int SetEmitterPhasespeed(char** a, int* x, int* y, int* z, int* w, int* v)
+int SetEmitterPhasespeed(char** emitter_ref, int* x, int* y, int* z, int* w, int* v)
 {
-	char* e;
+	D3_PARTICLE_EMITTER* emitter_state;
 	float fx;
 	float fy;
 	float fz;
 	float fw;
 	float fv;
 
-	e = *a;
-	if (!m_is_valid_ptr(e)) {
+	emitter_state = (D3_PARTICLE_EMITTER*) *emitter_ref;
+	if (!m_is_valid_ptr(emitter_state)) {
 		evt_ScriptError(
 			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 			"SetEmitterPhasespeed: invalid handle..."
 		);
 		return 0;
@@ -1744,11 +1678,11 @@ int SetEmitterPhasespeed(char** a, int* x, int* y, int* z, int* w, int* v)
 	fz = *z * 0.01f;
 	fv = *v * 0.01f;
 	fw = *w * 0.01f;
-	*(float*) (e + EMITTER_PHASESPEED_OFFSET) = fx;
-	*(float*) (e + EMITTER_PHASESPEED_OFFSET + 4) = fy;
-	*(float*) (e + EMITTER_PHASESPEED_OFFSET + 8) = fz;
-	*(float*) (e + EMITTER_PHASESPEED_OFFSET + 12) = fw;
-	*(float*) (e + EMITTER_PHASESPEED_OFFSET + 0x64) = fv;
+	emitter_state->positionPhaseRateX = fx;
+	emitter_state->positionPhaseRateY = fy;
+	emitter_state->positionPhaseRateZ = fz;
+	emitter_state->sizePhaseRate = fw;
+	emitter_state->opacityPhaseRate = fv;
 	return 0;
 }
 
@@ -1766,7 +1700,7 @@ int SetEmitterDirection(char** a, int* x, int* y, int* z)
 	if (!m_is_valid_ptr(e)) {
 		evt_ScriptError(
 			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 			"SetEmitterDirection: invalid handle..."
 		);
 		return 0;
@@ -1813,7 +1747,7 @@ int SetEmitterDirection(char** a, int* x, int* y, int* z)
 	if (!m_is_valid_ptr(e)) {
 		evt_ScriptError(
 			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 			"SetEmitterDirection: invalid handle..."
 		);
 		return 0;
@@ -1835,7 +1769,11 @@ int SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int* thi
 
 	allocation = *objectRef;
 	if (m_is_valid_ptr(allocation) == 0) {
-		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetEmitterSize: invalid handle...");
+		evt_ScriptError(
+			evt_CurrentScript,
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
+			"SetEmitterSize: invalid handle..."
+		);
 		return 0;
 	}
 	*(float*) (allocation + 0x68) = *firstValue;
@@ -1885,7 +1823,7 @@ int SetEmitterVelocity(char** obj, int* x, int* y, int* z)
 	if (!m_is_valid_ptr(o)) {
 		evt_ScriptError(
 			evt_CurrentScript,
-			*(unsigned int*) (evt_CurrentScript + 0x118),
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 			"SetEmitterVelocity: invalid handle..."
 		);
 		return 0;
@@ -1906,14 +1844,14 @@ int SetEmitterVelocity(char** obj, int* x, int* y, int* z)
 /* ADDRESS: GOLDDE 0x0040f390 */
 int SetEmitterAcceleration(void** emitter, int* x, int* y, int* z)
 {
-	char* p;
+	D3_PARTICLE_EMITTER* emitter_state;
 	float scaledY, scaledZ, scaledX;
 
-	p = *emitter;
-	if (!m_is_valid_ptr(p)) {
+	emitter_state = *emitter;
+	if (!m_is_valid_ptr(emitter_state)) {
 		evt_ScriptError(
 			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 			"SetEmitterAcceleration: invalid handle..."
 		);
 		return 0;
@@ -1921,27 +1859,24 @@ int SetEmitterAcceleration(void** emitter, int* x, int* y, int* z)
 	scaledY = (float) *y * 0.001f;
 	scaledZ = (float) *z * 0.001f;
 	scaledX = (float) *x * 0.001f;
-	*(float*) (p + EMITTER_ACCELERATION_OFFSET) = scaledX;
-	*(float*) (p + EMITTER_ACCELERATION_OFFSET + 4) = scaledY;
-	*(float*) (p + EMITTER_ACCELERATION_OFFSET + 8) = scaledZ;
+	emitter_state->accelerationX = scaledX;
+	emitter_state->accelerationY = scaledY;
+	emitter_state->accelerationZ = scaledZ;
 	return 0;
 }
-#if defined(REBREW_GOLD)
-#undef m_is_valid_ptr
-#endif
 
 /* ADDRESS: GOLDTL 0x00410310 */
 /* ADDRESS: GOLDDETL 0x0040f110 */
 /* ADDRESS: GOLDDE 0x0040f400 */
 int SetEmitterRndVelocity(void** emitter, int* vx, int* vy, int* vz)
 {
-	char* p;
+	D3_PARTICLE_EMITTER* emitter_state;
 	float x;
 	float y;
 	float z;
 
-	p = *emitter;
-	if (!m_is_valid_ptr(p)) {
+	emitter_state = *emitter;
+	if (!m_is_valid_ptr(emitter_state)) {
 		evt_ScriptError(
 			*(void**) &evt_CurrentScript,
 			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
@@ -1952,14 +1887,11 @@ int SetEmitterRndVelocity(void** emitter, int* vx, int* vy, int* vz)
 	x = (float) *vy * 0.01f;
 	y = (float) *vz * 0.01f;
 	z = (float) *vx * 0.01f;
-	*(float*) (p + EMITTER_RANDOM_VELOCITY) = z;
-	*(float*) (p + EMITTER_RANDOM_VELOCITY + 4) = x;
-	*(float*) (p + EMITTER_RANDOM_VELOCITY + 8) = y;
+	emitter_state->initialVelocityRangeX = z;
+	emitter_state->initialVelocityRangeY = x;
+	emitter_state->initialVelocityRangeZ = y;
 	return 0;
 }
-#if defined(REBREW_GOLD)
-#undef m_is_valid_ptr
-#endif
 
 /* ADDRESS: GOLDTL 0x00410380 */
 /* ADDRESS: GOLDDETL 0x0040f180 */
@@ -1989,9 +1921,6 @@ int SetEmitterPlane(void** pp, int* normalX, int* normalY, int* normalZ, int* di
 	*(float*) ((char*) obj + EMITTER_PLANE + 12) = *distance;
 	return 0;
 }
-#if defined(REBREW_GOLD)
-#undef m_is_valid_ptr
-#endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0040f4f0 */
@@ -2004,7 +1933,7 @@ int SetEmitterTimeAndAlpha(char** a, int* x, int* y, int* z, int* w)
 	if (!m_is_valid_ptr(e)) {
 		evt_ScriptError(
 			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 			"SetEmitterTimeAndAlpha: invalid handle..."
 		);
 		return 0;
@@ -2024,7 +1953,11 @@ int SetEmitterColor(char** a, char* r, char* g, char* b, char* al)
 
 	e = *a;
 	if (!m_is_valid_ptr(e)) {
-		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetEmitterColor: invalid handle...");
+		evt_ScriptError(
+			evt_CurrentScript,
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
+			"SetEmitterColor: invalid handle..."
+		);
 		return 0;
 	}
 	e[0xca] = *r;
@@ -2050,7 +1983,11 @@ int SetEmitterFlags(
 
 	allocation = *objectRef;
 	if (!m_is_valid_ptr(allocation)) {
-		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetEmitterFlags: invalid handle...");
+		evt_ScriptError(
+			evt_CurrentScript,
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
+			"SetEmitterFlags: invalid handle..."
+		);
 		return 0;
 	}
 	*(float*) (allocation + 0xac) = *scale * 0.01f;
@@ -2072,7 +2009,7 @@ int SetEmitterInitFill(EMITTER_INIT_FILL** emitterRef, char* initFillValue)
 	if (m_is_valid_ptr(emitter) == 0) {
 		evt_ScriptError(
 			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 			"SetEmitterInitFill: invalid handle..."
 		);
 		return 0;
@@ -2091,7 +2028,7 @@ int SetEmitterRebirthFill(ECMD_EMITTER_REBIRTH_VIEW** objectRef, char* flag)
 	if (m_is_valid_ptr(p) == 0) {
 		evt_ScriptError(
 			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 			"SetEmitterRebirthFill: invalid handle..."
 		);
 		return 0;
@@ -2111,7 +2048,7 @@ int SetEmitterTimeAndAlpha(char** objectRef, int* positionX, int* positionY, int
 	if (!m_is_valid_ptr(emitter)) {
 		evt_ScriptError(
 			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 			"SetEmitterTimeAndAlpha: invalid handle..."
 		);
 		return 0;
@@ -2131,7 +2068,11 @@ int SetEmitterColor(char** a, char* r, char* g, char* b, char* al)
 
 	e = *a;
 	if (!m_is_valid_ptr(e)) {
-		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetEmitterColor: invalid handle...");
+		evt_ScriptError(
+			evt_CurrentScript,
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
+			"SetEmitterColor: invalid handle..."
+		);
 		return 0;
 	}
 	e[0xd2] = *r;
@@ -2157,7 +2098,11 @@ int SetEmitterFlags(
 
 	emitter = *objectRef;
 	if (!m_is_valid_ptr(emitter)) {
-		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetEmitterFlags: invalid handle...");
+		evt_ScriptError(
+			evt_CurrentScript,
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
+			"SetEmitterFlags: invalid handle..."
+		);
 		return 0;
 	}
 	*(float*) (emitter + 0xb4) = *scalePercent * 0.01f;
@@ -2198,7 +2143,7 @@ int SetEmitterRebirthFill(EMITTER_REBIRTH_FILL** emitter, char* value)
 	if (m_is_valid_ptr(p) == 0) {
 		evt_ScriptError(
 			evt_CurrentScript,
-			*(unsigned int*) (evt_CurrentScript + 0x118),
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 			"SetEmitterRebirthFill: invalid handle..."
 		);
 		return 0;
@@ -2220,7 +2165,7 @@ int SetEmitterTextureMode(char** objectRef, unsigned char* textureMode)
 	if (!m_is_valid_ptr(emitter)) {
 		evt_ScriptError(
 			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 			"SetEmitterTextureMode: invalid handle..."
 		);
 		return 0;
@@ -2248,7 +2193,8 @@ int SetEmitterIsTrigger(int* o, unsigned char* p)
 	return 0;
 }
 
-#if defined(REBREW_GOLD)
+/* ADDRESS: GOLDTL 0x00410710 */
+/* ADDRESS: GOLDDETL 0x0040f510 */
 /* ADDRESS: GOLD 0x0040f800 */
 /* ADDRESS: GOLDDE 0x0040f800 */
 int SetEmitterTriggerOnce(char** emitterRef, unsigned char* triggerOnce)
@@ -2259,53 +2205,32 @@ int SetEmitterTriggerOnce(char** emitterRef, unsigned char* triggerOnce)
 	if (!m_is_valid_ptr(emitter)) {
 		evt_ScriptError(
 			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 			"SetEmitterTriggerOnce: invalid handle..."
 		);
 		return 0;
 	}
-	((EMITTER_MODE_FLAGS*) (emitter + 0xcc))->triggerOnce = *triggerOnce;
+	((EMITTER_MODE_FLAGS*) (emitter + EMITTER_FLAGS_OFFSET))->triggerOnce = *triggerOnce;
 	return 0;
 }
 
-#else
-/* ADDRESS: GOLDTL 0x00410710 */
-/* ADDRESS: GOLDDETL 0x0040f510 */
-int SetEmitterTriggerOnce(char** objectRef, unsigned char* triggerOnce)
-{
-	char* emitter;
-
-	emitter = *objectRef;
-	if (!m_is_valid_ptr(emitter)) {
-		evt_ScriptError(
-			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
-			"SetEmitterTriggerOnce: invalid handle..."
-		);
-		return 0;
-	}
-	((EMITTER_MODE_FLAGS*) (emitter + 0xd4))->triggerOnce = *triggerOnce;
-	return 0;
-}
-
-#endif
 /* ADDRESS: GOLDTL 0x00410760 */
 /* ADDRESS: GOLD 0x0040f850 */
 /* ADDRESS: GOLDDE 0x0040f850 */
-int SetEmitterMaxTrigger(char** a, int* c)
+int SetEmitterMaxTrigger(char** emitter_ref, int* c)
 {
-	char* e;
+	D3_PARTICLE_EMITTER* emitter_state;
 
-	e = *a;
-	if (!m_is_valid_ptr(e)) {
+	emitter_state = (D3_PARTICLE_EMITTER*) *emitter_ref;
+	if (!m_is_valid_ptr(emitter_state)) {
 		evt_ScriptError(
 			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
 			"SetEmitterMaxTrigger: invalid handle..."
 		);
 		return 0;
 	}
-	*(float*) (e + EMITTER_MAX_TRIGGER) = *c;
+	emitter_state->particleCapacityFraction = *c;
 	return 0;
 }
 
@@ -2318,7 +2243,11 @@ int TriggerEmitter(char** emitterRef)
 
 	emitter = *emitterRef;
 	if (m_is_valid_ptr(emitter) == 0) {
-		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "TriggerEmitter: invalid handle...");
+		evt_ScriptError(
+			evt_CurrentScript,
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
+			"TriggerEmitter: invalid handle..."
+		);
 		return 0;
 	}
 	emitter[0xcd] |= 2;
@@ -2357,7 +2286,11 @@ int SetParticlePos(char** a, int* x, int* y, int* z)
 
 	e = *a;
 	if (!m_is_valid_ptr(e)) {
-		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetParticlePos: invalid handle...");
+		evt_ScriptError(
+			evt_CurrentScript,
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
+			"SetParticlePos: invalid handle..."
+		);
 		return 0;
 	}
 	v[0] = *x;

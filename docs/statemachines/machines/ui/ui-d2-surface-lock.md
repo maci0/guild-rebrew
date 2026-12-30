@@ -48,8 +48,8 @@ stateDiagram-v2
 | 3 | Unlocked | lock |  | Locked | A plain surface is locked, or the surface has no device object at all and is only marked ready. | `ret = 1` |  | `gfx_LockSurface:25` |
 | 4 | Locked | lock | `!open` | Locked | The open test comes before the ready test, so a locked surface whose open field was cleared also refuses the call. | `ret = 0` |  | `gfx_LockSurface:5` |
 | 5 | Locked | lock |  | Locked | The surface is already locked. The call succeeds without locking twice, so one unlock is enough. | `ret = 1` |  | `gfx_LockSurface:9` |
-| 6 | Locked | unlock |  | Unlocked | The device object is unlocked and the pixel pointer and sizes are cleared. | `ret = 1` |  | `gfx_UnlockSurface:18` |
-| 7 | Unlocked | unlock |  | Unlocked | Nothing is locked, so there is nothing to release. | `ret = 0` |  | `gfx_UnlockSurface:4` |
+| 6 | Locked | unlock |  | Unlocked | The device object is unlocked and the pixel pointer and sizes are cleared. | `ret = 1` |  | `gfx_UnlockSurface:20` |
+| 7 | Unlocked | unlock |  | Unlocked | Nothing is locked, so there is nothing to release. | `ret = 0` |  | `gfx_UnlockSurface:6` |
 
 ## Events
 

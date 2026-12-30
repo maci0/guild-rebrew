@@ -13,7 +13,7 @@ typedef struct SBS_SET_RECORD {
 	} first_sample;
 	union { /* +0x03c */
 		char* p;
-		void* vp;
+		struct SBS_SET_RECORD* record;
 	} next_set;
 } SBS_SET_RECORD;
 #pragma pack(pop)
