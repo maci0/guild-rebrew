@@ -22,6 +22,10 @@ typedef struct {
 	float radius;
 } PourSample;
 
+typedef struct {
+	int left, right;
+} SolidWax;
+
 static struct {
 	float zoom;
 	int size;
@@ -30,6 +34,7 @@ static struct {
 	float* mix;
 	PourSample* pour;
 	Image lit;
+	SolidWax* solid;
 	/* What `lit` shows, to light it again only after a change. */
 	Point light;
 	float melt;
@@ -47,6 +52,7 @@ void seal_free(void)
 	free(se.to);
 	free(se.mix);
 	free(se.pour);
+	free(se.solid);
 	image_free(&se.lit);
 	for (i = 0; i < SHADOW_CACHE; i++) {
 		image_free(&se.shadow[i].layer[0]);
@@ -92,6 +98,7 @@ int seal_shape(float zoom, const Arms* arms, const char* legend)
 		se.from = (float*) gfx_alloc(area * sizeof(float));
 		se.to = (float*) gfx_alloc(area * sizeof(float));
 		se.mix = (float*) gfx_alloc(area * sizeof(float));
+		se.solid = (SolidWax*) gfx_alloc(size * sizeof(SolidWax));
 		if (!se.from || !se.to || !se.mix || !image_new(&se.lit, size, size)) {
 			seal_free();
 			return 0;
@@ -324,7 +331,29 @@ static void shadow_layer(Gfx* g, float x, float y, float radius)
 	gfx_fill_radial(g, x, y, radius, color_alpha(HEX(0x2b1206), 0.95f), color_alpha(HEX(0x2b1206), 0));
 }
 
-static void seal_shadow(Gfx* g, float cx, float cy, float press)
+/* Only the shape changes the alpha channel. Measure the opaque middle
+ * after a pour or a change of relief, then reuse it as the light moves. */
+static void solid_wax(void)
+{
+	int y;
+
+	for (y = 0; y < se.size; y++) {
+		const u32* row = se.lit.px + y * se.size;
+		int left = se.size / 2;
+		int right = left;
+
+		while (left && (row[left - 1] >> 24) == 255) {
+			left--;
+		}
+		while (right < se.size && (row[right] >> 24) == 255) {
+			right++;
+		}
+		se.solid[y].left = left;
+		se.solid[y].right = right;
+	}
+}
+
+static void seal_shadow(Gfx* g, float cx, float cy, float press, int left, int top)
 {
 	float x = cx + 2 - press;
 	float y = cy + 5 - press * 3;
@@ -349,6 +378,7 @@ static void seal_shadow(Gfx* g, float cx, float cy, float press)
 			above((y + outer) * z) + 2
 		)
 	);
+	clip = box_cut(clip, box_make(0, 0, g->im->w, g->im->h));
 	if (box_empty(&clip)) {
 		return;
 	}
@@ -391,8 +421,33 @@ static void seal_shadow(Gfx* g, float cx, float cy, float press)
 		gfx_end(&paint);
 		image_free(&canvas);
 	}
-	for (i = 0; i < 2; i++) {
-		image_blend(g->im, shadow->layer + i, clip.x0, clip.y0, &clip, 1);
+	for (i = clip.y0; i < clip.y1; i++) {
+		int row = i - top;
+		int w = clip.x1 - clip.x0;
+		int at = (i - clip.y0) * w;
+		u32* out = g->im->px + i * g->im->w + clip.x0;
+		int end = w;
+		int start = w;
+		int k;
+
+		if (row >= 0 && row < se.size) {
+			const SolidWax* wax = se.solid + row;
+
+			end = left + wax->left - clip.x0;
+			start = left + wax->right - clip.x0;
+		}
+		for (k = 0; k < 2; k++) {
+			const u32* in = shadow->layer[k].px + at;
+
+			if (end > 0) {
+				image_over_span(out, in, end < w ? end : w);
+			}
+			if (start < w) {
+				int x0 = start > 0 ? start : 0;
+
+				image_over_span(out + x0, in + x0, w - x0);
+			}
+		}
 	}
 }
 
@@ -419,6 +474,9 @@ void seal_light(Point light, float melt, float glow)
 		lamp.light = light;
 		lamp.glow = glow;
 		gfx_each(light_wax, &lamp, (se.size + WAX_ROWS - 1) / WAX_ROWS);
+		if (melt != se.melt || se.pour) {
+			solid_wax();
+		}
 		se.melt = melt;
 		se.light = light;
 		se.glow = glow;
@@ -433,9 +491,9 @@ void seal_draw(Gfx* g, float cx, float cy, float press)
 	if (!se.fresh) {
 		return;
 	}
-	seal_shadow(g, cx, cy, press);
 	left = below((cx - ROOM) * se.zoom + 0.5f);
 	top = below((cy - ROOM + press * 2) * se.zoom + 0.5f);
+	seal_shadow(g, cx, cy, press, left, top);
 	image_blend(g->im, &se.lit, left, top, &g->clip, 1);
 }
 

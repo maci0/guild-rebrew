@@ -22,6 +22,7 @@
 #include "../src/jpeg.h"
 #include "../src/life.h"
 #include "../src/scene.h"
+#include "../src/seal.h"
 #include "../src/sound.h"
 #include "../src/text.h"
 #include "../src/town.h"
@@ -668,6 +669,47 @@ static int play_sheet(Image* frame, Image* copy)
 	return 1;
 }
 
+/* A nonzero press bypasses the cache. Keep it below float precision at
+ * these coordinates so both paths draw exactly the same shadows. */
+static int wax_shadows(Image* frame, Image* copy)
+{
+	Arms arms;
+	Gfx g;
+	int i;
+	int ok = 1;
+
+	arms_make(&arms, 0);
+	gfx_begin(&g, frame, 1);
+	for (i = 0; i < 6 && ok; i++) {
+		Point light = {-120, 80};
+
+		if (i == 0 || i == 3) {
+			seal_shape(1, &arms, "Europa");
+		}
+		if (i < 3) {
+			seal_pour((float) i / 2);
+		}
+		light.x += (float) i * 40;
+		seal_light(light, i == 3 ? 0.5f : 1, 0);
+		g.clip = box_make(480, 480, 720, 720);
+		if (i == 1 || i == 4) {
+			g.clip.x0 = 616;
+		}
+		if (i == 2 || i == 5) {
+			g.clip.x1 = 618;
+		}
+		image_clear(frame, HEX(0xe8c382));
+		image_clear(copy, HEX(0xe8c382));
+		g.im = frame;
+		seal_draw(&g, 604, 602, 0);
+		g.im = copy;
+		seal_draw(&g, 604, 602, 1e-20f);
+		ok = !memcmp(frame->px, copy->px, frame->w * frame->h * sizeof(u32));
+	}
+	gfx_end(&g);
+	return ok;
+}
+
 static int present(void)
 {
 	static const int steps[] = {1, 54, 120, 1, 1, 1, 1};
@@ -712,7 +754,7 @@ static int present(void)
 			return 1;
 		}
 	}
-	ok = play_sheet(&previous, &old);
+	ok = play_sheet(&previous, &old) && wax_shadows(&previous, &old);
 	image_free(&old);
 	return !ok;
 }
