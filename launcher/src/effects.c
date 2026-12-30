@@ -28,6 +28,14 @@ enum {
 	SPARK_EMBER
 };
 
+enum {
+	SPARK_SKY_LAYER,
+	SPARK_CHARTER_LAYER,
+	SPARK_RAIN_LAYER,
+	SPARK_EMBER_LAYER,
+	SPARK_LAYERS
+};
+
 typedef struct {
 	float x, y;
 	float vx, vy;
@@ -41,6 +49,11 @@ typedef struct {
 static struct {
 	Spark spark[SPARKS];
 	int next;
+	u16 visible[SPARK_LAYERS][SPARKS];
+	int visible_count[SPARK_LAYERS];
+	int charter_sparks;
+	int sparks_changed;
+	int sparks_alive;
 	u32 dice;
 	float pool[2][POOL_H][POOL_W];
 	int front;
@@ -143,6 +156,8 @@ static Spark* spark(int kind, float x, float y, float vx, float vy, float span, 
 {
 	Spark* s = fx.spark + fx.next;
 
+	fx.sparks_changed = 1;
+	fx.sparks_alive = 1;
 	fx.next = (fx.next + 1) % SPARKS;
 	s->kind = kind;
 	s->x = x;
@@ -377,6 +392,10 @@ static void move_sparks(float step)
 {
 	int i;
 
+	if (!fx.sparks_alive) {
+		return;
+	}
+	fx.sparks_changed = 1;
 	for (i = 0; i < SPARKS; i++) {
 		Spark* s = fx.spark + i;
 		float drag;
@@ -484,18 +503,51 @@ static void fire(Gfx* g, const Spark* s, float power)
 	);
 }
 
-static void draw_sparks(Gfx* g, int first, int last)
+static void sparks_ready(void)
 {
+	static const u8 layer[] = {
+		SPARK_SKY_LAYER,
+		SPARK_SKY_LAYER,
+		SPARK_SKY_LAYER,
+		SPARK_CHARTER_LAYER,
+		SPARK_CHARTER_LAYER,
+		SPARK_RAIN_LAYER,
+		SPARK_EMBER_LAYER
+	};
 	int i;
 
+	if (!fx.sparks_changed) {
+		return;
+	}
+	fx.sparks_changed = 0;
+	memset(fx.visible_count, 0, sizeof(fx.visible_count));
+	fx.charter_sparks = 0;
+	fx.sparks_alive = 0;
 	for (i = 0; i < SPARKS; i++) {
+		const Spark* s = fx.spark + i;
+
+		if (s->age < s->span) {
+			fx.sparks_alive = 1;
+			fx.charter_sparks |= over_charter(s->kind);
+			if (s->age >= 0) {
+				int group = layer[s->kind];
+
+				fx.visible[group][fx.visible_count[group]++] = (u16) i;
+			}
+		}
+	}
+}
+
+static void draw_sparks(Gfx* g, int layer)
+{
+	int j;
+
+	for (j = 0; j < fx.visible_count[layer]; j++) {
+		int i = fx.visible[layer][j];
 		const Spark* s = fx.spark + i;
 		float left;
 		float power;
 
-		if (s->age >= s->span || s->age < 0 || s->kind < first || s->kind > last) {
-			continue;
-		}
 		left = 1 - s->age / s->span;
 		power = left > 0.4f ? 1 : left / 0.4f;
 		if (s->kind == SPARK_BALL || s->kind == SPARK_SHAPE) {
@@ -511,20 +563,15 @@ static void draw_sparks(Gfx* g, int first, int last)
 
 void fx_over(Gfx* g)
 {
-	draw_sparks(g, SPARK_GOLD, SPARK_STREAM);
-	draw_sparks(g, SPARK_EMBER, SPARK_EMBER);
+	sparks_ready();
+	draw_sparks(g, SPARK_CHARTER_LAYER);
+	draw_sparks(g, SPARK_EMBER_LAYER);
 }
 
 int fx_over_alive(void)
 {
-	int i;
-
-	for (i = 0; i < SPARKS; i++) {
-		if (fx.spark[i].age < fx.spark[i].span && over_charter(fx.spark[i].kind)) {
-			return 1;
-		}
-	}
-	return 0;
+	sparks_ready();
+	return fx.charter_sparks;
 }
 
 /* ---- The river ---- */
@@ -538,6 +585,7 @@ void fx_ready(int width)
 	static float zoom;
 	int i;
 
+	sparks_ready();
 	if (zoom == sc.zoom) {
 		return;
 	}
@@ -1141,7 +1189,7 @@ void fx_sky(Gfx* g)
 	if (fx.flash > 0.02f) {
 		fx_glow(g, fx.flash_at.x, fx.flash_at.y, 190, fx.flash_color, 0.34f * fx.flash);
 	}
-	draw_sparks(g, SPARK_BALL, SPARK_ROCKET);
+	draw_sparks(g, SPARK_SKY_LAYER);
 }
 
 /* ---- Weather ---- */
@@ -1247,7 +1295,7 @@ static void fireflies(Gfx* g, float seconds)
 
 void fx_weather(Gfx* g)
 {
-	draw_sparks(g, SPARK_DROP, SPARK_DROP);
+	draw_sparks(g, SPARK_RAIN_LAYER);
 	falling(g, sc.seconds);
 	rain(g, sc.seconds);
 	fireflies(g, sc.seconds);
