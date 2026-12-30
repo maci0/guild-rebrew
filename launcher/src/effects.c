@@ -1,6 +1,7 @@
 #include "effects.h"
 
 #include "heavens.h"
+#include "life.h"
 #include "sound.h"
 
 #include <emmintrin.h>
@@ -9,7 +10,8 @@
 #include <string.h>
 
 #define SPARKS 1500
-#define WAVE_STEP 0.02f
+#define WAKE_HZ 60
+#define WAVE_HZ 50
 #define DROPS 520
 #define FLAKES 190
 #define FINALE 2.3f      /* seconds before the end of the show */
@@ -58,7 +60,10 @@ static struct {
 	u32 dice;
 	float pool[2][POOL_H][POOL_W];
 	int front;
-	float wave_due; /* seconds the waves have to catch up */
+	double wake_due; /* fractional wake ticks */
+	double wake_time;
+	int wave_phase;
+	u32 rain_seed;
 	unsigned char stirred[POOL_H];
 	int water_bounds_dirty;
 	int water_left[POOL_H];
@@ -1556,15 +1561,40 @@ static float toward(float v, float to, float step)
 	return v < to ? (v + step > to ? to : v + step) : (v - step < to ? to : v - step);
 }
 
+/* Sample wakes at the reference 60 Hz and advance the wave grid at 50 Hz.
+ * Catch up at most a tenth of a second after a pause. */
+static void stir_water(float step)
+{
+	float active = clampf(step, 0, 0.1f);
+
+	fx.wake_time += step - active;
+	fx.wake_due += (double) active * WAKE_HZ;
+	/* Float steps can undershoot a tick boundary by a fraction of a microsecond. */
+	while (fx.wake_due >= 1 - 0.00001) {
+		int i;
+
+		fx.wake_due -= 1;
+		fx.wake_time += 1.0 / WAKE_HZ;
+		life_wake((float) fx.wake_time);
+		fx.wave_phase += WAVE_HZ;
+		if (fx.wave_phase >= WAKE_HZ) {
+			fx.wave_phase -= WAKE_HZ;
+			move_water();
+		}
+		for (i = 0; i < (int) (sc.rain * 7); i++) {
+			float x = rnd_float(&fx.rain_seed, 600, SCENE_W);
+			float y = rnd_float(&fx.rain_seed, WATER_Y + 4, SCENE_H - 4);
+
+			fx_touch(x, y, 0.75f);
+		}
+	}
+}
+
 void fx_step(float step)
 {
 	int i;
 
 	move_sparks(step);
-	/* Waves keep their speed at any number of pictures. */
-	for (fx.wave_due = clampf(fx.wave_due + step, 0, 0.08f); fx.wave_due >= WAVE_STEP; fx.wave_due -= WAVE_STEP) {
-		move_water();
-	}
 	fx.flash = toward(fx.flash, 0, step * 2.2f);
 	fx.bolt = toward(fx.bolt, 0, step * 3.4f);
 	for (i = 0; i < 3; i++) {
@@ -1639,9 +1669,7 @@ void fx_step(float step)
 		}
 	}
 	sc.rain = toward(sc.rain, fx.shower > 0 ? 1.0f : 0.0f, step * 0.55f);
-	for (i = 0; i < (int) (sc.rain * 7); i++) {
-		fx_touch(roll(600, SCENE_W), roll(WATER_Y + 4, SCENE_H - 4), 0.75f);
-	}
+	stir_water(step);
 	/* A star falls now and then. */
 	fx.star = fx.star > 0 ? fx.star + step * 1.25f : 0;
 	if (fx.star > 1) {

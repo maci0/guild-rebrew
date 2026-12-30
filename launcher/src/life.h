@@ -12,7 +12,8 @@ void life_river(Gfx* g);
 void life_ready(const Arms* arms);
 void life_pier(Gfx* g, float seconds);
 void life_bank(Gfx* g, float seconds);
-/* Boats, swans and fish stir the river. Call once for each step of time. */
+/* Continuous wakes are sampled at a fixed rate. Clicks and splashes are immediate. */
+void life_wake(float seconds);
 void life_stir(float step);
 /* A flock leaves the church tower. */
 void life_doves(void);

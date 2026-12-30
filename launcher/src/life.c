@@ -1536,14 +1536,14 @@ void life_bank(Gfx* g, float seconds)
 
 /* The mallard keeps to the open water in front of the swans. */
 #define DUCK_Y 698.0f
-static float duck_x(void)
+static float duck_x(float seconds)
 {
-	return 810 + 85 * (float) sin(sc.seconds * 0.12f);
+	return 810 + 85 * (float) sin(seconds * 0.12f);
 }
 
 static void mallard(Gfx* g)
 {
-	float x = duck_x();
+	float x = duck_x(sc.seconds);
 	float dir = cos(sc.seconds * 0.12f) < 0 ? -1.0f : 1.0f;
 	float bob = (float) sin(sc.seconds * 2.7f);
 	float t = 1 - play.quack;
@@ -1697,14 +1697,14 @@ static void swan(Gfx* g, float x, float y, float s, float call, float seconds, i
 	gfx_pen(g, 0.2f, 0.7f, 0.2f, color_alpha(white, 0.5f));
 }
 
-static float swan_x(int i)
+static float swan_x(int i, float seconds)
 {
-	return wrap(690 + sc.seconds * 3.1f + (float) (i == 0 ? 0 : i == 1 ? -28 : -44 - i * 9), 590, 1240);
+	return wrap(690 + seconds * 3.1f + (float) (i == 0 ? 0 : i == 1 ? -28 : -44 - i * 9), 590, 1240);
 }
 
-static float swan_y(int i)
+static float swan_y(int i, float seconds)
 {
-	return 664 + (float) (i * 5 % 9) + 2 * (float) sin(sc.seconds * 0.2f + (float) i);
+	return 664 + (float) (i * 5 % 9) + 2 * (float) sin(seconds * 0.2f + (float) i);
 }
 
 static int swan_at(float x, float y)
@@ -1714,8 +1714,8 @@ static int swan_at(float x, float y)
 	int i;
 
 	for (i = 0; i < 5; i++) {
-		float dx = x - swan_x(i);
-		float dy = y - swan_y(i);
+		float dx = x - swan_x(i, sc.seconds);
+		float dy = y - swan_y(i, sc.seconds);
 		float d = dx * dx + (dy + 5) * (dy + 5);
 
 		if (dx > -14 && dx < 22 && dy > (i < 2 ? -26 : -11) && dy < 7 && d < distance) {
@@ -1726,9 +1726,9 @@ static int swan_at(float x, float y)
 	return best;
 }
 
-static float boat_x(void)
+static float boat_x(float seconds)
 {
-	return wrap(1130 - (sc.seconds + play.lead) * 8.5f, 570, 1290);
+	return wrap(1130 - (seconds + play.lead) * 8.5f, 570, 1290);
 }
 
 #define BOAT_Y (WATER_Y + 62.0f)
@@ -1737,7 +1737,7 @@ static float boat_x(void)
 static void rowing_boat(Gfx* g, float seconds)
 {
 	Matrix keep = g->m;
-	float x = boat_x();
+	float x = boat_x(seconds);
 	float y = BOAT_Y + 0.6f * (float) sin(seconds * 1.3f);
 	float stroke = (seconds + play.lead) * 2.2f;
 	int flip;
@@ -1878,10 +1878,10 @@ int life_at(float x, float y)
 	if (bank->px && bx >= 0 && bx < bank->w && by >= 0 && (by >= bank->h || bank->px[by * bank->w + bx] >> 24 > 128)) {
 		return ON_REEDS;
 	}
-	if (y > BOAT_Y - 23 && y < BOAT_Y + 8 && fabs(x - boat_x()) < 28) {
+	if (y > BOAT_Y - 23 && y < BOAT_Y + 8 && fabs(x - boat_x(sc.seconds)) < 28) {
 		return ON_BOAT;
 	}
-	if (y > DUCK_Y - 25 && y < DUCK_Y + 7 && fabs(x - duck_x()) < 24) {
+	if (y > DUCK_Y - 25 && y < DUCK_Y + 7 && fabs(x - duck_x(sc.seconds)) < 24) {
 		return ON_DUCK;
 	}
 	if (y > 635 && y < 683 && swan_at(x, y) >= 0) {
@@ -1938,16 +1938,16 @@ void life_click(int what, float x, float y)
 	case ON_DUCK:
 		play.quack = 1;
 		sound_play(SOUND_QUACK, 0.72f, sound_pan(x));
-		fx_touch(duck_x(), DUCK_Y, 2);
-		ripple(duck_x(), DUCK_Y);
+		fx_touch(duck_x(sc.seconds), DUCK_Y, 2);
+		ripple(duck_x(sc.seconds), DUCK_Y);
 		break;
 	case ON_SWAN:
 		i = swan_at(x, y);
 		if (i >= 0) {
 			play.honk[i] = 1;
 			sound_play(SOUND_GOOSE, 0.5f, sound_pan(x));
-			fx_touch(swan_x(i), swan_y(i), 2);
-			ripple(swan_x(i), swan_y(i));
+			fx_touch(swan_x(i, sc.seconds), swan_y(i, sc.seconds), 2);
+			ripple(swan_x(i, sc.seconds), swan_y(i, sc.seconds));
 		}
 		break;
 	case ON_HERON:
@@ -1955,8 +1955,8 @@ void life_click(int what, float x, float y)
 		break;
 	case ON_BOAT:
 		play.hurry = 2;
-		fx_splash(boat_x() + 18, BOAT_Y + 4);
-		ripple(boat_x() + 18, BOAT_Y + 4);
+		fx_splash(boat_x(sc.seconds) + 18, BOAT_Y + 4);
+		ripple(boat_x(sc.seconds) + 18, BOAT_Y + 4);
 		break;
 	case ON_CRANE:
 		if (play.winch <= 0) {
@@ -2016,28 +2016,32 @@ static void reactions(float step)
 	}
 }
 
-void life_stir(float step)
+void life_wake(float seconds)
 {
 	int i;
 
+	fx_touch(duck_x(seconds), DUCK_Y, 0.23f);
+	fx_touch(boat_x(seconds) - 24, BOAT_Y + 3, 0.5f);
+	fx_touch(
+		boat_x(seconds) + 17 + 5 * (float) cos((seconds + play.lead) * 2.2f),
+		BOAT_Y + 4,
+		0.7f * clampf((float) sin((seconds + play.lead) * 2.2f), 0, 1)
+	);
+	for (i = 0; i < 2; i++) {
+		fx_touch(swan_x(i, seconds) + 7, swan_y(i, seconds) + 1, 0.28f);
+	}
+}
+
+void life_stir(float step)
+{
 	noises(step);
 	reactions(step);
-	fx_touch(duck_x(), DUCK_Y, 0.23f);
 
 	if (doves_out >= 0) {
 		doves_out += step;
 	}
 	if (sc.ring > 0) {
 		sc.ring -= step;
-	}
-	fx_touch(boat_x() - 24, BOAT_Y + 3, 0.5f);
-	fx_touch(
-		boat_x() + 17 + 5 * (float) cos((sc.seconds + play.lead) * 2.2f),
-		BOAT_Y + 4,
-		0.7f * clampf((float) sin((sc.seconds + play.lead) * 2.2f), 0, 1)
-	);
-	for (i = 0; i < 2; i++) {
-		fx_touch(swan_x(i) + 7, swan_y(i) + 1, 0.28f);
 	}
 	fish_at -= step;
 	if (fish_at < 0.9f && fish_at + step >= 0.9f && fish_dir > 0) {
@@ -2062,10 +2066,11 @@ void life_river(Gfx* g)
 	life_pier(g, sc.seconds);
 	fish(g);
 	for (i = 0; i < 5; i++) {
-		float x = swan_x(i);
+		float x = swan_x(i, sc.seconds);
+		float y = swan_y(i, sc.seconds);
 
-		if (seen(g, x - 17, swan_y(i) - 28, 40, 56)) {
-			swan(g, x, swan_y(i), i == 0 ? 1.28f : i == 1 ? 1.12f : 0.62f, play.honk[i], sc.seconds, i > 1);
+		if (seen(g, x - 17, y - 28, 40, 56)) {
+			swan(g, x, y, i == 0 ? 1.28f : i == 1 ? 1.12f : 0.62f, play.honk[i], sc.seconds, i > 1);
 		}
 	}
 	rowing_boat(g, sc.seconds);

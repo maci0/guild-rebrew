@@ -6,6 +6,7 @@
  *   probe sound              level of each sound, of silence and of all together
  *   probe town 0|1          compare idle scenery with town clicks
  *   probe clock              advances the town clock with 10-microsecond steps
+ *   probe wakes HZ RAIN      one second of water, a zero step and a click
  *   probe weather            weather checksums as individual scene inputs change
  *   probe shadows            incremental cloud shadows against full relighting
  *   probe sail               ship checksums as the coat of arms changes at a fixed time
@@ -773,6 +774,54 @@ static int animation_clock(void)
 	return start == 512 && advanced > 0.0019f && advanced < 0.0021f ? 0 : 2;
 }
 
+static int wakes(int hz, int rain)
+{
+	Image frame = {0, 0, 0};
+	Gfx g;
+	u32 seed = 17;
+	int i;
+
+	if (hz < 1 || hz > 100000) {
+		return 2;
+	}
+	gfx_prepare();
+	sc.zoom = 1;
+	sc.now.hour = 14;
+	sc.now.light = HEX(0xffffff);
+	if (rain) {
+		fx_shower();
+		sc.rain = 1;
+	}
+	image_new(&frame, SCENE_W, SCENE_H);
+	gfx_begin(&g, &frame, 1);
+	g.clip.y0 = WATER_Y;
+	for (i = 0; i < frame.w * WATER_Y; i++) {
+		frame.px[i] = rnd(&seed) | 0xff000000u;
+	}
+	for (i = 1; i <= hz; i++) {
+		float step = 1.0f / (float) hz;
+
+		sc.seconds = (float) i / (float) hz;
+		life_stir(step);
+		fx_step(step);
+	}
+	for (i = 0; i < 3; i++) {
+		if (i == 1) {
+			life_stir(0);
+			fx_step(0);
+		}
+		if (i == 2) {
+			fx_splash(904, 676);
+		}
+		fx_ready(frame.w);
+		fx_water(&g);
+		printf("%08lx\n", (unsigned long) checksum(&frame));
+	}
+	gfx_end(&g);
+	image_free(&frame);
+	return 0;
+}
+
 static void weather(void)
 {
 	static const struct {
@@ -923,6 +972,9 @@ int main(int argc, char** argv)
 	else if (!strcmp(what, "clock")) {
 		return animation_clock();
 	}
+	else if (!strcmp(what, "wakes") && argc == 4) {
+		return wakes(atoi(argv[2]), atoi(argv[3]));
+	}
 	else if (!strcmp(what, "weather")) {
 		weather();
 	}
@@ -944,8 +996,8 @@ int main(int argc, char** argv)
 	else {
 		fprintf(
 			stderr,
-			"usage: probe layout | blend | jpeg FILE 0|1 | sound | town 0|1 | clock | weather | shadows | sail "
-			"| present | bands | frames COUNT HOUR [SEASON]\n"
+			"usage: probe layout | blend | jpeg FILE 0|1 | sound | town 0|1 | clock | wakes HZ RAIN | weather "
+			"| shadows | sail | present | bands | frames COUNT HOUR [SEASON]\n"
 		);
 		return 2;
 	}

@@ -71,6 +71,15 @@ def test_subframe_steps_advance_the_town_clock(probe: Path) -> None:
     run(probe, "clock")
 
 
+@pytest.mark.parametrize("rain", ["0", "1"])
+def test_wakes_follow_elapsed_time_and_splashes_are_immediate(probe: Path, rain: str) -> None:
+    reference = run(probe, "wakes", "60", rain)
+    first, paused, splash = reference.splitlines()
+    assert first == paused != splash
+    for rate in ("10", "30", "120", "500", "100000"):
+        assert run(probe, "wakes", rate, rain) == reference
+
+
 def test_previous_frame_survives_the_first_land_pass(probe: Path) -> None:
     run(probe, "present")
 
