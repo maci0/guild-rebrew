@@ -317,9 +317,7 @@ extern void sv_HandleObjects();
 extern void sv_UpdateObjectSelection();
 extern void sv_HandleCursorAnis();
 extern unsigned char** tp_d2_ActiveHudSlot;
-/* removed dup: extern int d2_GetControlValue(int, ...); */
 
-/* removed conflicting: extern void d2_SetForm(int, int); */
 
 extern int d2_HudTopBarXOffsets[3];
 extern int d2_StatusBannerStartTick;
@@ -506,7 +504,6 @@ void main_InitFrameRateTimer(void)
 
 /* --- main_CloseFrameRateTimer.c --- */
 void main_SampleFrameCounter();
-/* removed dup: int tb_CloseFunction(void* callback); */
 
 /* ADDRESS: GOLD 0x00520f40 */
 /* ADDRESS: GOLDDE 0x00520f10 */
@@ -547,8 +544,6 @@ void d2_ResetUiInputAndBounds(void)
 }
 
 /* --- d2_CheckActionBlocker.c --- */
-/* removed conflicting: void io_FormatTextBuffer(void*, int, ...); */
-/* removed dup: int d2_ShowModalMessageBox(void*, int); */
 
 /* ADDRESS: GOLDDETL 0x0050f220 */
 /* ADDRESS: GOLDDE 0x00520f90 */
@@ -601,8 +596,6 @@ int sv_CompareSpielerWaehrung(void* entity, int amount, int item_id)
 }
 
 /* --- d2_CheckFundsAndNotify.c --- */
-/* removed conflicting: void io_FormatTextBuffer(char*, int, int); */
-/* removed dup: void d2_ShowModalMessageBox(char*, int); */
 
 /* ADDRESS: GOLDDETL 0x0050f330 */
 /* ADDRESS: GOLDDE 0x005210a0 */
@@ -636,16 +629,12 @@ typedef struct H8_Ctl {
 
 /* SIZE 0x30 */
 
-/* removed dup: extern char* d2_CurrentWindow; */
 
-/* removed conflicting: int d2_LoadForm(D2_COORD, D2_COORD, char*); */
-/* removed conflicting void d2_SetForm(int, int); */
 void d2_CenterDialogWindows(int);
 int d2_CreateRadioGroup(int);
 void d2_AddToRadioGroup(int, int);
 void d2_SelectRadioGroup(int, int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
-/* removed conflicting: int main_RunFrameLoop(void*, int); */
 void d2_UpdateRadioGroup(int);
 void d2_BringFormToFront(int);
 void d2_DestroyForm(int);
@@ -785,10 +774,7 @@ typedef struct {
 typedef D2_RADIO_GROUP_TAIL List8c;
 /* SIZE 0x8c */
 
-/* removed dup: extern char* d2_CurrentWindow; */
 
-/* removed conflicting: int d2_LoadForm(D2_COORD, D2_COORD, char*); */
-/* removed conflicting void d2_SetForm(int, int); */
 void d2_InitWindowBounds(int);
 int io_Text(char*, ...);
 #if !defined(REBREW_GOLD)
@@ -798,7 +784,6 @@ int d2_CreateRadioGroup(int);
 void d2_AddToRadioGroup(int, int);
 void d2_SelectRadioGroup(int, int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
-/* removed conflicting: int main_RunFrameLoop(void*, int); */
 void d2_UpdateRadioGroup(int);
 void d2_BringFormToFront(int);
 void d2_DestroyForm(int);
@@ -971,16 +956,12 @@ typedef struct H09_GuiEnt {
 	char pad1e4[0x2ec - 0x1e4];
 } H09_GuiEnt;
 
-/* removed dup: extern char* d2_CurrentWindow; */
-/* removed dup: extern H09_GuiEnt* d2_GuiElementTable; */
 
 int d2_LoadForm(short x, short y, char* name);
 int io_Text(char* format_selector, ...);
 void d2_CenterDialogWindows(int k);
-/* removed dup: int d2_CreateRadioGroup(int n, ...); */
 void d2_AddToRadioGroup(int g, int id);
 void d2_SelectRadioGroup(int g, int sel);
-/* removed conflicting int d2_SetForm(int k, int i); */
 int d2_AddWindowValueGauge(
 	int x,
 	int y,
@@ -991,10 +972,8 @@ int d2_AddWindowValueGauge(
 	int flags,
 	int windowId
 );
-/* removed conflicting: int main_RunFrameLoop(int handler_fn, unsigned int flags); */
 void d2_UpdateRadioGroup(int groupIndex);
 void d2_BringFormToFront(int k);
-/* removed conflicting: void d2_SetElementValue(int id, ...); */
 void d2_ClearRadioGroup(int i);
 void d2_DestroyForm(int index);
 
@@ -1110,20 +1089,14 @@ typedef struct Screen {
 /* SIZE 0x30 */
 
 /* Screen* d2_CurrentWindow */
-/* removed dup extern char* d2_GuiElementTable; */
 
-/* removed conflicting: int d2_LoadForm(int, int, char*); */
-/* removed conflicting void d2_SetForm(int, int); */
 int io_Text(char*, ...);
 void d2_CenterDialogWindows(int);
-/* removed dup: int d2_CreateRadioGroup(int n, ...); */
 void d2_AddToRadioGroup(int, int);
 void d2_SelectRadioGroup(int, int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
-/* removed conflicting: int main_RunFrameLoop(void*, int); */
 void d2_UpdateRadioGroup(int);
 void d2_BringFormToFront(int);
-/* removed conflicting: void d2_SetElementValue(int, int, int, int); */
 void d2_ClearRadioGroup(int);
 void d2_DestroyForm(int);
 
@@ -1225,10 +1198,8 @@ int sv_MessageBoxMaster(int parent, int flags)
 
 /* --- d2_OpenMessageBox.c --- */
 
-/* removed dup: int d2_LoadForm(int, int, const char*); */
 void d2_CenterDialogWindows(int);
 int io_Text(char*, ...);
-/* removed conflicting: void main_RunFrameLoop(int, int); */
 
 /* ADDRESS: GOLDDETL 0x0050fb80 */
 /* ADDRESS: GOLDDE 0x00521900 */
@@ -1253,15 +1224,12 @@ int sv_AlertBox(int a, char flags)
 
 /* --- d2_EnterBuildingObjekt.c --- */
 
-/* removed dup: extern char* lpGebaeudePROT; */
 
 /* SIZE 0x24d: building prototype row of lpGebaeudePROT */
 typedef struct {
 	unsigned char type;
 	char rest[0x24c];
 } BUILDING_PROTO_VIEW;
-/* removed conflicting: extern char* d2_InteriorBuilding; */
-/* removed dup: extern char gm_EntityBlockedField[]; */
 
 /* Scene context record; the T&L build has no unk_3dc. */
 typedef struct {
@@ -1273,7 +1241,6 @@ typedef struct {
 #endif
 } SCENE_CONTEXT_VIEW;
 
-/* removed conflicting char* gm_ff_Objekt(int container_id, int arg_count, int filter_kind, int filter_word_2); */
 int gm_CheckEntityType(void* p);
 int gm_IsWarehouse(void* p);
 int init_GetObjectUniverse(void* p);
@@ -1424,8 +1391,6 @@ typedef struct D2_PROGRESS_SURF {
 
 void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 int gfx_Clear(char* surface);
-/* removed conflicting: int gfx_LockSurface(char* s); */
-/* removed conflicting: void gfx_UnlockSurface(void* s); */
 void dd_Flip(void);
 #else
 void d2_DestroyElement(int h);
@@ -1558,15 +1523,10 @@ void sv_HandleLoadingProgress(int phase, int cur, int max)
 
 void shp_SetClipping(int left, int top, int right, int bottom);
 int io_OpenMouseWatch(int x, int y, int w, int h, int flag);
-/* removed dup: int d2_CreateWindow(int x, int y, int w, int h, int flag); */
-/* removed dup: void d2_CenterWindow(int window, int flag); */
 void m_free_debug(void* ptr);
-/* removed dup char* d2_GetResourceData */
-/* removed conflicting: int gfx_LockSurface(char* surface); */
 int gfx_Clear(char* surface);
 int d2_DrawSpriteFromSet(int x, int y, int surface, void* shape, unsigned char frame);
 void* shp_GrabShape(int originX, int originY, int width, int height, char* surface, int mode, int alpha);
-/* removed conflicting: int gfx_UnlockSurface(void* surface); */
 char* gfx_CreateSurface(int* desc, int type);
 int d2_CreateElement(short a, short b, int c);
 void d2_SetSlotVisibility(int id, int flag);
@@ -1659,12 +1619,9 @@ typedef struct {
 	int bottom;
 } D2_RECT_HUD;
 
-/* removed dup: extern int tp_d2_GroundplanSurface; */
 
 void shp_SetClipping(int, int, int, int);
-/* removed dup: int d2_CreateWindow(int, int, int, int, int); */
 D2_SURFACE_HUD* gfx_CreateSurface(D2_SURFACE_DESC_HUD*, int);
-/* removed conflicting: int gfx_LockSurface(D2_SURFACE_HUD*); */
 void d2_DrawShapeToArgbSurface(int, int, char*, D2_SURFACE_HUD*);
 int d2_CreateTiledSurface(int, int, int, int, D2_SURFACE_HUD*, int);
 void gfx_KillSurface(D2_SURFACE_HUD*);
@@ -1765,7 +1722,6 @@ void sv_OpenPanel(char* name)
 
 /* --- d2_GetHudThemeResourceId.c --- */
 
-/* removed dup: extern char io_OptPanelMode; */
 
 /* ADDRESS: GOLDDETL 0x005102b0 */
 /* ADDRESS: GOLDDE 0x00522040 */
@@ -1816,7 +1772,6 @@ int d2_GetHudThemeResourceId(void)
 
 /* Window record of the T&L clients. */
 /* SIZE 0x3cc */
-/* removed dup extern HUD_WINDOW d2_Windows[0x60]; */
 
 void d2_SetFormVisibility(int h, int v);
 void d2_SetSlotVisibility(int h, int v);
@@ -1988,9 +1943,7 @@ void d2_DestroyHudOverlay(void)
 }
 
 /* --- d2_DestroyAllHudPanels.c --- */
-/* removed dup: extern int tp_d2_GroundplanSurface; */
 
-/* removed dup: void gfx_KillSurface(int h); */
 void d2_CloseWindow(int h);
 
 /* ADDRESS: GOLD 0x00522400 */
@@ -2054,22 +2007,12 @@ void d2_DestroyAllHudPanels(void)
 /* --- d2_LoadBuildingGroundplan.c --- */
 #if defined(REBREW_GOLD)
 
-/* removed dup: extern char* lpGebaeudePROT; */
-/* removed dup: void gfx_KillSurface(int); */
-/* removed conflicting: void gfx_LockSurface(int); */
-/* removed conflicting: void gfx_UnlockSurface(int); */
 int gfx_LoadBMP24(char*);
 int gm_GetBuildingTypeCategory(int);
-/* removed dup OBJECT_INSTANCE* gm_ff_Objekt */
-/* removed dup OBJECT_INSTANCE* gm_fn_Objekt */
-/* removed dup: int gfx_CompareRGBPixel(void*, void*); */
 void gfx_GetPixel(int, int, int, void*);
 int gfx_Plot(int, int, unsigned char, unsigned char, unsigned char, int);
 int gm_GetWareIconId(void*);
-/* removed dup: int d2_CreateElement(short, short, int); */
 
-/* removed conflicting: extern char* d2_VisitedBuilding; */
-/* removed conflicting: extern unsigned char* d2_InteriorBuilding; */
 /* ADDRESS: GOLD 0x005224e0 */
 /* ADDRESS: GOLDDE 0x005224a0 */
 void d2_LoadBuildingGroundplan(void)
@@ -2311,22 +2254,12 @@ extern void d2_RunCompareDialog(void);
 extern void ob_PlayerInventory(void);
 #else
 
-/* removed dup: extern char* lpGebaeudePROT; */
-/* removed dup: void gfx_KillSurface(int); */
-/* removed conflicting: void gfx_LockSurface(int); */
-/* removed conflicting: void gfx_UnlockSurface(int); */
 int gfx_LoadBMP24(char*);
 int gm_GetBuildingTypeCategory(int);
-/* removed dup OBJECT_INSTANCE* gm_ff_Objekt */
-/* removed dup OBJECT_INSTANCE* gm_fn_Objekt */
-/* removed dup: int gfx_CompareRGBPixel(void*, void*); */
 void gfx_GetPixel(int, int, int, void*);
 int gm_GetWareIconId(void*);
 int d2_CreateElement(int, int, int);
 
-/* removed conflicting: extern char* d2_VisitedBuilding; */
-/* removed conflicting: extern unsigned char* d2_InteriorBuilding; */
-/* removed dup: extern int tp_d2_GroundplanSurface; */
 /* ADDRESS: GOLDTL 0x00527540 */
 /* ADDRESS: GOLDDETL 0x00510750 */
 void d2_LoadBuildingGroundplan(void)
@@ -2575,21 +2508,12 @@ typedef struct {
 	int* items;
 } D2_SPRITE_SET;
 
-/* removed dup: extern char* lpGebaeudePROT; */
-/* removed conflicting: extern char* sv_SelectedBuilding; */
-/* removed conflicting: extern char* d2_VisitedBuilding; */
-/* removed conflicting: extern char* d2_InteriorBuilding; */
 
 int d2_FindResourceByName(const char* name);
 #if !defined(REBREW_GOLD)
 int d2_DrawSpriteFromSet(int x, int y, int unused, D2_SPRITE_SET* s, int idx);
 #endif
 void* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, D2_QUAD_UV_RECT* src);
-/* removed conflicting: int gfx_LockSurface(void* s); */
-/* removed dup: void gfx_GetPixel(...); */
-/* removed conflicting: int gfx_UnlockSurface(void* o); */
-/* removed dup */
-/* removed dup OBJECT_INSTANCE* gm_fn_Objekt */
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 void lc_ZimmerWechseln(int n, int v);
 void d2_SetMouseTooltip(char* a);
@@ -2863,30 +2787,21 @@ void gm_CollectGebaeudeUpgrades(unsigned char* e)
  * 0x2f4B (Gold 0x2ecB) element cache at 0x01015ea0 (ids in g_6a25xx), else refreshes label text. */
 
 /* d2_ScreenSurface: declared in d2_gui.h, included below before use. */
-/* removed conflicting: extern unsigned char* d2_InteriorBuilding; */
-/* removed conflicting: extern int d2_VisitedBuilding; */
 
 void shp_SetClipping(int, int, int, int);
 int d2_DrawSprite(int, int, int, int);
-/* removed dup: void d2_UpdateBuildingGroundplan(int); */
-/* removed conflicting: char* d2_SelectFont(int); */
 void gm_time_Real2Pseudo(int*, char*);
 int main_GetLanguage(void);
 int gm_time_GetSeason(char*);
 void d2_DrawDefaultFontText(int, int, int, char*, int);
 void* d2_GetResourceData(int);
-/* removed dup: int d2_DrawSpriteFromSet(int, int, int, void*, int); */
-/* removed conflicting: int d2_DrawWordWrappedText(int, int, int, int, int, char*, int); */
 void d2_SetSlotVisibility(int, int);
 void d2_SetLabelText(int, const char*);
-/* removed conflicting: int gm_FormatEntityTitleAndName(int, int, int, char*); */
 char* gm_FindPublicTreasury(int);
 int gm_SumContainerCredits(int);
 int gm_QueryEntitySum(int, int);
 int gm_AmountToUnits(int, int);
-/* removed conflicting: int io_FormatTextBuffer(char*, int, ...); */
 int d2_FindResourceByName(const char*);
-/* removed conflicting int d2_SetForm(int, int); */
 
 /* Town record: resource name, display name, rest of the 0x2f4-byte row. */
 typedef struct {
@@ -2898,7 +2813,6 @@ typedef struct {
 
 int d2_AddElementToWindow(short, short, int, int);
 int d2_ShowTxt(short, short, char*, int);
-/* removed dup: int d2_CreateElement(short, short, int); */
 void d2_PositionControl(short, short, int);
 int shp_ShowShape(int, int, int, int);
 
@@ -2910,7 +2824,6 @@ int shp_ShowShape(int, int, int, int);
 #define HUD_WINDOW_Y(w) ((w)->y)
 #define HUD_WINDOW_ID(w) ((w)->id)
 #else
-/* removed conflicting: int d2_AddElementToWindow(int, int, int, int); */
 int d2_ShowTxt(int, int, char*, int);
 int d2_CreateElement(int, int, int);
 void d2_PositionControl(int, int, int);
@@ -2923,9 +2836,6 @@ void d2_PositionControl(int, int, int);
 #define HUD_WINDOW_Y(w) ((w)[2])
 #define HUD_WINDOW_ID(w) ((w)[0x9f])
 #endif
-/* removed conflicting: extern int gm_GameTime; */
-/* removed dup: extern const double dbl_4_0; */
-/* removed dup: extern D2_WINDOW_ENTRY_VIEW d2_Windows[0x60]; */
 
 #ifdef REBREW_GOLD
 #define WINDOW_X(i) (((GOLD_GUI_WINDOW*) (&d2_FramePool.d2_Windows))[(i)].x)
@@ -3070,11 +2980,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 			(short) ((*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) - 0x7e),
 			""
 		);
-#ifdef REBREW_GOLD
 		HUD_CONTROL(d2_HudTreasuryLabelId).centered = 1;
-#else
-		HUD_CONTROL(d2_HudTreasuryLabelId).centered = 1;
-#endif
 		HUD_CONTROL(d2_HudTreasuryLabelId).font = 0x54;
 		HUD_CONTROL(d2_HudTreasuryLabelId).width = 0x6b;
 		HUD_CONTROL(d2_HudTreasuryLabelId).height = 0x20;
@@ -3307,11 +3213,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 	}
 
 	if (d2_HudFamilyTreeButtonId != -1) {
-#ifdef REBREW_GOLD
 		if (HUD_CONTROL(d2_HudFamilyTreeButtonId).resource_id !=
-#else
-		if (HUD_CONTROL(d2_HudFamilyTreeButtonId).resource_id !=
-#endif
 			*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x54 + gm_LocalPlayerSlot * 0x21c)) {
 			d2_DestroyElement(d2_HudFamilyTreeButtonId);
 			d2_HudFamilyTreeButtonId = -1;
@@ -3394,11 +3296,8 @@ typedef struct D2_SURFACE_DIM {
 } D2_SURFACE_DIM;
 
 int gfx_Clear(char* surface);
-/* removed conflicting: int gfx_LockSurface(char* s); */
-/* removed conflicting: void gfx_UnlockSurface(void* s); */
 void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 void* d2_CreateFade(int x, int y, int w, int h, char* textureName, int duration, int flags);
-/* removed conflicting: int main_RunFrameLoop(void* handler_fn, int flags); */
 
 /* ADDRESS: GOLD 0x00524050 */
 /* ADDRESS: GOLDDE 0x00524010 */
@@ -3440,7 +3339,6 @@ void d2_RestoreHudPanels(void)
 }
 #else
 
-/* removed dup: void gfx_Clear(int); */
 void d2_PositionWindow(int, int);
 
 /* ADDRESS: GOLDDETL 0x005121e0 */
@@ -3518,7 +3416,6 @@ int he_CountActionActors(char* action)
 /* --- gm_CountBuildingWorkers.c --- */
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
-/* removed dup: int ahm_CheckFlag(unsigned char*); */
 
 /* ADDRESS: GOLDDETL 0x005122e0 */
 /* ADDRESS: GOLDDE 0x005241d0 */
@@ -3557,10 +3454,6 @@ void gm_CountBuildingWorkers(char* o)
 #define ch_UNIVERSE_STRIDE 0x3e0
 #endif
 
-/* removed dup: extern int cm_SendSetHE(char, char*); */
-/* removed dup: extern int init_GetObjectUniverse(char*); */
-/* removed conflicting: extern void* evt_FindScriptById(int); */
-/* removed conflicting: extern void evt_RequestScriptExit(char*); */
 
 /* SIZE 0x21c */
 typedef struct {
@@ -3767,7 +3660,6 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 }
 
 /* --- gm_IsEntityAtBuilding.c --- */
-/* removed dup: char* d3_FindSceneObject(char* rootObj, int flags, int matchPtr, char* matchName); */
 void d3r_World(char*, char*, float*);
 
 /* ADDRESS: GOLDDETL 0x00512880 */
@@ -3802,7 +3694,6 @@ int gm_IsEntityAtBuilding(char* a, char* b)
 
 /* --- ch_IsEntityNearBuildingDoor.c --- */
 
-/* removed dup: char* d3_FindSceneObject(char* rootObj, int flags, int matchPtr, char* matchName); */
 void d3r_World(char*, char*, float*);
 
 /* ADDRESS: GOLDDETL 0x00512920 */
@@ -3848,13 +3739,10 @@ int ch_IsEntityNearBuildingDoor(OBJECT_INSTANCE* actor, unsigned char* building)
 int d2_CreateChildWindow(D2_COORD x, D2_COORD y, D2_COORD cx, D2_COORD cy, int flags, int win);
 void d2_CloseWindow(int id);
 int d2_AddElementToWindow(D2_COORD x, D2_COORD y, int id, int win);
-/* removed dup: void d2_SetLabelText(int id, char* text); */
 void d2_SetElementEnabled(int id, int flag);
-/* removed conflicting void d2_SetForm(int screen, int flag); */
 void d2_AddDisplayCounter(int key, int amt);
 void snd_WorkerClick(char* entity);
 int gm_MapEntityToCategorySlot(int key);
-/* removed conflicting: void gm_FormatEntityTitleAndName(int id, int a, int b, char* gear_icons); */
 
 #if defined(REBREW_GOLD)
 #else
@@ -4302,10 +4190,7 @@ typedef struct WORKER_SLOT {
 	char pad20[8];
 } WORKER_SLOT;
 
-/* removed dup WORKER_SLOT hud_State.d2_PlayerBarWorkerSlots */
 
-/* removed dup: int d2_LoadForm(D2_COORD x, int y, char* name); */
-/* removed conflicting: void d2_SetForm(int form, int mode); */
 int d2_GetWindowListItem(int form, int window, int item);
 void d2_SetFormVisibility(int form, int visible);
 
@@ -4493,9 +4378,7 @@ typedef struct {
 } D3_CONTEXT_SLOT;
 
 void gm_time_Real2Pseudo(int*, char*);
-/* removed conflicting: unsigned short gm_RandomMod(int); */
 int rand(void);
-/* removed conflicting: float gm_RandomFloat01(void); */
 double sin(double);
 double cos(double);
 #pragma intrinsic(sin, cos)
@@ -4503,7 +4386,6 @@ double cos(double);
 int* d3sky_Create(float, float, float);
 int d3sky_CreateLayer(int, int, int, Col, float, int, float, float);
 void d3sky_LayerSetMove(int, int, float);
-/* removed dup: void d3sky_DeleteLayer(int, int); */
 void gm_InitWeatherWave(int, int, Vec24*, Vec24*);
 void d3_SelectUniverse(int, int);
 void d3t_DeleteRain(int);
@@ -4806,7 +4688,6 @@ const int gm_DaylightScheduleTable[4][6] = {
 	{480, 600, 690, 960, 1020, 1140}
 };
 
-/* removed dup: int gm_time_GetRealSeason(int); */
 
 /* ADDRESS: GOLDDETL 0x00513aa0 */
 /* ADDRESS: GOLDDE 0x00525a00 */
@@ -4825,7 +4706,6 @@ void gm_UpdateDaylightSchedule(int date)
 
 /* --- d3_ToggleSceneObjFlag.c --- */
 
-/* removed conflicting: double gm_RandomFloat01(void); */
 
 /* ADDRESS: GOLDDETL 0x00513b20 */
 /* ADDRESS: GOLDDE 0x00525a80 */
@@ -4875,14 +4755,12 @@ typedef struct {
 
 #pragma pack(1)
 /* SIZE 0xa */
-/* removed dup struct DAYLIGHT_PHASE_ENTRY */
 #pragma pack()
 
 double fabs(double);
 int abs(int);
 #pragma intrinsic(fabs, abs)
 
-/* removed dup: void d3_EnumObjectsUniverse(int scene, int node, int mask, char (*fn)(char*, int), int arg); */
 void d3_SetLightSet(int idx, float frac, float w, int changed);
 
 /* Day-light phase from the clock. v is reused for the truncated phase so it
@@ -5067,7 +4945,6 @@ typedef struct {
 	float height;
 } H44_View;
 
-/* removed dup: void d3_SetObjectPosition(void*, void*); */
 
 /* ADDRESS: GOLDDETL 0x00513f80 */
 /* ADDRESS: GOLDDE 0x00525ee0 */
@@ -5111,12 +4988,6 @@ void d3_AdjustCameraHeight(void)
 }
 
 /* --- d3_UpdateCameraAtScreenEdges.c --- */
-/* removed conflicting: extern int d3_SavedCameraPos; */
-/* removed dup: extern int d3_SavedCameraPosY; */
-/* removed dup: extern int d3_SavedCameraPosZ; */
-/* removed conflicting: extern int d3_CameraTargetRotation; */
-/* removed dup: extern int d3_CameraTargetRotY; */
-/* removed dup: extern int d3_CameraTargetRotZ; */
 
 int vCmp(float*, float*, float);
 void d3a_DeleteObject(char*);
@@ -5269,8 +5140,6 @@ void d3_UpdateCameraAtScreenEdges(void)
 /* Scene camera; inferred owner in d3_camera.h. */
 
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
-/* removed dup: void d3_SetObjectAngle(char*, float*); */
-/* removed dup: void d3_SetObjectPosition(char*, float*); */
 
 __inline static void v3add(DragVector4* o, DragVector4* a, DragVector4* c)
 {
@@ -5424,9 +5293,6 @@ int d3_UpdateMouseDragCamera(void)
 #endif
 
 /* --- d3_PanCameraFromInput.c --- */
-/* removed dup: extern unsigned short d2_CursorStateId; */
-/* removed conflicting: extern int d2_InteriorBuilding; */
-/* removed conflicting: extern int d2_VisitedBuilding; */
 
 #if defined(REBREW_GOLD)
 void vMatInverse(int* src, int* dst);
@@ -5436,7 +5302,6 @@ float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
 #undef TRANSPOSE_MATRIX
 #define TRANSPOSE_MATRIX D3DXMatrixTranspose
 #endif
-/* removed dup: void d3_SetObjectPosition(char* p, int* v); */
 
 /* ADDRESS: GOLDTL 0x0052b720 */
 /* ADDRESS: GOLDDETL 0x00514440 */
@@ -5740,22 +5605,15 @@ typedef struct {
 	char pad0[0x21c];
 } Entity;
 
-/* removed conflicting: extern short (*(short*) &ctr_MouseIntern); */
-/* removed dup: extern int io_OptScrollSpeed; */
-/* removed conflicting extern float d3_UnitAxisVectors[3]; */
 
 void ctr_SetMouse(int, int);
 int vCmp(float*, float*, float);
-/* removed dup: void d3_SetObjectPosition(void*, void*); */
-/* removed dup: void d3_SetObjectAngle(void*, void*); */
-/* removed conflicting char* gm_GetEntityTableEntry(void*); */
 void sv_InitCityCam(float);
 #if defined(REBREW_GOLD)
 void vMatInverse(int* src, int* dst);
 #else
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
 #endif
-/* removed dup: float vGetYAngleBetween(float*, float*); */
 
 /* ADDRESS: GOLDTL 0x0052c060 */
 /* ADDRESS: GOLDDETL 0x00514d80 */
@@ -6114,7 +5972,6 @@ int sv_HandleScrolling(void)
 #define MAXV(a, b) ((a) > (b) ? (a) : (b))
 #define MINV(a, b) ((a) < (b) ? (a) : (b))
 
-/* removed conflicting extern float d3_UnitAxisVectors[3]; */
 
 typedef struct {
 	char pad0[0x8c];
@@ -6135,9 +5992,7 @@ typedef struct {
 #pragma pack(pop)
 
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
-/* removed conflicting: void d3r_World(char* e, char* pos, float* out); */
 void d3a_DeleteObject(char* cam);
-/* removed dup: void d3t_SetObject(char* cam, float* a, float* b, int d, int e); */
 
 /* ADDRESS: GOLDTL 0x0052cbb0 */
 /* ADDRESS: GOLDDETL 0x005158d0 */
@@ -6271,11 +6126,7 @@ typedef struct H51_House {
 } H51_House;
 /* SIZE 0x21c */
 
-/* removed conflicting extern float d3_UnitAxisVectors[3]; */
 
-/* removed dup: float* __stdcall D3DXMatrixTranspose(float* out, float* in); */
-/* removed dup: void d3r_World(char* src, char* pos, H51_Vec3* out); */
-/* removed dup: void d3_FreeObjectAnimation(H51_View* v); */
 void d3_SetObjectPosition(void*, void*);
 void d3_SetObjectAngle(void*, void*);
 
@@ -6357,7 +6208,6 @@ void d3_SnapCameraToEntity(H51_Ent* entity)
 
 /* --- d3_EmitOrientedNodeEffect.c --- */
 #if !defined(REBREW_GOLD)
-/* removed conflicting: extern void d3t_SetObject(int, float*, float*, int, int); */
 
 /* Emit one oriented effect for a node. d3r_World resolves the node's anchor offset, which
  * is shifted by 600 units of the anchor span plus the 900 unit height offset. Two arccosines derive
@@ -6423,11 +6273,8 @@ void d3_EmitOrientedNodeEffect(char* effectNode)
 
 /* --- d3_AnimateCameraToObject.c --- */
 
-/* removed conflicting extern float d3_UnitAxisVectors[3]; */
 
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
-/* removed conflicting: void d3r_World(char*, void*, float*); */
-/* removed conflicting: void d3_FreeObjectAnimation(void* cam); */
 void d3t_SetObject(char* cam, void* a, void* b, int d, int e);
 
 /* ADDRESS: GOLDDETL 0x00515f10 */
@@ -6549,11 +6396,9 @@ void sv_SetStandardCamera(void)
 
 /* --- d3_CreatePennantAtFlagDummy.c --- */
 int strcmpi(const char*, const char*);
-/* removed conflicting: void d3r_World(char*, float*, float*); */
 int d3_CreateObject(void*, void*, void*, const char*);
 void d3_MoveObject2World(void*, void*, void*);
 char d3_SelectTextureSet(void*, int, unsigned char, char);
-/* removed conflicting: int d3t_StartAnimation(void*, const char*, int); */
 
 /* ADDRESS: GOLD 0x005281c0 */
 /* ADDRESS: GOLDTL 0x0052d860 */
@@ -6603,7 +6448,6 @@ char sv_CreateFlag(char* e, char* o)
 
 /* --- d3_ApplyWimpelTextureCallback.c --- */
 int strcmpi(const char*, const char*);
-/* removed conflicting void SelectTextureSet(char*, int, char, int); */
 
 /* ADDRESS: GOLDDETL 0x00516300 */
 /* ADDRESS: GOLDDE 0x00528290 */
@@ -6632,7 +6476,6 @@ struct SV_ENTITY_KIND_VIEW {
 	char pad2[0x219];
 };
 
-/* removed dup: void d3_EnumObjectsUniverse(int scene, char* node, int flags, void* callback, char* context); */
 
 /* Offsets of the link to the next object and of the list flags */
 #ifdef REBREW_GOLD
@@ -6688,14 +6531,9 @@ struct s_7f4ca0_2 {
 };
 
 void d3_SelectUniverse(int, int);
-/* removed conflicting: char* gm_StartFilteredEntitySearch(int, int, int); */
 char* gm_AddObjekt(void);
 char* gm_FindNextFilteredEntity(void);
-/* removed conflicting char* gm_ff_Objekt(int, int, int, int, int, int, int); */
-/* removed conflicting char* gm_fn_Objekt(void); */
-/* removed dup: void d3_EnumObjectsUniverse(int scene, char* node, int flags, void* callback, char* context); */
 int d3t_GetUniverseByPtr(int);
-/* removed conflicting void SelectTextureSet(char*, int, int, int); */
 
 /* ADDRESS: GOLDDETL 0x00516400 */
 /* ADDRESS: GOLDDE 0x00528390 */
@@ -6744,13 +6582,6 @@ typedef struct {
 } H63_BUILDING_PROTOTYPE;
 
 int gm_time_GetRealSeason(int*);
-/* removed conflicting char d3_SelectSceneContext(int, int); */
-/* removed conflicting: char* d3_FindSceneObject(char* rootObj, int flags, int matchPtr, char* matchName); */
-/* removed conflicting: void* evt_LoadGfxScript(char*); */
-/* removed conflicting: int evt_CallScriptFunction(void*, int, int, int, int); */
-/* removed conflicting: void* evt_FindScriptById(int); */
-/* removed conflicting: void evt_RequestScriptExit(void*); */
-/* removed conflicting: void d3r_World(char*, float*, float*); */
 /* ADDRESS: GOLDTL 0x0052db70 */
 /* ADDRESS: GOLDDETL 0x00516500 */
 /* ADDRESS: GOLDDE 0x00528490 */
@@ -6843,8 +6674,6 @@ struct D3_WIMPEL_NODE_LIST {
 	char* a[32];
 };
 
-/* removed conflicting: void d3_EnumObjectsUniverse(int scene, char* node, int flags, void* callback, struct D3_WIMPEL_NODE_LIST* context); */
-/* removed conflicting: char d3_CollectWimpelNodes(char*, struct D3_WIMPEL_NODE_LIST*); */
 void d3q_RemoveObjectTree(char*, int);
 
 /* ADDRESS: GOLD 0x005286e0 */
@@ -6893,7 +6722,6 @@ struct s_7f4ca0_3 {
 };
 
 void d3_SelectUniverse(int, int);
-/* removed conflicting: char* gm_StartFilteredEntitySearch(int, int); */
 char* gm_AddObjekt(void);
 char* gm_FindNextFilteredEntity(void);
 void sv_SetBuildingFlags(char*);
@@ -6978,16 +6806,9 @@ typedef struct {
 	char pad0[0x2f4];
 } DYNASTY_REC_VIEW;
 
-/* removed conflicting extern ENTITY_REC_VIEW gm_EntitySlotTable[]; */
-/* removed conflicting extern DYNASTY_REC_VIEW gm_TownTable[]; */
-/* removed conflicting: extern unsigned char* d2_InteriorBuilding; */
 
-/* removed conflicting: int gm_GetEntityMood(unsigned char* s); */
-/* removed conflicting: int d2_LoadForm(short a, int b, char* s); */
-/* removed conflicting void d2_SetForm(int h, int mode); */
 void io_SpielerNameMitUmbruch(int entityIndex, int name_variant, int format, char* out);
 int io_Text(char*, ...);
-/* removed conflicting: int d2_AddElementToWindow(int x, int y, int kind, int owner); */
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 #if defined(REBREW_GOLD)
 typedef struct H66_D2_WIN {
@@ -7097,14 +6918,8 @@ typedef struct {
 	char pad60[0x2f4 - 0x60];
 } H67_Ent;
 
-/* removed conflicting: extern char* d2_VisitedBuilding; */
-/* removed conflicting: extern unsigned char* d2_InteriorBuilding; */
 
-/* removed conflicting: int d2_LoadForm(short a, short b, char* s); */
-/* removed conflicting void d2_SetForm(int h, int mode); */
 int io_Text(char*, ...);
-/* removed conflicting: int d2_AddElementToWindow(short x, short y, int kind, int owner); */
-/* removed conflicting: unsigned short* gm_ResolveParentEntity(unsigned short* e); */
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 
 #if defined(REBREW_GOLD)
@@ -7182,11 +6997,7 @@ typedef struct {
 	char pad60[0x2f4 - 0x60];
 } H68_Ent;
 
-/* removed conflicting: unsigned short* gm_ResolveParentEntity(unsigned short* e); */
-/* removed conflicting: int d2_LoadForm(short a, int b, char* s); */
-/* removed conflicting void d2_SetForm(int h, int mode); */
 int io_Text(char*, ...);
-/* removed conflicting: int d2_AddElementToWindow(int x, int y, int kind, int owner); */
 int d2_CreateWindowTextButton(int x, int y, int z);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 #if defined(REBREW_GOLD)
@@ -7250,15 +7061,11 @@ void sv_InfopanelTransporter(unsigned short* e)
 /* SIZE 0x3cc */
 
 #ifdef REBREW_GOLD
-/* removed conflicting: int d2_LoadForm(short a, int b, char* s); */
 #else
 #endif
-/* removed conflicting void d2_SetForm(int h, int mode); */
 int d2_CreateWindowTextButton(int x, int y, int z);
-/* removed conflicting: int gm_GetEntityMood(unsigned char* s); */
 void io_SpielerNameMitUmbruch(int entityIndex, int name_variant, int format, char* out);
 int io_Text(char*, ...);
-/* removed conflicting: int d2_AddElementToWindow(int x, int y, int kind, int owner); */
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 #if defined(REBREW_GOLD)
 typedef struct H69_D2_WIN {
@@ -7333,13 +7140,11 @@ typedef struct {
 	char* owner;
 } H70_Ctl;
 
-/* removed conflicting: int d2_LoadForm(short a, int b, char* s); */ /* Gold computes the x position in 16 bits */
-/* removed conflicting void d2_SetForm(int h, int mode); */
+/* Gold computes the x position in 16 bits */
 int gm_GetEntityRelation(int a, int b);
 int gm_MapEntityToCategorySlot(int k);
 void io_SpielerNameMitUmbruch(int entityIndex, int name_variant, int format, char* out);
 int io_Text(char*, ...);
-/* removed conflicting: int d2_AddElementToWindow(int x, int y, int kind, int owner); */
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 #if defined(REBREW_GOLD)
 typedef struct H70_D2_WIN {
@@ -7494,21 +7299,13 @@ typedef D2_CONTROL_GOLD D2_CONTROL_TL;
 #define SELECTION_VALUE_A value_05c
 #define SELECTION_VALUE_B centered
 #endif
-/* removed conflicting: extern unsigned char* d2_SelectedBuilding; */
 
-/* removed conflicting: int gm_GetEntityMood(char* a); */
-/* removed conflicting void d2_SetForm(int h, int mode); */
 int io_Text(char*, ...);
 void io_SpielerNameMitUmbruch(int entityIndex, int name_variant, int format, char* out);
-/* removed conflicting: char* he_ff_Handlung(int a, int b, int c, int d, int e); */
 int gm_time_DeltaTime(void* a, void* b);
 void gm_AddTime(void* p, int a, int b, int c);
-/* removed conflicting: int d2_AddElementToWindow(short x, short y, int kind, int owner); */
 int d2_ClearWindowChildren(int win, int keep);
 void d2_RunTradeRouteEditor(char* e);
-/* removed conflicting: char* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument); */
-/* removed conflicting char* gm_ff_Objekt(int container_id, int arg_count, int filter_kind, ...); */
-/* removed conflicting char* gm_fn_Objekt(void); */
 int gm_GetMsgField(int a, int b);
 
 /* ADDRESS: GOLD 0x005293c0 */
@@ -7906,7 +7703,6 @@ typedef struct SelectProto {
 	unsigned char kind;
 	unsigned char rest[0x24c];
 } SelectProto;
-/* removed conflicting void* gm_ff_Objekt(int, int, int, ...); */
 int gm_GetBuildingTypeCategory(int);
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 void d2_DispatchTutorialInput(int, int, int, int);
@@ -8471,9 +8267,6 @@ done:
 }
 
 /* --- sv_ResetSelectionState.c --- */
-/* removed conflicting: unsigned short* gm_StartFilteredEntitySearch(int, ...); */
-/* removed conflicting: unsigned short* gm_fn_Objekt(void); */
-/* removed conflicting void* gm_ff_Objekt(int, int, ...); */
 /* ADDRESS: GOLDTL 0x00530510 */
 /* ADDRESS: GOLD 0x0052ade0 */
 /* ADDRESS: GOLDDETL 0x00518e90 */
@@ -8518,14 +8311,6 @@ void sv_DeselectAllObjects(void)
 }
 
 /* --- sv_HandleObjects.c --- */
-/* removed conflicting extern char* d2_SelectedPerson; */
-/* removed conflicting: extern char* sv_HoveredObjekt; */
-/* removed conflicting: extern char* sv_HoveredCharacter; */
-/* removed conflicting: extern char* d2_VisitedBuilding; */
-/* removed conflicting: extern char* d2_InteriorBuilding; */
-/* removed conflicting: extern char* sv_SelectedBuilding; */
-/* removed conflicting: extern char* d2_SelectedItem; */
-/* removed dup: extern char* d3_FindSceneObject(int, int, int, char*); */
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 
 /* ADDRESS: GOLDTL 0x005305a0 */
@@ -8835,8 +8620,6 @@ int he_FindActionMetaName(char* ent, int owner, char* out)
 }
 
 /* --- ch_AttachEntityGfxScript.c --- */
-/* removed dup */
-/* removed conflicting: void evt_CallScriptFunction(char*, int, char*); */
 
 /* ADDRESS: GOLDDETL 0x00519570 */
 /* ADDRESS: GOLDDE 0x0052b490 */
@@ -8861,17 +8644,12 @@ typedef struct JobProto {
 	unsigned char rest[0x24c];
 } JobProto;
 
-/* removed conflicting: extern int vfs_RootDir; */
 
 int gm_time_GetRealSeason(int*);
-/* removed conflicting: int cm_GetCommandStatus(unsigned int); */
-/* removed conflicting: int evt_FindScriptById(int); */
-/* removed conflicting: void evt_RequestScriptExit(void*); */
 EVT_SCRIPT_RECORD* evt_LoadScript(char*);
 typedef struct VFS_FILE VFS_FILE;
 typedef struct VFS_DIR VFS_DIR;
 VFS_FILE* vfs_TFindFileAndDir(char*, VFS_DIR*, VFS_DIR**);
-/* removed conflicting: int evt_CallScriptFunction(char*, int, ...); */
 void init_GetGebaeudeSceneName(int, char*);
 
 /* ADDRESS: GOLDTL 0x00530c60 */
@@ -9098,8 +8876,6 @@ void sv_HandleScripts(unsigned char* building)
 }
 
 /* --- evt_WaitForScriptExit.c --- */
-/* removed dup */
-/* removed conflicting: void main_RunFrameLoop(int, unsigned int); */
 
 /* ADDRESS: GOLDDETL 0x00519c50 */
 /* ADDRESS: GOLDDE 0x0052bb70 */
@@ -9132,10 +8908,8 @@ typedef struct {
 	int ids[4];
 	char p80[0x78];
 } STREIFE_REDIRECT_MSG;
-/* removed dup */
 void cm_SendCancelCharacterActions(int);
 void ch_StartMovement(int, int, int, int, int, int);
-/* removed conflicting: int cm_SendSetHE(int, char*); */
 void cm_SendCopyEntityData(void*);
 
 /* SIZE 0x21c: the fields of an entity record used here */
@@ -9342,15 +9116,11 @@ typedef struct {
 	char pad190[0x8c];
 } SELECTION_ENTITY_SLOT;
 
-/* removed conflicting: extern int sv_ClickedObjekt; */
 
-/* removed conflicting: void* evt_FindScriptById(int); */
-/* removed conflicting: int evt_RequestScriptExit(char*); */
 char d3sm_Screen2SuperMap(int, int, int, int*, int*);
 void d2_AddDisplayCounter(int key, int amt);
 void ResetDisplayCounters(void);
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
-/* removed conflicting: int init_GetObjectUniverse(char*); */
 int init_GetGebaeudeUniverse(unsigned char*);
 
 /* ADDRESS: GOLDTL 0x00531620 */
@@ -9617,7 +9387,6 @@ La5d:
 }
 
 /* --- gm_UpdateGraveyardFlags.c --- */
-/* removed conflicting char* gm_fn_Objekt(void); */
 
 /* SIZE 0x21c */
 struct s_7f4ca0_5 {
@@ -9630,7 +9399,6 @@ struct s_7f4ca0_5 {
 	char pad3[0x67];
 };
 
-/* removed conflicting char* gm_ff_Objekt(int, int, int, int, int); */
 
 /* ADDRESS: GOLDDETL 0x0051a500 */
 /* ADDRESS: GOLDDE 0x0052c420 */
@@ -9685,7 +9453,6 @@ struct D2_HOVER_TOOLTIP_ENTRY {
 	char name[0x100];
 };
 
-/* removed conflicting: void d2_ClearHoverTooltipSlot(void); */
 
 /* ADDRESS: GOLDDETL 0x0051a5c0 */
 /* ADDRESS: GOLDDE 0x0052c4e0 */
@@ -9747,15 +9514,7 @@ typedef D3_OBJECT_VIEW_TL STATUS_TEXT_VIEW;
 
 /* Selects the hovered object from the cursor selection and sends its action code as text to the tooltip channel. */
 
-/* removed conflicting: extern int sv_HoveredCharacter; */
-/* removed conflicting: extern int d2_HoveredSceneObject; */
-/* removed conflicting: extern int d2_VisitedBuilding; */
-/* removed conflicting: extern int d2_InteriorBuilding; */
-/* removed conflicting: extern short* sv_SelectedBuilding; */
-/* removed conflicting: extern int sv_HoveredObjekt; */
 
-/* removed conflicting: unsigned short gm_RandomMod(int a); */
-/* removed dup */
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 int ch_FindCharacterByObj(int a, ...);
 int gm_MapEntityToCategorySlot(int a);
@@ -10075,11 +9834,8 @@ void sv_HandleCitizenComments(void)
 #if !defined(REBREW_GOLD)
 
 /* SIZE 0x10c */
-/* removed dup struct D2_HOVER_TOOLTIP_ENTRY */
 
-/* removed conflicting: void d2_SelectFont(int); */
 unsigned char d3_GetRect(char*, int*);
-/* removed conflicting: void d2_DrawWordWrappedText(int, int, int, int, int, char*, int); */
 
 /* ADDRESS: GOLDTL 0x00532650 */
 /* ADDRESS: GOLDDETL 0x0051afd0 */
@@ -10220,10 +9976,7 @@ void d2_RenderFloatingMessages(void)
 
 /* --- d3_DrawBuildingUpgradeLabel.c --- */
 
-/* removed conflicting: unsigned short* gm_fn_Objekt(void); */
-/* removed conflicting void* gm_ff_Objekt(int, int, ...); */
 unsigned char d3_GetRect(char*, int*);
-/* removed conflicting: void d2_DrawWordWrappedText(int, int, int, int, int, char*, int); */
 
 typedef struct UpgradeWareRecord {
 	unsigned char kind;
@@ -10320,11 +10073,7 @@ found:
 
 /* SIZE 0xc8 */
 
-/* removed conflicting: void d2_SelectFont(int); */
-/* removed conflicting: char d3_GetObjectScreenRect(char*, int*); */
-/* removed conflicting: void d2_DrawWordWrappedText(int, int, int, int, int, char*, int); */
 void d3_EnumObjectsUniverseNoUserData(int, int, int, void*);
-/* removed conflicting: void d3_DrawBuildingUpgradeLabel(void); */
 
 /* ADDRESS: GOLDDETL 0x0051b280 */
 /* ADDRESS: GOLD 0x0052d210 */
@@ -10398,11 +10147,7 @@ typedef struct {
 	int pad4;
 } WareName;
 
-/* removed conflicting void* gm_ff_Objekt(int, int, int, ...); */
-/* removed conflicting: void d2_SelectFont(int); */
 unsigned char d3_GetRect(char*, int*);
-/* removed conflicting: void d2_DrawWordWrappedText(int, int, int, int, int, char*, int); */
-/* removed dup H93_Unit* gm_fn_Objekt */
 
 /* ADDRESS: GOLDDETL 0x0051b320 */
 /* ADDRESS: GOLDDE 0x0052d2a0 */
@@ -10502,10 +10247,6 @@ void d2_DrawBuildingItemLabels(void)
 
 /* --- d2_DrawActiveFormLabels.c --- */
 #if !defined(REBREW_GOLD)
-/* removed dup: extern D2_WINDOW_ENTRY_VIEW d2_Windows[0x60]; */
-/* removed conflicting: extern char d2_FormPageWindows[]; */
-/* removed conflicting: int d2_SelectFont(int); */
-/* removed conflicting: int d2_DrawWordWrappedText(int, int, int, int, int, int, int); */
 
 /* ADDRESS: GOLDTL 0x00532b40 */
 void d2_DrawActiveFormLabels(void)
@@ -10542,15 +10283,8 @@ void d2_DrawActiveFormLabels(void)
 #endif
 
 /* --- d2_DrawCameraScrollArrows.c --- */
-/* removed conflicting: extern char d3_ZeroVec4[]; */
-/* removed conflicting: extern char main_LoopFlags; */
-/* removed conflicting: extern int d2_VisitedBuilding; */
-/* removed conflicting: extern int d2_InteriorBuilding; */
-/* removed conflicting: extern int sv_SelectedBuilding; */
 
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
-/* removed conflicting: extern int d2_GetResourceData(int resource_id); */
-/* removed conflicting: extern void d2_DrawSpriteFromSet(int x, int y, int surface, int sprite_set, int sprite_index); */
 
 /* ADDRESS: GOLDTL 0x00532bd0 */
 /* ADDRESS: GOLDDETL 0x0051b4c0 */
@@ -10702,9 +10436,7 @@ typedef struct {
 	float rot[3];
 } H96_View;
 
-/* removed conflicting: extern int d2_SelectedItem; */
 
-/* removed conflicting: void d3_FreeObjectAnimation(H96_View* v); */
 void d3_SetObjectPosition(void*, void*);
 void d3_SetObjectAngle(void*, void*);
 
@@ -11048,8 +10780,6 @@ done:
 /* --- d2_DrawMouseTooltip.c --- */
 #if !defined(REBREW_GOLD)
 
-/* removed conflicting: void d2_SelectFont(int); */
-/* removed conflicting: void d2_DrawWordWrappedText(int, int, int, int, int, char*, int); */
 
 /* ADDRESS: GOLDDETL 0x0051c090 */
 void d2_DrawMouseTooltip(void)
@@ -11171,7 +10901,6 @@ typedef struct {
 	char path[0x80];
 } Cache;
 
-/* removed conflicting: char* d3t_FindObject(char* name, int mode); */
 
 /* ADDRESS: GOLDDETL 0x0051c1c0 */
 /* ADDRESS: GOLDDE 0x0052e1c0 */
@@ -11227,7 +10956,6 @@ void d2_ShowStatusBanner(char* a)
 /* --- d2_CreateButtonRow.c --- */
 
 int d2_MeasureTextWidth(char* s, int font);
-/* removed conflicting: int d2_CreateButtonOnWin(int offsetX, int offsetY, int resourceId, int text, int windowId); */
 
 /* ADDRESS: GOLDTL 0x00533a60 */
 /* ADDRESS: GOLD 0x0052e380 */
@@ -11296,10 +11024,8 @@ void d2_CreateButtonRow(int windowId, int y, int* outIds, int labelCount, ...)
 
 /* --- d2_LayoutCenteredButtonRow.c --- */
 
-/* removed dup: extern D2_WINDOW_ENTRY_VIEW d2_Windows[0x60]; */
 
 int d2_MeasureTextWidth(char* s, int font);
-/* removed conflicting: int d2_CreateButtonOnWin(int x, int y, int resource_id, int text, int window_id); */
 void d2_SetElementWidth(int element, int width);
 /* ADDRESS: GOLDTL 0x00533bb0 */
 /* ADDRESS: GOLDDETL 0x0051c4a0 */
@@ -11494,7 +11220,6 @@ void d2_MarkDialogFormControls(int mark)
 
 /* --- d2_DrawPanelFrame.c --- */
 
-/* removed conflicting: void d2_AddElementToWindow(int, int, int, int); */
 
 /* ADDRESS: GOLDDETL 0x0051c6b0 */
 /* ADDRESS: GOLDDE 0x0052e6d0 */
@@ -11570,7 +11295,6 @@ void d2_DrawPanelFrame(int wnd, int page, int icon)
 #define WINDOW_SCROLL 0x258
 #endif
 
-/* removed conflicting: int d2_AddElementToWindow(int x, int y, int kind, int owner); */
 
 /* ADDRESS: GOLDDETL 0x0051c830 */
 /* ADDRESS: GOLDDE 0x0052e860 */
@@ -11667,7 +11391,6 @@ void d2_InitWindowBounds(int index)
 
 /* --- d2_DrawSegmentedBar.c --- */
 
-/* removed conflicting: void d2_AddElementToWindow(int, int, int, int); */
 #ifdef REBREW_GOLD
 int d2_AddElementToWindow(short x, short y, int id, int win);
 #endif
@@ -11707,7 +11430,6 @@ typedef struct BarImg {
 } BarImg;
 /* SIZE 0x54 */
 
-/* removed conflicting: int d2_AddElementToWindow(short x, short y, int a3, int win); */
 #ifndef REBREW_GOLD
 int d2_AddElementToWindow(int x, int y, int image, int win);
 #endif
@@ -11957,7 +11679,6 @@ typedef struct {
 
 int gm_GetEntityControlMask(int who, char* obj);
 void d3_UpdateObjectMatrices(char* obj, char* cam, int flag);
-/* removed conflicting D3DXVec3Project */
 
 typedef H115_Vec3* (*BoxFn)(char* obj, char* mesh, int arg);
 
@@ -12325,16 +12046,12 @@ void d2_HandleBookPageButton(void* obj)
 /* --- d2_OpenJournalBook.c --- */
 #ifdef REBREW_GOLD
 
-/* removed conflicting: int d3t_FindObject(int, int); */
 char d3_SetObjectVisible(char*, char);
-/* removed dup: char* d3_CreateSceneModelObject(char*, float*, float*, char*); */
 void d3l_CalcObject(char*);
 int d2_CreateRenderableForm(int, int, int);
-/* removed conflicting: void d2_CaptureFormPageTextures(int, void*, void*); */
 void d2_RenderFormToTextures(int);
 void d2_SetFormControlsEnabled(int, int);
 void d3d_SetWBufferMode(int);
-/* removed dup: SOUND_VOICE* sb_PlayByName(char*, const char*, int, int, int, int, int); */
 
 /* ADDRESS: GOLD 0x0052f390 */
 /* ADDRESS: GOLDDE 0x0052f360 */
@@ -12407,16 +12124,12 @@ char* sv_OpenBook(int model, char* parent, signed char count, ...)
 
 /* --- d3_CloseBookPagerDialog.c --- */
 
-/* removed conflicting: int d3t_FindObject(int, int); */
 char d3_SetObjectVisible(char*, char);
-/* removed dup: char* d3_CreateSceneModelObject(char*, float*, float*, char*); */
 void d3l_CalcObject(char*);
 int d2_CreateRenderableForm(int, int, int);
-/* removed conflicting: void d2_CaptureFormPageTextures(int, void*, void*); */
 void d2_RenderFormToTextures(int);
 void d2_SetFormControlsEnabled(int, int);
 void d3d_SetWBufferMode(int);
-/* removed dup: SOUND_VOICE* sb_PlayByName(char*, const char*, int, int, int, int, int); */
 
 int d3t_KillAllAnimations(char*);
 void d2_RestoreFormPageTextures(int);
@@ -12456,9 +12169,6 @@ void sv_CloseBook(char* book)
 }
 #else
 
-/* removed conflicting: extern void d3_SetObjectVisible(int object, int on); */
-/* removed conflicting: extern int d3_CreateSceneModelObject(int parent, int position, int rotation, int id); */
-/* removed conflicting: extern void sb_PlayByName(int bank, char* name, int loop, int pan, int vol, int fade_in, int repeat_interval); */
 
 /* ADDRESS: GOLDTL 0x00534c40 */
 /* ADDRESS: GOLDDETL 0x0051d530 */
@@ -12595,11 +12305,9 @@ typedef struct {
 } H119_Item;
 
 void d3t_KillAllAnimations(char* o);
-/* removed conflicting: void d3_SetObjectVisible(char* o, int v); */
 
 void d2_DestroyForm(int h);
 void d3_SetZEnableMode(int v);
-/* removed conflicting: void sb_PlayByName(int h, char* s, int a, int b, int c, int d, int e); */
 
 /* ADDRESS: GOLDDETL 0x0051d820 */
 void sv_CloseBook(Pager* p)
@@ -12660,8 +12368,6 @@ typedef struct {
 	signed char count;
 } HudPanel;
 
-/* removed conflicting: void d2_TurnBookPagesBack(HudPanel*); */
-/* removed conflicting: void d2_TurnBookPagesForward(HudPanel*); */
 
 /* ADDRESS: GOLDDETL 0x0051d9c0 */
 /* ADDRESS: GOLDDE 0x0052f600 */
@@ -12759,9 +12465,6 @@ typedef struct {
 } Book;
 
 void d2_SetFormTextures(int, char*, char*);
-/* removed conflicting: void d3t_StartAnimation(Model*, char*, int); */
-/* removed conflicting: void d2_HandleBookPageButton(Book*); */
-/* removed conflicting: void* sb_PlayByName(char*, const char*, int, int, int, int, int); */
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0052f740 */
@@ -12929,11 +12632,7 @@ void sv_PrevBookPage(void* obj)
 
 /* --- d2_scroll_perga.c --- */
 
-/* removed conflicting: int d2_LoadForm(int, int, char*); */
 void d2_CenterDialogWindows(int);
-/* removed conflicting void d2_SetForm(int, int); */
-/* removed conflicting: int d2_AddElementToWindow(int, int, int, int); */
-/* removed dup: extern char* d2_CurrentWindow; */
 
 /* ADDRESS: GOLDTL 0x00535570 */
 /* ADDRESS: GOLDDETL 0x0051ddd0 */
@@ -13020,12 +12719,7 @@ void main_ExitToFrameHandler(void* handler_fn)
 }
 
 /* --- main_PumpWindowMessages.c --- */
-/* removed conflicting: typedef void* HWND; */
 
-/* removed conflicting: __declspec(dllimport) int __stdcall PeekMessageA(void*, HWND, unsigned int, unsigned int, unsigned int); */
-/* removed conflicting: __declspec(dllimport) int __stdcall GetMessageA(void*, HWND, unsigned int, unsigned int); */
-/* removed conflicting: __declspec(dllimport) int __stdcall TranslateMessage(void*); */
-/* removed conflicting: __declspec(dllimport) int __stdcall DispatchMessageA(void*); */
 
 /* ADDRESS: GOLDTL 0x005356e0 */
 /* ADDRESS: GOLDDETL 0x0051df40 */
@@ -13048,11 +12742,8 @@ int main_PumpWindowMessages(void)
 /* --- sv_WaitForNetworkSync.c --- */
 
 __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
-/* removed conflicting: int cm_RequestSysMessage(int, char*); */
-/* removed conflicting: int d2_OpenMessageBox(int, int); */
 void d2_SetFormVisibility(int, int);
 int cm_GetCommandStatus(int);
-/* removed conflicting: void main_RunFrameLoop(int, int); */
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x0051dfd0 */
@@ -13085,9 +12776,7 @@ void sv_WaitForNetworkSync(int flags)
 
 #pragma intrinsic(memset, strcpy)
 
-/* removed conflicting: int cm_RequestSysMessage(int, char*); */
 void d2_ShowStatusBanner(char*);
-/* removed conflicting: void main_RunFrameLoop(int, int); */
 
 /* ADDRESS: GOLD 0x0052fd20 */
 /* ADDRESS: GOLDTL 0x00535850 */
@@ -13111,9 +12800,7 @@ void cm_SaveGameAndWait(int flags, char* name)
 
 /* --- cm_WaitNetworkSyncBanner.c --- */
 
-/* removed conflicting: int cm_RequestSysMessage(int, char*); */
 void d2_ShowStatusBanner(char*);
-/* removed conflicting: void main_RunFrameLoop(int, int); */
 
 /* ADDRESS: GOLD 0x0052fdb0 */
 /* ADDRESS: GOLDTL 0x005358e0 */
@@ -13158,7 +12845,6 @@ typedef struct {
 	int z;
 } D3_OFFSET_VEC3;
 
-/* removed conflicting: void d3t_SetObject(char*, char*, D3_OFFSET_VEC3*, int, int); */
 
 /* ADDRESS: GOLDTL 0x00535970 */
 void d3_AnimateObjectRotationOffset(char* e)
@@ -13185,9 +12871,7 @@ typedef struct {
 } Blk24;
 /* SIZE 0x18 */
 
-/* removed conflicting: char* gm_LookupEntityRecordById(int); */
 int ai_StartGraveyardOwner(int, char*, int, Blk24*, Blk24*);
-/* removed conflicting: char* gm_StartFilteredEntitySearch(int, int, int); */
 void d2_OpenBlutracheDialog(char*);
 void d2_ShowBlutracheDialog(int);
 void d2_RunEhrerbietungDialog(int);
@@ -13293,8 +12977,6 @@ void gm_DispatchDebugActionKeys(void)
 /* --- gm_DispatchDebugSubsystemKeys.c --- */
 void d2_ShowStatusBanner(char*);
 void d2_RunTradeRouteEditor(char*);
-/* removed dup unsigned short* gm_ff_Objekt */
-/* removed conflicting: void cm_RequestSysMessage(char, char*); */
 
 /* ADDRESS: GOLDTL 0x00535bd0 */
 void gm_DispatchDebugSubsystemKeys(void)
@@ -13402,24 +13084,14 @@ void gm_DispatchDebugSubsystemKeys(void)
 
 /* --- d2_DispatchDebugHotkey.c --- */
 
-/* removed conflicting: extern unsigned char io_LastKeyScancode; */
-/* removed conflicting extern char* d2_SelectedPerson; */
-/* removed conflicting: extern char* d2_VisitedBuilding; */
-/* removed conflicting: extern unsigned char* d2_InteriorBuilding; */
-/* removed conflicting: extern char* sv_SelectedBuilding; */
 
 void ch_PlayAnimation(char*, char*, int);
 char* ch_SitDown(char*, char*);
 int ch_GetUp(char*, char*);
 void ch_AttachObject(char*, int, char*);
-/* removed conflicting: int gm_RandomMod(int); */
-/* removed conflicting: void d3_DestroyObject(int); */
 void mis_Win(void);
-/* removed conflicting: void cm_SendCopyEntityData(void*); */
-/* removed conflicting: int cm_RequestSysMessage(int, void*); */
 char* cm_GetCommandResult(int);
 int cm_SendAllocCharacter(int, int, int, int, int, int, char*);
-/* removed conflicting: void gm_AddTime(GM_CLOCK_TIMESTAMP*, int, int, int); */
 void cm_StepCommandQueue(void);
 
 /* The slot table fields the hotkeys touch. */
@@ -13662,7 +13334,6 @@ void d2_DispatchDebugHotkey(void)
 }
 
 /* --- gm_DispatchDebugMode.c --- */
-/* removed conflicting: extern unsigned char io_LastKeyScancode; */
 
 /* Keyboard scancodes 0x4f/0x50/0x52 (numpad 1/2/0) select the debug overlay
  * mode; every other value re-dispatches the cached mode in g_77480c. */
@@ -13692,9 +13363,7 @@ void gm_DispatchDebugMode(void)
 }
 
 /* --- cut_PlayHitReaction.c --- */
-/* removed conflicting: unsigned short gm_RandomMod(int n); */
 void d3_ScheduleActionTimer(char* o, int a, int b);
-/* removed conflicting: void d3t_PartCreateBlut(int h, int n, float a, float b, float c, float d); */
 int cut_rnd(int n);
 void ch_PlayAnimation(char* o, char* anim, int loop);
 
@@ -13716,11 +13385,9 @@ void cut_PlayHitReaction(char* o)
 /* --- gm_HandleCannonAimInput.c --- */
 
 int cmb_UpdateBombs(void);
-/* removed conflicting: void sb_PlayByName(int, char*, int, int, int, int, int); */
 char d3sm_Screen2SuperMap(int, int, int, int*, int*);
 char d3sm_SuperMap23D(int, int, int, char*);
 void d3_SpawnBombObject(char*);
-/* removed conflicting: void io_ClearInputButtonFlags(int); */
 
 void gm_HandleCannonAimInput(void)
 {
@@ -13772,16 +13439,11 @@ typedef struct Chat {
 	char text[0x60];
 } Chat;
 
-/* removed conflicting: int d2_LoadForm(D2_COORD, D2_COORD, char*); */
 void d2_CenterForm(int, int);
-/* removed conflicting void d2_SetForm(int, int); */
 int d2_AddElementToWindow(D2_COORD, D2_COORD, int, int);
-/* removed conflicting: int d2_CreateButtonOnWin(int offsetX, int offsetY, int resourceId, int text, int windowId); */
 void d2_SetElementFont(int, int);
 int io_Text(char*, ...);
 int d2_GetWindowListItem(int, int, int);
-/* removed conflicting: int main_RunFrameLoop(void*, int); */
-/* removed conflicting: char* d2_GetControlValue(int); */
 void cm_RequestSendChat(Chat*);
 void d2_DestroyForm(int);
 
@@ -13875,13 +13537,9 @@ typedef struct Handler {
 } Handler;
 /* SIZE 8 */
 
-/* removed dup extern Handler main_FrameHandlerStack[]; */
-/* removed conflicting: extern volatile unsigned int gm_GameTicks; */
 
-/* removed conflicting: int d2_LoadForm(int, int, char*); */
 void d2_CenterForm(int, int);
 void d2_DestroyForm(int);
-/* removed conflicting void d2_SetForm(int, int); */
 int io_Text(char*, ...);
 
 /* ADDRESS: GOLDTL 0x00536b10 */
@@ -13920,14 +13578,8 @@ void d2_UpdateQuickChatOverlay(void)
  * two host objects 0x7e453c/0x7e4538, then selects a sky texture class by the
  * slot limit and pushes the blended positions to the scene object 0x6b89c0. */
 
-/* removed dup: extern int gm_GameTimeHour; */
-/* removed dup extern unsigned char* d3_SkyLayers; */
 
-/* removed conflicting: unsigned short gm_RandomMod(int); */
-/* removed conflicting: void d3t_SetSnow(int, ...); */
-/* removed conflicting: void d3t_SetRain(int, ...); */
 void d3sky_LayerSetFade(void*, void*, unsigned char, float);
-/* removed conflicting: void d3sky_LayerSetMove(void*, void*, float); */
 
 #if defined(REBREW_GOLD)
 #define SKY_STATE 0x26
@@ -14170,8 +13822,6 @@ void d3_UpdateWeatherAndSkyBlend(void)
 
 void d3t_DrawRain();
 void d3t_DrawSnow();
-/* removed conflicting: unsigned short gm_RandomMod(int); */
-/* removed conflicting: int sb_PlayByName(int, char*, int, int, int, int, int); */
 
 /* ADDRESS: GOLDDETL 0x0051ea40 */
 /* ADDRESS: GOLDDE 0x00530670 */
@@ -14240,13 +13890,10 @@ void main_InitFrameLoopNoop(void)
 #endif
 
 /* --- main_RunAdvanceGameDialog.c --- */
-/* removed conflicting: extern char io_LastKeyScancode; */
 
 void d2_DispatchTutorialInput(int, int, int, int);
-/* removed conflicting: int d2_LoadForm(int, int, char*); */
 void d2_CenterDialogWindows(int);
 int io_Text(char*, ...);
-/* removed conflicting: int main_RunFrameLoop(void (*)(void), int); */
 void d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x530820 */
 
@@ -14332,31 +13979,13 @@ void main_PopFrameLoopsToBase(void)
 #endif
 
 /* --- main_RunFrameLoop.c --- */
-/* removed dup: extern int main_FrameHandlerStack[]; */
-/* removed conflicting: extern int main_LoopFlags; */
-/* removed conflicting: extern int d2_VisitedBuilding; */
-/* removed conflicting: extern int d2_InteriorBuilding; */
-/* removed dup extern char* d2_GuiElementTable; */
-/* removed conflicting: extern int d2_HoveredSceneObject; */
-/* removed conflicting: extern int sv_HoveredObjekt; */
-/* removed dup extern int tp_d2_ActiveHudSlot; */
-/* removed conflicting: extern int sv_SelectedBuilding; */
-/* removed dup extern int d3_Direct3DDevice8; */
-/* removed conflicting: extern char gm_ClientModeFlags; */
-/* removed conflicting: extern unsigned char io_LastKeyScancode; */
-/* removed conflicting: extern short ctr_MouseIntern[]; */
 
-/* removed dup extern void main_PumpWindowMessages(); */
 /* takes Quad4* stamp; void* keeps this header-free view; caller passes gm_SyncGameTime */
-/* removed dup extern void cm_PollCommandQueue(); */
 /* takes (Cell*, char*, int); void* keeps this header-free view; caller passes d3_SceneCellTree */
 /* takes Lines*; void* keeps this header-free view; caller passes d3_ActiveRain */
-/* removed conflicting: extern void d2_RenderAllElements(void); */
 #if !defined(REBREW_GOLD)
 extern void d2_RenderAllElements(int);
 #else
-/* removed conflicting: extern int gfx_LockSurface(char*); */
-/* removed conflicting: extern int gfx_UnlockSurface(void*); */
 #endif
 
 /* ADDRESS: GOLD 0x005309d0 */
