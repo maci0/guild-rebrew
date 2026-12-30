@@ -1,6 +1,9 @@
 extern int gm_NextEntityId;
 extern char gm_DynastyInitialAttributeBase[];
 #include "loadsave.h"
+#if defined(REBREW_SERVER)
+#include "server_save_header.h"
+#endif
 
 #include "../../Units/Error/error.h"
 #include "../../Units/m_alloc/m_alloc.h"
@@ -23,7 +26,6 @@ extern char gm_DynastyInitialAttributeBase[];
 unsigned short* gm_StartFilteredEntitySearch(int, int, int, ...);
 #endif
 extern int cm_NextCrimeId;
-extern int g_save_info[2];
 extern int g_recv_game_buffer;
 
 extern unsigned int gm_LookupEntityRecordById(unsigned int);
@@ -6227,8 +6229,8 @@ int ls_RecvGame(void)
 		g_recv_game_buffer = 0;
 		return 0;
 	}
-	ls_LoadHeader(file_handle, (char*) g_save_info);
-	if (((g_save_info[1] & 2) == 0) || (0x1005a < g_save_info[0]) || (g_save_info[0] < 0x10013)) {
+	ls_LoadHeader(file_handle, (char*) &g_save_info);
+	if (((g_save_info.host_flags & 2) == 0) || (0x1005a < g_save_info.version) || (g_save_info.version < 0x10013)) {
 #if !defined(REBREW_SERVERDE)
 		err_DoLog("D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c", 0x120a, "srv_RecvGame(): Can\'t load Counter", 1);
 #endif

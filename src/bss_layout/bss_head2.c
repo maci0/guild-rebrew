@@ -94,9 +94,6 @@
 #pragma comment(linker, "/include:__fltout2")
 #pragma comment(linker, "/include:___dtold")
 #pragma comment(linker, "/include:__fptrap")
-#pragma comment(linker, "/include:_strcmp")
-#pragma comment(linker, "/include:_strcspn")
-#pragma comment(linker, "/include:_strpbrk")
 #else
 /* Late German CRT roots follow the archive references from vfs.c. */
 #pragma comment(linker, "/INCLUDE:_memmove")
@@ -171,9 +168,6 @@
 #pragma comment(linker, "/INCLUDE:__fptostr")
 #pragma comment(linker, "/INCLUDE:__fltout2")
 #pragma comment(linker, "/INCLUDE:__fptrap")
-#pragma comment(linker, "/INCLUDE:_strcmp")
-#pragma comment(linker, "/INCLUDE:_strcspn")
-#pragma comment(linker, "/INCLUDE:_strpbrk")
 #endif
 
 #if defined(REBREW_SERVERDE)
