@@ -1103,6 +1103,46 @@ static int northern_lights(Image* whole, Image* strips)
 	return ok && !memcmp(whole->px, strips->px, whole->w * whole->h * sizeof(u32));
 }
 
+/* Rebuild the same sky in strips after a different sky at the same size. */
+static int changing_sky(Image* whole, Image* strips)
+{
+	Box sky = box_make(540, 0, 1200, 411);
+	Gfx g;
+	int i;
+	int y;
+	int ok = 1;
+
+	gfx_begin(&g, whole, sc.zoom);
+	for (i = 0; i < 3 && ok; i++) {
+		float night = i == 1 ? 1 : 0;
+		float rain = i == 2 ? 0.8f : 0;
+
+		sc.now.night = night;
+		sc.rain = rain;
+		fx_ready(whole->w);
+		g.im = whole;
+		g.clip = sky;
+		image_clear(whole, HEX(0x182038));
+		fx_sky(&g);
+
+		sc.now.night = 1 - night;
+		sc.rain = 0;
+		fx_ready(strips->w);
+		sc.now.night = night;
+		sc.rain = rain;
+		fx_ready(strips->w);
+		g.im = strips;
+		image_clear(strips, HEX(0x182038));
+		for (y = sky.y0; y < sky.y1; y += 13) {
+			g.clip = box_cut(sky, box_make(sky.x0, y, sky.x1, y + 13));
+			fx_sky(&g);
+		}
+		ok = !memcmp(whole->px, strips->px, whole->w * whole->h * sizeof(u32));
+	}
+	gfx_end(&g);
+	return ok;
+}
+
 /* Compare the visible town with an unclipped draw, including both sides of the waterline. */
 static int descent(Gfx* g, Image* cropped, const Arms* arms)
 {
@@ -1226,7 +1266,8 @@ static int bands(void)
 		return 1;
 	}
 	gfx_end(&g);
-	if (!reflected_rows(&b.stage, &b.copy) || !northern_lights(&b.stage, &b.copy) || !mist_rows(&b.stage, &b.copy)) {
+	if (!reflected_rows(&b.stage, &b.copy) || !northern_lights(&b.stage, &b.copy) || !changing_sky(&b.stage, &b.copy) ||
+		!mist_rows(&b.stage, &b.copy)) {
 		return 1;
 	}
 	image_free(&b.stage);

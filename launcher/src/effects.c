@@ -731,6 +731,9 @@ static void prepare_ripples(int width)
 	fx.ripples_dirty = 0;
 }
 
+static void place_rays(void);
+static void place_stars(void);
+static void place_clouds(void);
 static void place_aurora(int width);
 static void place_flakes(float seconds);
 static void place_drops(float seconds);
@@ -742,6 +745,9 @@ void fx_ready(int width)
 	int i;
 
 	sparks_ready();
+	place_rays();
+	place_stars();
+	place_clouds();
 	place_aurora(width);
 	place_flakes(sc.seconds);
 	place_drops(sc.seconds);
@@ -1254,26 +1260,51 @@ void fx_water(Gfx* g)
 
 /* ---- Sky ---- */
 
-static void rays(Gfx* g)
+#define RAYS 11
+#define RAY_LENGTH 250
+static Point tips[RAYS][2];
+static u32 ray_inner, ray_outer;
+
+static void place_rays(void)
 {
 	/* Long soft beams turn slowly around the sun. */
 	int i;
-	float r = 250;
+	float r = RAY_LENGTH;
 	u32 c = color_mix(HEX(0xfff0c0), HEX(0xffb070), clampf(sc.now.night * 2, 0, 1));
 	float power = (0.1f + 0.12f * clampf(sc.now.night * 3, 0, 1)) * (1 - sc.rain) * (1 - fx.curtain);
 
-	if (sc.moon || sc.now.night > 0.75f || power < 0.01f || !seen(g, sc.lamp_x - r, sc.lamp_y - r, 2 * r, 2 * r)) {
+	ray_inner = 0;
+	if (sc.moon || sc.now.night > 0.75f || power < 0.01f) {
 		return;
 	}
-	for (i = 0; i < 11; i++) {
-		float a = sc.seconds * 0.028f + (float) i * 2 * PI / 11;
-		float w = 0.07f + 0.05f * (float) sin(sc.seconds * 0.31f + (float) i * 2.1f);
+	ray_inner = color_alpha(c, power * 2.4f);
+	ray_outer = color_alpha(c, 0);
+	for (i = 0; i < RAYS; i++) {
+		/* The old gfx_move call rounded both x87 values to float before drawing. */
+		volatile float a = sc.seconds * 0.028f + (float) i * 2 * PI / RAYS;
+		volatile float w = 0.07f + 0.05f * (float) sin(sc.seconds * 0.31f + (float) i * 2.1f);
 
-		gfx_move(g, sc.lamp_x, sc.lamp_y);
-		gfx_line(g, sc.lamp_x + r * (float) cos(a - w), sc.lamp_y + r * (float) sin(a - w));
-		gfx_line(g, sc.lamp_x + r * (float) cos(a + w), sc.lamp_y + r * (float) sin(a + w));
+		tips[i][0].x = sc.lamp_x + r * (float) cos(a - w);
+		tips[i][0].y = sc.lamp_y + r * (float) sin(a - w);
+		tips[i][1].x = sc.lamp_x + r * (float) cos(a + w);
+		tips[i][1].y = sc.lamp_y + r * (float) sin(a + w);
 	}
-	gfx_fill_radial(g, sc.lamp_x, sc.lamp_y, r, color_alpha(c, power * 2.4f), color_alpha(c, 0));
+}
+
+static void rays(Gfx* g)
+{
+	int i;
+	float r = RAY_LENGTH;
+
+	if (!ray_inner || !seen(g, sc.lamp_x - r, sc.lamp_y - r, 2 * r, 2 * r)) {
+		return;
+	}
+	for (i = 0; i < RAYS; i++) {
+		gfx_move(g, sc.lamp_x, sc.lamp_y);
+		gfx_line(g, tips[i][0].x, tips[i][0].y);
+		gfx_line(g, tips[i][1].x, tips[i][1].y);
+	}
+	gfx_fill_radial(g, sc.lamp_x, sc.lamp_y, r, ray_inner, ray_outer);
 }
 
 /* Each vertical fold crosses several drawing bands. Sample the moving
@@ -1485,22 +1516,41 @@ static void shooting_star(Gfx* g)
 	fx_glow(g, x, y, 7, HEX(0xfff0c8), 0.9f * a);
 }
 
-static void twinkle(Gfx* g)
+#define STARS 22
+static struct {
+	float x, y, radius, power;
+} stars[STARS];
+static int star_count;
+
+static void place_stars(void)
 {
 	u32 state = 1400;
 	int i;
 
+	star_count = 0;
 	if (sc.now.night < 0.6f) {
 		return;
 	}
-	for (i = 0; i < 22; i++) {
+	for (i = 0; i < STARS; i++) {
 		float x = rnd_float(&state, 636, SCENE_W);
 		float y = rnd_float(&state, 8, 300);
 		float a = (float) sin(sc.seconds * rnd_float(&state, 0.6f, 1.9f) + (float) i * 2.4f);
 
 		if (a > 0.1f && !(x > 716 && x < 1128 && y > 44 && y < 156)) {
-			fx_glow(g, x, y, 4.6f * a + 1, HEX(0xdfe8ff), 0.8f * a * (sc.now.night - 0.6f) * 2.5f * (1 - sc.rain));
+			stars[star_count].x = x;
+			stars[star_count].y = y;
+			stars[star_count].radius = 4.6f * a + 1;
+			stars[star_count].power = 0.8f * a * (sc.now.night - 0.6f) * 2.5f * (1 - sc.rain);
+			star_count++;
 		}
+	}
+}
+
+static void twinkle(Gfx* g)
+{
+	int i;
+	for (i = 0; i < star_count; i++) {
+		fx_glow(g, stars[i].x, stars[i].y, stars[i].radius, HEX(0xdfe8ff), stars[i].power);
 	}
 }
 
@@ -1510,7 +1560,37 @@ typedef struct {
 	float speed;
 } Drift;
 
-static void clouds(Gfx* g)
+typedef struct {
+	const Image* image;
+	float x, y, sx, sy, alpha;
+	Box bounds;
+} Cloud;
+
+static Cloud sky_clouds[ART_STORM - ART_CLOUD + 4];
+static int cloud_count;
+
+static void place_cloud(const Image* image, float x, float y, float sx, float sy, float alpha)
+{
+	Cloud* c = sky_clouds + cloud_count++;
+	float w = (float) image->w * sy / 2;
+	float h = (float) image->h * sy / 2;
+
+	c->image = image;
+	c->x = x;
+	c->y = y;
+	c->sx = sx;
+	c->sy = sy;
+	c->alpha = alpha;
+	/* Mirroring changes only the sign of sx. Allow for picture rounding at both edges. */
+	c->bounds = box_make(
+		(int) (x * sc.zoom - w) - 2,
+		(int) (y * sc.zoom - h) - 2,
+		(int) (x * sc.zoom + w) + 3,
+		(int) (y * sc.zoom + h) + 3
+	);
+}
+
+static void place_clouds(void)
 {
 	static const Drift fair[ART_STORM - ART_CLOUD] = {
 		{690, 268, 0.72f, 1.9f},
@@ -1521,9 +1601,10 @@ static void clouds(Gfx* g)
 	};
 	static const Drift storm[4] =
 		{{760, 262, 1.0f, -1}, {1070, 268, 1.05f, 1}, {920, 232, 0.86f, 1}, {640, 284, 0.9f, -1}};
-	Matrix keep = g->m;
+	float alpha = 1 - 0.68f * smooth(fx.curtain);
 	int i;
 
+	cloud_count = 0;
 	for (i = 0; i < ART_STORM - ART_CLOUD; i++) {
 		const Image* im = sc.picture + ART_CLOUD + i;
 		float half = (float) im->w / sc.zoom / 2;
@@ -1532,28 +1613,43 @@ static void clouds(Gfx* g)
 		float x = 560 - w +
 				  (float) fmod((float) fair[i].x - 560 + w + sc.seconds * fair[i].speed, SCENE_W - 560 + 2 * w + 20);
 
-		g->alpha = 1 - 0.68f * smooth(fx.curtain);
-		gfx_translate(g, x, fair[i].y);
-		gfx_scale(g, fair[i].size, fair[i].size);
-		gfx_picture(g, im, -half, (float) -im->h / sc.zoom / 2);
-		g->m = keep;
+		place_cloud(im, x, fair[i].y, fair[i].size, fair[i].size, alpha);
 	}
-	g->alpha = 1;
 	for (i = 0; i < 4 && sc.rain > 0.01f; i++) {
 		const Image* im = sc.picture + ART_STORM + (i & 1);
 		float away = (1 - smooth(sc.rain)) * 90 * storm[i].speed;
 
-		g->alpha = clampf(sc.rain * 1.3f, 0, 1);
-		gfx_translate(
-			g,
+		place_cloud(
+			im,
 			(float) storm[i].x + away + 7 * (float) sin(sc.seconds * 0.2f + (float) i),
-			(float) storm[i].y - 18 * (1 - sc.rain)
+			(float) storm[i].y - 18 * (1 - sc.rain),
+			i > 1 ? -storm[i].size : storm[i].size,
+			storm[i].size,
+			clampf(sc.rain * 1.3f, 0, 1)
 		);
-		gfx_scale(g, i > 1 ? -storm[i].size : storm[i].size, storm[i].size);
+	}
+}
+
+static void clouds(Gfx* g)
+{
+	Matrix keep = g->m;
+	int i;
+
+	for (i = 0; i < cloud_count; i++) {
+		const Cloud* c = sky_clouds + i;
+		const Image* im = c->image;
+		Box b = box_cut(c->bounds, g->clip);
+
+		if (box_empty(&b)) {
+			continue;
+		}
+		g->alpha = c->alpha;
+		gfx_translate(g, c->x, c->y);
+		gfx_scale(g, c->sx, c->sy);
 		gfx_picture(g, im, (float) -im->w / sc.zoom / 2, (float) -im->h / sc.zoom / 2);
 		g->m = keep;
-		g->alpha = 1;
 	}
+	g->alpha = 1;
 }
 
 static void lightning(Gfx* g)
