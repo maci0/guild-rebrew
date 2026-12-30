@@ -3581,7 +3581,7 @@ typedef struct {
 	char pad1[0x27];
 	int object; /* +0x28 */
 	char pad2c[0x5c];
-	int field88; /* +0x88 */
+	int entity_id; /* +0x88 */
 } ACTION_CONTEXT_REC;
 
 /* Shows one entity of the scene slot and queues the matching action; the object type selects one of
@@ -3628,7 +3628,7 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 			 rec->type == 4 || rec->type == 0x13 || rec->type == 0x1d) &&
 			contextIdx >= 0 && slot->character_instance != 0 &&
 			(int) (d3_SceneCtxData.d3_Universes + contextIdx * ch_UNIVERSE_STRIDE) !=
-				((ACTION_CONTEXT_REC*) slot->character_instance)->field88) {
+				((ACTION_CONTEXT_REC*) slot->character_instance)->entity_id) {
 			rec = (ACTION_CONTEXT_REC*)
 				ch_Action(slot->character_instance, 0x33, contextIdx, activeRec->entity_id.s32, *(int*) (sceneObj + 2));
 			strcpy((char*) rec + 0x70, "sv_ChangePlayerHE");

@@ -9836,21 +9836,21 @@ typedef struct {
 } Time;
 
 typedef struct {
-	unsigned int field0;
-	unsigned char field4;
+	unsigned int pad0;
+	unsigned char kind;
 	unsigned char pad5[3];
-	int field8;
-	int fieldc;
+	int owner_entity_id;
+	int target_entity_id;
 	unsigned char pad10[0x18];
-	int field28;
-	int field2c;
-	int field30;
-	short field34;
-	unsigned char field36;
+	int game_time;
+	int game_time_hour;
+	int game_time_slice;
+	short game_time_tail;
+	unsigned char flags;
 	unsigned char pad37;
 	unsigned char pad38[0x20];
-	int field58;
-	int field5c;
+	int actor_entity_id;
+	int request_param0;
 	unsigned char rest[0x98];
 } EntityData;
 
@@ -9887,19 +9887,19 @@ int d2_ShowIntimidationDialog(unsigned short* targetEntity)
 					);
 
 					memset(&data, 0, sizeof(data));
-					data.field8 = *(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
-										   (unsigned int) gm_LocalPlayerSlot * 0x21c);
-					data.field28 = (*(int*) (&gm_ClockTimestampNow));
-					data.field2c = *(int*) ((char*) &gm_ClockTimestampNow + 0x4);
-					data.field30 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
-					data.field34 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
-					data.field4 = 0x4b;
-					data.field36 = 2;
-					data.field5c = *(int*) (targetEntity + 2);
-					data.fieldc = *(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
-										   (unsigned int) gm_LocalPlayerSlot * 0x21c);
-					data.field58 = *(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
-											(unsigned int) gm_LocalPlayerSlot * 0x21c);
+					data.owner_entity_id = *(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
+													(unsigned int) gm_LocalPlayerSlot * 0x21c);
+					data.game_time = (*(int*) (&gm_ClockTimestampNow));
+					data.game_time_hour = *(int*) ((char*) &gm_ClockTimestampNow + 0x4);
+					data.game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
+					data.game_time_tail = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
+					data.kind = 0x4b;
+					data.flags = 2;
+					data.request_param0 = *(int*) (targetEntity + 2);
+					data.target_entity_id = *(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
+													 (unsigned int) gm_LocalPlayerSlot * 0x21c);
+					data.actor_entity_id = *(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
+													(unsigned int) gm_LocalPlayerSlot * 0x21c);
 
 					cm_SendCopyEntityData((char*) &data);
 
