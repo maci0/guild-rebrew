@@ -4,6 +4,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 out=build/launcher
+s=launcher/src
 tools=/REBREW_TOOLCHAIN:msvc-6.0-sp5-pp
 mkdir -p "$out"
 
@@ -29,21 +30,26 @@ run() {
         { grep -v '^wine:' "$log" >&2; return 1; }
 }
 
+# compile GROUP WARNING_LEVEL FILE...
 compile() {
     name=$1
     level=$2
     shift 2
+    for file; do
+        set -- "$@" "$s/$file.c"
+        shift
+    done
     run cl "$name" /nologo /c "$level" /WX /O2 /Ob2 /G6 /GF /Gy /MT /TC \
         /DWIN32 /DWINVER=0x0400 /D_WIN32_WINNT=0x0400 "/Fo$out/" "$@"
 }
 
-s=launcher/src
 jobs=
 # /W4 rejects the nameless unions in the headers of Windows.
-compile windows /W3 $s/launcher.c $s/games.c $s/config.c $s/patch.c $s/speaker.c & jobs="$jobs $!"
-compile pages /W4 $s/ui.c $s/strings.c $s/fix_table.c $s/charter.c $s/seal.c $s/arms.c & jobs="$jobs $!"
-compile town /W4 $s/scene.c $s/town.c $s/town_map.c $s/life.c $s/effects.c $s/heavens.c & jobs="$jobs $!"
-compile base /W4 $s/gfx.c $s/text.c $s/art.c $s/jpeg.c $s/sky.c $s/sound.c $s/ftol.c & jobs="$jobs $!"
+compile windows /W3 launcher games config patch speaker & jobs="$jobs $!"
+compile pages /W4 ui strings fix_table charter seal arms & jobs="$jobs $!"
+compile town /W4 scene town town_map life heavens & jobs="$jobs $!"
+compile effects /W4 effects light sparks fireworks river weather aurora celestial & jobs="$jobs $!"
+compile base /W4 gfx text art jpeg sky sound ftol & jobs="$jobs $!"
 # RC.EXE aborts under wibo, the other runner.
 REBREW_RUNNER=wine run rc resources /i launcher/res /fo "$out/launcher.res" $s/launcher.rc & jobs="$jobs $!"
 failed=0

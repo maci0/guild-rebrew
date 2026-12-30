@@ -43,7 +43,7 @@ enum {
 	FIELD_FAMILY,
 	FIELD_ADDRESS,
 	FIELD_PORT,
-	FIELDS_
+	FIELD_COUNT
 };
 enum {
 	STATE_IDLE,
@@ -115,7 +115,7 @@ typedef struct {
 	int chosen[2]; /* the game that stands for each language, -1 for none */
 	/* From game.ini of the active game. */
 	int set[SETS];
-	char field[FIELDS_][FIELD_MAX];
+	char field[FIELD_COUNT][FIELD_MAX];
 	/* Reported by the platform. */
 	Game game[GAMES_MAX];
 	int games;

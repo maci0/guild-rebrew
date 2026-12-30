@@ -1,10 +1,14 @@
 #include "scene.h"
 
 #include "effects.h"
+#include "fireworks.h"
 #include "heavens.h"
 #include "life.h"
+#include "river.h"
 #include "sound.h"
+#include "sparks.h"
 #include "town.h"
+#include "weather.h"
 
 #include <math.h>
 #include <string.h>
@@ -19,7 +23,7 @@ static int hole_closed;
 /* Lets the hours run until it is as late as it should be. */
 static void run_hours(float step)
 {
-	float way = (float) fmod(hour_to - sc.hour + 48, 24);
+	float way = (float) fmod(hour_to - town.hour + 48, 24);
 	float speed;
 
 	if (way > 12) {
@@ -27,31 +31,31 @@ static void run_hours(float step)
 	}
 	speed = (float) fabs(way) * 1.7f + 0.25f;
 	if ((float) fabs(way) <= speed * step || step <= 0) {
-		sc.hour = hour_to;
+		town.hour = hour_to;
 		return;
 	}
-	sc.hour = (float) fmod(sc.hour + (way > 0 ? speed : -speed) * step + 24, 24);
+	town.hour = (float) fmod(town.hour + (way > 0 ? speed : -speed) * step + 24, 24);
 }
 
 void scene_paint(float zoom, float hour, int season)
 {
-	int first = sc.zoom != zoom;
+	int first = town.zoom != zoom;
 
-	sc.season = season;
-	sc.zoom = zoom;
-	sc.moving = 1;
+	town.season = season;
+	town.zoom = zoom;
+	town.moving = 1;
 	hour_to = hour;
 	if (first) {
-		sc.hour = hour;
+		town.hour = hour;
 	}
 	town_fit();
 }
 
 void scene_title(const Image* title, float x, float y)
 {
-	sc.title = title;
-	sc.title_at.x = x;
-	sc.title_at.y = y;
+	town.title = title;
+	town.title_at.x = x;
+	town.title_at.y = y;
 }
 
 void scene_bells(void)
@@ -61,22 +65,22 @@ void scene_bells(void)
 
 void scene_clock(int hour, int minute)
 {
-	sc.clock_hour = hour;
-	sc.clock_minute = minute;
+	town.clock_hour = hour;
+	town.clock_minute = minute;
 }
 
 /* What the town sounds like at this hour. */
 static void beds(void)
 {
-	float night = sc.now.night;
+	float night = town.now.night;
 	float hole = heavens_pull();
 	float air = loud * (1 - 0.85f * hole);
 
-	sound_bed(SOUND_DAY, 0.34f * (1 - night) * (1 - sc.rain * 0.8f) * air);
-	sound_bed(SOUND_NIGHT, 0.42f * night * (1 - sc.rain * 0.8f) * air);
-	sound_bed(SOUND_RAIN, 0.42f * sc.rain * air);
-	sound_bed(SOUND_WIND, (0.07f + 0.25f * sc.rain + (sc.season == WINTER ? 0.12f : 0.0f)) * air);
-	sound_bed(SOUND_LUTE, 0.17f * (1 - sc.rain * 0.5f) * (1 - sc.dim * 0.7f) * air);
+	sound_bed(SOUND_DAY, 0.34f * (1 - night) * (1 - town.rain * 0.8f) * air);
+	sound_bed(SOUND_NIGHT, 0.42f * night * (1 - town.rain * 0.8f) * air);
+	sound_bed(SOUND_RAIN, 0.42f * town.rain * air);
+	sound_bed(SOUND_WIND, (0.07f + 0.25f * town.rain + (town.season == WINTER ? 0.12f : 0.0f)) * air);
+	sound_bed(SOUND_LUTE, 0.17f * (1 - town.rain * 0.5f) * (1 - town.dim * 0.7f) * air);
 	sound_bed(SOUND_HOLE, 0.9f * hole);
 }
 
@@ -90,14 +94,14 @@ void scene_step(float step, const Point* mouse)
 {
 	static const float depth[LAYERS] = {0, 2.2f, 4.6f, 8.6f};
 	static Point last;
-	float lean = mouse ? clampf((mouse->x - 600) / 600, -1, 1) : 0.25f * (float) sin(sc.seconds * 0.13f);
+	float lean = mouse ? clampf((mouse->x - 600) / 600, -1, 1) : 0.25f * (float) sin(town.seconds * 0.13f);
 	int i;
 
 	/* Small steps can be less than one float interval in a long session. */
 	elapsed += step;
-	sc.seconds = (float) elapsed;
+	town.seconds = (float) elapsed;
 	for (i = 1; i < LAYERS; i++) {
-		sc.off[i] += (-lean * depth[i] - sc.off[i]) * clampf(step * 4, 0, 1);
+		town.off[i] += (-lean * depth[i] - town.off[i]) * clampf(step * 4, 0, 1);
 	}
 	if (mouse && step > 0) {
 		float way = (float) fabs(mouse->x - last.x) + (float) fabs(mouse->y - last.y);
@@ -109,23 +113,23 @@ void scene_step(float step, const Point* mouse)
 			for (i = 0; i < n; i++) {
 				float t = (float) (i + 1) / (float) n;
 
-				fx_touch(last.x + (mouse->x - last.x) * t, last.y + (mouse->y - last.y) * t, 0.8f);
+				river_touch(last.x + (mouse->x - last.x) * t, last.y + (mouse->y - last.y) * t, 0.8f);
 			}
 		}
 		last = *mouse;
 	}
 	run_hours(step);
 	life_stir(step);
-	fx_step(step);
+	effects_step(step);
 	hole_closed |= heavens_step(step);
 	beds();
 	town_light(SLICES_A_FRAME);
 	/* The letters change over fast: halfway they would sink into an evening sky. */
 	{
-		float to = sc.now.night > 0.16f || sc.dim > 0.3f || sc.rain > 0.4f ? 1.0f : 0.0f;
+		float to = town.now.night > 0.16f || town.dim > 0.3f || town.rain > 0.4f ? 1.0f : 0.0f;
 		float most = step > 0 ? step * 1.8f : 1;
 
-		sc.ink += clampf(to - sc.ink, -most, most);
+		town.ink += clampf(to - town.ink, -most, most);
 	}
 }
 
@@ -133,31 +137,31 @@ static const float layer_top[LAYERS] = {0, 220, 170, 320};
 
 static int layer_left(int i)
 {
-	return below((sc.off[i] - MARGIN) * sc.zoom + 0.5f);
+	return below((town.off[i] - MARGIN) * town.zoom + 0.5f);
 }
 
 static void layer(Gfx* g, int i)
 {
 	Box b = g->clip;
-	int y = (int) (layer_top[i] * sc.zoom);
+	int y = (int) (layer_top[i] * town.zoom);
 	int x = layer_left(i);
 
 	if (b.y0 < y) {
 		b.y0 = y;
 	}
 	if (i) {
-		art_blend_layer(g->im, sc.picture + i - 1, i - 1, x, &b);
+		art_blend_layer(g->im, town.picture + i - 1, i - 1, x, &b);
 	}
 	else {
 		int row;
 
-		b = box_cut(b, box_make(x, 0, x + sc.sky.w, sc.sky.h));
+		b = box_cut(b, box_make(x, 0, x + town.sky.w, town.sky.h));
 		if (box_empty(&b)) {
 			return;
 		}
 		/* sky_rows writes whole opaque rows. Untouched rows are transparent. */
 		for (row = b.y0; row < b.y1; row++) {
-			const u32* sky = sc.sky.px + row * sc.sky.w;
+			const u32* sky = town.sky.px + row * town.sky.w;
 
 			if (sky[0]) {
 				memcpy(g->im->px + row * g->im->w + b.x0, sky + b.x0 - x, (b.x1 - b.x0) * sizeof(u32));
@@ -199,14 +203,14 @@ static void draw_land(Gfx* g, ArmsPaint* paint)
 	int first;
 
 	for (first = LAYER_FRONT; first > LAYER_SKY; first--) {
-		if (g->clip.y0 >= (int) (layer_top[first] * sc.zoom) &&
-			art_covers(sc.picture + (first - 1), first - 1, layer_left(first), &g->clip)) {
+		if (g->clip.y0 >= (int) (layer_top[first] * town.zoom) &&
+			art_covers(town.picture + (first - 1), first - 1, layer_left(first), &g->clip)) {
 			break;
 		}
 	}
 	if (first == LAYER_SKY) {
 		layer(g, LAYER_SKY);
-		fx_sky(g);
+		effects_sky(g);
 	}
 	if (first <= LAYER_HILLS) {
 		layer(g, LAYER_HILLS);
@@ -218,21 +222,21 @@ static void draw_land(Gfx* g, ArmsPaint* paint)
 	}
 	layer(g, LAYER_FRONT);
 	life_front(g, paint);
-	fx_mist(g);
+	effects_mist(g);
 }
 
 static void draw_water(Gfx* g, ArmsPaint* paint)
 {
 	(void) paint;
-	fx_water(g);
+	river_draw(g);
 }
 
 static void draw_river(Gfx* g, ArmsPaint* paint)
 {
 	(void) paint;
 	life_river(g);
-	life_bank(g, sc.seconds);
-	fx_weather(g);
+	life_bank(g, town.seconds);
+	effects_weather(g);
 }
 
 /* Reflections read land while the foreground paints over it. Save only
@@ -242,13 +246,13 @@ static u32* reflected[SCENE_H * 3];
 
 static int prepare_land(const Gfx* g, const Box* side, int first, int shore)
 {
-	int high = (int) (REFLECTION_TOP * sc.zoom);
+	int high = (int) (REFLECTION_TOP * town.zoom);
 	int w = g->im->w;
 	int top = g->clip.y0 > high ? g->clip.y0 : high;
 	int y;
 
 	if (!side || box_empty(side) || shore > (int) (sizeof(reflected) / sizeof(reflected[0])) ||
-		g->im->h > (int) (SCENE_H * sc.zoom) || box_empty(&g->clip) || top >= shore || g->clip.y1 <= shore) {
+		g->im->h > (int) (SCENE_H * town.zoom) || box_empty(&g->clip) || top >= shore || g->clip.y1 <= shore) {
 		return -1;
 	}
 	if (first) {
@@ -261,7 +265,7 @@ static int prepare_land(const Gfx* g, const Box* side, int first, int shore)
 			return -1;
 		}
 	}
-	else if (side->y1 > high || side->y1 > g->clip.y0 || g->clip.x1 > (int) (BANK_X * sc.zoom)) {
+	else if (side->y1 > high || side->y1 > g->clip.y0 || g->clip.x1 > (int) (BANK_X * town.zoom)) {
 		return -1;
 	}
 	/* Retain the larger buffer when the seal follows the town. */
@@ -289,15 +293,15 @@ static void save_land(const Pass* p, Box rows, int main_clip)
 
 static void draw_reflection(Gfx* g, ArmsPaint* paint)
 {
-	if (g->clip.y1 > (int) (WATER_Y * sc.zoom)) {
-		fx_water_from(g, reflected);
+	if (g->clip.y1 > (int) (WATER_Y * town.zoom)) {
+		river_draw_from(g, reflected);
 	}
 	draw_river(g, paint);
 }
 
 static void draw_surface(Gfx* g, ArmsPaint* paint)
 {
-	fx_water(g);
+	river_draw(g);
 	draw_river(g, paint);
 }
 
@@ -369,13 +373,13 @@ static void draw_band(void* data, int i)
 		if (i < CACHED_BANDS) {
 			g = band_gfx + i;
 			paint = band_paint + i;
-			gfx_reuse(g, p->g->im, sc.zoom);
+			gfx_reuse(g, p->g->im, town.zoom);
 		}
 		else {
 			g = &local;
 			paint = &spare;
 			memset(paint, 0, sizeof(*paint));
-			gfx_begin(g, p->g->im, sc.zoom);
+			gfx_begin(g, p->g->im, town.zoom);
 		}
 		g->clip = rows;
 		g->rows_above = above;
@@ -406,9 +410,9 @@ static void pass(Pass* p, int top, int low, int units, int ship, void (*draw)(Gf
 {
 	int jobs = 0;
 	int k;
-	int shore = (int) (WATER_Y * sc.zoom);
+	int shore = (int) (WATER_Y * town.zoom);
 
-	p->band = (int) (units * sc.zoom);
+	p->band = (int) (units * town.zoom);
 	p->ship = ship;
 	p->draw = draw;
 	for (k = 0; k < (p->side ? 2 : 1); k++) {
@@ -426,7 +430,7 @@ static void pass(Pass* p, int top, int low, int units, int ship, void (*draw)(Gf
 	}
 	/* Separate the reeds and heron from the swans and merchant ship. */
 	p->pairs = 0;
-	p->bank = (int) (BANK_X * sc.zoom);
+	p->bank = (int) (BANK_X * town.zoom);
 	if ((draw == draw_river || draw == draw_reflection) && p->split && p->rows[0].y1 > shore &&
 		p->rows[0].x0 < p->bank && p->rows[0].x1 > p->bank) {
 		int land = shore - p->rows[0].y0;
@@ -464,17 +468,17 @@ void scene_live(
 	void* data
 )
 {
-	int shore = (int) (WATER_Y * sc.zoom);
+	int shore = (int) (WATER_Y * town.zoom);
 	int lens = heavens_pull() > 0;
 	Pass p;
 
 	if (first) {
-		fx_ready(g->im->w);
+		effects_ready(g->im->w);
 		heavens_ready();
 	}
 	p.save_top = !lens && (first || prior) ? prepare_land(g, side, first, shore) : -1;
 	if (p.save_top >= 0) {
-		int margin = fx_water_margin();
+		int margin = river_margin();
 		int end = g->clip.x1 + margin;
 
 		/* Only copy land the river can sample. Where the margins overlap,
@@ -498,7 +502,7 @@ void scene_live(
 	/* The bottom strip reflects land that is already finished. Draw its
 	 * single band alongside the seal, then join before copying the overlap. */
 	if (!first && !side && !lens && prior && !box_empty(&g->clip) && g->clip.y0 >= shore &&
-		g->clip.y1 - g->clip.y0 <= (int) (2 * BAND_HEIGHT * sc.zoom) && g->clip.x1 <= (int) (BANK_X * sc.zoom)) {
+		g->clip.y1 - g->clip.y0 <= (int) (2 * BAND_HEIGHT * town.zoom) && g->clip.x1 <= (int) (BANK_X * town.zoom)) {
 		pass(&p, shore, g->im->h, 2 * BAND_HEIGHT, 0, draw_surface);
 		if (finish) {
 			finish(data, g->clip);
@@ -535,8 +539,8 @@ void scene_live(
 
 int scene_at(float x, float y)
 {
-	float dx = x - sc.lamp_x;
-	float dy = y - sc.lamp_y;
+	float dx = x - town.lamp_x;
+	float dy = y - town.lamp_y;
 	int what;
 
 	if (x >= 640 && y < 330) {
@@ -555,32 +559,32 @@ int scene_at(float x, float y)
 	if (what != ON_NOTHING || y > WATER_Y + 3) {
 		return what;
 	}
-	dx = x - sc.mill.x - sc.off[LAYER_HILLS];
-	dy = y - sc.mill.y;
+	dx = x - town.mill.x - town.off[LAYER_HILLS];
+	dy = y - town.mill.y;
 	if (dx * dx + dy * dy < 34 * 34) {
 		return ON_MILL;
 	}
 	if (x > 1080 && x < 1194 && y > 430 && y < 565) {
 		return ON_CRANE;
 	}
-	dx = x - sc.off[LAYER_FRONT];
+	dx = x - town.off[LAYER_FRONT];
 	if ((fabs(dx - 1063) < 14 && y > 465 && y < 515) ||
-		(dx > sc.flag.x - 4 && dx < sc.flag.x + 38 && y > sc.flag.y - 5 && y < sc.flag.y + 27)) {
+		(dx > town.flag.x - 4 && dx < town.flag.x + 38 && y > town.flag.y - 5 && y < town.flag.y + 27)) {
 		return ON_BANNER;
 	}
 	if (fabs(dx - 1062) < 15 && y > 518 && y < 558) {
 		return ON_GATE;
 	}
-	if (fabs(x - sc.clock.x - sc.off[LAYER_BACK]) < 14 && fabs(y - sc.clock.y) < 14) {
+	if (fabs(x - town.clock.x - town.off[LAYER_BACK]) < 14 && fabs(y - town.clock.y) < 14) {
 		return ON_CLOCK;
 	}
-	if (x - sc.off[LAYER_HILLS] > 1096 && y > 252 && y < 344) {
+	if (x - town.off[LAYER_HILLS] > 1096 && y > 252 && y < 344) {
 		return ON_CASTLE;
 	}
 	if (x > 878 && x < 992 && y > 190 && y < 400) {
 		return ON_CHURCH;
 	}
-	if (y >= 330 && sc.now.night > 0.3f && life_window_at(x, y)) {
+	if (y >= 330 && town.now.night > 0.3f && life_window_at(x, y)) {
 		return ON_WINDOW;
 	}
 	return y > 176 && y < 330 ? ON_CLOUD : ON_NOTHING;
@@ -595,17 +599,17 @@ void scene_click(int what, float x, float y, const Arms* arms)
 		break;
 	case ON_CASTLE:
 		heavens_dragon();
-		fx_gold(x, y, 25, 68);
+		sparks_gold(x, y, 25, 68);
 		break;
 	case ON_CLOUD:
-		fx_shower();
+		weather_shower();
 		break;
 	case ON_CHURCH:
 		life_doves();
 		break;
 	case ON_BANNER:
-		fx_gold(x, y, 35, 110);
-		fx_fireworks(arms, 6);
+		sparks_gold(x, y, 35, 110);
+		fireworks_start(arms, 6);
 		break;
 	default:
 		life_click(what, x, y);
@@ -616,12 +620,12 @@ void scene_click(int what, float x, float y, const Arms* arms)
 void scene_celebrate(const Arms* arms, float seconds)
 {
 	life_doves();
-	fx_fireworks(arms, seconds);
+	fireworks_start(arms, seconds);
 }
 
 float scene_ink(void)
 {
-	return smooth(sc.ink);
+	return smooth(town.ink);
 }
 
 int scene_fall_open(void)
@@ -631,14 +635,14 @@ int scene_fall_open(void)
 
 void scene_fall(Image* frame, Image* stage, const Arms* arms, float down)
 {
-	int dy = (int) (down * sc.zoom);
-	int band = (int) (2 * BAND_HEIGHT * sc.zoom);
+	int dy = (int) (down * town.zoom);
+	int band = (int) (2 * BAND_HEIGHT * town.zoom);
 	int end = (frame->h - dy + band - 1) / band * band;
 	Gfx g;
 
 	/* Finish the last visible band so lights just below the window still reach it.
 	 * The lens can sample even farther down. */
-	gfx_begin(&g, stage, sc.zoom);
+	gfx_begin(&g, stage, town.zoom);
 	if (heavens_pull() <= 0 && end < g.clip.y1) {
 		g.clip.y1 = end;
 	}
@@ -659,7 +663,7 @@ void scene_hole(void)
 
 int scene_lively(void)
 {
-	return sc.dim > 0.02f || sc.rain > 0.3f || heavens_pull() > 0;
+	return town.dim > 0.02f || town.rain > 0.3f || heavens_pull() > 0;
 }
 
 int scene_hole_closed(void)
@@ -672,15 +676,15 @@ int scene_hole_closed(void)
 
 float scene_gloom(void)
 {
-	float night = clampf(sc.now.night * 1.1f, 0, 1);
-	float dark = sc.dim > sc.rain * 0.3f ? sc.dim : sc.rain * 0.3f;
+	float night = clampf(town.now.night * 1.1f, 0, 1);
+	float dark = town.dim > town.rain * 0.3f ? town.dim : town.rain * 0.3f;
 
 	return night > dark ? night : dark;
 }
 
 float scene_flash(void)
 {
-	return fx_flash();
+	return effects_flash();
 }
 
 void scene_free(void)

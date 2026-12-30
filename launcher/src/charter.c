@@ -198,7 +198,7 @@ static void flower(Gfx* g, float x, float y, float r, u32 color)
 
 		gfx_ellipse(g, x + r * 0.58f * (float) cos(a), y + r * 0.58f * (float) sin(a), r * 0.46f, r * 0.46f);
 	}
-	gfx_fill(g, INK_);
+	gfx_fill(g, CHARTER_INK);
 	for (i = 0; i < 5; i++) {
 		float a = (float) i * 2 * PI / 5 - PI / 2;
 
@@ -208,7 +208,7 @@ static void flower(Gfx* g, float x, float y, float r, u32 color)
 		gfx_fill(g, color_mix(color, HEX(0xffffff), 0.6f));
 	}
 	gfx_ellipse(g, x, y, r * 0.3f, r * 0.3f);
-	gfx_fill(g, INK_);
+	gfx_fill(g, CHARTER_INK);
 	gfx_ellipse(g, x, y, r * 0.2f, r * 0.2f);
 	gfx_fill(g, HEX(0xe9b93c));
 }
@@ -268,16 +268,16 @@ void charter_vine(Gfx* g, const float* grown, int leaves)
 	gfx_cubic(g, 52, low - 12, 74, low - 16, 74, low - 2);
 	gfx_cubic(g, 74, low + 12, 50, low + 12, 50, low - 6);
 	gfx_cubic(g, 50, low - 24, 74, low - 26, stem_x(low - 34), low - 34);
-	gfx_pen(g, 1.2f, 2.8f, 2.6f, INK_);
+	gfx_pen(g, 1.2f, 2.8f, 2.6f, CHARTER_INK);
 	gfx_move(g, stem_x(low - 34), low - 34);
 	for (y = low - 38; y >= top; y -= 4) {
 		gfx_line(g, stem_x(y), y);
 	}
-	gfx_pen(g, 2.6f, 2.2f, 1, INK_);
+	gfx_pen(g, 2.6f, 2.2f, 1, CHARTER_INK);
 	gfx_move(g, stem_x(top), top);
 	gfx_cubic(g, stem_x(top) + 2, top - 18, stem_x(top) + 20, top - 20, stem_x(top) + 20, top - 8);
 	gfx_cubic(g, stem_x(top) + 20, top, stem_x(top) + 9, top, stem_x(top) + 10, top - 7);
-	gfx_pen(g, 1, 1.4f, 0.5f, INK_);
+	gfx_pen(g, 1, 1.4f, 0.5f, CHARTER_INK);
 	for (i = 0; i < leaves; i++) {
 		Matrix keep = g->m;
 		float side = i & 1 ? 1.0f : -1.0f;
@@ -293,7 +293,7 @@ void charter_vine(Gfx* g, const float* grown, int leaves)
 
 		gfx_move(g, sx, base);
 		gfx_quad(g, sx + side * 3, base - 9, tipx - side * 2, tipy + 5);
-		gfx_pen(g, 1.8f, 1.2f, 0.9f, INK_);
+		gfx_pen(g, 1.8f, 1.2f, 0.9f, CHARTER_INK);
 		/* A tendril on the other side. */
 		gfx_move(g, sx, base - gap * 0.4f);
 		gfx_cubic(
@@ -306,7 +306,7 @@ void charter_vine(Gfx* g, const float* grown, int leaves)
 			base - gap * 0.4f - 11
 		);
 		gfx_quad(g, sx - side * 5, base - gap * 0.4f - 11, sx - side * 7, base - gap * 0.4f - 7);
-		gfx_pen(g, 1.1f, 0.9f, 0.5f, color_alpha(INK_, 0.85f));
+		gfx_pen(g, 1.1f, 0.9f, 0.5f, color_alpha(CHARTER_INK, 0.85f));
 		if (i % 5 == 2) {
 			flower(g, sx - side * 14, base - gap * 0.4f - 15, 6, i % 2 ? RUBRIC : LAPIS);
 		}
@@ -330,16 +330,16 @@ void charter_vine(Gfx* g, const float* grown, int leaves)
 		}
 		leaf_path(g, r, kind);
 		gfx_line(g, 0, r * 0.72f);
-		gfx_stroke(g, 1, INK_);
+		gfx_stroke(g, 1, CHARTER_INK);
 		gfx_move(g, 0, r * 0.72f);
 		gfx_line(g, 0, -r * 0.7f);
-		gfx_pen(g, 0.9f, 0.6f, 0.3f, color_alpha(INK_, 0.75f));
+		gfx_pen(g, 0.9f, 0.6f, 0.3f, color_alpha(CHARTER_INK, 0.75f));
 		gfx_move(g, 0, r * 0.35f);
 		gfx_line(g, -r * 0.55f, r * 0.24f);
-		gfx_pen(g, 0.7f, 0.5f, 0.3f, color_alpha(INK_, 0.6f));
+		gfx_pen(g, 0.7f, 0.5f, 0.3f, color_alpha(CHARTER_INK, 0.6f));
 		gfx_move(g, 0, r * 0.35f);
 		gfx_line(g, r * 0.55f, r * 0.24f);
-		gfx_pen(g, 0.7f, 0.5f, 0.3f, color_alpha(INK_, 0.6f));
+		gfx_pen(g, 0.7f, 0.5f, 0.3f, color_alpha(CHARTER_INK, 0.6f));
 		g->m = keep;
 	}
 }
@@ -359,7 +359,7 @@ static void gold_plate(Gfx* g, float x, float y, float s, float h, float r, floa
 	int i;
 
 	gfx_round(g, x, y, s, h, r);
-	gfx_fill(g, INK_);
+	gfx_fill(g, CHARTER_INK);
 	gfx_round(g, x + 1.1f, y + 1.1f, s - 2.2f, h - 2.2f, r);
 	/* Cut out the gradient under the opaque ink, leaving its antialiased edges intact. */
 	if (g->alpha == 1 && s > 2 * inset && h > 2 * inset) {
@@ -501,7 +501,7 @@ void charter_initial(Gfx* g, float x, float y, float s, const char* letter, floa
 
 	gold_plate(g, x, y, s, s, s * 0.03f, sheen, in + s * 0.02f + 2);
 	gfx_round(g, x + in, y + in, s - 2 * in, s - 2 * in, s * 0.02f);
-	gfx_fill(g, INK_);
+	gfx_fill(g, CHARTER_INK);
 	gfx_round(g, x + in + 0.9f, y + in + 0.9f, s - 2 * in - 1.8f, s - 2 * in - 1.8f, s * 0.02f);
 	gfx_fill_linear(g, x, y, HEX(0x2b659a), x + s, y + s, HEX(0x173a60));
 	/* White vines run through the blue ground, the same again when the page is turned over. */
@@ -516,7 +516,7 @@ void charter_initial(Gfx* g, float x, float y, float s, const char* letter, floa
 		text_path(g, FACE_TITLE, size, lx + s * 0.02f, ly + s * 0.025f, letter);
 		gfx_fill(g, color_alpha(HEX(0x0b1626), 0.55f));
 		text_path(g, FACE_TITLE, size, lx, ly, letter);
-		gfx_stroke(g, s * 0.038f, INK_);
+		gfx_stroke(g, s * 0.038f, CHARTER_INK);
 		text_path(g, FACE_TITLE, size, lx, ly, letter);
 		gfx_fill_linear(
 			g,
@@ -533,13 +533,13 @@ void charter_initial(Gfx* g, float x, float y, float s, const char* letter, floa
 void charter_frame(Gfx* g, float x, float y, float w, float h, float t, float sheen)
 {
 	gfx_rect(g, x - 1.2f, y - 1.2f, w + 2.4f, h + 2.4f);
-	gfx_fill(g, INK_);
+	gfx_fill(g, CHARTER_INK);
 	if (t > 0.01f) {
 		float k = 5.5f * smooth(t);
 
 		gold_plate(g, x - k - 1, y - k - 1, w + 2 * k + 2, h + 2 * k + 2, 1.5f, sheen, k + 3);
 		gfx_rect(g, x - 1.2f, y - 1.2f, w + 2.4f, h + 2.4f);
-		gfx_fill(g, INK_);
+		gfx_fill(g, CHARTER_INK);
 	}
 }
 
@@ -575,16 +575,16 @@ void charter_tick(Gfx* g, float x, float y, float s, float t, float hover)
 	gfx_fill(g, color_alpha(HEX(0xfff8e4), 0.35f + 0.45f * hover));
 	gfx_move(g, x - 1, y + 0.5f);
 	gfx_quad(g, x + s * 0.5f, y - 0.5f, x + s + 1.4f, y + 0.3f);
-	gfx_pen(g, 1.1f, 1.5f, 0.8f, INK_);
+	gfx_pen(g, 1.1f, 1.5f, 0.8f, CHARTER_INK);
 	gfx_move(g, x + s, y - 1);
 	gfx_quad(g, x + s + 0.6f, y + s * 0.5f, x + s - 0.2f, y + s + 1.2f);
-	gfx_pen(g, 1, 1.4f, 0.8f, INK_);
+	gfx_pen(g, 1, 1.4f, 0.8f, CHARTER_INK);
 	gfx_move(g, x + s + 1, y + s);
 	gfx_quad(g, x + s * 0.5f, y + s + 0.8f, x - 1.2f, y + s - 0.3f);
-	gfx_pen(g, 1.1f, 1.5f, 0.8f, INK_);
+	gfx_pen(g, 1.1f, 1.5f, 0.8f, CHARTER_INK);
 	gfx_move(g, x + 0.2f, y + s + 1);
 	gfx_quad(g, x - 0.5f, y + s * 0.5f, x + 0.3f, y - 1.3f);
-	gfx_pen(g, 1, 1.4f, 0.8f, INK_);
+	gfx_pen(g, 1, 1.4f, 0.8f, CHARTER_INK);
 	if (t > 0.01f) {
 		float a = clampf(t / 0.35f, 0, 1);
 		float b = clampf((t - 0.35f) / 0.65f, 0, 1);
@@ -623,10 +623,10 @@ void charter_rule(Gfx* g, float x, float y, float w)
 
 	gfx_move(g, x, y);
 	gfx_line(g, m - 9, y);
-	gfx_pen(g, 0.3f, 1, 1.2f, color_alpha(INK_, 0.5f));
+	gfx_pen(g, 0.3f, 1, 1.2f, color_alpha(CHARTER_INK, 0.5f));
 	gfx_move(g, x + w, y);
 	gfx_line(g, m + 9, y);
-	gfx_pen(g, 0.3f, 1, 1.2f, color_alpha(INK_, 0.5f));
+	gfx_pen(g, 0.3f, 1, 1.2f, color_alpha(CHARTER_INK, 0.5f));
 	gfx_move(g, m - 4.6f, y);
 	gfx_line(g, m, y - 4);
 	gfx_line(g, m + 4.6f, y);
@@ -682,7 +682,7 @@ void charter_mantling(Gfx* g, float x, float y, float width)
 		gfx_cubic(g, 23, 56, 42, 43, 37, 19);
 		gfx_cubic(g, 34, 3, 49, 1, 46, 12);
 		gfx_cubic(g, 45, 16, 40, 15, 42, 10);
-		gfx_pen(g, 0.4f, 1.4f, 0.7f, INK_);
+		gfx_pen(g, 0.4f, 1.4f, 0.7f, CHARTER_INK);
 		gfx_move(g, 36, 35);
 		gfx_cubic(g, 40, 26, 47, 28, 47, 18);
 		gfx_quad(g, 50, 26, 44, 32);
@@ -705,7 +705,7 @@ void charter_mantling(Gfx* g, float x, float y, float width)
 		gfx_fill(g, RUBRIC);
 	}
 	shield_path(g, -27, -3, 54);
-	gfx_fill(g, INK_);
+	gfx_fill(g, CHARTER_INK);
 	shield_path(g, -26, -2, 52);
 	gfx_fill_linear(g, -20, 0, HEX(0xffdf7a), 23, 53, HEX(0xb47b14));
 	g->m = keep;

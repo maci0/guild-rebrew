@@ -1,10 +1,12 @@
 #include "ui.h"
 
 #include "charter.h"
-#include "effects.h"
+#include "light.h"
+#include "river.h"
 #include "scene.h"
 #include "seal.h"
 #include "sound.h"
+#include "sparks.h"
 #include "text.h"
 
 #include <emmintrin.h>
@@ -13,9 +15,9 @@
 #include <string.h>
 
 /* Columns of the text on the charter. */
-#define L 130.0f
-#define R 596.0f
-#define COL 252.0f
+#define TEXT_LEFT 130.0f
+#define TEXT_RIGHT 596.0f
+#define CONTROL_X 252.0f
 #define SEAL_X 604.0f
 #define SEAL_Y 602.0f
 #define LIST_TOP 158.0f
@@ -140,7 +142,7 @@ static struct {
 	float embers;
 	float card_hour; /* of the light on the card */
 	double heard;    /* when the last hover sounded */
-} u;
+} view;
 
 static const char* tr(int s)
 {
@@ -206,25 +208,25 @@ static void read_rules(void)
 			rules |= 1u << fix_table[i].bit;
 		}
 	}
-	if (rules == u.rules && u.code[0]) {
+	if (rules == view.rules && view.code[0]) {
 		return;
 	}
-	u.rules = rules;
-	u.copy_time = 0;
-	arms_make(&u.arms, rules);
-	arms_code(rules, u.code);
-	sprintf(legend, "SIGILLVM · GILDAE · %s · ANNO · MCD · ", u.code);
-	seal_shape(u.zoom, &u.arms, legend);
-	u.melt = 0;
-	if (u.intro >= 0 && !u.stamped) {
+	view.rules = rules;
+	view.copy_time = 0;
+	arms_make(&view.arms, rules);
+	arms_code(rules, view.code);
+	sprintf(legend, "SIGILLVM · GILDAE · %s · ANNO · MCD · ", view.code);
+	seal_shape(view.zoom, &view.arms, legend);
+	view.melt = 0;
+	if (view.intro >= 0 && !view.stamped) {
 		seal_pour(0);
 	}
 }
 
 void ui_changed(void)
 {
-	u.sheet_old = 1;
-	if (u.zoom > 0) {
+	view.sheet_old = 1;
+	if (view.zoom > 0) {
 		read_rules();
 	}
 }
@@ -233,15 +235,15 @@ void ui_notice(int string, int bad)
 {
 	ui.notice = string;
 	ui.notice_bad = bad;
-	u.sheet_old = 1;
+	view.sheet_old = 1;
 }
 
 /* ---- Controls ---- */
 
 static void spot(int id, float x, float y, float w, float h)
 {
-	if (u.spots < (int) (sizeof(u.spot) / sizeof(u.spot[0]))) {
-		Spot* s = u.spot + u.spots++;
+	if (view.spots < (int) (sizeof(view.spot) / sizeof(view.spot[0]))) {
+		Spot* s = view.spot + view.spots++;
 
 		s->id = id;
 		s->x = x;
@@ -253,13 +255,13 @@ static void spot(int id, float x, float y, float w, float h)
 
 static float pick(int id, int on)
 {
-	u.picked[id] = (unsigned char) (on != 0);
-	return clampf(u.pick[id], 0, 1);
+	view.picked[id] = (unsigned char) (on != 0);
+	return clampf(view.pick[id], 0, 1);
 }
 
 static float heading(Gfx* g, float y, int s)
 {
-	text_draw(g, FACE_LABEL, 19, L, y, ALIGN_LEFT, RUBRIC, tr(s));
+	text_draw(g, FACE_LABEL, 19, TEXT_LEFT, y, ALIGN_LEFT, RUBRIC, tr(s));
 	return y;
 }
 
@@ -268,28 +270,28 @@ static float option(Gfx* g, int id, float x, float y, const char* s, int chosen,
 {
 	float w = text_width(g, FACE_BOLD, 17, s);
 	float t = pick(id, chosen);
-	u32 c = color_mix(FADED, INK_, clampf(t + u.heat[id], 0, 1));
+	u32 c = color_mix(FADED, CHARTER_INK, clampf(t + view.heat[id], 0, 1));
 
 	spot(id, x - 11, y - 19, w + 22, 27);
 	text_draw(g, FACE_BOLD, 17, x, y, ALIGN_LEFT, faint ? color_alpha(c, 0.62f) : c, s);
 	charter_circle(g, x - 11, y - 18.5f, w + 22, 25, t, color_alpha(RUBRIC, chosen ? 1 : t * 0.7f));
 	if (!chosen) {
-		charter_flourish(g, x, y + 5, w, u.heat[id], color_alpha(RUBRIC, 0.5f));
+		charter_flourish(g, x, y + 5, w, view.heat[id], color_alpha(RUBRIC, 0.5f));
 	}
 	return x + w + 32;
 }
 
 /* An underlined word that does something at once. */
-static float link_(Gfx* g, int id, int face, float size, float x, float y, const char* s)
+static float action_link(Gfx* g, int id, int face, float size, float x, float y, const char* s)
 {
 	float w = text_width(g, face, size, s);
-	u32 c = color_mix(LAPIS, RUBRIC, u.heat[id]);
+	u32 c = color_mix(LAPIS, RUBRIC, view.heat[id]);
 
 	spot(id, x - 5, y - size, w + 10, size * 1.45f);
 	text_draw(g, face, size, x, y, ALIGN_LEFT, c, s);
 	gfx_move(g, x, y + 3.4f);
 	gfx_quad(g, x + w * 0.5f, y + 2.6f, x + w, y + 3.6f);
-	gfx_pen(g, 0.6f, 0.8f + 0.7f * u.heat[id], 0.5f, c);
+	gfx_pen(g, 0.6f, 0.8f + 0.7f * view.heat[id], 0.5f, c);
 	return x + w + 24;
 }
 
@@ -298,29 +300,29 @@ static float check(Gfx* g, int id, float x, float y, const char* s, int on)
 	float w = text_width(g, FACE_BODY, 17, s);
 
 	spot(id, x - 6, y - 18, w + 38, 26);
-	charter_tick(g, x, y - 12.5f, 14, pick(id, on), u.heat[id]);
-	text_draw(g, FACE_BODY, 17, x + 25, y, ALIGN_LEFT, INK_, s);
+	charter_tick(g, x, y - 12.5f, 14, pick(id, on), view.heat[id]);
+	text_draw(g, FACE_BODY, 17, x + 25, y, ALIGN_LEFT, CHARTER_INK, s);
 	return x + w + 25;
 }
 
 static void slider(Gfx* g, int id, float y, int label, int value)
 {
-	float x = COL;
+	float x = CONTROL_X;
 	float w = 210;
 	float at = x + w * (float) value / 127;
-	float r = 6.2f + 1.4f * u.heat[id];
+	float r = 6.2f + 1.4f * view.heat[id];
 	char text[16];
 	int i;
 
 	spot(id, x - 10, y - 17, w + 20, 25);
-	text_draw(g, FACE_BODY, 17, L, y, ALIGN_LEFT, INK_, tr(label));
+	text_draw(g, FACE_BODY, 17, TEXT_LEFT, y, ALIGN_LEFT, CHARTER_INK, tr(label));
 	for (i = 0; i <= 10; i++) {
 		gfx_rect(g, x + w * (float) i / 10 - 0.4f, y - (i % 5 ? 6.5f : 8), 0.8f, i % 5 ? 3.0f : 6.0f);
 	}
-	gfx_fill(g, color_alpha(INK_, 0.45f));
+	gfx_fill(g, color_alpha(CHARTER_INK, 0.45f));
 	gfx_move(g, x, y - 5);
 	gfx_line(g, x + w, y - 5);
-	gfx_pen(g, 0.8f, 1, 0.8f, color_alpha(INK_, 0.7f));
+	gfx_pen(g, 0.8f, 1, 0.8f, color_alpha(CHARTER_INK, 0.7f));
 	gfx_move(g, x, y - 5);
 	gfx_quad(g, (x + at) / 2, y - 5.8f, at, y - 5);
 	gfx_pen(g, 1.2f, 2.8f, 2.6f, RUBRIC);
@@ -338,9 +340,9 @@ static void slider(Gfx* g, int id, float y, int label, int value)
 static void field(Gfx* g, int which, float x, float y, float w, int used)
 {
 	int id = ID_FIELD + which;
-	int on = u.edit == which;
+	int on = view.edit == which;
 	const char* s = ui.field[which];
-	u32 line = color_mix(HEX(0x856d4f), RUBRIC, on ? 1 : u.heat[id]);
+	u32 line = color_mix(HEX(0x856d4f), RUBRIC, on ? 1 : view.heat[id]);
 	Box keep = g->clip;
 	float at = 0;
 
@@ -349,11 +351,11 @@ static void field(Gfx* g, int which, float x, float y, float w, int used)
 		float spare = text_width(g, FACE_ITALIC, 18, s) - w + 2;
 
 		/* A long text moves so that the caret stays in sight. */
-		memcpy(head, s, (size_t) u.caret);
-		head[u.caret] = 0;
+		memcpy(head, s, (size_t) view.caret);
+		head[view.caret] = 0;
 		at = text_width(g, FACE_ITALIC, 18, head);
-		u.slide = clampf(u.slide, at - w + 2, at > 14 ? at - 14 : 0);
-		u.slide = clampf(u.slide, 0, spare > 0 ? spare : 0);
+		view.slide = clampf(view.slide, at - w + 2, at > 14 ? at - 14 : 0);
+		view.slide = clampf(view.slide, 0, spare > 0 ? spare : 0);
 	}
 	spot(id, x - 4, y - 19, w + 8, 26);
 	gfx_rect(g, x - 3, y - 17, w + 6, 22);
@@ -361,17 +363,17 @@ static void field(Gfx* g, int which, float x, float y, float w, int used)
 		g,
 		0,
 		y - 17,
-		color_alpha(HEX(0xffefc4), 0.12f + 0.3f * u.heat[id]),
+		color_alpha(HEX(0xffefc4), 0.12f + 0.3f * view.heat[id]),
 		0,
 		y + 5,
-		color_alpha(HEX(0xfff3d2), on ? 0.85f : 0.55f + 0.3f * u.heat[id])
+		color_alpha(HEX(0xfff3d2), on ? 0.85f : 0.55f + 0.3f * view.heat[id])
 	);
 	gfx_rect(g, x - 3, y + 4.5f, w + 6, on ? 1.4f : 1);
 	gfx_fill(g, line);
 	gfx_clip(g, x - 3, y - 17, w + 6, 24);
-	text_draw(g, FACE_ITALIC, 18, x - (on ? u.slide : 0), y, ALIGN_LEFT, used || on ? INK_ : FADED, s);
-	if (on && u.blink < 0.55f) {
-		gfx_rect(g, x + at - u.slide + 0.4f, y - 14, 1.3f, 18);
+	text_draw(g, FACE_ITALIC, 18, x - (on ? view.slide : 0), y, ALIGN_LEFT, used || on ? CHARTER_INK : FADED, s);
+	if (on && view.blink < 0.55f) {
+		gfx_rect(g, x + at - view.slide + 0.4f, y - 14, 1.3f, 18);
 		gfx_fill(g, RUBRIC);
 	}
 	g->clip = keep;
@@ -386,24 +388,24 @@ static void card(Gfx* g, float x, float y, float size, int classic)
 
 	gfx_translate(g, x, y);
 	gfx_scale(g, size, size);
-	gfx_picture(g, scene_card(classic, classic ? 12.0f : u.card_hour), 0, 0);
+	gfx_picture(g, scene_card(classic, classic ? 12.0f : view.card_hour), 0, 0);
 	g->m = keep;
 }
 
 const char* ui_rules_code(void)
 {
-	return u.code;
+	return view.code;
 }
 
 void ui_copy_result(int success)
 {
-	u.copied = success;
-	u.copy_time = 2;
-	u.sheet_old = 1;
+	view.copied = success;
+	view.copy_time = 2;
+	view.sheet_old = 1;
 	if (success) {
 		sound_play(SOUND_TICK, 0.45f, -0.3f);
 		if (ui.motion) {
-			fx_gold(ui.page == PAGE_PLAY ? 180.0f : 559.0f, ui.page == PAGE_PLAY ? 524.0f : 204.0f, 12, 38);
+			sparks_gold(ui.page == PAGE_PLAY ? 180.0f : 559.0f, ui.page == PAGE_PLAY ? 524.0f : 204.0f, 12, 38);
 		}
 	}
 }
@@ -411,21 +413,21 @@ void ui_copy_result(int success)
 static void badge(Gfx* g, float cx, float y, float w)
 {
 	charter_mantling(g, cx, y, w);
-	u.badge.design = &u.arms;
-	arms_draw(g, &u.badge, cx - w / 2, y, w, HEX(0xffffff), 0);
+	view.badge.design = &view.arms;
+	arms_draw(g, &view.badge, cx - w / 2, y, w, HEX(0xffffff), 0);
 }
 
 static void rule_seal(Gfx* g, int compact)
 {
 	float cx = compact ? 559.0f : 180.0f;
 	float baseline = compact ? 235.0f : 518.0f;
-	float x = COL;
+	float x = CONTROL_X;
 	float action = 387;
 	int label = compact ? S_COPY : S_COPY_CODE;
 	const char* word;
 
-	if (u.copy_time > 0) {
-		label = u.copied ? S_COPIED : S_RETRY;
+	if (view.copy_time > 0) {
+		label = view.copied ? S_COPIED : S_RETRY;
 	}
 	word = tr(label);
 	if (compact) {
@@ -434,21 +436,30 @@ static void rule_seal(Gfx* g, int compact)
 		action = cx - text_width(g, FACE_BODY, 15, word) / 2;
 	}
 	else {
-		text_draw(g, FACE_LABEL, 19, COL, baseline, ALIGN_LEFT, RUBRIC, tr(S_RULES));
+		text_draw(g, FACE_LABEL, 19, CONTROL_X, baseline, ALIGN_LEFT, RUBRIC, tr(S_RULES));
 		x += text_width(g, FACE_LABEL, 19, tr(S_RULES)) + 13;
 	}
-	text_draw(g, FACE_BOLD, compact ? 16.0f : 19.0f, x, baseline, compact ? ALIGN_CENTER : ALIGN_LEFT, INK_, u.code);
-	link_(g, ID_COPY, FACE_BODY, 15, action, baseline + (compact ? 20 : 0), word);
+	text_draw(
+		g,
+		FACE_BOLD,
+		compact ? 16.0f : 19.0f,
+		x,
+		baseline,
+		compact ? ALIGN_CENTER : ALIGN_LEFT,
+		CHARTER_INK,
+		view.code
+	);
+	action_link(g, ID_COPY, FACE_BODY, 15, action, baseline + (compact ? 20 : 0), word);
 }
 
 static float play_sheen(void)
 {
-	return u.inside ? clampf((u.mouse.x - 60) / 900, 0, 1) : 0.35f + 0.2f * (float) sin(u.seconds * 0.4f);
+	return view.inside ? clampf((view.mouse.x - 60) / 900, 0, 1) : 0.35f + 0.2f * (float) sin(view.seconds * 0.4f);
 }
 
 static float card_x(int i)
 {
-	return L + 5 + (float) i * 240;
+	return TEXT_LEFT + 5 + (float) i * 240;
 }
 
 /* The three ornaments occupy separate rows. Keep the two miniatures
@@ -456,7 +467,7 @@ static float card_x(int i)
 static void play_art(void* data, int part)
 {
 	const Gfx* page = (const Gfx*) data;
-	Gfx* g = u.ornaments + part;
+	Gfx* g = view.ornaments + part;
 	const Game* game = ui_game();
 	int i;
 
@@ -464,7 +475,7 @@ static void play_art(void* data, int part)
 	g->m = page->m;
 	g->alpha = page->alpha;
 	if (part == PLAY_INITIAL) {
-		charter_initial(g, L, 122, 76, tr(S_INITIAL), u.sheen, &u.initial);
+		charter_initial(g, TEXT_LEFT, 122, 76, tr(S_INITIAL), view.sheen, &view.initial);
 		return;
 	}
 	if (part == PLAY_BADGE) {
@@ -473,11 +484,11 @@ static void play_art(void* data, int part)
 	}
 	for (i = 0; i < 2; i++) {
 		float cx = card_x(i);
-		float t = clampf(u.pick[ID_EDITION + i], 0, 1);
-		float lift = u.heat[ID_EDITION + i];
+		float t = clampf(view.pick[ID_EDITION + i], 0, 1);
+		float lift = view.heat[ID_EDITION + i];
 		int gone = game && !game->exe[i][0];
 
-		charter_frame(g, cx, 256, SCENE_CARD_W, SCENE_CARD_H, t, u.sheen);
+		charter_frame(g, cx, 256, SCENE_CARD_W, SCENE_CARD_H, t, view.sheen);
 		card(g, cx, 256, 1, i == EDITION_CLASSIC);
 		if (t < 0.99f || gone) {
 			gfx_rect(g, cx, 256, SCENE_CARD_W, SCENE_CARD_H);
@@ -493,13 +504,24 @@ static void page_play(Gfx* g)
 	float x;
 	int i;
 
-	u.sheen = play_sheen();
-	u.card_season = ui.season;
+	view.sheen = play_sheen();
+	view.card_season = ui.season;
 	gfx_each(play_art, g, PLAY_ORNAMENTS);
-	text_block(g, FACE_ITALIC, 18, L + 86, 137, R - L - 86, 21.5f, INK_, tr(S_PREAMBLE), 1);
+	text_block(
+		g,
+		FACE_ITALIC,
+		18,
+		TEXT_LEFT + 86,
+		137,
+		TEXT_RIGHT - TEXT_LEFT - 86,
+		21.5f,
+		CHARTER_INK,
+		tr(S_PREAMBLE),
+		1
+	);
 
 	heading(g, 230, S_LANGUAGE);
-	x = option(g, ID_LANGUAGE, COL, 230, "English", ui.language == ENGLISH, ui.chosen[ENGLISH] < 0);
+	x = option(g, ID_LANGUAGE, CONTROL_X, 230, "English", ui.language == ENGLISH, ui.chosen[ENGLISH] < 0);
 	option(g, ID_LANGUAGE + 1, x, 230, "Deutsch", ui.language == GERMAN, ui.chosen[GERMAN] < 0);
 
 	for (i = 0; i < 2; i++) {
@@ -516,7 +538,7 @@ static void page_play(Gfx* g)
 			cx,
 			366,
 			ALIGN_LEFT,
-			color_mix(INK_, RUBRIC, t),
+			color_mix(CHARTER_INK, RUBRIC, t),
 			tr(i == EDITION_TL ? S_TL : S_CLASSIC)
 		);
 		text_block(
@@ -527,17 +549,17 @@ static void page_play(Gfx* g)
 			384,
 			w,
 			16.5f,
-			color_mix(FADED, INK_, t),
+			color_mix(FADED, CHARTER_INK, t),
 			gone ? tr(S_NO_EDITION) : tr(i == EDITION_TL ? S_TL_TEXT : S_CLASSIC_TEXT),
 			1
 		);
 	}
 
 	heading(g, 438, S_SCREEN);
-	x = option(g, ID_SCREEN, COL, 438, tr(S_FULL), ui.set[SET_FULL], 0);
+	x = option(g, ID_SCREEN, CONTROL_X, 438, tr(S_FULL), ui.set[SET_FULL], 0);
 	option(g, ID_SCREEN + 1, x, 438, tr(S_WINDOW), !ui.set[SET_FULL], 0);
 	heading(g, 474, S_SIZE);
-	for (x = COL, i = 0; i < 3; i++) {
+	for (x = CONTROL_X, i = 0; i < 3; i++) {
 		x = option(g, ID_SIZE + i, x, 474, sizes[i], ui.set[SET_SIZE] == i, 0) - 4;
 	}
 
@@ -546,18 +568,18 @@ static void page_play(Gfx* g)
 		char blazon[200];
 		int lines;
 
-		arms_blazon(&u.arms, ui.german, blazon);
-		lines = text_block(g, FACE_ITALIC, 16, COL, 539, 250, 18, INK_, blazon, 1);
+		arms_blazon(&view.arms, ui.german, blazon);
+		lines = text_block(g, FACE_ITALIC, 16, CONTROL_X, 539, 250, 18, CHARTER_INK, blazon, 1);
 		text_block(
 			g,
 			FACE_BODY,
 			14.5f,
-			COL,
+			CONTROL_X,
 			541 + (float) lines * 18,
 			250,
 			16.5f,
 			FADED,
-			tr(u.rules ? S_RULES_TEXT : S_RULES_NONE),
+			tr(view.rules ? S_RULES_TEXT : S_RULES_NONE),
 			1
 		);
 	}
@@ -569,15 +591,15 @@ static void play_line(Gfx* g)
 	const char* word = tr(S_PLAY);
 	float w = text_width(g, FACE_TITLE, 52, word);
 	float x = 508 - w;
-	float hot = u.heat[ID_PLAY];
+	float hot = view.heat[ID_PLAY];
 	char text[160];
-	u32 c = INK_;
+	u32 c = CHARTER_INK;
 	int link = 0;
 
 	spot(ID_PLAY, x - 12, 610, 700 - x, 74);
 	if (ui.state == STATE_IDLE && ui.notice >= 0) {
 		strcpy(text, tr(ui.notice));
-		c = ui.notice_bad ? RUBRIC : INK_;
+		c = ui.notice_bad ? RUBRIC : CHARTER_INK;
 	}
 	else if (ui.state != STATE_IDLE) {
 		strcpy(text, tr(ui.state == STATE_STARTING ? S_STARTING : S_RUNNING));
@@ -607,32 +629,32 @@ static void play_line(Gfx* g)
 		sprintf(text, tr(n == 0 ? S_READY_NONE : n == 1 ? S_READY_ONE : S_READY), n);
 	}
 	{
-		int lines = text_block(g, FACE_BODY, 15.5f, L, 0, x - L - 24, 18, c, text, 0);
+		int lines = text_block(g, FACE_BODY, 15.5f, TEXT_LEFT, 0, x - TEXT_LEFT - 24, 18, c, text, 0);
 		float y = 658 - (float) (lines - 1 + link) * 18;
 
-		text_block(g, FACE_BODY, 15.5f, L, y, x - L - 24, 18, c, text, 1);
+		text_block(g, FACE_BODY, 15.5f, TEXT_LEFT, y, x - TEXT_LEFT - 24, 18, c, text, 1);
 		if (link) {
-			link_(g, ID_MISSING, FACE_BODY, 15.5f, L, 660, tr(S_MISSING_LINK));
+			action_link(g, ID_MISSING, FACE_BODY, 15.5f, TEXT_LEFT, 660, tr(S_MISSING_LINK));
 		}
 	}
-	text_draw(g, FACE_TITLE, 52, x, 660, ALIGN_LEFT, color_mix(game ? INK_ : FADED, RUBRIC, hot), word);
+	text_draw(g, FACE_TITLE, 52, x, 660, ALIGN_LEFT, color_mix(game ? CHARTER_INK : FADED, RUBRIC, hot), word);
 	charter_flourish(g, x, 670, 508 - x, 1, color_alpha(RUBRIC, 0.35f + 0.65f * hot));
 }
 
 static void fade_edge(float y0, float y1)
 {
 	/* The list sinks into the parchment from y0, where it shows, to y1, where it is gone. */
-	int a = (int) (((y0 < y1 ? y0 : y1) - SHEET_Y) * u.zoom);
-	int b = (int) (((y0 < y1 ? y1 : y0) - SHEET_Y) * u.zoom);
-	int from = (int) ((117 - SHEET_X) * u.zoom);
-	int to = (int) ((606 - SHEET_X) * u.zoom);
+	int a = (int) (((y0 < y1 ? y0 : y1) - SHEET_Y) * view.zoom);
+	int b = (int) (((y0 < y1 ? y1 : y0) - SHEET_Y) * view.zoom);
+	int from = (int) ((117 - SHEET_X) * view.zoom);
+	int to = (int) ((606 - SHEET_X) * view.zoom);
 	int y;
 	int x;
 
-	for (y = a; y < b && y < u.sheet.h; y++) {
+	for (y = a; y < b && y < view.sheet.h; y++) {
 		float t = (float) (y - a) / (float) (b - a);
-		u32* o = u.sheet.px + y * u.sheet.w;
-		const u32* p = u.paper.px + y * u.sheet.w;
+		u32* o = view.sheet.px + y * view.sheet.w;
+		const u32* p = view.paper.px + y * view.sheet.w;
 
 		if (y0 > y1) {
 			t = 1 - t;
@@ -645,19 +667,19 @@ static void fade_edge(float y0, float y1)
 
 static void scroll_bar(Gfx* g, float top, float low)
 {
-	float share = (low - top) / (low - top + u.scroll_max);
+	float share = (low - top) / (low - top + view.scroll_max);
 	float h = (low - top) * share;
-	float y = top + (low - top - h) * (u.scroll_max > 0 ? u.scroll / u.scroll_max : 0);
+	float y = top + (low - top - h) * (view.scroll_max > 0 ? view.scroll / view.scroll_max : 0);
 
-	if (u.scroll_max < 1) {
+	if (view.scroll_max < 1) {
 		return;
 	}
 	spot(ID_SCROLL, SCROLL_X - 7, top, 14, low - top);
 	gfx_rect(g, SCROLL_X - 0.4f, top, 0.8f, low - top);
-	gfx_fill(g, color_alpha(INK_, 0.35f));
+	gfx_fill(g, color_alpha(CHARTER_INK, 0.35f));
 	gfx_move(g, SCROLL_X, y);
 	gfx_quad(g, SCROLL_X + 0.5f, y + h / 2, SCROLL_X - 0.2f, y + h);
-	gfx_pen(g, 1.6f, 4.7f + 1.4f * u.heat[ID_SCROLL], 1.6f, RUBRIC);
+	gfx_pen(g, 1.6f, 4.7f + 1.4f * view.heat[ID_SCROLL], 1.6f, RUBRIC);
 }
 
 static void page_fixes(Gfx* g)
@@ -670,29 +692,29 @@ static void page_fixes(Gfx* g)
 	Box keep = g->clip;
 
 	sprintf(text, tr(S_FIXES_ON), active_fixes(), fix_count);
-	text_draw(g, FACE_BODY, 17, L, 134, ALIGN_LEFT, INK_, text);
-	x = R - 4 - text_width(g, FACE_BODY, 16, tr(S_RECOMMENDED)) - text_width(g, FACE_BODY, 16, tr(S_ALL)) -
+	text_draw(g, FACE_BODY, 17, TEXT_LEFT, 134, ALIGN_LEFT, CHARTER_INK, text);
+	x = TEXT_RIGHT - 4 - text_width(g, FACE_BODY, 16, tr(S_RECOMMENDED)) - text_width(g, FACE_BODY, 16, tr(S_ALL)) -
 		text_width(g, FACE_BODY, 16, tr(S_NONE)) - 48;
-	x = link_(g, ID_RECOMMENDED, FACE_BODY, 16, x, 134, tr(S_RECOMMENDED));
-	x = link_(g, ID_ALL, FACE_BODY, 16, x, 134, tr(S_ALL));
-	link_(g, ID_NO_FIX, FACE_BODY, 16, x, 134, tr(S_NONE));
+	x = action_link(g, ID_RECOMMENDED, FACE_BODY, 16, x, 134, tr(S_RECOMMENDED));
+	x = action_link(g, ID_ALL, FACE_BODY, 16, x, 134, tr(S_ALL));
+	action_link(g, ID_NO_FIX, FACE_BODY, 16, x, 134, tr(S_NONE));
 	rule_seal(g, 1);
 
 	gfx_clip(g, 118, LIST_TOP - 10, 490, LIST_LOW - LIST_TOP + 10);
-	y = LIST_TOP + 14 - u.scroll;
+	y = LIST_TOP + 14 - view.scroll;
 	for (pass = 0; pass < 2; pass++) {
 		heading(g, y, pass ? S_RULE : S_COMFORT);
 		text_draw(
 			g,
 			FACE_ITALIC,
 			15.5f,
-			L + text_width(g, FACE_LABEL, 19, tr(pass ? S_RULE : S_COMFORT)) + 12,
+			TEXT_LEFT + text_width(g, FACE_LABEL, 19, tr(pass ? S_RULE : S_COMFORT)) + 12,
 			y,
 			ALIGN_LEFT,
 			FADED,
 			""
 		);
-		text_draw(g, FACE_ITALIC, 15.5f, L, y + 19, ALIGN_LEFT, FADED, tr(pass ? S_RULE_TEXT : S_COMFORT_TEXT));
+		text_draw(g, FACE_ITALIC, 15.5f, TEXT_LEFT, y + 19, ALIGN_LEFT, FADED, tr(pass ? S_RULE_TEXT : S_COMFORT_TEXT));
 		y += 46;
 		for (i = 0; i < fix_count; i++) {
 			const Fix* f = fix_table + i;
@@ -705,30 +727,30 @@ static void page_fixes(Gfx* g)
 			if (f->rule != pass) {
 				continue;
 			}
-			lines = text_block(g, FACE_BODY, 15, L + 28, y, wide, 17.5f, 0, f->text[ui.german], 0);
+			lines = text_block(g, FACE_BODY, 15, TEXT_LEFT + 28, y, wide, 17.5f, 0, f->text[ui.german], 0);
 			h = 22 + (float) lines * 17.5f;
 			if (y > LIST_TOP - 40 - h && y < LIST_LOW + 30) {
-				float heat = u.heat[id];
-				u32 c = can ? INK_ : FADED;
+				float heat = view.heat[id];
+				u32 c = can ? CHARTER_INK : FADED;
 
 				if (can) {
 					float top = y - 17 < LIST_TOP - 8 ? LIST_TOP - 8 : y - 17;
 					float end = y - 17 + h > LIST_LOW ? LIST_LOW : y - 17 + h;
 
 					if (end > top + 6) {
-						spot(id, L - 6, top, wide + 40, end - top);
+						spot(id, TEXT_LEFT - 6, top, wide + 40, end - top);
 					}
 				}
 				if (heat > 0.01f) {
-					gfx_round(g, L - 8, y - 18, wide + 44, h + 1, 5);
+					gfx_round(g, TEXT_LEFT - 8, y - 18, wide + 44, h + 1, 5);
 					gfx_fill(g, color_alpha(HEX(0xfff6dc), 0.55f * heat));
 				}
-				charter_tick(g, L, y - 13, 15, can ? pick(id, ui.fix_on[i]) : 0, heat);
+				charter_tick(g, TEXT_LEFT, y - 13, 15, can ? pick(id, ui.fix_on[i]) : 0, heat);
 				text_draw(
 					g,
 					FACE_BOLD,
 					17,
-					L + 28,
+					TEXT_LEFT + 28,
 					y,
 					ALIGN_LEFT,
 					color_mix(c, RUBRIC, heat * 0.8f),
@@ -739,7 +761,7 @@ static void page_fixes(Gfx* g)
 						g,
 						FACE_ITALIC,
 						14,
-						L + 28 + text_width(g, FACE_BOLD, 17, f->title[ui.german]) + 10,
+						TEXT_LEFT + 28 + text_width(g, FACE_BOLD, 17, f->title[ui.german]) + 10,
 						y,
 						ALIGN_LEFT,
 						FADED,
@@ -750,11 +772,11 @@ static void page_fixes(Gfx* g)
 					g,
 					FACE_BODY,
 					15,
-					L + 28,
+					TEXT_LEFT + 28,
 					y + 18.5f,
 					wide,
 					17.5f,
-					color_mix(FADED, INK_, can ? 0.35f + 0.5f * heat : 0),
+					color_mix(FADED, CHARTER_INK, can ? 0.35f + 0.5f * heat : 0),
 					f->text[ui.german],
 					1
 				);
@@ -763,9 +785,9 @@ static void page_fixes(Gfx* g)
 		}
 		y += 16;
 	}
-	u.scroll_max = y + u.scroll - LIST_LOW - 6;
-	if (u.scroll_max < 0) {
-		u.scroll_max = 0;
+	view.scroll_max = y + view.scroll - LIST_LOW - 6;
+	if (view.scroll_max < 0) {
+		view.scroll_max = 0;
 	}
 	g->clip = keep;
 	fade_edge(LIST_TOP + 4, LIST_TOP - 10);
@@ -785,29 +807,29 @@ static void page_settings(Gfx* g)
 	slider(g, ID_SLIDER + 3, 252, S_SPEECH, ui.set[SET_SPEECH]);
 
 	heading(g, 296, S_HABITS);
-	check(g, ID_INTRO, L, 322, tr(S_INTRO), ui.set[SET_INTRO]);
-	check(g, ID_TOOLTIPS, L, 350, tr(S_TOOLTIPS), ui.set[SET_TOOLTIPS]);
-	check(g, ID_INVERT, L, 378, tr(S_INVERT), ui.set[SET_INVERT]);
+	check(g, ID_INTRO, TEXT_LEFT, 322, tr(S_INTRO), ui.set[SET_INTRO]);
+	check(g, ID_TOOLTIPS, TEXT_LEFT, 350, tr(S_TOOLTIPS), ui.set[SET_TOOLTIPS]);
+	check(g, ID_INVERT, TEXT_LEFT, 378, tr(S_INVERT), ui.set[SET_INVERT]);
 
 	heading(g, 422, S_NETWORK);
-	text_draw(g, FACE_BODY, 17, L, 450, ALIGN_LEFT, INK_, tr(S_NAME));
-	field(g, FIELD_NAME, COL - 28, 450, 130, 1);
-	text_draw(g, FACE_BODY, 17, COL + 118, 450, ALIGN_LEFT, INK_, tr(S_FAMILY));
-	x = COL + 118 + text_width(g, FACE_BODY, 17, tr(S_FAMILY)) + 12;
-	field(g, FIELD_FAMILY, x, 450, R - 8 - x, 1);
-	check(g, ID_JOIN, L, 484, tr(S_JOIN), ui.join);
-	text_draw(g, FACE_BODY, 17, L + 25, 514, ALIGN_LEFT, ui.join ? INK_ : FADED, tr(S_ADDRESS));
-	x = L + 25 + text_width(g, FACE_BODY, 17, tr(S_ADDRESS)) + 10;
+	text_draw(g, FACE_BODY, 17, TEXT_LEFT, 450, ALIGN_LEFT, CHARTER_INK, tr(S_NAME));
+	field(g, FIELD_NAME, CONTROL_X - 28, 450, 130, 1);
+	text_draw(g, FACE_BODY, 17, CONTROL_X + 118, 450, ALIGN_LEFT, CHARTER_INK, tr(S_FAMILY));
+	x = CONTROL_X + 118 + text_width(g, FACE_BODY, 17, tr(S_FAMILY)) + 12;
+	field(g, FIELD_FAMILY, x, 450, TEXT_RIGHT - 8 - x, 1);
+	check(g, ID_JOIN, TEXT_LEFT, 484, tr(S_JOIN), ui.join);
+	text_draw(g, FACE_BODY, 17, TEXT_LEFT + 25, 514, ALIGN_LEFT, ui.join ? CHARTER_INK : FADED, tr(S_ADDRESS));
+	x = TEXT_LEFT + 25 + text_width(g, FACE_BODY, 17, tr(S_ADDRESS)) + 10;
 	field(g, FIELD_ADDRESS, x, 514, 150, ui.join);
 	x += 170;
-	text_draw(g, FACE_BODY, 17, x, 514, ALIGN_LEFT, ui.join ? INK_ : FADED, tr(S_PORT));
+	text_draw(g, FACE_BODY, 17, x, 514, ALIGN_LEFT, ui.join ? CHARTER_INK : FADED, tr(S_PORT));
 	field(g, FIELD_PORT, x + text_width(g, FACE_BODY, 17, tr(S_PORT)) + 10, 514, 52, ui.join);
 
 	heading(g, 558, S_LAUNCHER);
-	check(g, ID_MOTION, L, 584, tr(S_MOTION), ui.motion);
-	check(g, ID_SOUND, COL + 118, 584, tr(S_SOUNDS), ui.sound);
+	check(g, ID_MOTION, TEXT_LEFT, 584, tr(S_MOTION), ui.motion);
+	check(g, ID_SOUND, CONTROL_X + 118, 584, tr(S_SOUNDS), ui.sound);
 	if (!game) {
-		text_block(g, FACE_ITALIC, 15.5f, L, 608, 370, 18, RUBRIC, tr(S_NEEDS_GAME), 1);
+		text_block(g, FACE_ITALIC, 15.5f, TEXT_LEFT, 608, 370, 18, RUBRIC, tr(S_NEEDS_GAME), 1);
 	}
 }
 
@@ -815,14 +837,14 @@ static void page_settings(Gfx* g)
 static void draw_path(Gfx* g, float x, float y, float width, u32 color, const char* folder)
 {
 	char text[280];
-	const char* tail_ = folder;
+	const char* rest = folder;
 
 	if (text_width(g, FACE_BODY, 15, folder) <= width || strlen(folder) < 4) {
 		text_draw(g, FACE_BODY, 15, x, y, ALIGN_LEFT, color, folder);
 		return;
 	}
-	for (tail_ = strchr(folder + 3, '\\'); tail_; tail_ = strchr(tail_ + 1, '\\')) {
-		sprintf(text, "%.3s…%s", folder, tail_);
+	for (rest = strchr(folder + 3, '\\'); rest; rest = strchr(rest + 1, '\\')) {
+		sprintf(text, "%.3s…%s", folder, rest);
 		if (text_width(g, FACE_BODY, 15, text) <= width) {
 			text_draw(g, FACE_BODY, 15, x, y, ALIGN_LEFT, color, text);
 			return;
@@ -837,21 +859,32 @@ static void page_games(Gfx* g)
 	float pitch;
 	int i;
 
-	text_draw(g, FACE_ITALIC, 16, L, 134, ALIGN_LEFT, FADED, tr(S_GAMES_TEXT));
+	text_draw(g, FACE_ITALIC, 16, TEXT_LEFT, 134, ALIGN_LEFT, FADED, tr(S_GAMES_TEXT));
 	if (!ui.games) {
-		charter_frame(g, L + 92, 176, 1.32f * SCENE_CARD_W, 1.32f * SCENE_CARD_H, 1, 0.5f);
-		card(g, L + 92, 176, 1.32f, 0);
+		charter_frame(g, TEXT_LEFT + 92, 176, 1.32f * SCENE_CARD_W, 1.32f * SCENE_CARD_H, 1, 0.5f);
+		card(g, TEXT_LEFT + 92, 176, 1.32f, 0);
 		text_draw(
 			g,
 			FACE_LABEL,
 			26,
-			(L + R) / 2,
+			(TEXT_LEFT + TEXT_RIGHT) / 2,
 			350,
 			ALIGN_CENTER,
-			INK_,
+			CHARTER_INK,
 			tr(ui.searching ? S_SEARCHING : S_GAMES_EMPTY)
 		);
-		text_block(g, FACE_BODY, 17, L + 40, 380, R - L - 80, 21, INK_, tr(S_GAMES_HOW), 1);
+		text_block(
+			g,
+			FACE_BODY,
+			17,
+			TEXT_LEFT + 40,
+			380,
+			TEXT_RIGHT - TEXT_LEFT - 80,
+			21,
+			CHARTER_INK,
+			tr(S_GAMES_HOW),
+			1
+		);
 		y = 470;
 	}
 	/* Many games share the room above the seal: their rows lose the third line. */
@@ -864,39 +897,39 @@ static void page_games(Gfx* g)
 		/* One copy starts: the chosen one of the chosen language. */
 		int used = ui.language == game->language && ui.chosen[game->language] == i;
 		float t = pick(id, used);
-		float heat = u.heat[id];
-		float right = R - 6 - text_width(g, FACE_BODY, 15, tr(S_OPEN));
+		float heat = view.heat[id];
+		float right = TEXT_RIGHT - 6 - text_width(g, FACE_BODY, 15, tr(S_OPEN));
 		float links = game->by_hand ? right - text_width(g, FACE_BODY, 15, tr(S_FORGET)) - 20 : right;
 		const char* title = game->language == GERMAN ? "Die Gilde · Gold-Edition" : "The Guild · Gold Edition";
 		char line[200];
 
-		spot(id, L - 6, y - 18, R - L + 4, pitch - 6);
+		spot(id, TEXT_LEFT - 6, y - 18, TEXT_RIGHT - TEXT_LEFT + 4, pitch - 6);
 		if (i) {
-			gfx_move(g, L + 56, y - 24);
-			gfx_line(g, R - 4, y - 24);
+			gfx_move(g, TEXT_LEFT + 56, y - 24);
+			gfx_line(g, TEXT_RIGHT - 4, y - 24);
 			gfx_stroke(g, 0.7f, color_alpha(HEX(0x856d4f), 0.34f));
 		}
 		if (heat > 0.01f) {
-			gfx_round(g, L - 8, y - 20, R - L + 8, pitch - 7, 5);
+			gfx_round(g, TEXT_LEFT - 8, y - 20, TEXT_RIGHT - TEXT_LEFT + 8, pitch - 7, 5);
 			gfx_fill(g, color_alpha(HEX(0xfff6dc), 0.55f * heat));
 		}
 		/* The language as a small initial, gilded on the copy that starts. */
-		charter_frame(g, L + 4, y - 14, 34, 34, t, 0.5f);
-		gfx_rect(g, L + 4, y - 14, 34, 34);
-		gfx_fill_linear(g, L, y - 14, HEX(0x2b659a), L + 34, y + 20, HEX(0x173a60));
+		charter_frame(g, TEXT_LEFT + 4, y - 14, 34, 34, t, 0.5f);
+		gfx_rect(g, TEXT_LEFT + 4, y - 14, 34, 34);
+		gfx_fill_linear(g, TEXT_LEFT, y - 14, HEX(0x2b659a), TEXT_LEFT + 34, y + 20, HEX(0x173a60));
 		text_draw(
 			g,
 			FACE_TITLE,
 			24,
-			L + 21,
+			TEXT_LEFT + 21,
 			y + 11.5f,
 			ALIGN_CENTER,
 			PARCHMENT,
 			game->language == GERMAN ? "DE" : "EN"
 		);
-		text_draw(g, FACE_BOLD, 18, L + 56, y, ALIGN_LEFT, color_mix(INK_, RUBRIC, heat * 0.8f), title);
+		text_draw(g, FACE_BOLD, 18, TEXT_LEFT + 56, y, ALIGN_LEFT, color_mix(CHARTER_INK, RUBRIC, heat * 0.8f), title);
 		if (used) {
-			float at = L + 56 + text_width(g, FACE_BOLD, 18, title) + 13;
+			float at = TEXT_LEFT + 56 + text_width(g, FACE_BOLD, 18, title) + 13;
 
 			if (at + 25 + text_width(g, FACE_ITALIC, 15.5f, tr(S_IN_USE)) < links) {
 				text_draw(
@@ -915,10 +948,26 @@ static void page_games(Gfx* g)
 			gfx_quad(g, at + 6, y - 7.6f, at + 11.4f, y - 13.4f);
 			gfx_pen(g, 1.2f, 2.8f, 0.8f, color_alpha(RUBRIC, clampf(t, 0, 1)));
 		}
-		draw_path(g, L + 56, y + 19, R - L - 62, color_mix(FADED, INK_, 0.5f), game->folder);
+		draw_path(
+			g,
+			TEXT_LEFT + 56,
+			y + 19,
+			TEXT_RIGHT - TEXT_LEFT - 62,
+			color_mix(FADED, CHARTER_INK, 0.5f),
+			game->folder
+		);
 		if (pitch > 60) {
 			if (game->broken_paths) {
-				text_draw_fit(g, FACE_ITALIC, 15, L + 56, y + 37, R - L - 62, RUBRIC, tr(S_REPAIR));
+				text_draw_fit(
+					g,
+					FACE_ITALIC,
+					15,
+					TEXT_LEFT + 56,
+					y + 37,
+					TEXT_RIGHT - TEXT_LEFT - 62,
+					RUBRIC,
+					tr(S_REPAIR)
+				);
 			}
 			else {
 				sprintf(
@@ -931,24 +980,24 @@ static void page_games(Gfx* g)
 					   : game->wrapped ? S_STEAM
 									   : S_STRANGE)
 				);
-				text_draw_fit(g, FACE_BODY, 15, L + 56, y + 37, R - L - 62, FADED, line);
+				text_draw_fit(g, FACE_BODY, 15, TEXT_LEFT + 56, y + 37, TEXT_RIGHT - TEXT_LEFT - 62, FADED, line);
 			}
 		}
-		link_(g, ID_OPEN + i, FACE_BODY, 15, right, y, tr(S_OPEN));
+		action_link(g, ID_OPEN + i, FACE_BODY, 15, right, y, tr(S_OPEN));
 		if (game->by_hand) {
-			link_(g, ID_FORGET + i, FACE_BODY, 15, links, y, tr(S_FORGET));
+			action_link(g, ID_FORGET + i, FACE_BODY, 15, links, y, tr(S_FORGET));
 		}
 		y += pitch;
 	}
-	charter_rule(g, L, y - 14, R - L);
+	charter_rule(g, TEXT_LEFT, y - 14, TEXT_RIGHT - TEXT_LEFT);
 	{
-		float x = link_(g, ID_ADD, FACE_LABEL, 20, L, y + 20, tr(S_ADD));
+		float x = action_link(g, ID_ADD, FACE_LABEL, 20, TEXT_LEFT, y + 20, tr(S_ADD));
 
 		if (ui.searching) {
 			text_draw(g, FACE_LABEL, 20, x, y + 20, ALIGN_LEFT, FADED, tr(S_SEARCHING));
 		}
 		else {
-			link_(g, ID_SEARCH, FACE_LABEL, 20, x, y + 20, tr(S_SEARCH));
+			action_link(g, ID_SEARCH, FACE_LABEL, 20, x, y + 20, tr(S_SEARCH));
 		}
 	}
 }
@@ -959,17 +1008,17 @@ static void tabs(Gfx* g)
 	float w[PAGES];
 	float sum = 0;
 	float gap;
-	float x = L;
+	float x = TEXT_LEFT;
 	int i;
 
 	for (i = 0; i < PAGES; i++) {
 		w[i] = text_width(g, FACE_TITLE, size, tr(S_TAB_PLAY + i));
 		sum += w[i];
 	}
-	gap = clampf((R - 40 - L - sum) / 3, 12, 40);
+	gap = clampf((TEXT_RIGHT - 40 - TEXT_LEFT - sum) / 3, 12, 40);
 	for (i = 0; i < PAGES; i++) {
 		float t = pick(ID_TAB + i, ui.page == i);
-		float heat = u.heat[ID_TAB + i];
+		float heat = view.heat[ID_TAB + i];
 
 		spot(ID_TAB + i, x - gap / 2, 56, w[i] + gap, 44);
 		text_draw(
@@ -979,7 +1028,7 @@ static void tabs(Gfx* g)
 			x,
 			84,
 			ALIGN_LEFT,
-			color_mix(color_mix(FADED, INK_, heat), RUBRIC, t),
+			color_mix(color_mix(FADED, CHARTER_INK, heat), RUBRIC, t),
 			tr(S_TAB_PLAY + i)
 		);
 		charter_flourish(g, x - 2, 93, w[i] + 4, ui.page == i ? t : 0, RUBRIC);
@@ -991,13 +1040,13 @@ static void focus_ring(Gfx* g)
 {
 	int i;
 
-	if (!u.keys || !u.focus) {
+	if (!view.keys || !view.focus) {
 		return;
 	}
-	for (i = 0; i < u.spots; i++) {
-		const Spot* s = u.spot + i;
+	for (i = 0; i < view.spots; i++) {
+		const Spot* s = view.spot + i;
 
-		if (s->id == u.focus) {
+		if (s->id == view.focus) {
 			float x;
 			float y;
 			float inset = s->id == ID_PLAY ? 2.0f : -1.0f;
@@ -1021,27 +1070,27 @@ static void focus_ring(Gfx* g)
 
 static void draw_vine(Gfx* g)
 {
-	int redraw = !u.vine.px;
+	int redraw = !view.vine.px;
 	int i;
 
 	/* A negative growth value delays a leaf. It still looks like growth zero. */
 	for (i = 0; i < fix_count; i++) {
-		float growth = clampf(u.grown[i], 0, 1);
+		float growth = clampf(view.grown[i], 0, 1);
 
-		if (growth != u.painted_growth[i]) {
-			u.painted_growth[i] = growth;
+		if (growth != view.painted_growth[i]) {
+			view.painted_growth[i] = growth;
 			redraw = 1;
 		}
 	}
 	if (redraw) {
-		charter_vine(g, u.painted_growth, fix_count);
-		if (!u.vine.px) {
-			image_new(&u.vine, (int) ((L - SHEET_X) * u.zoom), u.sheet.h);
+		charter_vine(g, view.painted_growth, fix_count);
+		if (!view.vine.px) {
+			image_new(&view.vine, (int) ((TEXT_LEFT - SHEET_X) * view.zoom), view.sheet.h);
 		}
-		image_copy(&u.vine, &u.sheet, 0);
+		image_copy(&view.vine, &view.sheet, 0);
 	}
 	else {
-		image_copy(&u.sheet, &u.vine, 0);
+		image_copy(&view.sheet, &view.vine, 0);
 	}
 }
 
@@ -1050,16 +1099,16 @@ static void draw_sheet(void)
 	Gfx g;
 	int i;
 
-	u.cover_old = 1;
-	memset(u.picked, 0, sizeof(u.picked));
-	u.spots = TOP_SPOTS;
-	image_copy(&u.sheet, &u.paper, 0);
-	gfx_begin(&g, &u.sheet, u.zoom);
+	view.cover_old = 1;
+	memset(view.picked, 0, sizeof(view.picked));
+	view.spots = TOP_SPOTS;
+	image_copy(&view.sheet, &view.paper, 0);
+	gfx_begin(&g, &view.sheet, view.zoom);
 	gfx_translate(&g, -SHEET_X, -SHEET_Y);
 	draw_vine(&g);
 	tabs(&g);
-	charter_rule(&g, L, 106, R - L);
-	g.alpha = smooth(clampf(u.turn, 0, 1));
+	charter_rule(&g, TEXT_LEFT, 106, TEXT_RIGHT - TEXT_LEFT);
+	g.alpha = smooth(clampf(view.turn, 0, 1));
 	switch (ui.page) {
 	case PAGE_PLAY:
 		page_play(&g);
@@ -1083,22 +1132,22 @@ static void draw_sheet(void)
 	}
 	focus_ring(&g);
 	gfx_end(&g);
-	for (i = 0; i < u.spots; i++) {
-		if (u.spot[i].id == u.focus) {
+	for (i = 0; i < view.spots; i++) {
+		if (view.spot[i].id == view.focus) {
 			return;
 		}
 	}
-	u.focus = 0;
+	view.focus = 0;
 }
 
 /* Check the finished sheet once per redraw. */
 static Box covered_paper(int ox, int oy)
 {
-	float z = u.zoom;
+	float z = view.zoom;
 	Box b = box_make((int) (48 * z), (int) (48 * z), (int) (616 * z), (int) (682 * z));
 	Box paper = box_make(b.x0 - ox, b.y0 - oy, b.x1 - ox, b.y1 - oy);
 
-	return image_hides_back(&u.sheet, paper) ? b : box_make(0, 0, 0, 0);
+	return image_hides_back(&view.sheet, paper) ? b : box_make(0, 0, 0, 0);
 }
 
 /* ---- The window around the charter ---- */
@@ -1117,10 +1166,10 @@ static void draw_title(void)
 	int i;
 
 	for (i = 0; i < 2; i++) {
-		if (!image_new(u.title + i, (int) (430 * u.zoom), (int) (124 * u.zoom))) {
+		if (!image_new(view.title + i, (int) (430 * view.zoom), (int) (124 * view.zoom))) {
 			return;
 		}
-		gfx_begin(&g, u.title + i, u.zoom);
+		gfx_begin(&g, view.title + i, view.zoom);
 		text_draw(&g, FACE_TITLE, 82, x, 80, ALIGN_CENTER, ink[i], "Europa 1400");
 		w = text_width(&g, FACE_LABEL, 24, tr(S_SUBTITLE));
 		text_draw(&g, FACE_LABEL, 24, x, 114, ALIGN_CENTER, ink[i], tr(S_SUBTITLE));
@@ -1132,7 +1181,7 @@ static void draw_title(void)
 		gfx_pen(&g, 2.2f, 1.2f, 0.4f, ink[i]);
 		gfx_end(&g);
 	}
-	scene_title(u.title, 707, 32);
+	scene_title(view.title, 707, 32);
 }
 
 static void top_spots(void)
@@ -1144,9 +1193,9 @@ static void top_spots(void)
 		{ID_CLOSE, 1156, 10, 34, 32}
 	};
 
-	memcpy(u.spot, fixed, sizeof(fixed));
-	if (u.spots < TOP_SPOTS) {
-		u.spots = TOP_SPOTS;
+	memcpy(view.spot, fixed, sizeof(fixed));
+	if (view.spots < TOP_SPOTS) {
+		view.spots = TOP_SPOTS;
 	}
 }
 
@@ -1165,7 +1214,7 @@ static void buttons(Gfx* g, u32 c, int shadow)
 			x,
 			32,
 			ALIGN_CENTER,
-			color_alpha(c, 0.82f + 0.18f * clampf(on + u.heat[ID_LAUNCHER + i], 0, 1)),
+			color_alpha(c, 0.82f + 0.18f * clampf(on + view.heat[ID_LAUNCHER + i], 0, 1)),
 			i ? "DE" : "EN"
 		);
 		if (ui.german == i) {
@@ -1175,7 +1224,7 @@ static void buttons(Gfx* g, u32 c, int shadow)
 	gfx_rect(g, 1070.6f, 19, 0.8f, 14);
 	gfx_fill(g, color_alpha(c, 0.4f));
 	for (i = 0; i < 2; i++) {
-		float heat = u.heat[ID_MINIMIZE + i];
+		float heat = view.heat[ID_MINIMIZE + i];
 
 		if (heat > 0.01f && !shadow) {
 			gfx_ellipse(g, 1135 + (float) i * 38, 26, 14, 14);
@@ -1185,19 +1234,19 @@ static void buttons(Gfx* g, u32 c, int shadow)
 	gfx_move(g, 1128, 30);
 	gfx_quad(g, 1135, 28.6f, 1142, 29.8f);
 	gfx_pen(g, 1.4f, 2.3f, 1.2f, c);
-	c = shadow ? c : color_mix(c, HEX(0xfff4e0), u.heat[ID_CLOSE]);
+	c = shadow ? c : color_mix(c, HEX(0xfff4e0), view.heat[ID_CLOSE]);
 	gfx_move(g, 1167, 20);
 	gfx_quad(g, 1172, 26, 1179, 32);
 	gfx_pen(g, 1.4f, 2.4f, 1.2f, c);
 	gfx_move(g, 1179, 20);
 	gfx_quad(g, 1173, 27, 1167, 32.4f);
 	gfx_pen(g, 1.4f, 2.4f, 1.2f, c);
-	if (u.keys && u.focus >= ID_LAUNCHER && u.focus <= ID_CLOSE) {
+	if (view.keys && view.focus >= ID_LAUNCHER && view.focus <= ID_CLOSE) {
 		static const float mid[4] = {1053, 1089, 1135, 1173};
 		float a;
 
 		for (a = 0; a < 6.28f; a += 0.45f) {
-			gfx_ellipse(g, mid[u.focus - ID_LAUNCHER] + 17 * (float) cos(a), 26 + 17 * (float) sin(a), 1.2f, 1.2f);
+			gfx_ellipse(g, mid[view.focus - ID_LAUNCHER] + 17 * (float) cos(a), 26 + 17 * (float) sin(a), 1.2f, 1.2f);
 		}
 		gfx_fill(g, c);
 	}
@@ -1247,16 +1296,16 @@ static LIGHT_INLINE __m128i light_four(__m128i source, __m128i light, __m128i wa
 static void candle(Image* frame, const Box* clip, int ox, int oy, float gloom, const Box* direct)
 {
 	float flash = scene_flash() * gloom;
-	float z = u.zoom;
-	float cx = u.inside && u.mouse.x < 760 ? u.mouse.x : 420;
-	float cy = u.inside && u.mouse.x < 760 ? u.mouse.y : 330;
-	float flicker = 1 + (noise1(u.seconds * 5, 91) - 0.5f) * 0.07f * gloom;
+	float z = view.zoom;
+	float cx = view.inside && view.mouse.x < 760 ? view.mouse.x : 420;
+	float cy = view.inside && view.mouse.x < 760 ? view.mouse.y : 330;
+	float flicker = 1 + (noise1(view.seconds * 5, 91) - 0.5f) * 0.07f * gloom;
 	float least = 1 - 0.4f * gloom + 0.3f * flash;
 	/* Candlelight is amber: little green is missing, much blue. */
 	u32 warm_red = (u32) (256 + 10 * gloom);
 	u32 warm_green = (u32) (256 - 17 * gloom);
 	u32 warm_blue = (u32) (256 - 52 * gloom);
-	Box b = box_cut(*clip, box_make(ox, oy, ox + u.sheet.w, oy + u.sheet.h));
+	Box b = box_cut(*clip, box_make(ox, oy, ox + view.sheet.w, oy + view.sheet.h));
 	const __m128i warm = _mm_slli_epi16(
 		_mm_set_epi16(
 			0,
@@ -1275,7 +1324,7 @@ static void candle(Image* frame, const Box* clip, int ox, int oy, float gloom, c
 	int y;
 
 	for (y = b.y0; y < b.y1; y++) {
-		const u32* s = u.sheet.px + (y - oy) * u.sheet.w;
+		const u32* s = view.sheet.px + (y - oy) * view.sheet.w;
 		u32* o = frame->px + y * frame->w;
 		float dy = ((float) y / z - cy) / 230;
 		int from = 0;
@@ -1368,7 +1417,7 @@ typedef struct {
 static void compose(void* data, Box rows)
 {
 	const Compose* c = (const Compose*) data;
-	Image sheet = u.sheet;
+	Image sheet = view.sheet;
 	const Box* direct = &c->direct;
 
 	if (c->y + sheet.h > c->edge) {
@@ -1383,22 +1432,22 @@ static void compose(void* data, Box rows)
 
 		left.x1 = direct->x0;
 		right.x0 = direct->x1;
-		image_compose(c->frame, &u.stage, &sheet, c->x, c->y, left);
-		image_compose(c->frame, &u.stage, &sheet, c->x, c->y, right);
+		image_compose(c->frame, &view.stage, &sheet, c->x, c->y, left);
+		image_compose(c->frame, &view.stage, &sheet, c->x, c->y, right);
 	}
 	else {
 		direct = 0;
-		image_compose(c->frame, &u.stage, &sheet, c->x, c->y, rows);
+		image_compose(c->frame, &view.stage, &sheet, c->x, c->y, rows);
 	}
 	rows.y1 = rows.y1 < c->edge ? rows.y1 : c->edge;
 	if (rows.y1 > rows.y0 && c->gloom >= 0.04f) {
 		candle(c->frame, &rows, c->x, c->y, c->gloom, direct);
 	}
 	/* The first 48 units contain the entire button row, including the focus ring. */
-	if (c->controls && !rows.y0 && rows.x1 > 1000 * u.zoom) {
-		gfx_reuse(&u.controls, c->frame, u.zoom);
-		u.controls.clip = rows;
-		draw_top(&u.controls);
+	if (c->controls && !rows.y0 && rows.x1 > 1000 * view.zoom) {
+		gfx_reuse(&view.controls, c->frame, view.zoom);
+		view.controls.clip = rows;
+		draw_top(&view.controls);
 	}
 }
 
@@ -1414,10 +1463,10 @@ static float fall_time(void)
 
 static void draw_seal(Gfx* g, int ox, int oy)
 {
-	if (u.stamped || u.intro < 0) {
-		seal_ribbon(g, SEAL_X, SEAL_Y, &u.arms, u.seconds);
+	if (view.stamped || view.intro < 0) {
+		seal_ribbon(g, SEAL_X, SEAL_Y, &view.arms, view.seconds);
 	}
-	seal_draw(g, SEAL_X + (float) ox / u.zoom, SEAL_Y + (float) oy / u.zoom, u.press);
+	seal_draw(g, SEAL_X + (float) ox / view.zoom, SEAL_Y + (float) oy / view.zoom, view.press);
 }
 
 /* On partial redraws the seal is stationary and no sparks cover it.
@@ -1426,9 +1475,9 @@ static void previous_seal(void* data)
 {
 	const Compose* c = (const Compose*) data;
 
-	gfx_reuse(&u.overlay, c->frame, u.zoom);
-	u.overlay.clip = c->previous;
-	draw_seal(&u.overlay, 0, 0);
+	gfx_reuse(&view.overlay, c->frame, view.zoom);
+	view.overlay.clip = c->previous;
+	draw_seal(&view.overlay, 0, 0);
 }
 
 Retained ui_paint(Image* frame)
@@ -1440,10 +1489,10 @@ Retained ui_paint(Image* frame)
 	const Box* side[3] = {0, 0, 0};
 	int parts = 0;
 	int i;
-	float z = u.zoom;
-	float hour = (float) fmod(ui.hour + u.shift, 24);
-	int sparkles = fx_over_alive();
-	float open = u.intro >= 0 && u.intro < UNROLL ? 1 - u.intro / UNROLL : 0;
+	float z = view.zoom;
+	float hour = (float) fmod(ui.hour + view.shift, 24);
+	int sparkles = sparks_charter_alive();
+	float open = view.intro >= 0 && view.intro < UNROLL ? 1 - view.intro / UNROLL : 0;
 	float edge_y = SCENE_H;
 	int ox = 0;
 	int oy = 0;
@@ -1451,52 +1500,52 @@ Retained ui_paint(Image* frame)
 	if (z <= 0) {
 		return keep;
 	}
-	if (u.still_old || (float) fabs(hour - u.shown_hour) > 0.05f || ui.season != u.shown_season) {
-		u.shown_hour = hour;
-		u.shown_season = ui.season;
+	if (view.still_old || (float) fabs(hour - view.shown_hour) > 0.05f || ui.season != view.shown_season) {
+		view.shown_hour = hour;
+		view.shown_season = ui.season;
 		scene_paint(z, hour, ui.season);
-		if (u.still_old) {
+		if (view.still_old) {
 			draw_title();
 		}
-		u.still_old = 0;
-		u.all_old = 1;
+		view.still_old = 0;
+		view.all_old = 1;
 	}
-	if (u.fall >= 0) {
-		float t = clampf(u.fall / fall_time(), 0, 1);
+	if (view.fall >= 0) {
+		float t = clampf(view.fall / fall_time(), 0, 1);
 
-		if (!u.falling) {
+		if (!view.falling) {
 			/* The stars take over the color of the sky, which this step paints. */
 			scene_step(0, 0);
-			u.falling = 1;
+			view.falling = 1;
 			scene_fall_open();
 		}
 		/* It starts at rest, rushes and settles. */
 		t = t * t * t * (t * (6 * t - 15) + 10);
-		scene_fall(frame, &u.stage, &u.arms, FALL_H * (1 - t));
-		u.all_old = 1;
+		scene_fall(frame, &view.stage, &view.arms, FALL_H * (1 - t));
+		view.all_old = 1;
 		return keep;
 	}
-	scene_clock((int) hour, u.shift_to > 0 ? (int) ((hour - (float) below(hour)) * 60) : ui.minute);
+	scene_clock((int) hour, view.shift_to > 0 ? (int) ((hour - (float) below(hour)) * 60) : ui.minute);
 	top_spots();
-	if (u.sheet_old) {
+	if (view.sheet_old) {
 		draw_sheet();
-		u.sheet_old = 0;
-		u.all_old = 1;
+		view.sheet_old = 0;
+		view.all_old = 1;
 	}
-	if (u.intro >= 0 || u.shake > 0 || sparkles || u.sparkled || (ui.motion && scene_gloom() > 0.04f)) {
-		u.all_old = 1;
+	if (view.intro >= 0 || view.shake > 0 || sparkles || view.sparkled || (ui.motion && scene_gloom() > 0.04f)) {
+		view.all_old = 1;
 	}
-	u.sparkled = sparkles;
+	view.sparkled = sparkles;
 	if (open > 0) {
 		edge_y = 64 + (SCENE_H - 34 - 64) * (1 - open * open * open);
 	}
-	if (u.shake > 0) {
-		ox = (int) (z * 5 * u.shake * (float) sin(u.shake * 47));
-		oy = (int) (z * 6 * u.shake * (float) cos(u.shake * 53));
+	if (view.shake > 0) {
+		ox = (int) (z * 5 * view.shake * (float) sin(view.shake * 47));
+		oy = (int) (z * 6 * view.shake * (float) cos(view.shake * 53));
 	}
-	if (u.all_old) {
+	if (view.all_old) {
 		part[parts++] = box_make(0, 0, frame->w, frame->h);
-		u.all_old = 0;
+		view.all_old = 0;
 	}
 	else {
 		/* Draw the left edge with the town, then the top edge with the seal.
@@ -1512,17 +1561,17 @@ Retained ui_paint(Image* frame)
 		keep.above_seal = box_make(part[1].x0, top.y1, part[0].x0, part[1].y0);
 	}
 	/* The seal can be drawn by a worker. Finish lighting it before the scene jobs begin. */
-	if (u.intro < 0 || u.intro > POUR) {
+	if (view.intro < 0 || view.intro > POUR) {
 		seal_light(
-			u.light,
-			u.melt,
-			ui.state == STATE_STARTING ? 0.6f + 0.4f * (float) sin(u.seconds * 6)
-			: u.melt < 1               ? 1 - u.melt
-									   : u.heat[ID_PLAY] * 0.55f
+			view.light,
+			view.melt,
+			ui.state == STATE_STARTING ? 0.6f + 0.4f * (float) sin(view.seconds * 6)
+			: view.melt < 1            ? 1 - view.melt
+									   : view.heat[ID_PLAY] * 0.55f
 		);
 	}
 	for (i = 0; i < parts; i++) {
-		Gfx* g = &u.overlay;
+		Gfx* g = &view.overlay;
 		Gfx s;
 		Compose c;
 		Box sky;
@@ -1533,21 +1582,21 @@ Retained ui_paint(Image* frame)
 		c.x = (int) (SHEET_X * z) + ox;
 		c.y = (int) (SHEET_Y * z) + oy;
 		c.edge = (int) (edge_y * z);
-		gfx_begin(&s, &u.stage, z);
-		s.clip = box_cut(part[i], box_make(0, 0, u.stage.w, u.stage.h));
+		gfx_begin(&s, &view.stage, z);
+		s.clip = box_cut(part[i], box_make(0, 0, view.stage.w, view.stage.h));
 		c.direct = box_make(0, 0, 0, 0);
-		if (parts == 1 && c.gloom >= 0.04f && !open && !u.shake) {
-			if (u.cover_old) {
-				u.paper_cover = covered_paper(c.x, c.y);
-				u.cover_old = 0;
+		if (parts == 1 && c.gloom >= 0.04f && !open && !view.shake) {
+			if (view.cover_old) {
+				view.paper_cover = covered_paper(c.x, c.y);
+				view.cover_old = 0;
 			}
-			if (!box_empty(&u.paper_cover)) {
+			if (!box_empty(&view.paper_cover)) {
 				/* The candle interpolates in groups of 16 from the left edge of the sheet. */
-				c.direct = u.paper_cover;
+				c.direct = view.paper_cover;
 				c.direct.x0 = c.x + (c.direct.x0 - c.x + 15) / 16 * 16;
 				c.direct.x1 -= (c.direct.x1 - c.x) % 16;
 				/* Reflections still need the lower part of the town. */
-				sky = u.paper_cover;
+				sky = view.paper_cover;
 				sky.y1 = (int) (REFLECTION_TOP * z);
 				s.covered = &sky;
 			}
@@ -1555,7 +1604,7 @@ Retained ui_paint(Image* frame)
 		if (i) {
 			c.previous = part[i - 1];
 		}
-		scene_live(&s, side[i], &u.arms, i == 0, i ? previous_seal : 0, compose, &c);
+		scene_live(&s, side[i], &view.arms, i == 0, i ? previous_seal : 0, compose, &c);
 		gfx_end(&s);
 		/* On partial frames previous_seal handles both clips. The nearest
 		 * corner (512, 682) is beyond the ribbons and the round shadow. */
@@ -1566,14 +1615,14 @@ Retained ui_paint(Image* frame)
 		if (open > 0) {
 			charter_roll(g, edge_y, 5 + 15 * open);
 		}
-		if (u.intro < 0 || u.intro > POUR) {
+		if (view.intro < 0 || view.intro > POUR) {
 			Matrix keep = g->m;
 
 			gfx_translate(g, (float) ox / z, (float) oy / z);
 			draw_seal(g, ox, oy);
-			if (u.intro > STAMP - 0.2f && !u.stamped) {
+			if (view.intro > STAMP - 0.2f && !view.stamped) {
 				/* The shadow of the matrix as it comes down. */
-				float t = (u.intro - STAMP + 0.2f) / 0.2f;
+				float t = (view.intro - STAMP + 0.2f) / 0.2f;
 				float r = SEAL_R * (1.9f - 0.95f * t);
 
 				gfx_ellipse(g, SEAL_X + 40 * (1 - t), SEAL_Y + 50 * (1 - t), r, r);
@@ -1581,7 +1630,7 @@ Retained ui_paint(Image* frame)
 			}
 			g->m = keep;
 		}
-		fx_over(g);
+		sparks_over_charter(g);
 		if (!c.controls) {
 			draw_top(g);
 		}
@@ -1599,8 +1648,8 @@ static int find(float x, float y)
 		return ID_PLAY;
 	}
 	/* Later spots lie on top. */
-	for (i = u.spots - 1; i >= 0; i--) {
-		const Spot* s = u.spot + i;
+	for (i = view.spots - 1; i >= 0; i--) {
+		const Spot* s = view.spot + i;
 
 		if (x >= s->x && x < s->x + s->w && y >= s->y && y < s->y + s->h) {
 			return s->id;
@@ -1621,13 +1670,13 @@ static int approach(float* v, float to, float step)
 /* The view falls from the stars to the river. */
 static void fall(float seconds)
 {
-	if (u.fall == 0) {
+	if (view.fall == 0) {
 		sound_play(SOUND_STAR, 0.7f, 0);
 	}
-	u.fall += seconds;
-	if (u.fall >= fall_time()) {
-		u.fall = -1;
-		u.all_old = 1;
+	view.fall += seconds;
+	if (view.fall >= fall_time()) {
+		view.fall = -1;
+		view.all_old = 1;
 		scene_fall_close();
 	}
 }
@@ -1635,48 +1684,48 @@ static void fall(float seconds)
 /* The charter unrolls, wax drops on it, and the seal comes down. */
 static void opening(float seconds)
 {
-	u.shake = clampf(u.shake - seconds * 3.2f, 0, 1);
-	if (u.intro < 0) {
+	view.shake = clampf(view.shake - seconds * 3.2f, 0, 1);
+	if (view.intro < 0) {
 		return;
 	}
-	if (u.intro == 0) {
+	if (view.intro == 0) {
 		sound_play(SOUND_UNROLL, 0.7f, -0.4f);
 	}
-	if (u.intro < POUR && u.intro + seconds >= POUR) {
+	if (view.intro < POUR && view.intro + seconds >= POUR) {
 		sound_play(SOUND_POUR, 0.7f, 0);
 	}
-	u.intro += seconds;
-	if (!u.stamped && u.intro > POUR) {
-		seal_pour(clampf((u.intro - POUR) / (STAMP - POUR - 0.12f), 0, 1));
-		if (u.intro > STAMP) {
-			u.stamped = 1;
-			u.code[0] = 0;
+	view.intro += seconds;
+	if (!view.stamped && view.intro > POUR) {
+		seal_pour(clampf((view.intro - POUR) / (STAMP - POUR - 0.12f), 0, 1));
+		if (view.intro > STAMP) {
+			view.stamped = 1;
+			view.code[0] = 0;
 			read_rules();
-			u.melt = 0.45f;
-			u.shake = 1;
+			view.melt = 0.45f;
+			view.shake = 1;
 			sound_play(SOUND_STAMP, 0.9f, 0);
-			fx_gold(SEAL_X, SEAL_Y, 130, 330);
-			fx_splash(700, WATER_Y + 34);
+			sparks_gold(SEAL_X, SEAL_Y, 130, 330);
+			river_splash(700, WATER_Y + 34);
 			scene_bells();
 		}
 	}
-	if (u.intro > STAMP + 1) {
-		u.intro = -1;
+	if (view.intro > STAMP + 1) {
+		view.intro = -1;
 	}
 }
 
 /* A new gold leaf glitters, and hot wax throws embers. */
 static void sparkle(float seconds)
 {
-	u.embers += seconds * (u.melt < 1 ? 90 : ui.state == STATE_STARTING ? 60 : u.heat[ID_PLAY] * 16);
-	if (u.intro >= 0 && !u.stamped) {
-		u.embers = 0;
+	view.embers += seconds * (view.melt < 1 ? 90 : ui.state == STATE_STARTING ? 60 : view.heat[ID_PLAY] * 16);
+	if (view.intro >= 0 && !view.stamped) {
+		view.embers = 0;
 	}
-	while (u.embers > 1) {
-		float a = noise1(u.seconds * 31 + u.embers * 7, 5) * 12.6f;
+	while (view.embers > 1) {
+		float a = noise1(view.seconds * 31 + view.embers * 7, 5) * 12.6f;
 
-		u.embers -= 1;
-		fx_ember(SEAL_X + SEAL_R * 0.86f * (float) cos(a), SEAL_Y + SEAL_R * 0.86f * (float) sin(a));
+		view.embers -= 1;
+		sparks_ember(SEAL_X + SEAL_R * 0.86f * (float) cos(a), SEAL_Y + SEAL_R * 0.86f * (float) sin(a));
 	}
 }
 
@@ -1688,84 +1737,84 @@ int ui_tick(float seconds)
 	Point to;
 
 	seconds = clampf(seconds, 0, 0.1f);
-	if (u.copy_time > 0) {
-		u.copy_time -= seconds;
-		sheet = u.copy_time <= 0;
+	if (view.copy_time > 0) {
+		view.copy_time -= seconds;
+		sheet = view.copy_time <= 0;
 	}
 	/* The page may have moved under a mouse that stands still. */
-	if (u.inside && !u.down) {
-		u.hover = find(u.mouse.x, u.mouse.y);
+	if (view.inside && !view.down) {
+		view.hover = find(view.mouse.x, view.mouse.y);
 	}
 	if (ui.motion) {
-		u.elapsed += seconds;
-		u.seconds = (float) u.elapsed;
-		scene_step(seconds, u.inside ? &u.mouse : 0);
+		view.elapsed += seconds;
+		view.seconds = (float) view.elapsed;
+		scene_step(seconds, view.inside ? &view.mouse : 0);
 		scene_sound(ui.state == STATE_IDLE ? 1.0f : 0.5f);
-		if (u.fall >= 0) {
+		if (view.fall >= 0) {
 			fall(seconds);
 			return 1;
 		}
 		opening(seconds);
 		sparkle(seconds);
 	}
-	else if (u.intro >= 0) {
-		u.fall = -1;
-		u.intro = -1;
-		u.stamped = 1;
+	else if (view.intro >= 0) {
+		view.fall = -1;
+		view.intro = -1;
+		view.stamped = 1;
 	}
 	else {
 		scene_sound(0);
 	}
 	for (i = 1; i < IDS; i++) {
-		int on = i == u.hover || (u.keys && i == u.focus);
-		int m = approach(u.heat + i, on ? 1.0f : 0.0f, seconds * (on ? 9 : 5));
+		int on = i == view.hover || (view.keys && i == view.focus);
+		int m = approach(view.heat + i, on ? 1.0f : 0.0f, seconds * (on ? 9 : 5));
 
-		m |= approach(u.pick + i, u.picked[i] ? 1.0f : 0.0f, seconds * (u.picked[i] ? 4 : 8));
+		m |= approach(view.pick + i, view.picked[i] ? 1.0f : 0.0f, seconds * (view.picked[i] ? 4 : 8));
 		moved |= m;
 		if (m && !(i >= ID_LAUNCHER && i <= ID_CLOSE)) {
 			sheet = 1;
 		}
 	}
 	for (i = 0; i < fix_count; i++) {
-		float was = u.grown[i];
+		float was = view.grown[i];
 
-		sheet |= approach(u.grown + i, ui_fix_active(i) ? 1.0f : 0.0f, seconds * 3);
-		if (was < 0 && u.grown[i] >= 0 && ui.motion && ui_fix_active(i)) {
+		sheet |= approach(view.grown + i, ui_fix_active(i) ? 1.0f : 0.0f, seconds * 3);
+		if (was < 0 && view.grown[i] >= 0 && ui.motion && ui_fix_active(i)) {
 			Point p = charter_leaf(i, fix_count);
 
-			fx_gold(p.x, p.y, 12, 46);
+			sparks_gold(p.x, p.y, 12, 46);
 			sound_play(SOUND_LEAF, 0.16f, sound_pan(p.x));
 		}
 	}
-	sheet |= approach(&u.turn, 1, seconds * 5);
-	moved |= approach(&u.melt, 1, seconds * (u.intro >= 0 ? 4 : 1.4f));
-	moved |= approach(&u.press, u.down == ID_PLAY && u.hover == ID_PLAY ? 1.0f : 0.0f, seconds * 9);
-	if (u.shift != u.shift_to) {
-		moved |= approach(&u.shift, u.shift_to, seconds * 2.4f);
+	sheet |= approach(&view.turn, 1, seconds * 5);
+	moved |= approach(&view.melt, 1, seconds * (view.intro >= 0 ? 4 : 1.4f));
+	moved |= approach(&view.press, view.down == ID_PLAY && view.hover == ID_PLAY ? 1.0f : 0.0f, seconds * 9);
+	if (view.shift != view.shift_to) {
+		moved |= approach(&view.shift, view.shift_to, seconds * 2.4f);
 	}
 	if (scene_hole_closed()) {
 		/* Time ran slower near the hole: outside, the night is over. */
-		u.shift_to = u.shift + (float) fmod(31.5f - (float) fmod(ui.hour + u.shift, 24), 24);
+		view.shift_to = view.shift + (float) fmod(31.5f - (float) fmod(ui.hour + view.shift, 24), 24);
 		ui_notice(S_HOLE, 0);
 	}
-	if (u.shift >= 24) {
-		u.shift -= 24;
-		u.shift_to -= 24;
+	if (view.shift >= 24) {
+		view.shift -= 24;
+		view.shift_to -= 24;
 	}
-	u.scroll_to = clampf(u.scroll_to, 0, u.scroll_max);
-	if ((float) fabs(u.scroll_to - u.scroll) > 0.3f) {
-		u.scroll += (u.scroll_to - u.scroll) * clampf(seconds * 16, 0, 1);
+	view.scroll_to = clampf(view.scroll_to, 0, view.scroll_max);
+	if ((float) fabs(view.scroll_to - view.scroll) > 0.3f) {
+		view.scroll += (view.scroll_to - view.scroll) * clampf(seconds * 16, 0, 1);
 		sheet = 1;
 	}
-	else if (u.scroll != u.scroll_to) {
-		u.scroll = u.scroll_to;
+	else if (view.scroll != view.scroll_to) {
+		view.scroll = view.scroll_to;
 		sheet = 1;
 	}
-	if (u.edit >= 0) {
-		float b = u.blink;
+	if (view.edit >= 0) {
+		float b = view.blink;
 
-		u.blink = (float) fmod(u.blink + seconds, 1.1f);
-		if ((b < 0.55f) != (u.blink < 0.55f)) {
+		view.blink = (float) fmod(view.blink + seconds, 1.1f);
+		if ((b < 0.55f) != (view.blink < 0.55f)) {
 			sheet = 1;
 		}
 	}
@@ -1773,34 +1822,34 @@ int ui_tick(float seconds)
 	if (ui.page == PAGE_PLAY || !ui.games) {
 		float hour = 17.3f;
 
-		if (u.inside && u.hover == ID_EDITION + EDITION_TL) {
-			hour = 5.9f + 15 * clampf((u.mouse.x - L - 5) / SCENE_CARD_W, 0, 1);
+		if (view.inside && view.hover == ID_EDITION + EDITION_TL) {
+			hour = 5.9f + 15 * clampf((view.mouse.x - TEXT_LEFT - 5) / SCENE_CARD_W, 0, 1);
 		}
-		if ((float) fabs(hour - u.card_hour) > 0.03f) {
-			u.card_hour += (hour - u.card_hour) * clampf(seconds * 7, 0, 1);
+		if ((float) fabs(hour - view.card_hour) > 0.03f) {
+			view.card_hour += (hour - view.card_hour) * clampf(seconds * 7, 0, 1);
 			sheet = 1;
 		}
 	}
 	/* The lamp follows the mouse, or stands at the upper left. */
-	to.x = u.inside ? u.mouse.x - SEAL_X : -210;
-	to.y = u.inside ? u.mouse.y - SEAL_Y : -250;
-	if ((float) fabs(to.x - u.light.x) + (float) fabs(to.y - u.light.y) > 1) {
+	to.x = view.inside ? view.mouse.x - SEAL_X : -210;
+	to.y = view.inside ? view.mouse.y - SEAL_Y : -250;
+	if ((float) fabs(to.x - view.light.x) + (float) fabs(to.y - view.light.y) > 1) {
 		float k = clampf(seconds * 10, 0, 1);
 
-		u.light.x += (to.x - u.light.x) * k;
-		u.light.y += (to.y - u.light.y) * k;
+		view.light.x += (to.x - view.light.x) * k;
+		view.light.y += (to.y - view.light.y) * k;
 		moved = 1;
 	}
 	if (sheet) {
-		u.sheet_old = 1;
+		view.sheet_old = 1;
 	}
 	/* Vertical motion still moves the light across the town and wax.
 	 * Only the horizontal position moves the gold on the sheet. */
-	if (ui.page == PAGE_PLAY && u.inside && moved) {
-		if (u.sheen != play_sheen() || u.card_season != ui.season) {
-			u.sheet_old = 1;
+	if (ui.page == PAGE_PLAY && view.inside && moved) {
+		if (view.sheen != play_sheen() || view.card_season != ui.season) {
+			view.sheet_old = 1;
 		}
-		u.all_old = 1;
+		view.all_old = 1;
 	}
 	return moved || sheet || ui.state == STATE_STARTING;
 }
@@ -1816,30 +1865,30 @@ static void go(int page)
 	}
 	sound_play(SOUND_PAGE, 0.5f, -0.4f);
 	ui.page = page;
-	u.turn = 0;
-	u.scroll = 0;
-	u.scroll_to = 0;
-	u.scroll_max = 0;
-	u.edit = -1;
+	view.turn = 0;
+	view.scroll = 0;
+	view.scroll_to = 0;
+	view.scroll_max = 0;
+	view.edit = -1;
 	/* The quill fills in the new page from the top. */
 	for (i = ID_LANGUAGE; i < IDS; i++) {
-		u.pick[i] = i >= ID_FIX && i < ID_GAME ? -0.07f * (float) (i - ID_FIX) : -0.3f;
+		view.pick[i] = i >= ID_FIX && i < ID_GAME ? -0.07f * (float) (i - ID_FIX) : -0.3f;
 	}
-	u.sheet_old = 1;
+	view.sheet_old = 1;
 }
 
 static Command set_slider(void)
 {
-	int i = u.down - ID_SLIDER;
-	int v = (int) (clampf((u.mouse.x - COL) / 210, 0, 1) * 127 + 0.5f);
+	int i = view.down - ID_SLIDER;
+	int v = (int) (clampf((view.mouse.x - CONTROL_X) / 210, 0, 1) * 127 + 0.5f);
 
 	if (ui.set[SET_MASTER + i] != v) {
 		if (ui.set[SET_MASTER + i] / 6 != v / 6) {
 			/* The bead clicks louder as the volume grows. */
-			sound_play(SOUND_SLIDE, 0.15f + 0.5f * (float) v / 127, sound_pan(u.mouse.x));
+			sound_play(SOUND_SLIDE, 0.15f + 0.5f * (float) v / 127, sound_pan(view.mouse.x));
 		}
 		ui.set[SET_MASTER + i] = v;
-		u.sheet_old = 1;
+		view.sheet_old = 1;
 	}
 	return CMD_NONE;
 }
@@ -1847,59 +1896,59 @@ static Command set_slider(void)
 static void set_scroll(void)
 {
 	float low = SCROLL_LOW;
-	float share = (low - LIST_TOP) / (low - LIST_TOP + u.scroll_max);
+	float share = (low - LIST_TOP) / (low - LIST_TOP + view.scroll_max);
 	float h = (low - LIST_TOP) * share;
 
-	u.scroll_to = clampf((u.mouse.y - u.grab - LIST_TOP) / (low - LIST_TOP - h), 0, 1) * u.scroll_max;
+	view.scroll_to = clampf((view.mouse.y - view.grab - LIST_TOP) / (low - LIST_TOP - h), 0, 1) * view.scroll_max;
 }
 
 void ui_mouse(float x, float y)
 {
 	int i;
 
-	u.mouse.x = x;
-	u.mouse.y = y;
-	u.inside = 1;
-	if (u.down >= ID_SLIDER && u.down < ID_SLIDER + 4) {
+	view.mouse.x = x;
+	view.mouse.y = y;
+	view.inside = 1;
+	if (view.down >= ID_SLIDER && view.down < ID_SLIDER + 4) {
 		set_slider();
 		return;
 	}
-	if (u.down == ID_SCROLL) {
+	if (view.down == ID_SCROLL) {
 		set_scroll();
 		return;
 	}
 	i = find(x, y);
-	if (i != u.hover && i && u.elapsed - u.heard > 0.05) {
+	if (i != view.hover && i && view.elapsed - view.heard > 0.05) {
 		sound_play(SOUND_HOVER, i == ID_PLAY ? 0.9f : 0.55f, sound_pan(x));
-		u.heard = u.elapsed;
+		view.heard = view.elapsed;
 	}
-	u.hover = i;
+	view.hover = i;
 }
 
 void ui_mouse_leave(void)
 {
-	u.inside = 0;
-	if (!u.down) {
-		u.hover = 0;
+	view.inside = 0;
+	if (!view.down) {
+		view.hover = 0;
 	}
 }
 
 int ui_hot(void)
 {
-	int what = u.hover ? ON_NOTHING : scene_at(u.mouse.x, u.mouse.y);
+	int what = view.hover ? ON_NOTHING : scene_at(view.mouse.x, view.mouse.y);
 
-	return u.hover != 0 || what == ON_LIGHT || (ui.motion && what != ON_NOTHING);
+	return view.hover != 0 || what == ON_LIGHT || (ui.motion && what != ON_NOTHING);
 }
 
 static void edit(int which)
 {
-	if (u.edit != which) {
-		u.slide = 0;
+	if (view.edit != which) {
+		view.slide = 0;
 	}
-	u.edit = which;
-	u.caret = (int) strlen(ui.field[which]);
-	u.blink = 0;
-	u.sheet_old = 1;
+	view.edit = which;
+	view.caret = (int) strlen(ui.field[which]);
+	view.blink = 0;
+	view.sheet_old = 1;
 }
 
 static void place_caret(void)
@@ -1907,17 +1956,17 @@ static void place_caret(void)
 	/* The caret goes to the letter under the mouse. */
 	Gfx g;
 	int i;
-	const char* s = ui.field[u.edit];
+	const char* s = ui.field[view.edit];
 	int n = (int) strlen(s);
 	float best = 1e6f;
 	float x = 0;
 
-	for (i = 0; i < u.spots; i++) {
-		if (u.spot[i].id == ID_FIELD + u.edit) {
-			x = u.spot[i].x + 4 - u.slide;
+	for (i = 0; i < view.spots; i++) {
+		if (view.spot[i].id == ID_FIELD + view.edit) {
+			x = view.spot[i].x + 4 - view.slide;
 		}
 	}
-	gfx_begin(&g, &u.sheet, u.zoom);
+	gfx_begin(&g, &view.sheet, view.zoom);
 	for (i = 0; i <= n; i++) {
 		char head[FIELD_MAX];
 		float d;
@@ -1927,10 +1976,10 @@ static void place_caret(void)
 		}
 		memcpy(head, s, (size_t) i);
 		head[i] = 0;
-		d = (float) fabs(x + text_width(&g, FACE_ITALIC, 18, head) - u.mouse.x);
+		d = (float) fabs(x + text_width(&g, FACE_ITALIC, 18, head) - view.mouse.x);
 		if (d < best) {
 			best = d;
-			u.caret = i;
+			view.caret = i;
 		}
 	}
 	gfx_end(&g);
@@ -1939,10 +1988,10 @@ static void place_caret(void)
 /* Any key or click ends the fall. */
 static int land(void)
 {
-	if (u.fall < 0) {
+	if (view.fall < 0) {
 		return 0;
 	}
-	u.fall = fall_time();
+	view.fall = fall_time();
 	return 1;
 }
 
@@ -1955,9 +2004,9 @@ static Command activate(int id)
 {
 	int i;
 
-	u.sheet_old = 1;
-	if (u.intro >= 0) {
-		u.intro = u.stamped ? -1 : STAMP;
+	view.sheet_old = 1;
+	if (view.intro >= 0) {
+		view.intro = view.stamped ? -1 : STAMP;
 	}
 	if (id != ID_PLAY && ui.notice >= 0 && !(id >= ID_TAB && id < ID_TAB + PAGES)) {
 		ui.notice = -1;
@@ -1970,15 +2019,15 @@ static Command activate(int id)
 		sound_play(ui.fix_on[f] ? SOUND_TICK : SOUND_UNTICK, 0.6f, -0.5f);
 		if (ui.motion && ui.fix_on[f]) {
 			/* Gold flies from the tick to its leaf. */
-			for (i = 0; i < u.spots; i++) {
-				if (u.spot[i].id == id) {
-					fx_stream(L + 8, u.spot[i].y + 12, p.x, p.y, HEX(0xffc84a));
+			for (i = 0; i < view.spots; i++) {
+				if (view.spot[i].id == id) {
+					sparks_stream(TEXT_LEFT + 8, view.spot[i].y + 12, p.x, p.y, HEX(0xffc84a));
 				}
 			}
-			u.grown[f] = -1.7f;
+			view.grown[f] = -1.7f;
 		}
 		else if (ui.motion) {
-			fx_gold(p.x, p.y, 6, 20);
+			sparks_gold(p.x, p.y, 6, 20);
 		}
 		read_rules();
 		return CMD_SAVE;
@@ -2000,7 +2049,7 @@ static Command activate(int id)
 		ui.target = id - ID_FORGET;
 		return CMD_FORGET;
 	}
-	if (id >= ID_FIELD && id < ID_FIELD + FIELDS_) {
+	if (id >= ID_FIELD && id < ID_FIELD + FIELD_COUNT) {
 		edit(id - ID_FIELD);
 		return CMD_NONE;
 	}
@@ -2014,8 +2063,8 @@ static Command activate(int id)
 		if (ui.german != id - ID_LAUNCHER) {
 			sound_play(SOUND_PAGE, 0.4f, 0.6f);
 			ui.german = id - ID_LAUNCHER;
-			u.turn = 0.2f;
-			u.still_old = 1;
+			view.turn = 0.2f;
+			view.still_old = 1;
 		}
 		return CMD_SAVE;
 	case ID_MINIMIZE:
@@ -2040,9 +2089,9 @@ static Command activate(int id)
 		sound_play(SOUND_STAMP, 0.9f, 0);
 		sound_play(SOUND_FANFARE, 0.6f, 0.2f);
 		if (ui.motion) {
-			u.shake = 0.8f;
-			fx_gold(SEAL_X, SEAL_Y, 120, 300);
-			scene_celebrate(&u.arms, 9);
+			view.shake = 0.8f;
+			sparks_gold(SEAL_X, SEAL_Y, 120, 300);
+			scene_celebrate(&view.arms, 9);
 		}
 		return CMD_PLAY;
 	case ID_LANGUAGE:
@@ -2084,7 +2133,7 @@ static Command activate(int id)
 
 			ui.fix_on[i] = (unsigned char) (id == ID_ALL || (id == ID_RECOMMENDED && fix_table[i].on));
 			if (!was && ui.fix_on[i]) {
-				u.grown[i] = -0.12f * (float) i - 0.02f;
+				view.grown[i] = -0.12f * (float) i - 0.02f;
 			}
 		}
 		read_rules();
@@ -2121,52 +2170,52 @@ static Command activate(int id)
 
 Command ui_press(void)
 {
-	int was = u.edit;
+	int was = view.edit;
 
 	if (land()) {
 		return CMD_NONE;
 	}
 
-	u.keys = 0;
-	u.hover = find(u.mouse.x, u.mouse.y);
-	u.down = u.hover;
-	u.focus = u.hover;
-	if (was >= 0 && u.hover != ID_FIELD + was) {
-		u.edit = -1;
-		u.sheet_old = 1;
+	view.keys = 0;
+	view.hover = find(view.mouse.x, view.mouse.y);
+	view.down = view.hover;
+	view.focus = view.hover;
+	if (was >= 0 && view.hover != ID_FIELD + was) {
+		view.edit = -1;
+		view.sheet_old = 1;
 	}
-	if (u.hover >= ID_FIELD && u.hover < ID_FIELD + FIELDS_) {
-		edit(u.hover - ID_FIELD);
+	if (view.hover >= ID_FIELD && view.hover < ID_FIELD + FIELD_COUNT) {
+		edit(view.hover - ID_FIELD);
 		place_caret();
-		u.down = 0;
+		view.down = 0;
 		return CMD_NONE;
 	}
-	if (u.hover >= ID_SLIDER && u.hover < ID_SLIDER + 4) {
+	if (view.hover >= ID_SLIDER && view.hover < ID_SLIDER + 4) {
 		return set_slider();
 	}
-	if (u.hover == ID_SCROLL) {
+	if (view.hover == ID_SCROLL) {
 		float low = SCROLL_LOW;
-		float h = (low - LIST_TOP) * (low - LIST_TOP) / (low - LIST_TOP + u.scroll_max);
-		float y = LIST_TOP + (low - LIST_TOP - h) * u.scroll / (u.scroll_max > 0 ? u.scroll_max : 1);
+		float h = (low - LIST_TOP) * (low - LIST_TOP) / (low - LIST_TOP + view.scroll_max);
+		float y = LIST_TOP + (low - LIST_TOP - h) * view.scroll / (view.scroll_max > 0 ? view.scroll_max : 1);
 
-		u.grab = u.mouse.y >= y && u.mouse.y < y + h ? u.mouse.y - y : h / 2;
+		view.grab = view.mouse.y >= y && view.mouse.y < y + h ? view.mouse.y - y : h / 2;
 		set_scroll();
 		return CMD_NONE;
 	}
-	if (!u.hover) {
-		int what = scene_at(u.mouse.x, u.mouse.y);
+	if (!view.hover) {
+		int what = scene_at(view.mouse.x, view.mouse.y);
 
 		if (what == ON_LIGHT) {
 			if (scene_ink() > 0.9f && ui.motion) {
 				scene_hole();
 				return CMD_NONE;
 			}
-			sound_play(SOUND_CHIME, 0.4f, sound_pan(u.mouse.x));
-			u.shift_to += 3;
+			sound_play(SOUND_CHIME, 0.4f, sound_pan(view.mouse.x));
+			view.shift_to += 3;
 			return CMD_NONE;
 		}
 		if (what != ON_NOTHING && ui.motion) {
-			scene_click(what, u.mouse.x, u.mouse.y, &u.arms);
+			scene_click(what, view.mouse.x, view.mouse.y, &view.arms);
 			return CMD_NONE;
 		}
 		return CMD_DRAG;
@@ -2176,18 +2225,18 @@ Command ui_press(void)
 
 Command ui_release(void)
 {
-	int id = u.down;
+	int id = view.down;
 
-	u.down = 0;
+	view.down = 0;
 	if (id >= ID_SLIDER && id < ID_SLIDER + 4) {
-		u.hover = find(u.mouse.x, u.mouse.y);
+		view.hover = find(view.mouse.x, view.mouse.y);
 		return CMD_SAVE;
 	}
 	if (id == ID_SCROLL) {
-		u.hover = find(u.mouse.x, u.mouse.y);
+		view.hover = find(view.mouse.x, view.mouse.y);
 		return CMD_NONE;
 	}
-	if (id && id == find(u.mouse.x, u.mouse.y)) {
+	if (id && id == find(view.mouse.x, view.mouse.y)) {
 		return activate(id);
 	}
 	return CMD_NONE;
@@ -2195,12 +2244,12 @@ Command ui_release(void)
 
 void ui_wheel(float notches)
 {
-	u.scroll_to = clampf(u.scroll_to - notches * 72, 0, u.scroll_max);
+	view.scroll_to = clampf(view.scroll_to - notches * 72, 0, view.scroll_max);
 }
 
 int ui_editing(void)
 {
-	return u.edit >= 0;
+	return view.edit >= 0;
 }
 
 static void show_focus(void)
@@ -2208,28 +2257,28 @@ static void show_focus(void)
 	/* Bring a row that is partly out of the list into view. */
 	int i;
 
-	if (ui.page != PAGE_FIXES || u.focus < ID_FIX || u.focus >= ID_GAME) {
+	if (ui.page != PAGE_FIXES || view.focus < ID_FIX || view.focus >= ID_GAME) {
 		return;
 	}
-	for (i = 0; i < u.spots; i++) {
-		const Spot* s = u.spot + i;
+	for (i = 0; i < view.spots; i++) {
+		const Spot* s = view.spot + i;
 
-		if (s->id == u.focus) {
+		if (s->id == view.focus) {
 			if (s->y < LIST_TOP + 20) {
-				u.scroll_to = u.scroll - 90;
+				view.scroll_to = view.scroll - 90;
 			}
 			else if (s->y + s->h > LIST_LOW - 40) {
-				u.scroll_to = u.scroll + 90;
+				view.scroll_to = view.scroll + 90;
 			}
 		}
 	}
-	u.scroll_to = clampf(u.scroll_to, 0, u.scroll_max);
+	view.scroll_to = clampf(view.scroll_to, 0, view.scroll_max);
 }
 
 static void step_focus(int by)
 {
 	/* The sheet comes first, the buttons of the window last. */
-	int n = u.spots;
+	int n = view.spots;
 	int at = -1;
 	int i;
 
@@ -2237,7 +2286,7 @@ static void step_focus(int by)
 		return;
 	}
 	for (i = 0; i < n; i++) {
-		if (u.spot[i].id == u.focus) {
+		if (view.spot[i].id == view.focus) {
 			at = i;
 		}
 	}
@@ -2246,42 +2295,42 @@ static void step_focus(int by)
 	}
 	do {
 		at = (at + by + n) % n;
-	} while (u.spot[at].id == ID_SCROLL);
-	u.focus = u.spot[at].id;
-	u.keys = 1;
-	u.sheet_old = 1;
+	} while (view.spot[at].id == ID_SCROLL);
+	view.focus = view.spot[at].id;
+	view.keys = 1;
+	view.sheet_old = 1;
 	show_focus();
-	if (u.focus >= ID_FIELD && u.focus < ID_FIELD + FIELDS_) {
-		edit(u.focus - ID_FIELD);
+	if (view.focus >= ID_FIELD && view.focus < ID_FIELD + FIELD_COUNT) {
+		edit(view.focus - ID_FIELD);
 	}
 	else {
-		u.edit = -1;
+		view.edit = -1;
 	}
 }
 
 static Command edit_key(Key key)
 {
-	char* s = ui.field[u.edit];
+	char* s = ui.field[view.edit];
 	int n = (int) strlen(s);
-	int from = u.caret;
-	int to = u.caret;
+	int from = view.caret;
+	int to = view.caret;
 
-	u.blink = 0;
-	u.sheet_old = 1;
+	view.blink = 0;
+	view.sheet_old = 1;
 	switch (key) {
 	case KEY_LEFT:
-		while (u.caret > 0 && (s[--u.caret] & 0xc0) == 0x80) {
+		while (view.caret > 0 && (s[--view.caret] & 0xc0) == 0x80) {
 		}
 		return CMD_NONE;
 	case KEY_RIGHT:
-		while (u.caret < n && (s[++u.caret] & 0xc0) == 0x80) {
+		while (view.caret < n && (s[++view.caret] & 0xc0) == 0x80) {
 		}
 		return CMD_NONE;
 	case KEY_HOME:
-		u.caret = 0;
+		view.caret = 0;
 		return CMD_NONE;
 	case KEY_END:
-		u.caret = n;
+		view.caret = n;
 		return CMD_NONE;
 	case KEY_BACKSPACE:
 		while (from > 0 && (s[--from] & 0xc0) == 0x80) {
@@ -2295,23 +2344,23 @@ static Command edit_key(Key key)
 		return CMD_NONE;
 	}
 	memmove(s + from, s + to, (size_t) (n - to + 1));
-	u.caret = from;
+	view.caret = from;
 	return from == to ? CMD_NONE : CMD_SAVE;
 }
 
 Command ui_type(const char* utf8)
 {
-	static const int most[FIELDS_] = {20, 20, 63, 5};
+	static const int most[FIELD_COUNT] = {20, 20, 63, 5};
 	char* s;
 	int n;
 	int letters = 0;
 	int i;
 	Command done = CMD_NONE;
 
-	if (u.edit < 0) {
+	if (view.edit < 0) {
 		return CMD_NONE;
 	}
-	s = ui.field[u.edit];
+	s = ui.field[view.edit];
 	for (i = 0; s[i]; i++) {
 		letters += (s[i] & 0xc0) != 0x80;
 	}
@@ -2321,10 +2370,10 @@ Command ui_type(const char* utf8)
 		int bytes = (int) (utf8 - from);
 		int ok;
 
-		if (u.edit == FIELD_PORT) {
+		if (view.edit == FIELD_PORT) {
 			ok = c >= '0' && c <= '9';
 		}
-		else if (u.edit == FIELD_ADDRESS) {
+		else if (view.edit == FIELD_ADDRESS) {
 			ok = (c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '.' || c == '-';
 		}
 		else {
@@ -2332,18 +2381,18 @@ Command ui_type(const char* utf8)
 			ok = c >= ' ' && c != '"' && c != ';' && c != 127 && c < 256 && !(c > 127 && c < 160);
 		}
 		n = (int) strlen(s);
-		if (!ok || letters >= most[u.edit] || n + bytes >= FIELD_MAX) {
+		if (!ok || letters >= most[view.edit] || n + bytes >= FIELD_MAX) {
 			continue;
 		}
-		memmove(s + u.caret + bytes, s + u.caret, (size_t) (n - u.caret + 1));
-		memcpy(s + u.caret, from, (size_t) bytes);
-		u.caret += bytes;
+		memmove(s + view.caret + bytes, s + view.caret, (size_t) (n - view.caret + 1));
+		memcpy(s + view.caret, from, (size_t) bytes);
+		view.caret += bytes;
 		letters++;
 		sound_play(SOUND_TYPE, 0.5f, -0.4f);
 		done = CMD_SAVE;
 	}
-	u.blink = 0;
-	u.sheet_old = 1;
+	view.blink = 0;
+	view.sheet_old = 1;
 	return done;
 }
 
@@ -2366,36 +2415,36 @@ Command ui_key(Key key)
 		go((ui.page + PAGES - 1) % PAGES);
 		return CMD_NONE;
 	case KEY_ESCAPE:
-		if (u.edit >= 0) {
-			u.edit = -1;
+		if (view.edit >= 0) {
+			view.edit = -1;
 		}
-		u.keys = 0;
-		u.focus = 0;
-		u.sheet_old = 1;
+		view.keys = 0;
+		view.focus = 0;
+		view.sheet_old = 1;
 		return CMD_NONE;
 	case KEY_ENTER:
-		if (u.edit >= 0) {
-			u.edit = -1;
-			u.sheet_old = 1;
+		if (view.edit >= 0) {
+			view.edit = -1;
+			view.sheet_old = 1;
 			return CMD_NONE;
 		}
-		return activate(u.keys && u.focus ? u.focus : ID_PLAY);
+		return activate(view.keys && view.focus ? view.focus : ID_PLAY);
 	default:
 		break;
 	}
-	if (u.edit >= 0) {
+	if (view.edit >= 0) {
 		return edit_key(key);
 	}
-	if (u.focus >= ID_SLIDER && u.focus < ID_SLIDER + 4 && (key == KEY_LEFT || key == KEY_RIGHT)) {
-		int* v = ui.set + SET_MASTER + u.focus - ID_SLIDER;
+	if (view.focus >= ID_SLIDER && view.focus < ID_SLIDER + 4 && (key == KEY_LEFT || key == KEY_RIGHT)) {
+		int* v = ui.set + SET_MASTER + view.focus - ID_SLIDER;
 
 		*v = (int) clampf((float) (*v + (key == KEY_LEFT ? -6 : 6)), 0, 127);
-		u.sheet_old = 1;
+		view.sheet_old = 1;
 		return CMD_SAVE;
 	}
 	switch (key) {
 	case KEY_SPACE:
-		return u.keys && u.focus ? activate(u.focus) : CMD_NONE;
+		return view.keys && view.focus ? activate(view.focus) : CMD_NONE;
 	case KEY_LEFT:
 	case KEY_UP:
 		step_focus(-1);
@@ -2405,16 +2454,16 @@ Command ui_key(Key key)
 		step_focus(1);
 		break;
 	case KEY_PAGE_UP:
-		u.scroll_to = clampf(u.scroll_to - 380, 0, u.scroll_max);
+		view.scroll_to = clampf(view.scroll_to - 380, 0, view.scroll_max);
 		break;
 	case KEY_PAGE_DOWN:
-		u.scroll_to = clampf(u.scroll_to + 380, 0, u.scroll_max);
+		view.scroll_to = clampf(view.scroll_to + 380, 0, view.scroll_max);
 		break;
 	case KEY_HOME:
-		u.scroll_to = 0;
+		view.scroll_to = 0;
 		break;
 	case KEY_END:
-		u.scroll_to = u.scroll_max;
+		view.scroll_to = view.scroll_max;
 		break;
 	default:
 		break;
@@ -2430,7 +2479,7 @@ void ui_init(void)
 
 	gfx_prepare();
 	memset(&ui, 0, sizeof(ui));
-	memset(&u, 0, sizeof(u));
+	memset(&view, 0, sizeof(view));
 	ui.motion = 1;
 	ui.sound = 1;
 	ui.chosen[0] = -1;
@@ -2450,33 +2499,33 @@ void ui_init(void)
 	for (i = 0; i < fix_count && i < FIXES_MAX; i++) {
 		ui.fix_on[i] = fix_table[i].on;
 	}
-	u.edit = -1;
-	u.card_hour = 17.3f;
-	u.melt = 1;
-	u.shown_hour = -1;
-	u.light.x = -210;
-	u.light.y = -250;
+	view.edit = -1;
+	view.card_hour = 17.3f;
+	view.melt = 1;
+	view.shown_hour = -1;
+	view.light.x = -210;
+	view.light.y = -250;
 	for (i = 0; i < fix_count; i++) {
 		/* The leaves turn gold one by one once the seal is on. */
-		u.grown[i] = -4.4f - 0.09f * (float) i;
+		view.grown[i] = -4.4f - 0.09f * (float) i;
 	}
 }
 
 int ui_zoom(float zoom)
 {
-	image_free(&u.vine);
-	image_free(&u.initial);
-	u.zoom = zoom;
-	u.still_old = 1;
-	u.sheet_old = 1;
-	u.code[0] = 0;
-	if (!charter_paint(&u.paper, zoom) || !image_new(&u.sheet, u.paper.w, u.paper.h) ||
-		!image_new(&u.stage, (int) (SCENE_W * zoom + 0.5f), (int) (SCENE_H * zoom + 0.5f))) {
-		u.zoom = 0;
+	image_free(&view.vine);
+	image_free(&view.initial);
+	view.zoom = zoom;
+	view.still_old = 1;
+	view.sheet_old = 1;
+	view.code[0] = 0;
+	if (!charter_paint(&view.paper, zoom) || !image_new(&view.sheet, view.paper.w, view.paper.h) ||
+		!image_new(&view.stage, (int) (SCENE_W * zoom + 0.5f), (int) (SCENE_H * zoom + 0.5f))) {
+		view.zoom = 0;
 		return 0;
 	}
 	read_rules();
-	u.melt = 1;
+	view.melt = 1;
 	return 1;
 }
 
@@ -2485,29 +2534,29 @@ void ui_free(void)
 	int i;
 
 	for (i = 0; i < PLAY_ORNAMENTS; i++) {
-		gfx_end(u.ornaments + i);
+		gfx_end(view.ornaments + i);
 	}
-	arms_end(&u.badge);
-	gfx_end(&u.controls);
-	gfx_end(&u.overlay);
-	image_free(&u.vine);
-	image_free(&u.initial);
-	image_free(&u.stage);
+	arms_end(&view.badge);
+	gfx_end(&view.controls);
+	gfx_end(&view.overlay);
+	image_free(&view.vine);
+	image_free(&view.initial);
+	image_free(&view.stage);
 	scene_free();
-	image_free(&u.paper);
-	image_free(&u.sheet);
-	image_free(u.title);
-	image_free(u.title + 1);
+	image_free(&view.paper);
+	image_free(&view.sheet);
+	image_free(view.title);
+	image_free(view.title + 1);
 	seal_free();
 	text_unload();
 }
 
 int ui_stale(void)
 {
-	return u.sheet_old || u.still_old || u.all_old;
+	return view.sheet_old || view.still_old || view.all_old;
 }
 
 int ui_lively(void)
 {
-	return u.fall >= 0 || u.intro >= 0 || u.melt < 1 || ui.state == STATE_STARTING || scene_lively();
+	return view.fall >= 0 || view.intro >= 0 || view.melt < 1 || ui.state == STATE_STARTING || scene_lively();
 }

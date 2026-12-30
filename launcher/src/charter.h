@@ -10,7 +10,7 @@
 #define SHEET_W 652
 #define SHEET_H 714
 
-#define INK_ HEX(0x2b1a12)
+#define CHARTER_INK HEX(0x2b1a12)
 #define FADED HEX(0x7a5f45)
 #define RUBRIC HEX(0xa3261b)
 #define LAPIS HEX(0x1f4f7a)

@@ -172,9 +172,9 @@ int seal_shape(float zoom, const Arms* arms, const char* legend)
 			h = 7.6f * bump((r - mid) / (half + 0.8f)) * (1 + 0.1f * noise1(a * 5 + 40, 3) - 0.05f);
 			if (r < in + 3) {
 				float t = smooth(clampf((in + 3 - r) / 5, 0, 1));
-				float floor_ = 2.6f + 0.35f * noise2(dx / 9 + 50, dy / 9 + 50, 7) - r * r * 0.00016f;
+				float ground = 2.6f + 0.35f * noise2(dx / 9 + 50, dy / 9 + 50, 7) - r * r * 0.00016f;
 
-				h = h * (1 - t) + floor_ * t;
+				h = h * (1 - t) + ground * t;
 			}
 			h += ((float) high[k] * 0.45f + (float) soft[k] * 0.55f) * (2.5f / 255);
 			h -= (float) line[k] * (0.45f / 255);
@@ -227,7 +227,7 @@ void seal_pour(float t)
 	}
 }
 
-static u32 byte_(float v)
+static u32 to_byte(float v)
 {
 	return v <= 0 ? 0 : v >= 255 ? 255 : (u32) (int) v;
 }
@@ -279,10 +279,10 @@ static void light_wax(void* data, int band)
 			float nx;
 			float ny;
 			float nz;
-			float light_;
+			float lambert;
 			float spec;
 			float cover;
-			float far_;
+			float sheen;
 			float cavity;
 			float red;
 			float green;
@@ -297,9 +297,9 @@ static void light_wax(void* data, int band)
 			nz = 1 / (float) sqrt(nx * nx + ny * ny + 1);
 			nx *= nz;
 			ny *= nz;
-			light_ = nx * lx + ny * ly + nz * lz;
-			if (light_ < 0) {
-				light_ = 0;
+			lambert = nx * lx + ny * ly + nz * lz;
+			if (lambert < 0) {
+				lambert = 0;
 			}
 			spec = nx * hx + ny * hy + nz * hz;
 			if (spec < 0) {
@@ -308,21 +308,21 @@ static void light_wax(void* data, int band)
 			spec *= spec;
 			spec *= spec;
 			spec *= spec;
-			far_ = spec; /* a broad sheen */
+			sheen = spec; /* a broad sheen */
 			spec *= spec;
 			spec *= spec;
 			spec *= spec;
 			/* Creases lie in shadow. */
 			cavity = (m[x - 2] + m[x + 2] + m[x - 2 * n] + m[x + 2 * n]) * 0.25f - h;
 			cavity = 1 - clampf(cavity * 0.7f * z, -0.14f, 0.36f);
-			light_ = (0.26f + 0.8f * light_) * cavity;
+			lambert = (0.26f + 0.8f * lambert) * cavity;
 			/* Old wax is dull: most of its sheen is broad and takes the color of the wax. */
-			red = 22 + 116 * light_ + 22 * light_ * light_ + far_ * 34 + spec * 70 + glow * 30;
-			green = 5 + 16 * light_ + 14 * light_ * light_ + far_ * 17 + spec * 50 + glow * 15;
-			blue = 8 + 17 * light_ + 11 * light_ * light_ + far_ * 16 + spec * 43 + glow * 6;
+			red = 22 + 116 * lambert + 22 * lambert * lambert + sheen * 34 + spec * 70 + glow * 30;
+			green = 5 + 16 * lambert + 14 * lambert * lambert + sheen * 17 + spec * 50 + glow * 15;
+			blue = 8 + 17 * lambert + 11 * lambert * lambert + sheen * 16 + spec * 43 + glow * 6;
 			cover = clampf(h * 0.62f * (0.6f + 0.4f * z), 0, 1);
-			o[x] = byte_(255 * cover) << 24 | byte_(byte_(red) * cover) << 16 | byte_(byte_(green) * cover) << 8 |
-				   byte_(byte_(blue) * cover);
+			o[x] = to_byte(255 * cover) << 24 | to_byte(to_byte(red) * cover) << 16 |
+				   to_byte(to_byte(green) * cover) << 8 | to_byte(to_byte(blue) * cover);
 		}
 	}
 }

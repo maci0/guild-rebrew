@@ -240,10 +240,10 @@ void sky_rows(Image* to, int y0, int y1)
 			int cx = px >> 16;
 			int fx = px >> 8 & 255;
 			float dx = (float) x / sky.zoom - s->x;
-			int far_ = (int) ((dx * dx + dy * dy) / 64);
+			int distance = (int) ((dx * dx + dy * dy) / 64);
 			int side = (int) (dx < 0 ? -dx * 2 : dx * 2);
-			int light =
-				sky.round[far_ < NEAR ? far_ : NEAR - 1] + (sky.along[side < NEAR ? side : NEAR - 1] * band >> 8);
+			int light = sky.round[distance < NEAR ? distance : NEAR - 1] +
+						(sky.along[side < NEAR ? side : NEAR - 1] * band >> 8);
 			int alpha;
 			int rim;
 			int milk;

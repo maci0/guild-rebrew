@@ -28,7 +28,7 @@ static const Key_ set_keys[SETS] = {
 };
 static const int set_most[SETS] = {127, 127, 127, 127, 1, 2, 1, 1, 1};
 
-static const char* const field_keys[FIELDS_] = {"Name", "Familienname", "Host", "Port"};
+static const char* const field_keys[FIELD_COUNT] = {"Name", "Familienname", "Host", "Port"};
 static const char* const chosen_keys[2] = {"English", "German"};
 static const char* const path_keys[3] = {"GfxPath", "GamePath", "MoviePath"};
 
@@ -227,8 +227,8 @@ void config_read_game(void)
 		v = (int) GetPrivateProfileIntA(set_keys[i].section, set_keys[i].key, ui.set[i], path);
 		ui.set[i] = v < 0 ? 0 : v > set_most[i] ? set_most[i] : v;
 	}
-	for (i = 0; i < FIELDS_; i++) {
-		static const char* const letters[FIELDS_] =
+	for (i = 0; i < FIELD_COUNT; i++) {
+		static const char* const letters[FIELD_COUNT] =
 			{0, 0, "0123456789.-abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ", "0123456789"};
 
 		/* An address or a port goes into the command line, so it must be nothing else. */
@@ -268,7 +268,7 @@ int config_write_game(void)
 		}
 		fine &= put(set_keys[i].section, set_keys[i].key, text, path);
 	}
-	for (i = 0; i < FIELDS_; i++) {
+	for (i = 0; i < FIELD_COUNT; i++) {
 		if (ui.field[i][0]) {
 			fine &= put("Network", field_keys[i], from_utf8(text, sizeof(text), ui.field[i], GAME_PAGE), path);
 		}

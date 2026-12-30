@@ -399,10 +399,10 @@ int art_light(int set, const ArtLight* light)
 		}
 	}
 	for (k = 0; k < 256; k++) {
-		float far_ = 400 * ((float) pow(2, (float) k / 255 * 6) - 1);
+		float distance = 400 * ((float) pow(2, (float) k / 255 * 6) - 1);
 
 		s->lamp[k] = (int) ((float) (k * k) / 65025 * 2.5f * light->lamps * ONE);
-		s->air[k] = (int) (256 * (1 - (float) exp(-far_ * light->mist / 13000)));
+		s->air[k] = (int) (256 * (1 - (float) exp(-distance * light->mist / 13000)));
 	}
 	for (k = 0; k < 3; k++) {
 		s->haze[k] = (int) (light->haze[k] * ONE);

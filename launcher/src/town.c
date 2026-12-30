@@ -1,6 +1,6 @@
 #include "town.h"
 
-#include "effects.h"
+#include "light.h"
 #include "scene.h"
 #include "sky.h"
 #include "town_map.h"
@@ -9,7 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-Town sc;
+Town town;
 static int art_shading;
 
 /* What the pictures are lit by. */
@@ -32,7 +32,7 @@ int image_fit(Image* im, int w, int h)
 
 int seen(const Gfx* g, float x, float y, float w, float h)
 {
-	float z = sc.zoom;
+	float z = town.zoom;
 
 	return x * z < (float) g->clip.x1 && (x + w) * z > (float) g->clip.x0 && y * z < (float) g->clip.y1 &&
 		   (y + h) * z > (float) g->clip.y0;
@@ -89,22 +89,22 @@ static void light_at(Hour* out, float hour)
 	out->night = hours[i].night + (hours[i + 1].night - hours[i].night) * t;
 }
 
-u32 lit(u32 base, float far_, float shade)
+u32 lit(u32 base, float distance, float shade)
 {
-	u32 c = color_mul(base, sc.now.light);
+	u32 c = color_mul(base, town.now.light);
 
 	if (shade > 0) {
 		c = color_mix(c, HEX(0x180f1c), shade);
 	}
 	else if (shade < 0) {
-		c = color_mix(c, color_mul(HEX(0xfff6dc), sc.now.light), -shade);
+		c = color_mix(c, color_mul(HEX(0xfff6dc), town.now.light), -shade);
 	}
-	return color_mix(c, sc.now.haze, far_);
+	return color_mix(c, town.now.haze, distance);
 }
 
-u32 ink(float far_)
+u32 ink(float distance)
 {
-	return color_mix(color_mix(INK, HEX(0x0a0c1c), sc.now.night * 0.7f), sc.now.haze, far_ * 0.9f);
+	return color_mix(color_mix(INK, HEX(0x0a0c1c), town.now.night * 0.7f), town.now.haze, distance * 0.9f);
 }
 
 /* ---- Things that also move around ---- */
@@ -116,7 +116,7 @@ void beam(Gfx* g, float x0, float y0, float x1, float y1, float w, u32 color)
 	gfx_stroke(g, w, color);
 }
 
-void merlons(Gfx* g, float x, float y, float w, float size, float far_, u32 color)
+void merlons(Gfx* g, float x, float y, float w, float size, float distance, u32 color)
 {
 	int n = (int) (w / (size * 1.8f));
 	float step = w / (float) n;
@@ -125,9 +125,9 @@ void merlons(Gfx* g, float x, float y, float w, float size, float far_, u32 colo
 	for (i = 0; i < n; i++) {
 		gfx_rect(g, x + step * (float) i, y - size, step * 0.56f, size + 1);
 		gfx_fill(g, color);
-		if (sc.season == WINTER) {
+		if (town.season == WINTER) {
 			gfx_rect(g, x + step * (float) i - 0.5f, y - size - 1.6f, step * 0.56f + 1, 2.2f);
-			gfx_fill(g, lit(SNOW, far_, 0));
+			gfx_fill(g, lit(SNOW, distance, 0));
 		}
 	}
 }
@@ -257,20 +257,20 @@ static void place_light(float hour, int season)
 	float h = solar(hour, season);
 	float t;
 
-	sc.moon = h < 5.4f || h > 19.2f;
-	if (sc.moon) {
+	town.moon = h < 5.4f || h > 19.2f;
+	if (town.moon) {
 		t = (h > 12 ? h - 19.2f : h + 24 - 19.2f) / 10.2f;
-		sc.lamp_y = 262 - 40 * (float) sin(t * PI);
+		town.lamp_y = 262 - 40 * (float) sin(t * PI);
 	}
 	else {
 		t = (h - 5.4f) / 13.8f;
-		sc.lamp_y = 424 - 214 * (float) sin(clampf(t * 1.04f - 0.02f, 0, 1) * PI);
+		town.lamp_y = 424 - 214 * (float) sin(clampf(t * 1.04f - 0.02f, 0, 1) * PI);
 	}
-	sc.lamp_x = light_x(t);
-	if (sc.moon) {
+	town.lamp_x = light_x(t);
+	if (town.moon) {
 		/* It climbs over the two spires, so that no cross hides its face. */
-		sc.lamp_y -= 32 * smooth(clampf(1 - (float) fabs(sc.lamp_x - 900) / 58, 0, 1));
-		sc.lamp_y -= 38 * smooth(clampf(1 - (float) fabs(sc.lamp_x - 963) / 58, 0, 1));
+		town.lamp_y -= 32 * smooth(clampf(1 - (float) fabs(town.lamp_x - 900) / 58, 0, 1));
+		town.lamp_y -= 38 * smooth(clampf(1 - (float) fabs(town.lamp_x - 963) / 58, 0, 1));
 	}
 }
 
@@ -278,11 +278,11 @@ static void place_things(void)
 {
 	int i;
 
-	sc.lamps = 0;
-	memset(sc.windows, 0, sizeof(sc.windows));
-	for (i = 0; i < DARK_WINDOWS_COUNT && i < (int) (sizeof(sc.lamp) / sizeof(sc.lamp[0])); i++) {
-		Lamp* l = sc.lamp + sc.lamps++;
-		LampRange* range = sc.windows + dark_windows[i].layer;
+	town.lamps = 0;
+	memset(town.windows, 0, sizeof(town.windows));
+	for (i = 0; i < DARK_WINDOWS_COUNT && i < (int) (sizeof(town.lamp) / sizeof(town.lamp[0])); i++) {
+		Lamp* l = town.lamp + town.lamps++;
+		LampRange* range = town.windows + dark_windows[i].layer;
 		float center, radius;
 
 		l->x = dark_windows[i].x;
@@ -297,28 +297,28 @@ static void place_things(void)
 		if (!range->end) {
 			range->first = i;
 		}
-		if (!range->end || (center - radius) * sc.zoom < range->top) {
-			range->top = (center - radius) * sc.zoom;
+		if (!range->end || (center - radius) * town.zoom < range->top) {
+			range->top = (center - radius) * town.zoom;
 		}
-		if (!range->end || (center + radius) * sc.zoom > range->bottom) {
-			range->bottom = (center + radius) * sc.zoom;
+		if (!range->end || (center + radius) * town.zoom > range->bottom) {
+			range->bottom = (center + radius) * town.zoom;
 		}
 		range->end = i + 1;
 	}
-	sc.smokes = 0;
-	for (i = 0; i < CHIMNEYS_COUNT && sc.smokes < SMOKES; i++) {
-		sc.smoke_layer[sc.smokes] = chimneys[i].layer;
-		sc.smoke[sc.smokes++] = chimneys[i].at;
+	town.smokes = 0;
+	for (i = 0; i < CHIMNEYS_COUNT && town.smokes < SMOKES; i++) {
+		town.smoke_layer[town.smokes] = chimneys[i].layer;
+		town.smoke[town.smokes++] = chimneys[i].at;
 	}
 	for (i = 0; i < LANTERNS; i++) {
-		sc.lantern[i] = lantern_at[i];
+		town.lantern[i] = lantern_at[i];
 	}
 	for (i = 0; i < 4; i++) {
-		sc.bell[i] = bell_at[i];
+		town.bell[i] = bell_at[i];
 	}
-	sc.clock = clock_at;
-	sc.flag = flag_at;
-	sc.mill = mill_at;
+	town.clock = clock_at;
+	town.flag = flag_at;
+	town.mill = mill_at;
 }
 
 /* ---- The sky of the hour ---- */
@@ -396,9 +396,9 @@ static Box shade_region(int picture, int y, int tall)
 {
 	const ArtFrame* f = art_frame(picture);
 	int last = y + SLICE < tall ? y + SLICE - 1 : tall - 1;
-	float next = f->x + 16 + (float) f->w / sc.zoom;
-	float top = f->y + (float) y / sc.zoom;
-	float bottom = f->y + (float) last / sc.zoom;
+	float next = f->x + 16 + (float) f->w / town.zoom;
+	float top = f->y + (float) y / town.zoom;
+	float bottom = f->y + (float) last / town.zoom;
 
 	return box_make(
 		(int) clampf((f->x + 16) / ART_CELL - 1, 0, ART_CELLS_X - 2),
@@ -445,7 +445,7 @@ static void paint_slice(void* data, int i)
 	Slice* s = ((Slice**) data)[i];
 
 	if (s->picture < 0) {
-		sky_rows(&sc.sky, s->y, s->y + SLICE);
+		sky_rows(&town.sky, s->y, s->y + SLICE);
 	}
 	else {
 		int set = s->picture >= ART_SUN     ? SET_DISC
@@ -454,7 +454,7 @@ static void paint_slice(void* data, int i)
 				  : s->picture >= ART_CLOUD ? SET_CLOUD
 											: SET_TOWN;
 
-		art_rows(sc.picture + s->picture, s->picture, set, s->y, s->y + SLICE, !s->dirty);
+		art_rows(town.picture + s->picture, s->picture, set, s->y, s->y + SLICE, !s->dirty);
 	}
 	s->dirty = 0;
 }
@@ -466,8 +466,8 @@ static void shade_row(void* data, int y)
 
 	for (x = 0; x < ART_CELLS_X; x++) {
 		/* The pattern lies on the ground, so it is flatter near the horizon. */
-		float ux = (float) x * ART_CELL - sc.seconds * 15;
-		float uy = (float) y * ART_CELL + sc.seconds * 1.5f;
+		float ux = (float) x * ART_CELL - town.seconds * 15;
+		float uy = (float) y * ART_CELL + town.seconds * 1.5f;
 		float v = noise2(ux / 300, uy / 150, 91) * 0.72f + noise2(ux / 115, uy / 62, 92) * 0.28f;
 		int at = y * ART_CELLS_X + x;
 		u8 next;
@@ -494,12 +494,12 @@ static void cast_shade(float power)
 		}
 	}
 	gfx_each(shade_row, &power, ART_CELLS_Y);
-	shaded_at = sc.seconds;
+	shaded_at = town.seconds;
 }
 
 static int shade_due(void)
 {
-	return sc.seconds < shaded_at || sc.seconds > shaded_at + 0.2f;
+	return town.seconds < shaded_at || town.seconds > shaded_at + 0.2f;
 }
 
 /* Until the light changes, only the cloud shadows need to move. */
@@ -509,15 +509,15 @@ static int light_changed(void)
 {
 	float now[9];
 
-	now[0] = sc.zoom;
-	now[1] = sc.hour;
-	now[2] = (float) sc.season;
-	now[3] = sc.rain;
-	now[4] = sc.dim;
-	now[5] = sc.flash[0];
-	now[6] = sc.flash[1];
-	now[7] = sc.flash[2];
-	now[8] = (float) sc.moving;
+	now[0] = town.zoom;
+	now[1] = town.hour;
+	now[2] = (float) town.season;
+	now[3] = town.rain;
+	now[4] = town.dim;
+	now[5] = town.flash[0];
+	now[6] = town.flash[1];
+	now[7] = town.flash[2];
+	now[8] = (float) town.moving;
 	if (!memcmp(last_light, now, sizeof(now))) {
 		return 0;
 	}
@@ -533,20 +533,23 @@ static void set_lights(void)
 	ArtLight disc;
 	Air air;
 	Sky sky;
-	float h = solar(sc.hour, sc.season);
-	float storm = sc.rain;
+	float h = solar(town.hour, town.season);
+	float storm = town.rain;
 	int i;
 	int k;
 	int changed;
 
-	light_at(&sc.now, h);
+	light_at(&town.now, h);
 	/* People, flags and boats darken with the town and flare up with a burst. */
-	sc.now.light = color_mix(sc.now.light, hours[0].light, sc.dim);
-	sc.now.light = color_mix(sc.now.light, HEX(0x5d6878), 0.4f * storm * (1 - sc.now.night));
-	sc.now.light =
-		color_mix(sc.now.light, HEX(0xffffff), clampf((sc.flash[0] + sc.flash[1] + sc.flash[2]) * 0.3f, 0, 0.6f));
-	sc.now.haze = color_mix(sc.now.haze, hours[0].haze, sc.dim);
-	place_light(sc.hour, sc.season);
+	town.now.light = color_mix(town.now.light, hours[0].light, town.dim);
+	town.now.light = color_mix(town.now.light, HEX(0x5d6878), 0.4f * storm * (1 - town.now.night));
+	town.now.light = color_mix(
+		town.now.light,
+		HEX(0xffffff),
+		clampf((town.flash[0] + town.flash[1] + town.flash[2]) * 0.3f, 0, 0.6f)
+	);
+	town.now.haze = color_mix(town.now.haze, hours[0].haze, town.dim);
+	place_light(town.hour, town.season);
 	mood_at(&light, h);
 	air_at(&air, h);
 	mood_at(&dark, 23);
@@ -554,26 +557,26 @@ static void set_lights(void)
 		for (i = 0; i < ART_LIGHTS; i++) {
 			float* c = &light.light[i][k];
 
-			*c += (dark.light[i][k] * 1.2f - *c) * sc.dim;
+			*c += (dark.light[i][k] * 1.2f - *c) * town.dim;
 			*c *= i == ART_SKY ? 1 - 0.3f * storm : 1 - 0.85f * storm;
 		}
-		light.haze[k] += (dark.haze[k] - light.haze[k]) * sc.dim;
+		light.haze[k] += (dark.haze[k] - light.haze[k]) * town.dim;
 		light.haze[k] *= 1 - 0.35f * storm;
-		light.light[ART_SKY][k] += 0.55f * sc.flash[k];
-		light.light[ART_BEHIND][k] += 1.9f * sc.flash[k];
+		light.light[ART_SKY][k] += 0.55f * town.flash[k];
+		light.light[ART_BEHIND][k] += 1.9f * town.flash[k];
 	}
-	light.lamps += (1 - light.lamps) * (sc.dim > storm * 0.4f ? sc.dim : storm * 0.4f);
+	light.lamps += (1 - light.lamps) * (town.dim > storm * 0.4f ? town.dim : storm * 0.4f);
 	light.mist += 1.4f * storm;
-	light.grey = 0.62f * (sc.dim > sc.now.night ? sc.dim : sc.now.night);
+	light.grey = 0.62f * (town.dim > town.now.night ? town.dim : town.now.night);
 	changed = art_light(SET_TOWN, &light);
 	memset(&disc, 0, sizeof(disc));
 	for (k = 0; k < 3; k++) {
-		disc.light[ART_SKY][k] = air.disc[k] / 1.2f * (1 - 0.6f * sc.dim) * (1 - 0.7f * storm);
+		disc.light[ART_SKY][k] = air.disc[k] / 1.2f * (1 - 0.6f * town.dim) * (1 - 0.7f * storm);
 	}
 	changed |= art_light(SET_DISC, &disc);
 	/* Clouds are whiter than anything below them, and light passes through them. */
 	for (k = 0; k < 3; k++) {
-		float day = (1 - sc.now.night) * (1 - 0.7f * storm);
+		float day = (1 - town.now.night) * (1 - 0.7f * storm);
 
 		for (i = 0; i < ART_LIGHTS; i++) {
 			light.light[i][k] *= 1 + 0.65f * day;
@@ -586,36 +589,36 @@ static void set_lights(void)
 		static const float lead[3] = {0.34f, 0.40f, 0.52f};
 
 		light.light[ART_SKY][k] =
-			light.light[ART_SKY][k] * (1 - (1 - lead[k]) * storm * (1 - sc.now.night)) + 0.7f * sc.flash[k];
-		light.light[ART_BEHIND][k] += 1.2f * sc.flash[k];
+			light.light[ART_SKY][k] * (1 - (1 - lead[k]) * storm * (1 - town.now.night)) + 0.7f * town.flash[k];
+		light.light[ART_BEHIND][k] += 1.2f * town.flash[k];
 	}
 	changed |= art_light(SET_STORM, &light);
 	for (i = 0; i < 4; i++) {
-		sky.stops[i] = color_mix(sc.now.sky[i], HEX(0x3d4757), storm * 0.62f * (1 - sc.now.night));
+		sky.stops[i] = color_mix(town.now.sky[i], HEX(0x3d4757), storm * 0.62f * (1 - town.now.night));
 		/* For the fireworks night falls early. */
-		sky.stops[i] = color_mix(sky.stops[i], hours[0].sky[i], clampf(sc.dim * 1.2f, 0, 1));
+		sky.stops[i] = color_mix(sky.stops[i], hours[0].sky[i], clampf(town.dim * 1.2f, 0, 1));
 	}
-	sky.x = sc.lamp_x + MARGIN;
-	sky.y = sc.lamp_y;
+	sky.x = town.lamp_x + MARGIN;
+	sky.y = town.lamp_y;
 	for (k = 0; k < 3; k++) {
-		sky.glow[k] = air.glow[k] * (1 - 0.8f * storm) * (1 - 0.9f * sc.dim);
-		sky.flash[k] = clampf(0.5f * sc.flash[k], 0, 0.8f);
+		sky.glow[k] = air.glow[k] * (1 - 0.8f * storm) * (1 - 0.9f * town.dim);
+		sky.flash[k] = clampf(0.5f * town.flash[k], 0, 0.8f);
 	}
 	sky.band = air.band;
 	sky.veil_high = air.veil_high;
 	sky.veil_low = air.veil_low;
-	sky.veil = air.veil * (1 - 0.7f * sc.dim);
-	sky.stars = clampf(((sc.dim > sc.now.night ? sc.dim : sc.now.night) - 0.4f) / 0.6f, 0, 1) * (1 - storm);
+	sky.veil = air.veil * (1 - 0.7f * town.dim);
+	sky.stars = clampf(((town.dim > town.now.night ? town.dim : town.now.night) - 0.4f) / 0.6f, 0, 1) * (1 - storm);
 	sky.dim = 0;
-	if (sky_light(&sky, sc.zoom)) {
+	if (sky_light(&sky, town.zoom)) {
 		for (i = 0; i < slices && slice[i].picture < 0; i++) {
 			slice[i].dirty = 1;
 		}
 	}
 	{
-		float sun = (1 - sc.now.night) * (1 - storm);
+		float sun = (1 - town.now.night) * (1 - storm);
 
-		if (sun > 0.05f && sc.moving) {
+		if (sun > 0.05f && town.moving) {
 			if (shade_due() || !art_shading) {
 				cast_shade(0.74f * sun);
 				changed |= !art_shading;
@@ -645,14 +648,14 @@ static int jumped(void)
 	float way = 0;
 	int i;
 
-	is[0] = sc.hour * 8;
-	is[1] = sc.dim * 4;
-	is[2] = sc.rain * 3;
-	is[3] = sc.flash[0] * 6;
-	is[4] = sc.flash[1] * 6;
-	is[5] = sc.flash[2] * 6;
-	is[6] = (float) sc.season * 9;
-	is[7] = sc.zoom * 9;
+	is[0] = town.hour * 8;
+	is[1] = town.dim * 4;
+	is[2] = town.rain * 3;
+	is[3] = town.flash[0] * 6;
+	is[4] = town.flash[1] * 6;
+	is[5] = town.flash[2] * 6;
+	is[6] = (float) town.season * 9;
+	is[7] = town.zoom * 9;
 	for (i = 0; i < 8; i++) {
 		way = (float) fabs(is[i] - was[i]) > way ? (float) fabs(is[i] - was[i]) : way;
 	}
@@ -670,7 +673,7 @@ int town_fit(void)
 	int i;
 	int ok = 1;
 
-	if (zoom == sc.zoom && season == sc.season) {
+	if (zoom == town.zoom && season == town.season) {
 		return 1;
 	}
 	last_light[0] = 0;
@@ -678,21 +681,21 @@ int town_fit(void)
 	place_things();
 	slices = 0;
 	turn = 0;
-	if (!image_fit(&sc.sky, (int) ((SCENE_W + 2 * MARGIN) * sc.zoom) + 1, (int) (SKY_TALL * sc.zoom) + 1)) {
+	if (!image_fit(&town.sky, (int) ((SCENE_W + 2 * MARGIN) * town.zoom) + 1, (int) (SKY_TALL * town.zoom) + 1)) {
 		return 0;
 	}
-	add_slices(-1, sc.sky.h);
+	add_slices(-1, town.sky.h);
 	for (i = 0; i < ART_PICTURES; i++) {
-		if (art_fit(i, sc.zoom, sc.season) && image_fit(sc.picture + i, art_frame(i)->w, art_frame(i)->h)) {
+		if (art_fit(i, town.zoom, town.season) && image_fit(town.picture + i, art_frame(i)->w, art_frame(i)->h)) {
 			add_slices(i, art_frame(i)->h);
 		}
 		else {
-			image_free(sc.picture + i);
+			image_free(town.picture + i);
 			ok = 0;
 		}
 	}
-	zoom = sc.zoom;
-	season = sc.season;
+	zoom = town.zoom;
+	season = town.season;
 	fresh = 0;
 	return ok;
 }
@@ -721,8 +724,8 @@ void town_light(int most)
 	else {
 		/* Nothing moves: finish the round, then rest until the hour has moved on. */
 		n = slices - fresh < most ? slices - fresh : most;
-		if ((int) (sc.hour * 60) != sc.painted_minute) {
-			sc.painted_minute = (int) (sc.hour * 60);
+		if ((int) (town.hour * 60) != town.painted_minute) {
+			town.painted_minute = (int) (town.hour * 60);
 			fresh = 0;
 		}
 	}
@@ -773,7 +776,7 @@ static struct {
 static void dither(Image* im)
 {
 	static const u8 dots[16] = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
-	int dot = (int) (sc.zoom + 0.5f);
+	int dot = (int) (town.zoom + 0.5f);
 	int x;
 	int y;
 	int k;
@@ -804,18 +807,18 @@ const Image* scene_card(int flat, float hour)
 {
 	static const float stop[4] = {0, 34, 68, 101};
 	Image* card = cards.card + flat;
-	int w = (int) (SCENE_CARD_W * sc.zoom + 0.5f);
-	int h = (int) (SCENE_CARD_H * sc.zoom + 0.5f);
-	int vw = (int) (SCENE_CARD_W * CARD_VIEW * sc.zoom);
-	int vh = (int) (SCENE_CARD_H * CARD_VIEW * sc.zoom);
+	int w = (int) (SCENE_CARD_W * town.zoom + 0.5f);
+	int h = (int) (SCENE_CARD_H * town.zoom + 0.5f);
+	int vw = (int) (SCENE_CARD_W * CARD_VIEW * town.zoom);
+	int vh = (int) (SCENE_CARD_H * CARD_VIEW * town.zoom);
 	ArtLight light;
 	Hour now;
 	Gfx g;
 	int i;
 
-	if (cards.zoom != sc.zoom || cards.season != sc.season) {
-		cards.zoom = sc.zoom;
-		cards.season = sc.season;
+	if (cards.zoom != town.zoom || cards.season != town.season) {
+		cards.zoom = town.zoom;
+		cards.season = town.season;
 		cards.hour[0] = -1;
 		cards.hour[1] = -1;
 	}
@@ -840,7 +843,7 @@ const Image* scene_card(int flat, float hour)
 		}
 	}
 	art_light(SET_CARD + flat, &light);
-	gfx_begin(&g, &cards.view, sc.zoom);
+	gfx_begin(&g, &cards.view, town.zoom);
 	if (flat) {
 		image_clear(&cards.view, HEX(0x8fbcd0));
 	}
@@ -854,18 +857,24 @@ const Image* scene_card(int flat, float hour)
 		if (now.night < 0.9f) {
 			u32 c = color_mix(HEX(0xffb060), HEX(0xfff4d0), (float) sin(t * PI));
 
-			fx_glow(&g, x, y, 90, c, 0.8f * (1 - now.night));
-			fx_glow(&g, x, y, 16, HEX(0xffffff), 1 - now.night);
+			light_glow(&g, x, y, 90, c, 0.8f * (1 - now.night));
+			light_glow(&g, x, y, 16, HEX(0xffffff), 1 - now.night);
 		}
 	}
 	for (i = ART_HILLS; i <= ART_FRONT; i++) {
 		const ArtFrame* f = art_frame(i);
 
-		art_part(&cards.part, i, SET_CARD + flat, (int) ((CARD_X - f->x) * sc.zoom), (int) ((CARD_Y - f->y) * sc.zoom));
+		art_part(
+			&cards.part,
+			i,
+			SET_CARD + flat,
+			(int) ((CARD_X - f->x) * town.zoom),
+			(int) ((CARD_Y - f->y) * town.zoom)
+		);
 		image_blend(&cards.view, &cards.part, 0, 0, 0, 1);
 	}
 	gfx_end(&g);
-	gfx_begin(&g, card, sc.zoom);
+	gfx_begin(&g, card, town.zoom);
 	gfx_scale(&g, 1 / CARD_VIEW, 1 / CARD_VIEW);
 	gfx_picture(&g, &cards.view, 0, 0);
 	gfx_end(&g);
@@ -880,9 +889,9 @@ void town_free(void)
 	int i;
 
 	for (i = 0; i < ART_PICTURES; i++) {
-		image_free(sc.picture + i);
+		image_free(town.picture + i);
 	}
-	image_free(&sc.sky);
+	image_free(&town.sky);
 	image_free(cards.card);
 	image_free(cards.card + 1);
 	image_free(&cards.view);

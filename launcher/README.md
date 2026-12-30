@@ -48,6 +48,6 @@ Use `"Guild Launcher.exe" --uncapped` to run the animated foreground window with
 
 ## Files and credits
 
-`src/{launcher,games,config,patch,speaker}.c` (Win32/discovery/ini/patching/audio), `src/{ui,charter,seal,arms}.c` (UI/heraldry), `src/{scene,town,life,effects,heavens}.c` (town/people/weather/sky), `src/{art,jpeg,gfx,text,sound}.c` (pictures and their light/JPEG/shapes/letters/mixer), `fixes/fixes.toml` -> `tools/make_fixes.py` -> `src/fix_table.c`, `res/` (`{town,sounds,fonts}.bin`, icon, manifest), [`art/`](art/README.md) (Blender scripts).
+`src/{launcher,games,config,patch,speaker}.c` (Win32/discovery/ini/patching/audio), `src/{ui,charter,seal,arms}.c` (UI/heraldry), `src/{scene,town,life,heavens}.c` (town/people/sky), `src/{effects,light,sparks,fireworks,river,weather,aurora,celestial}.c` (light/water/weather), `src/{art,jpeg,gfx,text,sound}.c` (pictures and their light/JPEG/shapes/letters/mixer), `fixes/fixes.toml` -> `tools/make_fixes.py` -> `src/fix_table.c`, `res/` (`{town,sounds,fonts}.bin`, icon, manifest), [`art/`](art/README.md) (Blender scripts).
 
 Textures/models: [Poly Haven](https://polyhaven.com) (CC0). Fonts: Grenze Gotisch & Alegreya (SIL OFL 1.1, in `res/`). Sounds generated for launcher. Unaffiliated with the rights holders.

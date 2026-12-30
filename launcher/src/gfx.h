@@ -66,7 +66,7 @@ typedef struct {
 	const Box* covered; /* optional area hidden by an opaque layer in the final image */
 } Gfx;
 
-#define RGB_(r, g, b) (0xff000000u | ((u32) (r) << 16) | ((u32) (g) << 8) | (u32) (b))
+#define PACK_RGB(r, g, b) (0xff000000u | ((u32) (r) << 16) | ((u32) (g) << 8) | (u32) (b))
 #define HEX(rgb) (0xff000000u | (u32) (rgb))
 
 void* gfx_alloc(unsigned int bytes);
@@ -149,6 +149,8 @@ float noise2(float x, float y, int seed);
 u32 rnd(u32* state);
 float rnd_float(u32* state, float low, float high);
 float clampf(float v, float low, float high);
+/* A step toward a value that ends there. */
+float toward(float v, float to, float step);
 float smooth(float t);
 /* floor() and ceil() as integers. The library functions reload the state of the FPU each time. */
 int below(double v);

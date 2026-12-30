@@ -254,6 +254,11 @@ float clampf(float v, float low, float high)
 	return v < low ? low : v > high ? high : v;
 }
 
+float toward(float v, float to, float step)
+{
+	return v < to ? (v + step > to ? to : v + step) : (v - step < to ? to : v - step);
+}
+
 float smooth(float t)
 {
 	t = clampf(t, 0, 1);

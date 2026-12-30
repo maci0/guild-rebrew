@@ -23,12 +23,14 @@
 #include "../src/effects.h"
 #include "../src/jpeg.h"
 #include "../src/life.h"
+#include "../src/river.h"
 #include "../src/scene.h"
 #include "../src/seal.h"
 #include "../src/sound.h"
 #include "../src/text.h"
 #include "../src/town.h"
 #include "../src/ui.h"
+#include "../src/weather.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -446,14 +448,14 @@ static int open_frame(Image* frame, float hour, int season)
 {
 	u32 size;
 	u8* fonts = load("res/fonts.bin", &size);
-	u8* town;
+	u8* data;
 
 	ui_init();
 	if (!text_load(fonts, size) || !image_new(frame, 1200, 720)) {
 		return 0;
 	}
-	town = load("res/town.bin", &size);
-	if (!art_open(town, size) || !ui_zoom(1)) {
+	data = load("res/town.bin", &size);
+	if (!art_open(data, size) || !ui_zoom(1)) {
 		return 0;
 	}
 	ui.motion = 1;
@@ -544,7 +546,7 @@ static int town_clicks(int press)
 	}
 	ui_tick(0.1f);
 	ui_paint(&frame);
-	if (sc.dim <= 0 || ui.state != STATE_IDLE) {
+	if (town.dim <= 0 || ui.state != STATE_IDLE) {
 		return 1;
 	}
 	ui_mouse(810, 405);
@@ -569,11 +571,11 @@ static int sky_clicks(int press)
 	ui_key(KEY_ESCAPE);
 	ui_paint(&frame);
 	settle(&frame);
-	sc.season = WINTER;
+	town.season = WINTER;
 	if (scene_at(737, 236) == ON_COMET) {
 		return 1;
 	}
-	sc.season = SUMMER;
+	town.season = SUMMER;
 	ui_mouse(737, 236);
 	if (scene_at(737, 236) != ON_COMET || !ui_hot()) {
 		return 1;
@@ -596,7 +598,7 @@ static int sky_clicks(int press)
 	ui_paint(&frame);
 	/* The dragon passes in front of the moon. Its body takes the click. */
 	ui_mouse(1070, 224);
-	if (scene_at(1070, 224) != ON_DRAGON || !ui_hot() || scene_at(sc.lamp_x, sc.lamp_y + 37) != ON_LIGHT) {
+	if (scene_at(1070, 224) != ON_DRAGON || !ui_hot() || scene_at(town.lamp_x, town.lamp_y + 37) != ON_LIGHT) {
 		return 1;
 	}
 	if (press && (ui_press() != CMD_NONE || ui_release() != CMD_NONE)) {
@@ -630,7 +632,7 @@ static int secrets(int press)
 	ui_key(KEY_ESCAPE);
 	ui_paint(&frame);
 	settle(&frame);
-	if (!try_click(823 + sc.off[LAYER_FRONT], 421, ON_WINDOW, press) || !try_click(994, 637, ON_HERON, 1)) {
+	if (!try_click(823 + town.off[LAYER_FRONT], 421, ON_WINDOW, press) || !try_click(994, 637, ON_HERON, 1)) {
 		return 1;
 	}
 	for (i = 0; i < 4; i++) {
@@ -645,7 +647,7 @@ static int secrets(int press)
 	ui_paint(&frame);
 	/* Sample the neighboring house and the extra height of the golden jump. */
 	for (i = 0; i < 2; i++) {
-		int x = i ? 928 : 840 + (int) sc.off[LAYER_FRONT];
+		int x = i ? 928 : 840 + (int) town.off[LAYER_FRONT];
 		int y = i ? 587 : 413;
 		int j;
 		u32 pixels = 0;
@@ -1230,7 +1232,7 @@ static int river_rows(Image* whole, Image* strips)
 		int top = 586;
 		int y;
 
-		sc.seconds = (float) i * 16;
+		town.seconds = (float) i * 16;
 		if (i == 1) {
 			life_click(ON_DUCK, 810, 698);
 			life_click(ON_HERON, 1003, 686);
@@ -1243,14 +1245,14 @@ static int river_rows(Image* whole, Image* strips)
 		g.clip = box_make(570, top, SCENE_W, SCENE_H);
 		g.rows_above = 0;
 		life_river(&g);
-		life_bank(&g, sc.seconds);
+		life_bank(&g, town.seconds);
 		g.im = strips;
 		for (y = top; y < SCENE_H; y++) {
 			g.clip.y0 = y;
 			g.clip.y1 = y + 1;
 			g.rows_above = y - top;
 			life_river(&g);
-			life_bank(&g, sc.seconds);
+			life_bank(&g, town.seconds);
 		}
 		ok = !memcmp(whole->px, strips->px, whole->w * whole->h * sizeof(u32));
 	}
@@ -1276,49 +1278,49 @@ static int reflected_rows(Image* whole, Image* strips)
 	for (i = 0; i < 6 && ok; i++) {
 		int width = i % 3 + 1;
 
-		sc.seconds = (float) i * 0.71f;
-		fx_touch(9, 718, 3.4f);
-		fx_touch(638, 718, 0.05f);
-		fx_touch(1190, 718, -2);
-		fx_step(0.02f);
+		town.seconds = (float) i * 0.71f;
+		river_touch(9, 718, 3.4f);
+		river_touch(638, 718, 0.05f);
+		river_touch(1190, 718, -2);
+		effects_step(0.02f);
 		/* A resize between wake ticks must rescale the displacement. */
-		sc.zoom = 0.625f;
-		fx_ready(750);
-		sc.zoom = 1;
-		fx_ready(whole->w);
+		town.zoom = 0.625f;
+		effects_ready(750);
+		town.zoom = 1;
+		effects_ready(whole->w);
 		g.im = whole;
 		g.clip.x0 = 0;
 		g.clip.x1 = whole->w;
-		fx_water(&g);
+		river_draw(&g);
 		/* Force a fresh calculation at the final size without moving the water. */
-		fx_touch(638, 718, 0);
-		fx_ready(strips->w);
+		river_touch(638, 718, 0);
+		effects_ready(strips->w);
 		g.im = strips;
 		for (x = 0; x < strips->w; x += width) {
 			g.clip.x0 = x;
 			g.clip.x1 = x + width < strips->w ? x + width : strips->w;
-			fx_water(&g);
+			river_draw(&g);
 		}
 		ok = !memcmp(whole->px, strips->px, whole->w * whole->h * sizeof(u32));
 	}
 	/* Change only the horizon between wake ticks. The same crest must
 	 * reflect the new sky even though its displacement stays cached. */
 	if (ok) {
-		u32 sky = sc.now.sky[3];
+		u32 sky = town.now.sky[3];
 		int at = 719 * whole->w + 300;
 
 		g.clip = box_make(300, 719, 303, 720);
-		fx_touch(300, 718, 5);
-		sc.now.sky[3] = HEX(0x000000);
-		fx_ready(whole->w);
+		river_touch(300, 718, 5);
+		town.now.sky[3] = HEX(0x000000);
+		effects_ready(whole->w);
 		g.im = whole;
-		fx_water(&g);
-		sc.now.sky[3] = HEX(0xffffff);
-		fx_ready(strips->w);
+		river_draw(&g);
+		town.now.sky[3] = HEX(0xffffff);
+		effects_ready(strips->w);
 		g.im = strips;
-		fx_water(&g);
+		river_draw(&g);
 		ok = (whole->px[at] & 255) < (strips->px[at] & 255);
-		sc.now.sky[3] = sky;
+		town.now.sky[3] = sky;
 	}
 	gfx_end(&g);
 	return ok;
@@ -1332,9 +1334,9 @@ static int mist_rows(Image* whole, Image* strips)
 	Gfx g;
 	int i;
 
-	sc.now.hour = 6.8f;
-	sc.now.haze = HEX(0xd59147);
-	sc.season = AUTUMN;
+	town.now.hour = 6.8f;
+	town.now.haze = HEX(0xd59147);
+	town.season = AUTUMN;
 	for (i = 0; i < whole->w * whole->h; i++) {
 		whole->px[i] = strips->px[i] = rnd(&seed);
 	}
@@ -1342,17 +1344,17 @@ static int mist_rows(Image* whole, Image* strips)
 		int x;
 		u32 before = checksum(whole);
 
-		sc.zoom = 0.75f + (float) i * 0.125f;
-		sc.rain = i & 1 ? 1 : 0;
-		sc.seconds = 7.21f * (float) i;
-		gfx_begin(&g, whole, sc.zoom);
+		town.zoom = 0.75f + (float) i * 0.125f;
+		town.rain = i & 1 ? 1 : 0;
+		town.seconds = 7.21f * (float) i;
+		gfx_begin(&g, whole, town.zoom);
 		g.clip.x0 = 5;
-		fx_mist(&g);
+		effects_mist(&g);
 		g.im = strips;
 		for (x = 5; x < strips->w; x += 3) {
 			g.clip.x0 = x;
 			g.clip.x1 = x + 3 < strips->w ? x + 3 : strips->w;
-			fx_mist(&g);
+			effects_mist(&g);
 		}
 		gfx_end(&g);
 		if (checksum(whole) == before || memcmp(whole->px, strips->px, whole->w * whole->h * sizeof(u32)) != 0) {
@@ -1373,29 +1375,29 @@ static int northern_lights(Image* whole, Image* strips)
 	int y;
 	int ok;
 
-	sc.season = WINTER;
-	sc.now.night = 1;
-	sc.rain = 0;
-	sc.seconds = 0;
+	town.season = WINTER;
+	town.now.night = 1;
+	town.rain = 0;
+	town.seconds = 0;
 	image_clear(whole, HEX(0x182038));
 	image_clear(strips, HEX(0x182038));
-	fx_ready(whole->w);
+	effects_ready(whole->w);
 	gfx_begin(&g, whole, 1);
 	g.clip = sky;
-	fx_sky(&g);
+	effects_sky(&g);
 	/* At second zero the untrimmed fold first adds one blue unit here. */
 	ok = whole->px[108 * whole->w + 191] == HEX(0x182038) && whole->px[109 * whole->w + 191] == HEX(0x182039);
 	g.im = strips;
-	sc.season = SUMMER;
-	fx_ready(strips->w);
-	fx_sky(&g);
+	town.season = SUMMER;
+	effects_ready(strips->w);
+	effects_sky(&g);
 	ok = ok && checksum(whole) != checksum(strips);
-	sc.season = WINTER;
-	fx_ready(strips->w);
+	town.season = WINTER;
+	effects_ready(strips->w);
 	image_clear(strips, HEX(0x182038));
 	for (y = sky.y0; y < sky.y1; y += 17) {
 		g.clip = box_cut(sky, box_make(sky.x0, y, sky.x1, y + 17));
-		fx_sky(&g);
+		effects_sky(&g);
 	}
 	ok = ok && !memcmp(whole->px, strips->px, whole->w * whole->h * sizeof(u32));
 	/* The hidden sky differs until the sheet is laid over it. Check the
@@ -1404,7 +1406,7 @@ static int northern_lights(Image* whole, Image* strips)
 	g.covered = &cover;
 	for (y = sky.y0; y < sky.y1; y += 17) {
 		g.clip = box_cut(sky, box_make(sky.x0, y, sky.x1, y + 17));
-		fx_sky(&g);
+		effects_sky(&g);
 	}
 	ok = ok && checksum(whole) != checksum(strips);
 	image_new(&paper, cover.x1 - cover.x0, cover.y1 - cover.y0);
@@ -1427,30 +1429,30 @@ static int changing_sky(Image* whole, Image* strips)
 	int y;
 	int ok = 1;
 
-	gfx_begin(&g, whole, sc.zoom);
+	gfx_begin(&g, whole, town.zoom);
 	for (i = 0; i < 3 && ok; i++) {
 		float night = i == 1 ? 1 : 0;
 		float rain = i == 2 ? 0.8f : 0;
 
-		sc.now.night = night;
-		sc.rain = rain;
-		fx_ready(whole->w);
+		town.now.night = night;
+		town.rain = rain;
+		effects_ready(whole->w);
 		g.im = whole;
 		g.clip = sky;
 		image_clear(whole, HEX(0x182038));
-		fx_sky(&g);
+		effects_sky(&g);
 
-		sc.now.night = 1 - night;
-		sc.rain = 0;
-		fx_ready(strips->w);
-		sc.now.night = night;
-		sc.rain = rain;
-		fx_ready(strips->w);
+		town.now.night = 1 - night;
+		town.rain = 0;
+		effects_ready(strips->w);
+		town.now.night = night;
+		town.rain = rain;
+		effects_ready(strips->w);
 		g.im = strips;
 		image_clear(strips, HEX(0x182038));
 		for (y = sky.y0; y < sky.y1; y += 13) {
 			g.clip = box_cut(sky, box_make(sky.x0, y, sky.x1, y + 13));
-			fx_sky(&g);
+			effects_sky(&g);
 		}
 		ok = !memcmp(whole->px, strips->px, whole->w * whole->h * sizeof(u32));
 	}
@@ -1463,7 +1465,7 @@ static int descent(Gfx* g, Image* cropped, const Arms* arms)
 {
 	static const int down[] = {520, 329, 195, 155, 154, 153, 31, 0};
 	Image frame = {0, 0, 0};
-	float night = sc.now.night;
+	float night = town.now.night;
 	int ok = 1;
 	int i;
 
@@ -1473,7 +1475,7 @@ static int descent(Gfx* g, Image* cropped, const Arms* arms)
 	image_clear(&frame, 0);
 	image_clear(g->im, 0);
 	/* At 195 rows down the watchman's lantern reaches the last three visible rows. */
-	sc.now.night = 1;
+	town.now.night = 1;
 	scene_live(g, 0, arms, 1, 0, 0, 0);
 	for (i = 0; i < (int) (sizeof(down) / sizeof(down[0])); i++) {
 		int end = (frame.h - down[i]) * frame.w;
@@ -1486,7 +1488,7 @@ static int descent(Gfx* g, Image* cropped, const Arms* arms)
 			break;
 		}
 	}
-	sc.now.night = night;
+	town.now.night = night;
 	scene_fall_close();
 	image_free(&frame);
 	return ok;
@@ -1500,7 +1502,7 @@ static int solid_bands(void)
 	int exposed = 0;
 
 	for (picture = ART_HILLS; picture <= ART_FRONT; picture++) {
-		const Image* im = sc.picture + picture;
+		const Image* im = town.picture + picture;
 		int shift;
 
 		for (shift = -24; shift <= -4; shift += 5) {
@@ -1567,9 +1569,9 @@ static int bands(void)
 		}
 		if (i == 2) {
 			/* Pull land from the gap on both sides, then overlap the two margins. */
-			fx_touch(42, 600, 8);
-			fx_touch(618, 600, 8);
-			fx_ready(b.stage.w);
+			river_touch(42, 600, 8);
+			river_touch(618, 600, 8);
+			effects_ready(b.stage.w);
 			if (!reflected_clips(&b, &arms, g.clip, b.clip[1], 1) ||
 				!reflected_clips(&b, &arms, g.clip, box_make(0, 0, 612, 720), 1) ||
 				!reflected_clips(&b, &arms, box_make(0, 0, 1200, 720), box_make(0, 0, 0, 0), 1) ||
@@ -1620,8 +1622,8 @@ static int bands(void)
 		}
 	}
 	/* Only the outer glow of the ferry lantern crosses the tile boundary. */
-	sc.seconds = 18.7f;
-	sc.now.night = 1;
+	town.seconds = 18.7f;
+	town.now.night = 1;
 	image_clear(&b.stage, HEX(0x101010));
 	image_clear(&b.copy, HEX(0x101010));
 	g.clip = box_make(820, 576, 1040, 720);
@@ -1681,11 +1683,11 @@ static int animation_clock(void)
 	for (i = 0; i < 8192; i++) {
 		scene_step(0.0625f, 0);
 	}
-	start = sc.seconds;
+	start = town.seconds;
 	for (i = 0; i < 200; i++) {
 		scene_step(0.00001f, 0);
 	}
-	advanced = sc.seconds - start;
+	advanced = town.seconds - start;
 	return start == 512 && advanced > 0.0019f && advanced < 0.0021f ? 0 : 2;
 }
 
@@ -1700,12 +1702,12 @@ static int wakes(int hz, int rain)
 		return 2;
 	}
 	gfx_prepare();
-	sc.zoom = 1;
-	sc.now.hour = 14;
-	sc.now.light = HEX(0xffffff);
+	town.zoom = 1;
+	town.now.hour = 14;
+	town.now.light = HEX(0xffffff);
 	if (rain) {
-		fx_shower();
-		sc.rain = 1;
+		weather_shower();
+		town.rain = 1;
 	}
 	image_new(&frame, SCENE_W, SCENE_H);
 	gfx_begin(&g, &frame, 1);
@@ -1716,20 +1718,20 @@ static int wakes(int hz, int rain)
 	for (i = 1; i <= hz; i++) {
 		float step = 1.0f / (float) hz;
 
-		sc.seconds = (float) i / (float) hz;
+		town.seconds = (float) i / (float) hz;
 		life_stir(step);
-		fx_step(step);
+		effects_step(step);
 	}
 	for (i = 0; i < 3; i++) {
 		if (i == 1) {
 			life_stir(0);
-			fx_step(0);
+			effects_step(0);
 		}
 		if (i == 2) {
-			fx_splash(904, 676);
+			river_splash(904, 676);
 		}
-		fx_ready(frame.w);
-		fx_water(&g);
+		effects_ready(frame.w);
+		river_draw(&g);
 		printf("%08lx\n", (unsigned long) checksum(&frame));
 	}
 	gfx_end(&g);
@@ -1764,18 +1766,18 @@ static void weather(void)
 	int i;
 
 	gfx_prepare();
-	sc.zoom = 1;
-	sc.now.light = HEX(0xffffff);
+	town.zoom = 1;
+	town.now.light = HEX(0xffffff);
 	image_new(&frame, SCENE_W, SCENE_H);
-	gfx_begin(&g, &frame, sc.zoom);
+	gfx_begin(&g, &frame, town.zoom);
 	for (i = 0; i < (int) (sizeof(steps) / sizeof(steps[0])); i++) {
-		sc.season = steps[i].season;
-		sc.seconds = steps[i].seconds;
-		sc.off[LAYER_FRONT] = steps[i].offset;
-		sc.rain = steps[i].rain;
+		town.season = steps[i].season;
+		town.seconds = steps[i].seconds;
+		town.off[LAYER_FRONT] = steps[i].offset;
+		town.rain = steps[i].rain;
 		image_clear(&frame, HEX(0x000000));
-		fx_ready(frame.w);
-		fx_weather(&g);
+		effects_ready(frame.w);
+		weather_draw(&g);
 		printf("%08lx\n", (unsigned long) checksum(&frame));
 	}
 	gfx_end(&g);
@@ -1786,27 +1788,27 @@ static void weather(void)
  * shadow updates must relight the town and leave no tint when it ends. */
 static int moving_shade(void)
 {
-	const Image* front = sc.picture + ART_FRONT;
+	const Image* front = town.picture + ART_FRONT;
 	u32 start, later, flash;
 
 	scene_paint(1, 14, WINTER);
-	sc.seconds = 1;
+	town.seconds = 1;
 	town_light(10000);
 	start = checksum(front);
-	sc.seconds += 0.1f;
+	town.seconds += 0.1f;
 	town_light(10000);
 	if (checksum(front) != start) {
 		return 0;
 	}
-	sc.seconds += 1;
+	town.seconds += 1;
 	gfx_pool = reverse_pass;
 	town_light(10000);
 	gfx_pool = 0;
 	later = checksum(front);
-	sc.flash[2] = 0.25f;
+	town.flash[2] = 0.25f;
 	town_light(10000);
 	flash = checksum(front);
-	sc.flash[2] = 0;
+	town.flash[2] = 0;
 	town_light(10000);
 	return start != later && later != flash && later == checksum(front);
 }
@@ -1815,7 +1817,7 @@ static int shadows(void)
 {
 	u8 shade[ART_CELLS_X * ART_CELLS_Y];
 	u32 size;
-	u8* town = load("res/town.bin", &size);
+	u8* data = load("res/town.bin", &size);
 	ArtLight light;
 	const ArtFrame* f;
 	Image kept = {0, 0, 0};
@@ -1823,7 +1825,7 @@ static int shadows(void)
 	int i;
 	int changed = 0;
 
-	if (!art_open(town, size) || !art_fit(ART_FRONT, 0.875f, WINTER)) {
+	if (!art_open(data, size) || !art_fit(ART_FRONT, 0.875f, WINTER)) {
 		return 2;
 	}
 	f = art_frame(ART_FRONT);
@@ -1863,7 +1865,7 @@ static int shadows(void)
 	}
 	scene_free();
 	art_free();
-	free(town);
+	free(data);
 	return !changed;
 }
 
@@ -1912,11 +1914,11 @@ static int sail(void)
 	Image frame = {0, 0, 0};
 	Gfx g;
 	u32 size;
-	u8* town = load("res/town.bin", &size);
+	u8* data = load("res/town.bin", &size);
 	int i;
 
 	gfx_prepare();
-	if (!cloth() || !art_open(town, size)) {
+	if (!cloth() || !art_open(data, size)) {
 		return 2;
 	}
 	scene_paint(1, 14, WINTER);
@@ -1942,7 +1944,7 @@ static int sail(void)
 	image_free(&frame);
 	scene_free();
 	art_free();
-	free(town);
+	free(data);
 	return 0;
 }
 

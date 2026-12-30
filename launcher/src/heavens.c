@@ -1,7 +1,7 @@
 /* The great things of the sky: the fall from the stars, a comet, a dragon and a black hole. */
 #include "heavens.h"
 
-#include "effects.h"
+#include "light.h"
 #include "scene.h"
 #include "sound.h"
 
@@ -55,15 +55,15 @@ static u32 sky_top(void)
 	int x;
 	int i;
 
-	for (x = 0; x < sc.sky.w; x++) {
+	for (x = 0; x < town.sky.w; x++) {
 		for (i = 0; i < 3; i++) {
-			sum[i] += sc.sky.px[x] >> (i * 8) & 255;
+			sum[i] += town.sky.px[x] >> (i * 8) & 255;
 		}
 	}
 	for (i = 0; i < 3; i++) {
-		sum[i] /= (u32) (sc.sky.w ? sc.sky.w : 1);
+		sum[i] /= (u32) (town.sky.w ? town.sky.w : 1);
 	}
-	return RGB_(sum[2], sum[1], sum[0]);
+	return PACK_RGB(sum[2], sum[1], sum[0]);
 }
 
 /* Each cloud of the fall has its own shape, size and side, and a soft foot. */
@@ -73,10 +73,10 @@ static void fall_clouds(void)
 	int i;
 
 	for (i = 0; i < FALL_CLOUDS; i++) {
-		const Image* from = sc.picture + (i < 5 ? ART_CLOUD + i : ART_STORM + i - 5);
+		const Image* from = town.picture + (i < 5 ? ART_CLOUD + i : ART_STORM + i - 5);
 		Image* to = hv.cloud + i;
 		float s = size[i];
-		float w = (float) from->w / sc.zoom;
+		float w = (float) from->w / town.zoom;
 		Gfx g;
 		int y;
 
@@ -84,7 +84,7 @@ static void fall_clouds(void)
 			continue;
 		}
 		image_clear(to, 0);
-		gfx_begin(&g, to, sc.zoom);
+		gfx_begin(&g, to, town.zoom);
 		gfx_scale(&g, i % 2 ? -s : s, s);
 		gfx_picture(&g, from, i % 2 ? -w : 0, 0);
 		gfx_end(&g);
@@ -111,7 +111,7 @@ int heavens_open(void)
 	int x;
 	int y;
 
-	if (!image_new(&hv.space, (int) (SCENE_W * sc.zoom + 0.5f), (int) (FALL_H * sc.zoom + 0.5f)) || !hv.space.px) {
+	if (!image_new(&hv.space, (int) (SCENE_W * town.zoom + 0.5f), (int) (FALL_H * town.zoom + 0.5f)) || !hv.space.px) {
 		return 0;
 	}
 	colors[3] = sky_top();
@@ -119,19 +119,19 @@ int heavens_open(void)
 	colors[1] = color_mix(HEX(0x070b1e), colors[3], 0.14f);
 	colors[0] = HEX(0x020309);
 	all = box_make(0, 0, hv.space.w, hv.space.h);
-	gfx_begin(&g, &hv.space, sc.zoom);
+	gfx_begin(&g, &hv.space, town.zoom);
 	gfx_sky(&g, stops, colors, 4, &all);
 	/* Nebulae in violet and teal, with dust in front. */
 	for (y = 0; y < hv.space.h; y++) {
 		u32* o = hv.space.px + y * hv.space.w;
-		float uy = (float) y / sc.zoom;
+		float uy = (float) y / town.zoom;
 		float fade = clampf(1.25f - uy / 300, 0, 1);
 
 		if (fade <= 0) {
 			break;
 		}
 		for (x = 0; x < hv.space.w; x++) {
-			float ux = (float) x / sc.zoom;
+			float ux = (float) x / town.zoom;
 			float n = noise2(ux / 190, uy / 120, 11) * 0.6f + noise2(ux / 60, uy / 44, 12) * 0.28f +
 					  noise2(ux / 19, uy / 15, 13) * 0.12f;
 			float d = (uy - 120 - (ux - 600) * 0.16f) / 110;
@@ -142,10 +142,10 @@ int heavens_open(void)
 		}
 	}
 	/* Near the town the space takes the look of the sky, turned over, so that both meet without a seam. */
-	for (y = 0; y < hv.space.h && y < sc.sky.h; y++) {
+	for (y = 0; y < hv.space.h && y < town.sky.h; y++) {
 		u32* o = hv.space.px + (hv.space.h - 1 - y) * hv.space.w;
-		const u32* from = sc.sky.px + y * sc.sky.w + (int) (MARGIN * sc.zoom);
-		float share = 1 - smooth(clampf((float) y / sc.zoom / 130, 0, 1));
+		const u32* from = town.sky.px + y * town.sky.w + (int) (MARGIN * town.zoom);
+		float share = 1 - smooth(clampf((float) y / town.zoom / 130, 0, 1));
 
 		if (share <= 0) {
 			break;
@@ -158,10 +158,10 @@ int heavens_open(void)
 		float ux = rnd_float(&state, 0, SCENE_W);
 		float uy = rnd_float(&state, 0, 1) * rnd_float(&state, 0.4f, 1) * FALL_H;
 		float r = rnd_float(&state, 0, 1);
-		float bright = clampf(1.1f - uy / (300 + 160 * sc.now.night), 0, 1);
+		float bright = clampf(1.1f - uy / (300 + 160 * town.now.night), 0, 1);
 
 		r = r * r * r * 3.4f + 0.7f;
-		fx_glow(
+		light_glow(
 			&g,
 			ux,
 			uy,
@@ -223,8 +223,8 @@ void heavens_fall(Image* frame, const Image* stage, float down, int dy)
 		float y = (down - 330 + at[i].y) * (1.9f + 0.09f * (float) (i * 3 % 7)) + 300;
 		float a = clampf((down - 14) / 90, 0, 1);
 
-		f.x[i] = (int) (at[i].x * sc.zoom);
-		f.y[i] = (int) (y * sc.zoom);
+		f.x[i] = (int) (at[i].x * town.zoom);
+		f.y[i] = (int) (y * town.zoom);
 		f.opacity[i] = a * (i < 5 ? 0.92f : 0.55f);
 	}
 	gfx_each(fall_band, &f, (frame->h + FALL_ROWS - 1) / FALL_ROWS);
@@ -259,14 +259,14 @@ static void paint_comet(void)
 	int y;
 	int i;
 
-	hv.comet_zoom = sc.zoom;
-	if (!image_new(&hv.comet, (int) (136 * sc.zoom), (int) (216 * sc.zoom))) {
+	hv.comet_zoom = town.zoom;
+	if (!image_new(&hv.comet, (int) (136 * town.zoom), (int) (216 * town.zoom))) {
 		return;
 	}
 	for (y = 0; y < hv.comet.h; y++) {
 		for (x = 0; x < hv.comet.w; x++) {
-			float dx = COMET_LEFT + ((float) x + 0.5f) / sc.zoom - COMET_X;
-			float dy = COMET_TOP + ((float) y + 0.5f) / sc.zoom - COMET_Y;
+			float dx = COMET_LEFT + ((float) x + 0.5f) / town.zoom - COMET_X;
+			float dy = COMET_TOP + ((float) y + 0.5f) / town.zoom - COMET_Y;
 			float s = (dx * ax + dy * ay) / COMET_LENGTH;
 			float c = dx * -ay + dy * ax; /* to the right of the axis */
 			float r = (float) sqrt(dx * dx + dy * dy);
@@ -302,17 +302,17 @@ static void paint_comet(void)
 
 void heavens_ready(void)
 {
-	if (hv.comet_zoom != sc.zoom) {
+	if (hv.comet_zoom != town.zoom) {
 		paint_comet();
 	}
 }
 
 static float comet_light(void)
 {
-	if (sc.season == WINTER || !hv.comet.px) {
+	if (town.season == WINTER || !hv.comet.px) {
 		return 0;
 	}
-	return clampf((sc.now.night - 0.7f) * 3.4f, 0, 1) * (1 - sc.rain) * (1 - hv.hole);
+	return clampf((town.now.night - 0.7f) * 3.4f, 0, 1) * (1 - town.rain) * (1 - hv.hole);
 }
 
 static void comet(Gfx* g)
@@ -322,8 +322,8 @@ static void comet(Gfx* g)
 	if (power < 0.02f || !seen(g, COMET_LEFT, COMET_TOP, 136, 216)) {
 		return;
 	}
-	power *= 0.93f + 0.07f * (float) sin(sc.seconds * 0.9f);
-	image_blend(g->im, &hv.comet, (int) (COMET_LEFT * sc.zoom), (int) (COMET_TOP * sc.zoom), &g->clip, power);
+	power *= 0.93f + 0.07f * (float) sin(town.seconds * 0.9f);
+	image_blend(g->im, &hv.comet, (int) (COMET_LEFT * town.zoom), (int) (COMET_TOP * town.zoom), &g->clip, power);
 }
 
 /* Seven sparks fly out of the comet and stitch a crown in the sky. */
@@ -355,7 +355,7 @@ static void constellation(Gfx* g)
 			}
 			gfx_stroke(g, 1, color_alpha(HEX(0xffce75), fade * (f - 0.8f) * 3));
 		}
-		fx_glow(g, x, y, i == 3 ? 16.0f : 10.0f, HEX(0xffb441), shine);
+		light_glow(g, x, y, i == 3 ? 16.0f : 10.0f, HEX(0xffb441), shine);
 		gfx_move(g, x - 3, y);
 		gfx_line(g, x + 3, y);
 		gfx_move(g, x, y - 5);
@@ -421,7 +421,7 @@ static int flight(float* x, float* y, float* scale)
 {
 	float t = -hv.dragon;
 
-	if (t <= 0 || (!hv.summoned && (sc.now.night < 0.7f || sc.rain > 0.3f))) {
+	if (t <= 0 || (!hv.summoned && (town.now.night < 0.7f || town.rain > 0.3f))) {
 		return 0;
 	}
 	if (hv.summoned) {
@@ -431,8 +431,8 @@ static int flight(float* x, float* y, float* scale)
 		*scale = 0.28f + 0.64f * rise;
 	}
 	else {
-		*x = sc.lamp_x + 330 - t * 66;
-		*y = sc.lamp_y - 4 + 13 * (float) sin(t * 0.9f);
+		*x = town.lamp_x + 330 - t * 66;
+		*y = town.lamp_y - 4 + 13 * (float) sin(t * 0.9f);
 		*scale = 0.92f;
 	}
 	return 1;
@@ -486,9 +486,9 @@ static void dragon(Gfx* g)
 	if (!seen(g, x - 112, y - 60, 192, 120)) {
 		return;
 	}
-	c = color_mix(HEX(0x070a18), sc.now.sky[1], 0.12f);
+	c = color_mix(HEX(0x070a18), town.now.sky[1], 0.12f);
 	if (hv.summoned) {
-		c = color_mix(HEX(0x742318), c, sc.now.night);
+		c = color_mix(HEX(0x742318), c, town.now.night);
 	}
 	rim = color_mix(c, HEX(0xb9c6e6), 0.34f);
 	flap = (float) sin(t * 5.4f);
@@ -496,7 +496,7 @@ static void dragon(Gfx* g)
 	gfx_translate(g, x, y + flap * 1.6f);
 	gfx_scale(g, s, s);
 	gfx_translate(g, 5, 0);
-	dragon_wing(g, flap * 0.86f - 0.12f, color_mix(c, sc.now.sky[1], 0.3f), color_mix(c, sc.now.sky[1], 0.18f));
+	dragon_wing(g, flap * 0.86f - 0.12f, color_mix(c, town.now.sky[1], 0.3f), color_mix(c, town.now.sky[1], 0.18f));
 	gfx_translate(g, -5, 0);
 	/* The tail runs out into a thin whip with a barb. */
 	gfx_move(g, 8, 1.4f);
@@ -510,7 +510,7 @@ static void dragon(Gfx* g)
 	for (i = 0; i < 2; i++) {
 		float o = i ? 0.0f : 4.6f;
 		float kick = 1.2f * (float) sin(t * 5.4f + 1 + (float) i);
-		u32 limb = i ? c : color_mix(c, sc.now.sky[1], 0.16f);
+		u32 limb = i ? c : color_mix(c, town.now.sky[1], 0.16f);
 
 		gfx_move(g, 5 + o, 2);
 		gfx_quad(g, 6 + o, 8, 12 + o, 8.6f + kick);
@@ -555,7 +555,7 @@ static void dragon(Gfx* g)
 	gfx_fill(g, c);
 	gfx_ellipse(g, -33.4f, -8.8f, 0.7f, 0.5f);
 	gfx_fill(g, HEX(0xffb347));
-	dragon_wing(g, flap, color_mix(c, sc.now.sky[1], 0.08f), color_mix(c, rim, 0.3f));
+	dragon_wing(g, flap, color_mix(c, town.now.sky[1], 0.08f), color_mix(c, rim, 0.3f));
 	g->m = keep;
 	/* Now and then it breathes fire. */
 	if (hv.frost > 0) {
@@ -573,7 +573,7 @@ static void dragon(Gfx* g)
 		for (i = 0; i < 10; i++) {
 			float k = (float) i / 9;
 
-			fx_glow(
+			light_glow(
 				g,
 				mx - k * reach,
 				my + k * k * 7 + 1.4f * k * (float) sin(t * 31 + (float) i * 2),
@@ -636,7 +636,7 @@ void heavens_sky(Gfx* g)
 static int bend_light(void)
 {
 	/* The path of the light depends only on the place, so it is worked out once for each scale. */
-	int side = (int) (2 * HOLE_REACH * sc.zoom);
+	int side = (int) (2 * HOLE_REACH * town.zoom);
 	int x;
 	int y;
 
@@ -670,8 +670,8 @@ static int bend_light(void)
 	for (y = 0; y < side; y++) {
 		for (x = 0; x < side; x++) {
 			Bend* b = hv.bend + y * side + x;
-			float dx = ((float) x + 0.5f) / sc.zoom - HOLE_REACH;
-			float dy = ((float) y + 0.5f) / sc.zoom - HOLE_REACH;
+			float dx = ((float) x + 0.5f) / town.zoom - HOLE_REACH;
+			float dy = ((float) y + 0.5f) / town.zoom - HOLE_REACH;
 			float d = (float) sqrt(dx * dx + dy * dy) + 0.001f;
 			float edge = clampf((HOLE_REACH - d) / 60, 0, 1);
 			/* A point lens: light at d started at d - E * E / d. */
@@ -688,10 +688,10 @@ static int bend_light(void)
 			if (from < -d * 3) {
 				from = -d * 3;
 			}
-			b->sx = (short) (int) (dx * (from / d - 1) * sc.zoom * 16);
-			b->sy = (short) (int) (dy * (from / d - 1) * sc.zoom * 16);
+			b->sx = (short) (int) (dx * (from / d - 1) * town.zoom * 16);
+			b->sy = (short) (int) (dy * (from / d - 1) * town.zoom * 16);
 			b->deep = (u8) (int) (255 * smooth(clampf((HOLE_REACH - 8 - d) / 120, 0, 1)));
-			dim = clampf((HOLE_R - d) * sc.zoom * 0.7f + 0.5f, 0, 1);
+			dim = clampf((HOLE_R - d) * town.zoom * 0.7f + 0.5f, 0, 1);
 			b->dark = (u8) (int) (255 * dim);
 			/* The far side of the disc appears as an arc over the shadow and a fainter one below. */
 			if (d > HOLE_R * 1.02f && d < HOLE_R * 2.3f) {
@@ -771,14 +771,14 @@ static u32 between(const u32* p, int side, int px, int py)
 
 void heavens_lens(Gfx* g)
 {
-	float cx = sc.lamp_x;
-	float cy = sc.lamp_y;
+	float cx = town.lamp_x;
+	float cy = town.lamp_y;
 	int left;
 	int top;
 	int x;
 	int y;
 	int w = g->im->w;
-	int h = (int) (WATER_Y * sc.zoom);
+	int h = (int) (WATER_Y * town.zoom);
 	int pull;
 	int spin;
 	float power = smooth(clampf(hv.hole, 0, 1));
@@ -787,13 +787,13 @@ void heavens_lens(Gfx* g)
 	if (hv.hole <= 0.001f || !bend_light()) {
 		return;
 	}
-	left = (int) (cx * sc.zoom) - hv.side / 2;
-	top = (int) (cy * sc.zoom) - hv.side / 2;
+	left = (int) (cx * town.zoom) - hv.side / 2;
+	top = (int) (cy * town.zoom) - hv.side / 2;
 	b = box_cut(box_make(left, top, left + hv.side, top + hv.side), box_cut(g->clip, box_make(0, 0, w, h)));
 	if (box_empty(&b)) {
 		return;
 	}
-	fx_glow(g, cx, cy, 170, HEX(0xff8a3a), 0.1f * power);
+	light_glow(g, cx, cy, 170, HEX(0xff8a3a), 0.1f * power);
 	for (y = b.y0; y < b.y1; y++) {
 		memcpy(
 			hv.under + (y - top) * hv.side + b.x0 - left,
@@ -866,7 +866,7 @@ int heavens_step(float step)
 {
 	int was = hv.hole_left > 0;
 
-	if (hv.dragon > 0 && hv.dragon <= step && sc.now.night >= 0.7f && sc.rain <= 0.3f) {
+	if (hv.dragon > 0 && hv.dragon <= step && town.now.night >= 0.7f && town.rain <= 0.3f) {
 		sound_play(SOUND_DRAGON, 0.5f, 0.7f);
 	}
 	if (hv.frost > 0) {

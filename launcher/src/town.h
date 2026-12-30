@@ -82,11 +82,12 @@ typedef struct {
 	float ring; /* seconds that the bells still swing */
 	const Image* title;
 	Point title_at;
-	float ink; /* how light the letters on the sky are, 0 to 1 */
-	float dim; /* how dark the town is during the fireworks, 0 to 1 */
+	float ink;     /* how light the letters on the sky are, 0 to 1 */
+	float dim;     /* how dark the town is during the fireworks, 0 to 1 */
+	float curtain; /* how far the sun and the clouds have made room for them, 0 to 1 */
 } Town;
 
-extern Town sc;
+extern Town town;
 
 /* Unpacks what the zoom and the season need. Returns 0 if pictures are missing. */
 int town_fit(void);
@@ -95,10 +96,10 @@ void town_light(int most);
 void town_free(void);
 int image_fit(Image* im, int w, int h);
 /* A material in the present light, seen from a distance of 0 (near) to 1. */
-u32 lit(u32 base, float far_, float shade);
-u32 ink(float far_);
+u32 lit(u32 base, float distance, float shade);
+u32 ink(float distance);
 void beam(Gfx* g, float x0, float y0, float x1, float y1, float w, u32 color);
-void merlons(Gfx* g, float x, float y, float w, float size, float far_, u32 color);
+void merlons(Gfx* g, float x, float y, float w, float size, float distance, u32 color);
 void barrel(Gfx* g, float x, float y, float s);
 /* Whether any of this rectangle, in units, can show. */
 int seen(const Gfx* g, float x, float y, float w, float h);
