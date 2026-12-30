@@ -383,8 +383,12 @@ static void light_span(const Planes* p, const LightSet* s, u32* o, int at, int n
 	for (i = ART_LIGHTS - 1; i >= 0; i--) {
 		if (s->active[i] && !p->light[i]) {
 			/* Things that shine by themselves are as bright as the light of the sky says. */
-			for (x = 0; x < n * 3 && i == ART_SKY; x++) {
-				sum[x] += s->table[i][x % 3][255];
+			if (i == ART_SKY) {
+				for (x = 0; x < n; x++) {
+					sum[3 * x] += s->table[i][0][255];
+					sum[3 * x + 1] += s->table[i][1][255];
+					sum[3 * x + 2] += s->table[i][2][255];
+				}
 			}
 		}
 		else if (s->active[i]) {
@@ -403,12 +407,25 @@ static void light_span(const Planes* p, const LightSet* s, u32* o, int at, int n
 		}
 		/* Clouds hold back every light but that of the sky itself. */
 		if (i == ART_SKY + 1 && (sun0 & sun1) != 256) {
-			for (x = 0; x < n; x++) {
-				int sun = sun0 + (sun1 - sun0) * x / n;
+			int delta = sun1 - sun0;
+			int direction = delta < 0 ? -1 : 1;
+			int distance = delta * direction;
+			int whole = distance / n;
+			int remainder = distance - whole * n;
+			int sun = sun0;
+			int error = 0;
 
+			/* Carry the remainder to reproduce division that truncates toward zero. */
+			for (x = 0; x < n; x++) {
 				sum[3 * x] = sum[3 * x] * sun >> 8;
 				sum[3 * x + 1] = sum[3 * x + 1] * sun >> 8;
 				sum[3 * x + 2] = sum[3 * x + 2] * sun >> 8;
+				sun += direction * whole;
+				error += remainder;
+				if (error >= n) {
+					sun += direction;
+					error -= n;
+				}
 			}
 		}
 	}
