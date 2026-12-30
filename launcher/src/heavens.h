@@ -11,6 +11,8 @@ void heavens_close(void);
 /* Prepares what does not change. Call it before threads draw. */
 void heavens_ready(void);
 void heavens_sky(Gfx* g);
+int heavens_at(float x, float y);
+void heavens_click(int what, float x);
 void heavens_dragon(void);
 /* Bends the finished picture around the moon while the hole is open. */
 void heavens_lens(Gfx* g);

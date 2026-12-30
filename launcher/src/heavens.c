@@ -42,6 +42,8 @@ static struct {
 	float spin;      /* seconds since it opened */
 	int summoned;
 	float dragon; /* seconds until it comes, below 0 while it flies */
+	float frost;
+	float crown;
 } hv;
 
 /* ---- The fall ---- */
@@ -275,16 +277,61 @@ void heavens_ready(void)
 	}
 }
 
+static float comet_light(void)
+{
+	if (sc.season == WINTER || !hv.comet.px) {
+		return 0;
+	}
+	return clampf((sc.now.night - 0.7f) * 3.4f, 0, 1) * (1 - sc.rain) * (1 - hv.hole);
+}
+
 static void comet(Gfx* g)
 {
-	/* The great comet of 1402 could be seen by day. */
-	float power = clampf((sc.now.night - 0.7f) * 3.4f, 0, 1) * (1 - sc.rain) * (1 - hv.hole);
+	float power = comet_light();
 
-	if (power < 0.02f || sc.season == WINTER || !seen(g, COMET_LEFT, COMET_TOP, 136, 216)) {
+	if (power < 0.02f || !seen(g, COMET_LEFT, COMET_TOP, 136, 216)) {
 		return;
 	}
 	power *= 0.93f + 0.07f * (float) sin(sc.seconds * 0.9f);
 	image_blend(g->im, &hv.comet, (int) (COMET_LEFT * sc.zoom), (int) (COMET_TOP * sc.zoom), &g->clip, power);
+}
+
+/* Seven sparks fly out of the comet and stitch a crown in the sky. */
+static void constellation(Gfx* g)
+{
+	static const Point crown[] = {{786, 225}, {774, 183}, {800, 202}, {819, 168}, {838, 202}, {864, 183}, {852, 225}};
+	float age = 4 - hv.crown;
+	float fade = clampf(hv.crown, 0, 1) * comet_light();
+	int i;
+
+	if (fade <= 0 || !seen(g, 716, 132, 170, 126)) {
+		return;
+	}
+	for (i = 0; i < 7; i++) {
+		float t = age - i * 0.11f;
+		float f = smooth(clampf(t * 1.6f, 0, 1));
+		float x = COMET_X + (crown[i].x - COMET_X) * f;
+		float y = COMET_Y + (crown[i].y - COMET_Y) * f - 96 * f * (1 - f);
+		float shine = fade * (0.8f + 0.2f * (float) sin(7 * t));
+
+		if (t <= 0) {
+			break;
+		}
+		if (i && f > 0.8f) {
+			gfx_move(g, crown[i - 1].x, crown[i - 1].y);
+			gfx_line(g, x, y);
+			if (i == 6) {
+				gfx_line(g, crown[0].x, crown[0].y);
+			}
+			gfx_stroke(g, 1, color_alpha(HEX(0xffce75), fade * (f - 0.8f) * 3));
+		}
+		fx_glow(g, x, y, i == 3 ? 16.0f : 10.0f, HEX(0xffb441), shine);
+		gfx_move(g, x - 3, y);
+		gfx_line(g, x + 3, y);
+		gfx_move(g, x, y - 5);
+		gfx_line(g, x, y + 5);
+		gfx_stroke(g, 1.3f, color_alpha(HEX(0xfff9db), shine));
+	}
 }
 
 /* One wing: an arm, three fingers and the skin between them, which hangs in three scallops. */
@@ -333,39 +380,80 @@ static void dragon_wing(Gfx* g, float flap, u32 skin, u32 bone)
 
 void heavens_dragon(void)
 {
+	hv.frost = 0;
 	hv.summoned = 1;
 	hv.dragon = -0.01f;
 	sound_play(SOUND_DRAGON, 0.55f, 0.75f);
 }
 
+/* Both the cursor and the painter follow the same flight. */
+static int flight(float* x, float* y, float* scale)
+{
+	float t = -hv.dragon;
+
+	if (t <= 0 || (!hv.summoned && (sc.now.night < 0.7f || sc.rain > 0.3f))) {
+		return 0;
+	}
+	if (hv.summoned) {
+		float rise = smooth(clampf(t / 1.8f, 0, 1));
+		*x = 1156 - t * 66;
+		*y = 276 - 75 * rise + 10 * (float) sin(t * 1.8f);
+		*scale = 0.28f + 0.64f * rise;
+	}
+	else {
+		*x = sc.lamp_x + 330 - t * 66;
+		*y = sc.lamp_y - 4 + 13 * (float) sin(t * 0.9f);
+		*scale = 0.92f;
+	}
+	return 1;
+}
+
+int heavens_at(float x, float y)
+{
+	float cx = 0, cy = 0, s = 0;
+
+	if (hv.hole > 0) {
+		return ON_NOTHING;
+	}
+	if (flight(&cx, &cy, &s) && x > cx - 45 * s - 4 && x < cx + 63 * s + 4 &&
+		(fabs(y - cy) < 11 * s + 5 || (fabs(x - cx) < 27 * s && fabs(y - cy) < 34 * s))) {
+		return ON_DRAGON;
+	}
+	if (fabs(x - COMET_X) < 17 && fabs(y - COMET_Y) < 17 && comet_light() >= 0.02f) {
+		return ON_COMET;
+	}
+	return ON_NOTHING;
+}
+
+void heavens_click(int what, float x)
+{
+	if (what == ON_DRAGON) {
+		hv.frost = 1.6f;
+		sound_play(SOUND_DRAGON, 0.5f, sound_pan(x));
+	}
+	else if (what == ON_COMET) {
+		hv.crown = 4;
+		sound_play(SOUND_STAR, 0.6f, sound_pan(x));
+	}
+}
+
 static void dragon(Gfx* g)
 {
-	/* It flies from the right to the left and passes before the moon. */
 	float t = -hv.dragon;
-	float x;
-	float y;
+	float x = 0;
+	float y = 0;
 	float flap;
 	float wag;
-	float s = 0.92f;
+	float s = 0;
 	u32 c;
 	u32 rim;
 	Matrix keep = g->m;
 	int i;
 
-	if (t <= 0 || (!hv.summoned && (sc.now.night < 0.7f || sc.rain > 0.3f))) {
+	if (!flight(&x, &y, &s)) {
 		return;
 	}
-	if (hv.summoned) {
-		float rise = smooth(clampf(t / 1.8f, 0, 1));
-		x = 1156 - t * 66;
-		y = 276 - 75 * rise + 10 * (float) sin(t * 1.8f);
-		s = 0.28f + 0.64f * rise;
-	}
-	else {
-		x = sc.lamp_x + 330 - t * 66;
-		y = sc.lamp_y - 4 + 13 * (float) sin(t * 0.9f);
-	}
-	if (!seen(g, x - 100, y - 60, 180, 120)) {
+	if (!seen(g, x - 112, y - 60, 192, 120)) {
 		return;
 	}
 	c = color_mix(HEX(0x070a18), sc.now.sky[1], 0.12f);
@@ -440,7 +528,10 @@ static void dragon(Gfx* g)
 	dragon_wing(g, flap, color_mix(c, sc.now.sky[1], 0.08f), color_mix(c, rim, 0.3f));
 	g->m = keep;
 	/* Now and then it breathes fire. */
-	if (hv.summoned) {
+	if (hv.frost > 0) {
+		t = 7.8f - hv.frost;
+	}
+	else if (hv.summoned) {
 		t += 3.8f;
 	}
 	if (t > 6.2f && t < 7.8f) {
@@ -457,9 +548,23 @@ static void dragon(Gfx* g)
 				mx - k * reach,
 				my + k * k * 7 + 1.4f * k * (float) sin(t * 31 + (float) i * 2),
 				5 + 12 * k * a,
-				color_mix(HEX(0xffb03c), HEX(0xf03c10), k),
+				hv.frost > 0 ? color_mix(HEX(0xd6ffff), HEX(0x3587ff), k) : color_mix(HEX(0xffb03c), HEX(0xf03c10), k),
 				0.5f * a * (1 - k * 0.5f)
 			);
+		}
+		if (hv.frost > 0) {
+			for (i = 0; i < 12; i++) {
+				float drift = (float) fmod(1.8f * t + 0.37f * i, 1);
+				float px = mx - drift * reach * 1.13f;
+				float py = my + drift * (10 + 14 * (float) sin(4 * i + 2 * t));
+				float r = a * drift * 2.3f;
+
+				gfx_move(g, px - r, py);
+				gfx_line(g, px + r, py);
+				gfx_move(g, px, py - r);
+				gfx_line(g, px, py + r);
+			}
+			gfx_stroke(g, 1, color_alpha(HEX(0xd6ffff), a));
 		}
 		/* The bright core narrows to a point. */
 		for (i = 0; i < 3; i++) {
@@ -477,8 +582,8 @@ static void dragon(Gfx* g)
 					a,
 				0.3f,
 				color_alpha(
-					i == 0   ? HEX(0xff6a1e)
-					: i == 1 ? HEX(0xffc04a)
+					i == 0   ? (hv.frost > 0 ? HEX(0x4899ff) : HEX(0xff6a1e))
+					: i == 1 ? (hv.frost > 0 ? HEX(0x82faff) : HEX(0xffc04a))
 							 : HEX(0xfff6d8),
 					0.55f + 0.15f * (float) i
 				)
@@ -490,6 +595,9 @@ static void dragon(Gfx* g)
 void heavens_sky(Gfx* g)
 {
 	comet(g);
+	if (hv.crown > 0) {
+		constellation(g);
+	}
 	dragon(g);
 }
 
@@ -731,6 +839,12 @@ int heavens_step(float step)
 	if (hv.dragon > 0 && hv.dragon <= step && sc.now.night >= 0.7f && sc.rain <= 0.3f) {
 		sound_play(SOUND_DRAGON, 0.5f, 0.7f);
 	}
+	if (hv.frost > 0) {
+		hv.frost -= step;
+	}
+	if (hv.crown > 0) {
+		hv.crown -= step;
+	}
 	hv.dragon -= step;
 	if (hv.dragon < -13) {
 		hv.dragon = 34;
@@ -755,6 +869,8 @@ void heavens_free(void)
 	image_free(&hv.comet);
 	hv.comet_zoom = 0;
 	hv.summoned = 0;
+	hv.frost = 0;
+	hv.crown = 0;
 	hv.dragon = 0;
 	free(hv.bend);
 	free(hv.under);

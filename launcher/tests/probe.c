@@ -5,6 +5,7 @@
  *   probe jpeg FILE half     the size of the picture and its samples, or "damaged"
  *   probe sound              level of each sound, of silence and of all together
  *   probe town 0|1          compare idle scenery with town clicks
+ *   probe sky 0|1           compare a summer night with and without sky clicks
  *   probe clock              advances the town clock with 10-microsecond steps
  *   probe wakes HZ RAIN      one second of water, a zero step and a click
  *   probe weather            weather checksums as individual scene inputs change
@@ -467,6 +468,68 @@ static int town_clicks(int press)
 	ui_release();
 	ui_mouse(604, 602);
 	return !ui_hot() || ui_press() != CMD_NONE || ui_release() != CMD_PLAY;
+}
+
+static int sky_clicks(int press)
+{
+	Image frame = {0, 0, 0};
+	int i;
+	int j;
+
+	if (!open_frame(&frame, 1, SUMMER)) {
+		return 2;
+	}
+	ui_tick(0.001f);
+	ui_key(KEY_ESCAPE);
+	ui_paint(&frame);
+	settle(&frame);
+	sc.season = WINTER;
+	if (scene_at(737, 236) == ON_COMET) {
+		return 1;
+	}
+	sc.season = SUMMER;
+	ui_mouse(737, 236);
+	if (scene_at(737, 236) != ON_COMET || !ui_hot()) {
+		return 1;
+	}
+	ui.motion = 0;
+	if (ui_hot() || ui_press() != CMD_DRAG || ui_release() != CMD_NONE) {
+		return 1;
+	}
+	ui.motion = 1;
+	if (press && (ui_press() != CMD_NONE || ui_release() != CMD_NONE)) {
+		return 1;
+	}
+	ui_mouse(1144, 288);
+	if (ui_press() != CMD_NONE || ui_release() != CMD_NONE) {
+		return 1;
+	}
+	for (i = 0; i < 13; i++) {
+		ui_tick(0.1f);
+	}
+	ui_paint(&frame);
+	/* The dragon passes in front of the moon. Its body takes the click. */
+	ui_mouse(1070, 224);
+	if (scene_at(1070, 224) != ON_DRAGON || !ui_hot() || scene_at(sc.lamp_x, sc.lamp_y + 37) != ON_LIGHT) {
+		return 1;
+	}
+	if (press && (ui_press() != CMD_NONE || ui_release() != CMD_NONE)) {
+		return 1;
+	}
+	for (i = 0; i < 8; i++) {
+		ui_tick(0.1f);
+	}
+	ui_paint(&frame);
+	for (i = 0; i < 2; i++) {
+		u32 pixels = 0;
+
+		for (j = 158; j < 240; j++) {
+			Image row = {112, 1, frame.px + j * frame.w + (i ? 920 : 764)};
+			pixels ^= checksum(&row);
+		}
+		printf("%u\n", pixels);
+	}
+	return ui.state != STATE_IDLE || scene_at(1070, 224) == ON_DRAGON;
 }
 
 static Image previous;
@@ -1085,6 +1148,9 @@ int main(int argc, char** argv)
 	}
 	else if (!strcmp(what, "town") && argc == 3) {
 		return town_clicks(atoi(argv[2]));
+	}
+	else if (!strcmp(what, "sky") && argc == 3) {
+		return sky_clicks(atoi(argv[2]));
 	}
 	else if (!strcmp(what, "clock")) {
 		return animation_clock();

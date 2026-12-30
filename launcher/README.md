@@ -24,6 +24,8 @@ Click the merchant ship to gather its striped sail against the yard. Click again
 
 Try the cat on the red roof, a smoking chimney, the clock face or the distant castle. The church bells scatter the doves. The gate spills coins, while its banner and the flag above it set off fireworks in your coat of arms' colors.
 
+Click the castle to summon a dragon, then catch it in flight to make it breathe frost. On clear nights outside winter, click the bright head of the comet. Seven stars fly out and form a crown.
+
 ## Build and test
 
 Needs [build guide](../docs/build.md) env + PP image:

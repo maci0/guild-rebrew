@@ -373,6 +373,12 @@ int scene_at(float x, float y)
 	float dy = y - sc.lamp_y;
 	int what;
 
+	if (x >= 640 && y < 330) {
+		what = heavens_at(x, y);
+		if (what != ON_NOTHING) {
+			return what;
+		}
+	}
 	if (dx * dx + dy * dy < 46 * 46) {
 		return ON_LIGHT;
 	}
@@ -414,6 +420,10 @@ int scene_at(float x, float y)
 void scene_click(int what, float x, float y, const Arms* arms)
 {
 	switch (what) {
+	case ON_COMET:
+	case ON_DRAGON:
+		heavens_click(what, x);
+		break;
 	case ON_CASTLE:
 		heavens_dragon();
 		fx_gold(x, y, 25, 68);
