@@ -614,7 +614,8 @@ int fx_over_alive(void)
 
 /* Tables for the drawing, which runs in several threads at once. */
 static u8 curtain[256];
-static u16 cell[4096]; /* column of the pool for each pixel */
+static u16 cell[4096];       /* column of the pool for each pixel */
+static int cell_end[POOL_W]; /* first pixel past each visible column */
 
 static int pixel_at_cell(int width, int value)
 {
@@ -695,6 +696,7 @@ void fx_ready(int width)
 		int c = (int) ((float) i / zoom / 3) + 1;
 
 		cell[i] = (u16) (c > POOL_W - 2 ? POOL_W - 2 : c);
+		cell_end[cell[i]] = i + 1;
 	}
 	water_bounds(width);
 	for (i = 0; i < 256; i++) {
@@ -1003,9 +1005,7 @@ void fx_water(Gfx* g)
 		int right_end = right_start;
 		int skip_start;
 		int skip_end;
-		int column = -1;
-		int offset = shift;
-		int light = band;
+		int middle_end;
 		const u32* source[4];
 
 		cy = cy > POOL_H - 2 ? POOL_H - 2 : cy;
@@ -1032,55 +1032,72 @@ void fx_water(Gfx* g)
 		else {
 			left_end = calm_span(o, source, first, last, shift, deep, tint, shine, band);
 		}
+		/* Most ripples change the light without shifting a whole pixel.
+		 * Prepare their unlit reflections four at a time. */
+		middle_end =
+			calm_span(o, source, left_end, right_start < last ? right_start : last, shift, deep, tint, shine, 0);
 		if (right_end == right_start) {
 			right_start = g->clip.x1;
 		}
 		skip_start = left_end > first ? first : right_start;
 		skip_end = left_end > first ? left_end : right_end;
-		for (x = g->clip.x0; x < g->clip.x1; x++) {
-			int sx;
-			u32 c;
-			u32 rb;
-			u32 gg;
+		x = g->clip.x0;
+		while (x < g->clip.x1) {
+			int limit;
+			int offset = shift;
+			int light = band;
 
 			if (x == skip_start) {
-				x = skip_end - 1;
+				x = skip_end;
 				skip_start = right_start;
 				skip_end = right_end;
 				continue;
 			}
+			limit = x < skip_start ? skip_start : g->clip.x1;
 			if (live) {
-				int next = cell[x < 4096 ? x : 4095];
+				int column = cell[x < 4096 ? x : 4095];
+				const float* p = row + column;
+				float dx = p[1] - p[-1];
+				float dy = p[POOL_W] - p[-POOL_W];
 
-				/* Adjacent pixels often share a ripple cell. Only its slope changes the shift and light. */
-				if (next != column) {
-					const float* p = row + next;
-					float dx = p[1] - p[-1];
-					float dy = p[POOL_W] - p[-POOL_W];
+				if (cell_end[column] < limit && cell_end[column] > x) {
+					limit = cell_end[column];
+				}
+				offset += (int) (dx * bend * 2.4f + dy * bend);
+				light += (int) ((dy - dx * 0.5f) * 105);
+			}
+			/* A displaced cell or an incomplete vector needs individual samples. */
+			if (offset != shift || x < left_end || limit > middle_end) {
+				int i;
 
-					column = next;
-					offset = shift + (int) (dx * bend * 2.4f + dy * bend);
-					light = band + (int) ((dy - dx * 0.5f) * 105);
+				for (i = x; i < limit; i++) {
+					int sx = i + offset;
+					u32 c;
+					u32 rb;
+					u32 gg;
+
+					sx = sx < 1 ? 1 : sx >= w - 1 ? w - 2 : sx;
+					c = mean(mean(im->px[a0 + sx], im->px[a1 + sx + 1]), mean(im->px[a2 + sx - 1], im->px[a3 + sx]));
+					rb = ((c & 0x00ff00ffu) * keep + trb) >> 8 & 0x00ff00ffu;
+					gg = ((c >> 8 & 0xffu) * keep + tgg) >> 8 & 0xffu;
+
+					o[i] = 0xff000000u | rb | gg << 8;
 				}
 			}
-			sx = x + offset;
-			sx = sx < 1 ? 1 : sx >= w - 1 ? w - 2 : sx;
-			c = mean(mean(im->px[a0 + sx], im->px[a1 + sx + 1]), mean(im->px[a2 + sx - 1], im->px[a3 + sx]));
-			rb = ((c & 0x00ff00ffu) * keep + trb) >> 8 & 0x00ff00ffu;
-			gg = ((c >> 8 & 0xffu) * keep + tgg) >> 8 & 0xffu;
-			if (light > 0) {
-				u32 k = light > 150 ? 150 : (u32) light;
+			if (light) {
+				u32 k = light > 0 ? (u32) (light > 150 ? 150 : light) : (u32) (light < -110 ? 110 : -light);
+				u32 rb_add = light > 0 ? (shine & 0x00ff00ffu) * k : 0;
+				u32 gg_add = light > 0 ? (shine >> 8 & 0xffu) * k : 0;
 
-				rb = (rb * (256 - k) + (shine & 0x00ff00ffu) * k) >> 8 & 0x00ff00ffu;
-				gg = (gg * (256 - k) + (shine >> 8 & 0xffu) * k) >> 8 & 0xffu;
-			}
-			else if (light < 0) {
-				u32 k = light < -110 ? 146 : (u32) (256 + light);
+				for (; x < limit; x++) {
+					u32 c = o[x];
+					u32 rb = ((c & 0x00ff00ffu) * (256 - k) + rb_add) >> 8 & 0x00ff00ffu;
+					u32 gg = ((c >> 8 & 0xffu) * (256 - k) + gg_add) >> 8 & 0xffu;
 
-				rb = rb * k >> 8 & 0x00ff00ffu;
-				gg = gg * k >> 8 & 0xffu;
+					o[x] = 0xff000000u | rb | gg << 8;
+				}
 			}
-			o[x] = 0xff000000u | rb | gg << 8;
+			x = limit;
 		}
 	}
 	glints(g, sc.seconds);

@@ -613,6 +613,46 @@ static int tiled_ripples(void)
 	return ok;
 }
 
+/* One to three pixels force scalar reflection samples. Compare with the
+ * vector path below the last glint, including both clamped edges. */
+static int reflected_rows(Image* whole, Image* strips)
+{
+	Gfx g;
+	u32 seed = 341;
+	int i;
+	int x;
+	int ok = 1;
+
+	for (i = 0; i < whole->w * whole->h; i++) {
+		whole->px[i] = strips->px[i] = rnd(&seed) | 0xff000000u;
+	}
+	gfx_begin(&g, whole, 1);
+	g.clip.y0 = WATER_Y + 152;
+	for (i = 0; i < 6 && ok; i++) {
+		int width = i % 3 + 1;
+
+		sc.seconds = (float) i * 0.71f;
+		fx_touch(9, 718, 3.4f);
+		fx_touch(638, 718, 0.05f);
+		fx_touch(1190, 718, -2);
+		fx_step(0.02f);
+		fx_ready(whole->w);
+		g.im = whole;
+		g.clip.x0 = 0;
+		g.clip.x1 = whole->w;
+		fx_water(&g);
+		g.im = strips;
+		for (x = 0; x < strips->w; x += width) {
+			g.clip.x0 = x;
+			g.clip.x1 = x + width < strips->w ? x + width : strips->w;
+			fx_water(&g);
+		}
+		ok = !memcmp(whole->px, strips->px, whole->w * whole->h * sizeof(u32));
+	}
+	gfx_end(&g);
+	return ok;
+}
+
 static int bands(void)
 {
 	static Bands b;
@@ -680,6 +720,9 @@ static int bands(void)
 		return 1;
 	}
 	gfx_end(&g);
+	if (!reflected_rows(&b.stage, &b.copy)) {
+		return 1;
+	}
 	image_free(&b.stage);
 	image_free(&b.copy);
 	return !tiled_ripples();
