@@ -1264,23 +1264,17 @@ static void candle(Image* frame, const Box* clip, int ox, int oy)
 }
 
 /* Lays the charter over the town, some rows at a time. */
-#define COMPOSE_ROWS 32
-
 typedef struct {
 	Image* frame;
-	Box part;
 	int x;
 	int y;
 	int edge; /* the charter is not unrolled below */
 } Compose;
 
-static void compose(void* data, int i)
+static void compose(void* data, Box rows)
 {
 	const Compose* c = (const Compose*) data;
-	Box rows = c->part;
 
-	rows.y0 += i * COMPOSE_ROWS;
-	rows.y1 = rows.y0 + COMPOSE_ROWS < rows.y1 ? rows.y0 + COMPOSE_ROWS : rows.y1;
 	image_copy(c->frame, &u.stage, &rows);
 	rows.y1 = rows.y1 < c->edge ? rows.y1 : c->edge;
 	if (rows.y1 > rows.y0) {
@@ -1336,7 +1330,7 @@ void ui_paint(Image* frame)
 			scene_fall_open();
 		}
 		gfx_begin(&s, &u.stage, z);
-		scene_live(&s, &u.arms, 1);
+		scene_live(&s, &u.arms, 1, 0, 0);
 		gfx_end(&s);
 		/* It starts at rest, rushes and settles. */
 		t = t * t * t * (t * (6 * t - 15) + 10);
@@ -1383,18 +1377,16 @@ void ui_paint(Image* frame)
 			u.intro >= 0 || u.shake > 0 ||
 			((float) part[i].x0 < 712 * z && (float) part[i].x1 > 496 * z && (float) part[i].y1 > 496 * z);
 
-		gfx_begin(&s, &u.stage, z);
-		s.clip = box_cut(part[i], box_make(0, 0, u.stage.w, u.stage.h));
-		scene_live(&s, &u.arms, i == 0);
-		gfx_end(&s);
-		gfx_begin(&g, frame, z);
-		g.clip = part[i];
 		c.frame = frame;
-		c.part = part[i];
 		c.x = (int) (SHEET_X * z) + ox;
 		c.y = (int) (SHEET_Y * z) + oy;
 		c.edge = (int) (edge_y * z);
-		gfx_each(compose, &c, (part[i].y1 - part[i].y0 + COMPOSE_ROWS - 1) / COMPOSE_ROWS);
+		gfx_begin(&s, &u.stage, z);
+		s.clip = box_cut(part[i], box_make(0, 0, u.stage.w, u.stage.h));
+		scene_live(&s, &u.arms, i == 0, compose, &c);
+		gfx_end(&s);
+		gfx_begin(&g, frame, z);
+		g.clip = part[i];
 		if (open > 0) {
 			charter_roll(&g, edge_y, 5 + 15 * open);
 		}

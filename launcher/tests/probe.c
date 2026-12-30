@@ -8,6 +8,7 @@
  *   probe weather            weather checksums as individual scene inputs change
  *   probe sail               ship checksums as the coat of arms changes at a fixed time
  *   probe present            previous image stays intact during the first land pass
+ *   probe bands              completed rows match the stage, including the black hole
  *   probe frames COUNT HOUR [SEASON]  CPU time for animated 1200 by 720 frames
  *
  * The linker sends the calls of the text functions through __wrap_ versions, which note where text stands. */
@@ -418,6 +419,60 @@ static int present(void)
 	return 0;
 }
 
+typedef struct {
+	Image stage;
+	Image copy;
+	Box clip;
+	int next;
+} Bands;
+
+/* The portable runner executes jobs in index order. */
+static void copy_band(void* data, Box rows)
+{
+	Bands* b = (Bands*) data;
+
+	if (rows.x0 != b->clip.x0 || rows.x1 != b->clip.x1 || rows.y0 != b->next || rows.y1 <= rows.y0 ||
+		rows.y1 > b->clip.y1) {
+		exit(1);
+	}
+	image_copy(&b->copy, &b->stage, &rows);
+	b->next = rows.y1;
+}
+
+static int bands(void)
+{
+	Bands b;
+	Gfx g;
+	Arms arms;
+	int i;
+
+	memset(&b, 0, sizeof(b));
+	if (!open_frame(&b.stage, 14, WINTER) || !image_new(&b.copy, b.stage.w, b.stage.h)) {
+		return 2;
+	}
+	arms_make(&arms, 0);
+	scene_paint(1, 14, WINTER);
+	scene_step(0, 0);
+	gfx_begin(&g, &b.stage, 1);
+	for (i = 0; i < 2; i++) {
+		if (i) {
+			scene_hole();
+			scene_step(1, 0);
+			gfx_clip(&g, 603, 19, 585, 678);
+		}
+		b.clip = g.clip;
+		b.next = b.clip.y0;
+		scene_live(&g, &arms, 1, copy_band, &b);
+		if (b.next != b.clip.y1 || memcmp(b.stage.px, b.copy.px, b.stage.w * b.stage.h * sizeof(u32)) != 0) {
+			return 1;
+		}
+	}
+	gfx_end(&g);
+	image_free(&b.stage);
+	image_free(&b.copy);
+	return 0;
+}
+
 static int frames(int count, float hour, int season)
 {
 	Image frame = {0, 0, 0};
@@ -521,7 +576,7 @@ static int sail(void)
 
 		arms_make(&arms, i == 1 ? 1u : 0u);
 		image_clear(&frame, 0);
-		scene_live(&g, &arms, 1);
+		scene_live(&g, &arms, 1, 0, 0);
 		printf("%08lx\n", (unsigned long) checksum(&frame));
 	}
 	gfx_end(&g);
@@ -560,14 +615,17 @@ int main(int argc, char** argv)
 	else if (!strcmp(what, "present")) {
 		return present();
 	}
+	else if (!strcmp(what, "bands")) {
+		return bands();
+	}
 	else if (!strcmp(what, "frames") && (argc == 4 || argc == 5)) {
 		return frames(atoi(argv[2]), (float) atof(argv[3]), argc == 5 ? atoi(argv[4]) : SUMMER);
 	}
 	else {
 		fprintf(
 			stderr,
-			"usage: probe layout | blend | jpeg FILE 0|1 | sound | clock | weather | sail | present | frames COUNT "
-			"HOUR [SEASON]\n"
+			"usage: probe layout | blend | jpeg FILE 0|1 | sound | clock | weather | sail | present | bands | frames "
+			"COUNT HOUR [SEASON]\n"
 		);
 		return 2;
 	}

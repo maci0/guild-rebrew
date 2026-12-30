@@ -68,6 +68,10 @@ def test_previous_frame_survives_the_first_land_pass(probe: Path) -> None:
     run(probe, "present")
 
 
+def test_finished_bands_match_the_scene_with_and_without_the_lens(probe: Path) -> None:
+    run(probe, "bands")
+
+
 def test_winter_night_aurora_stays_in_bounds(probe: Path) -> None:
     run(probe, "frames", "2", "23", "3")
 
