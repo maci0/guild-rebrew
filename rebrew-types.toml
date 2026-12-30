@@ -1617,6 +1617,106 @@ binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 [types."audio.sound_voice".GOLDDETL.offsets]
 
 
+[types."lb.player-record".GOLDTL]
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+symbol = "LB_PLAYER_RECORD"
+size = 87
+native_size = 87
+extent = "stride"
+evidence = "lb_FindFreePlayerRecord at 0x004cded0 scans eight records with stride 0x57. lb_ExLobbyClientCommand copies 0x57 bytes from packet offset 0x14. windows/lobby.c uses the same layout in its join and update senders."
+cflags = "/O2 /Gd"
+source_hash = "85b2e400c0599f1c8163e0332b0634cdec59f8bd9e206530ca2610fb75f53fbd"
+headers_hash = "1c79a604a500227fd689d975fefd854b9e44373043abc8499dfd054bee19e6cd"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types."lb.player-record".GOLDTL.offsets]
+client_id = 0
+ready = 4
+unknown_08 = 8
+profession = 11
+coat_of_arms = 12
+gender = 16
+faith = 17
+first_name = 18
+last_name = 34
+unknown_32 = 50
+
+[types."lb.player-record".GOLD]
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+symbol = "LB_PLAYER_RECORD"
+size = 87
+native_size = 87
+extent = "stride"
+evidence = "lb_FindFreePlayerRecord at 0x004cd350 scans eight records with stride 0x57. lb_ExLobbyClientCommand copies 0x57 bytes from packet offset 0x14. windows/lobby.c uses the same layout in its join and update senders."
+cflags = "/O2 /Gd"
+source_hash = "85b2e400c0599f1c8163e0332b0634cdec59f8bd9e206530ca2610fb75f53fbd"
+headers_hash = "1c79a604a500227fd689d975fefd854b9e44373043abc8499dfd054bee19e6cd"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types."lb.player-record".GOLD.offsets]
+client_id = 0
+ready = 4
+unknown_08 = 8
+profession = 11
+coat_of_arms = 12
+gender = 16
+faith = 17
+first_name = 18
+last_name = 34
+unknown_32 = 50
+
+[types."lb.player-record".GOLDDE]
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+symbol = "LB_PLAYER_RECORD"
+size = 87
+native_size = 87
+extent = "stride"
+evidence = "lb_FindFreePlayerRecord at 0x004cd350 scans eight records with stride 0x57. lb_ExLobbyClientCommand copies 0x57 bytes from packet offset 0x14. windows/lobby.c uses the same layout in its join and update senders."
+cflags = "/O2 /Gd"
+source_hash = "85b2e400c0599f1c8163e0332b0634cdec59f8bd9e206530ca2610fb75f53fbd"
+headers_hash = "1c79a604a500227fd689d975fefd854b9e44373043abc8499dfd054bee19e6cd"
+context_hash = "e0d310fe796f00e27ec299ada7c0b5267822c71cb59c91e3ff2d8ba3dac5a4a2"
+binary_hash = "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074"
+
+[types."lb.player-record".GOLDDE.offsets]
+client_id = 0
+ready = 4
+unknown_08 = 8
+profession = 11
+coat_of_arms = 12
+gender = 16
+faith = 17
+first_name = 18
+last_name = 34
+unknown_32 = 50
+
+[types."lb.player-record".GOLDDETL]
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+symbol = "LB_PLAYER_RECORD"
+size = 87
+native_size = 87
+extent = "stride"
+evidence = "lb_FindFreePlayerRecord at 0x004bb6b0 scans eight records with stride 0x57. lb_ExLobbyClientCommand copies 0x57 bytes from packet offset 0x14. windows/lobby.c uses the same layout in its join and update senders."
+cflags = "/O2 /Gd"
+source_hash = "85b2e400c0599f1c8163e0332b0634cdec59f8bd9e206530ca2610fb75f53fbd"
+headers_hash = "1c79a604a500227fd689d975fefd854b9e44373043abc8499dfd054bee19e6cd"
+context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types."lb.player-record".GOLDDETL.offsets]
+client_id = 0
+ready = 4
+unknown_08 = 8
+profession = 11
+coat_of_arms = 12
+gender = 16
+faith = 17
+first_name = 18
+last_name = 34
+unknown_32 = 50
+
 [types."d2.gfx_surface".GOLDDETL]
 file = "src/Develop/Units/d2.v1/gfx_surface.h"
 symbol = "GFX_SURFACE"
