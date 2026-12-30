@@ -74,10 +74,10 @@ void* PlaySample(int* sampleId, int* playbackControl)
 	if (*(int*) (evt_CurrentScript + 0x104) != evt_ActiveContextId) {
 		return 0;
 	}
-	h = sb_GetHandle(0, *sampleId);
+	h = (void*) sb_GetHandle(0, *sampleId);
 	if (h != 0) {
-		sb_SetLoopCount(h, *playbackControl);
-		sb_Play(h, 0, 0);
+		sb_SetLoopCount((int*) h, *playbackControl);
+		sb_Play((int) h, 0, 0);
 	}
 	else {
 		sb_GetHandle(0, *sampleId);
@@ -100,7 +100,7 @@ int PlaySample3D(int* a, int* b, int* c, int* d)
 			d3snd_PlayOnce((char*) o, (void*) *a, 0x3c, *b);
 		}
 		else {
-			sb_SetLoopCount(o, *d);
+			sb_SetLoopCount((int*) o, *d);
 			sb_Play(o, 0, 0);
 		}
 	}

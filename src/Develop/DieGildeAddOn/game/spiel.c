@@ -222,16 +222,12 @@ int gm_MapEntityStatRange(int);
 int gm_LookupEntityRecordById(int);
 
 #if defined(REBREW_SERVER)
-#if !defined(__clang__)
-void gm_AssignBuildingOwner(char*, int, int);
-#elif defined(REBREW_SERVER)
 void gm_AssignBuildingOwner(unsigned char*, unsigned short, unsigned int);
-#endif
 #endif
 int gm_CheckStatLevel(int, int);
 int gm_GetOppositeStatIndex(int);
 int gm_AddObjekt(int, int, int);
-#if defined(__clang__) && defined(REBREW_SERVER)
+#if defined(REBREW_SERVER)
 void gm_KillSpieler(unsigned int, int);
 #else
 void gm_KillSpieler(int, int);
@@ -255,6 +251,7 @@ struct traits5 {
 #define gm_AlternateStatProfiles (gm_InitialStatProfiles + 95 * 6)
 #endif
 
+/* MSVC server callers depend on the 8-bit promotion from the unsigned char prototype. */
 #if defined(__clang__) && defined(REBREW_SERVER)
 double eval_ObjektPreis2Credits(int, int);
 #elif defined(REBREW_SERVER)
@@ -13699,9 +13696,6 @@ int gm_CalcElapsedWorkMinutes(GAME_TIMESTAMP* start, GAME_TIMESTAMP* end, char* 
 int gm_DaytimeMinutesBetween(char* from, char* to)
 {
 	int gm_VergleicheDatum(char* a, char* b);
-#ifndef __clang__
-	void gm_SetTime(void* target, unsigned char hour, unsigned int minute, unsigned int second);
-#endif
 	char cur[14];
 	float m;
 	int total;
@@ -13726,11 +13720,7 @@ int gm_DaytimeMinutesBetween(char* from, char* to)
 		m = min(max(360.0f, m), 1380.0f);
 		total = (int) (1380.0f - (int) m);
 		(*(int*) cur)++;
-#ifdef __clang__
 		gm_SetTime((int) cur, 6, 0, 0);
-#else
-		gm_SetTime(cur, 6, 0, 0);
-#endif
 	}
 	else {
 		total = 0;

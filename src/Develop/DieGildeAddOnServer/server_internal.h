@@ -4,7 +4,7 @@
 #include "../game_common.h"
 
 /* Server Core Lifecycle */
-extern int srv_Init(void);
+extern void srv_Init(void);
 #if defined(REBREW_SERVERDE)
 #define SERVER_THREAD_RET void
 #define SERVER_THREAD_CC

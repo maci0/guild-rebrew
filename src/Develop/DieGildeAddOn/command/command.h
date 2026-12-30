@@ -13,7 +13,7 @@ extern void cm_ClosePlayerConnection(char* player_ptr);
 /* Lobby commands (lobbycommands.c) */
 extern int lb_ExPlayerlist(unsigned int* cmd, unsigned char* result);
 extern int lb_ExPlayerReadyStatus(unsigned int* cmd, unsigned char* result);
-extern int lb_ExLobbyServerCommand(unsigned int* cmd, int result);
+extern int lb_ExLobbyServerCommand(unsigned int* player, unsigned char* msg);
 extern int lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg);
 #ifndef REBREW_SERVER
 int cm_SendSlotReleaseById(int slot_id);

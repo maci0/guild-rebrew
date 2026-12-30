@@ -526,10 +526,10 @@ int CreateObjectGroupAtDummy(char** name, char** a)
 	if (*a == 0) {
 		return 0;
 	}
-	d3r_World(*a, *a + 0x4c, pos);
+	d3r_World(*a, *a + 0x4c, (char*) pos);
 	h = d3_LoadObjectGroup(*name, 0, 0);
 	d3_SetObjectPosition((char*) h, pos);
-	d3r_WorldAngle(*a, rot);
+	d3r_WorldAngle(*a, (int) rot);
 	d3_SetObjectAngle((char*) h, rot);
 #if defined(REBREW_GOLD)
 	if (h != 0) {
@@ -551,8 +551,8 @@ int ecmd_KillObject(void* objectRef)
 		return 1;
 	}
 	evt_ScriptError(
-		((int*) evt_CurrentScript),
-		*(int*) ((char*) ((int*) evt_CurrentScript) + 0x118),
+		evt_CurrentScript,
+		*(int*) (evt_CurrentScript + 0x118),
 		"ecmd_KillObject: Could not find object to kill..."
 	);
 	return 1;
@@ -566,7 +566,7 @@ int ecmd_SetPos(char** objectRef, int* posX, int* posY, int* posZ)
 		*(int*) (*objectRef + 0x4c) = *posX;
 		*(int*) (*objectRef + 0x50) = *posY;
 		*(int*) (*objectRef + 0x54) = *posZ;
-		d3_SetObjectPosition(*objectRef, *objectRef + 0x4c);
+		d3_SetObjectPosition(*objectRef, (float*) (*objectRef + 0x4c));
 		return 0;
 	}
 	evt_ScriptError(
@@ -1081,7 +1081,17 @@ int SelectAllTextureSets(char** args, char* pflag)
 	q.result = 0;
 	q.flag = *pflag;
 	if (q.name[0] != 0) {
-		d3_EnumObjectsUniverse(((char*) d3_ActiveScene), 0, 0xc0, SelectAllTextureSetsHelper, &q);
+#if defined(REBREW_GOLD)
+		d3_EnumObjectsUniverse(
+			(char*) d3_ActiveScene,
+			0,
+			0xc0,
+			(char (*)(char*, void*)) SelectAllTextureSetsHelper,
+			&q
+		);
+#else
+		d3_EnumObjectsUniverse((int) d3_ActiveScene, 0, 0xc0, SelectAllTextureSetsHelper, &q);
+#endif
 	}
 	return 0;
 }
@@ -1250,7 +1260,7 @@ int ObjectFlight(
 	}
 	if (*animated_object == 0) {
 		evt_ScriptError(
-			current_script,
+			(char*) current_script,
 			*(int*) ((int) current_script + 0x118),
 			"ObjectFlight(): Could not find object"
 		);
@@ -1289,7 +1299,7 @@ int ZoomOnObject(int* duration, int* object_name)
 	}
 	handle = (int) d3_FindObject(0, 0x160, 0, (char*) *object_name);
 	if (handle != 0) {
-		d3t_ZoomOnObject(handle, *duration / 17);
+		d3t_ZoomOnObject((char*) handle, *duration / 17);
 	}
 	return 1;
 }
@@ -1299,7 +1309,7 @@ int ZoomOnObject(int* duration, int* object_name)
 /* ADDRESS: GOLDDE 0x0040ea90 */
 int ecmd_CreateRain(int* arg)
 {
-	return d3t_CreateRain(*arg);
+	return (int) d3t_CreateRain(*arg);
 }
 
 /* ADDRESS: GOLDTL 0x0040f9b0 */
@@ -1368,7 +1378,7 @@ Emitter* ecmd_CreateParticle(int* arg)
 	memset(&flags, 0, sizeof(flags));
 	flags.bytes.c |= 3;
 	flags.bytes.a = 0x7f;
-	emitter = d3ps_Create(100, "blut", flags, 1.0f, *arg, upd_particle);
+	emitter = d3ps_Create(100, "blut", flags, 1.0f, *arg, (void (*)(void)) upd_particle);
 	for (i = 0; i < 100; ++i) {
 		height = (float) i;
 		emitter->items[i].x38 = 0;
@@ -1409,7 +1419,7 @@ int ecmd_KillParticle(int* p)
 int ecmd_KillParticle(int cmd)
 {
 	void* e;
-	e = m_is_valid_ptr(*(int*) cmd);
+	e = (void*) m_is_valid_ptr(*(void**) cmd);
 	if (e != 0) {
 		d3ps_Delete(*(char**) cmd);
 	}
@@ -1433,10 +1443,10 @@ int emcd_SetCameraToDummy(char** name)
 	char buf[0x80];
 	char* o;
 
-	o = d3t_FindObject(*name, 2);
+	o = (char*) d3t_FindObject((int) *name, 2);
 	if (o != 0) {
-		d3_SetObjectPosition(d3_ActiveCamera, o + 0x5c);
-		d3_SetObjectAngle(d3_ActiveCamera, o + 0x90);
+		d3_SetObjectPosition(d3_ActiveCamera, (float*) (o + 0x5c));
+		d3_SetObjectAngle(d3_ActiveCamera, (float*) (o + 0x90));
 		return 0;
 	}
 	sprintf(buf, "SetCameraToDummy(): Could not find Cameradummy '%s'!", *name);
@@ -1492,7 +1502,7 @@ int ecmd_SetBlocked(int* slot, unsigned char* tag)
 	obj = *slot;
 	if (obj == 0) {
 		g = *(int*) &evt_CurrentScript;
-		evt_ScriptError(g, *(int*) (g + 0x118), ((int) "SetBlocked: Illegal object..."));
+		evt_ScriptError((char*) g, *(int*) (g + 0x118), "SetBlocked: Illegal object...");
 		return 0;
 	}
 	cur = *(unsigned char*) (obj + 0x212);
@@ -1513,7 +1523,7 @@ int ecmd_SetTransient(int* slot, unsigned char* tag)
 	obj = *slot;
 	if (obj == 0) {
 		g = *(int*) &evt_CurrentScript;
-		evt_ScriptError(g, *(int*) (g + 0x118), ((int) "SetTransient: Illegal object..."));
+		evt_ScriptError((char*) g, *(int*) (g + 0x118), "SetTransient: Illegal object...");
 		return 0;
 	}
 	cur = *(unsigned char*) (obj + 0x212);
@@ -1637,7 +1647,7 @@ void CreateEmitter(
 	u.b[2] = (((u.b[2] ^ *tagFlag) & 1) ^ u.b[2]);
 	u.b[2] = (u.b[2] | 2);
 	u.b[0] = *tagLow;
-	d3ps_CreateEmitter(*emitterKind, d3_ZeroVec4, *count, *parentNode, u.bits, *scale, &emitter);
+	d3ps_CreateEmitter(*emitterKind, (float*) d3_ZeroVec4, *count, *parentNode, u.bits, *scale, &emitter);
 }
 #pragma optimize("", on)
 
@@ -1649,11 +1659,11 @@ int KillEmitter(int* p)
 	int g;
 
 	if (m_is_valid_ptr((void*) *p) != 0) {
-		d3ps_Delete(*p);
+		d3ps_Delete((char*) *p);
 		return 0;
 	}
 	g = *(int*) &evt_CurrentScript;
-	evt_ScriptError(g, *(int*) (g + 0x118), ((int) "KillEmitter: invalid handle..."));
+	evt_ScriptError((char*) g, *(int*) (g + 0x118), "KillEmitter: invalid handle...");
 	return 0;
 }
 
@@ -1663,7 +1673,7 @@ int KillEmitter(int* p)
 int KillEmitter(int* allocation)
 {
 	if (m_is_valid_ptr((void*) *allocation) != 0) {
-		d3ps_Delete(*allocation);
+		d3ps_Delete((char*) *allocation);
 	}
 	else {
 		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "KillEmitter: invalid handle...");
@@ -2231,7 +2241,7 @@ int SetEmitterIsTrigger(int* o, unsigned char* p)
 	h = (ECMD_EMITTER_FLAG7_VIEW*) o[0];
 	if (m_is_valid_ptr(h) == 0) {
 		g = (int*) evt_CurrentScript;
-		evt_ScriptError(g, *(int*) ((char*) g + 0x118), (int) "SetEmitterIsTrigger: invalid handle...");
+		evt_ScriptError((char*) g, *(int*) ((char*) g + 0x118), "SetEmitterIsTrigger: invalid handle...");
 		return 0;
 	}
 	h->f7 = p[0];

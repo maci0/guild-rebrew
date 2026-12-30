@@ -461,7 +461,7 @@ char rd_AddBKBox(char* name)
 	m[1] = m[2] = m[3] = m[4] = m[6] = m[7] = m[8] = m[9] = m[11] = m[12] = m[13] = m[14] = 0.0f;
 	m[0] = m[5] = m[10] = m[15] = 1.0f;
 	v = (*(BK_GET_VERTICES*) (*(char**) (obj + 0x318) + 0x1f0))(name, obj, m);
-	gm_AuxEntityBuffer = realloc((void*) gm_AuxEntityBuffer, (g_aux_entity_count + 1) * sizeof(BK_BOX));
+	gm_AuxEntityBuffer = (BK_BOX*) realloc((void*) gm_AuxEntityBuffer, (g_aux_entity_count + 1) * sizeof(BK_BOX));
 	d = ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].name;
 	while ((*d++ = *name++) != 0) {
 	}
@@ -760,7 +760,10 @@ char d3_CollectBkBoundingBox(char* name)
 	m[1] = m[2] = m[3] = m[4] = m[6] = m[7] = m[8] = m[9] = m[11] = m[12] = m[13] = m[14] = 0.0f;
 	m[0] = m[5] = m[10] = m[15] = 1.0f;
 	v = (*(BoxFn*) (*(char**) (obj + 0x318) + 0x1f0))(name, obj, m);
-	gm_AuxEntityBuffer = realloc(gm_AuxEntityBuffer, (g_aux_entity_count + 1) * sizeof(BK_BOX));
+	{
+		void* realloc(void* p, unsigned int size);
+		gm_AuxEntityBuffer = (BK_BOX*) realloc(gm_AuxEntityBuffer, (g_aux_entity_count + 1) * sizeof(BK_BOX));
+	}
 	d = gm_AuxEntityBuffer[g_aux_entity_count].name;
 	strcpy(d, name);
 	gm_AuxEntityBuffer[g_aux_entity_count].lo[0] = v->p[0];

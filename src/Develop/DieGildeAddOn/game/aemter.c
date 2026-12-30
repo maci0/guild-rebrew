@@ -325,7 +325,6 @@ int gm_GetRangeStatId(int, int);
 int cm_RequestAllocSpieler(char, int, int, short, int, char, char, char);
 int amt_VacateOfficeSlot(unsigned char id);
 int amt_GetEhrenaemter(int all, int max, AMT_OFFICE_RECORD* out);
-int amt_CollectOfficeGroup7_4eafe0(int all, int max, AMT_GROUP7_OFFICE_REC* out);
 int he_ff_Handlung(int, int, int);
 int vfs_TFindFileName(char* a, int b, int c, char* out);
 int gm_CalcBuildingCost(int a, int b);

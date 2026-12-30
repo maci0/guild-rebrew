@@ -352,7 +352,7 @@
       "to": "s3",
       "guard": "arrived",
       "doc": "The stepper reported that the transporter reached the destination. A stepper called cm_SendSetHE(3).",
-      "src": "he_StepTransportCart:134"
+      "src": "he_StepTransportCart:135"
     },
     {
       "from": "tick",

@@ -1518,7 +1518,8 @@ void he_StepTransportCart(char* action)
 				((HE_18_Slot21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[((HE_ACTION_RECORD*) action)->house]
 					.kind;
 			if (house_kind == 6 || house_kind == 7) {
-				if (((HE_18_Handler*) hud_State.main_FrameHandlerStack)[main_FrameLoopDepth].fn == ob_Transport) {
+				if (((HE_18_Handler*) hud_State.main_FrameHandlerStack)[main_FrameLoopDepth].fn ==
+					(void (*)(void*, int)) ob_Transport) {
 					if (d2_VisitedBuilding == destination_building) {
 						goto done;
 					}

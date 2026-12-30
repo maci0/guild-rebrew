@@ -423,7 +423,7 @@ void ecmd_runscript_int(char* task)
 {
 	char* script;
 
-	script = evt_OpenScript(task + 0x90);
+	script = (char*) evt_OpenScript(task + 0x90);
 	if (script != 0) {
 		evt_RunScriptWithCommandline(script, 1, *(int*) (task + 0x180));
 		*(int*) (script + 0x104) = *(int*) (task + 0x17c);
@@ -586,7 +586,7 @@ int GiveObject(int* character, int* model_name)
 	if (*character == 0) {
 		return 0;
 	}
-	ch_AttachObject(*character, 2, *model_name);
+	ch_AttachObject((char*) *character, 2, (char*) *model_name);
 	return 1;
 }
 
@@ -703,7 +703,7 @@ int GetUp(char** character, int* animation_name)
 		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "GetUp(): Invalid character");
 		return 1;
 	}
-	ch_GetUp(*character, *animation_name);
+	ch_GetUp(*character, (char*) *animation_name);
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
 		*(void**) (evt_CurrentScript + 0xc60) = (void*) GetUp;
 	}
@@ -817,11 +817,7 @@ int StopCharacter(void* actorRef)
 
 	actor = *(void**) actorRef;
 	if (actor == 0) {
-		evt_ScriptError(
-			((int*) evt_CurrentScript),
-			*(int*) ((char*) ((int*) evt_CurrentScript) + 0x118),
-			"StopCharacter(): Invalid character"
-		);
+		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "StopCharacter(): Invalid character");
 	}
 	else {
 		ch_Abort(actor);
@@ -932,11 +928,12 @@ int LookAtCharacter(char** character, char** target_character)
 		);
 		return 1;
 	}
-	yaw_radians = d3_GetYRotationAngle(*(int*) (*character + 0x34), *(char**) (*target_character + 0x34) + 0x4c);
+	yaw_radians =
+		d3_GetYRotationAngle(*(char**) (*character + 0x34), (float*) (*(char**) (*target_character + 0x34) + 0x4c));
 	turn_angles[0] = 0.0f;
 	turn_angles[1] = yaw_radians;
 	turn_angles[2] = 0.0f;
-	vAngleSimplify(turn_angles, *(char**) (*character + 0x34) + 0x84, wrapped_turn, wrapped_rotation);
+	vAngleSimplify(turn_angles, (float*) (*(char**) (*character + 0x34) + 0x84), wrapped_turn, wrapped_rotation);
 	actor = *character;
 	turn_angles[0] += *(float*) (*(char**) (actor + 0x34) + 0x84);
 	turn_angles[1] += *(float*) (*(char**) (actor + 0x34) + 0x88);
@@ -961,7 +958,7 @@ int LookAtObject(char** character, char** target_object)
 		return 1;
 	}
 	d3r_World(*target_object, *target_object + 0x4c, target_position);
-	yaw_degrees = d3_GetYRotationAngle(*(int*) (*character + 0x34), target_position) * 57.295776f;
+	yaw_degrees = d3_GetYRotationAngle(*(char**) (*character + 0x34), target_position) * 57.295776f;
 	ch_Action(*character, 7, (int) yaw_degrees, 0);
 	return 0;
 }
@@ -1084,7 +1081,7 @@ int AttachObject(char** character, const char* name, int* model_name)
 	else if (strcmp(name, "d3_Head") == 0) {
 		slot = 3;
 	}
-	ch_AttachObject(*character, slot, *model_name);
+	ch_AttachObject(*character, slot, (char*) *model_name);
 	return 1;
 }
 

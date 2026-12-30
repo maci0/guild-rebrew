@@ -3934,14 +3934,21 @@ void d2_DrawWrappedText(int slot, int n, char* out)
 
 /* --- d2_SetValueGaugeFlags.c --- */
 
+#ifdef REBREW_GOLD
+#define D2_GAUGE_FLAGS_PARAM volatile int
+#else
+#define D2_GAUGE_FLAGS_PARAM int
+#endif
+
 /* ADDRESS: GOLD 0x0046bdc0 */
 /* ADDRESS: GOLDTL 0x00468cd0 */
 /* ADDRESS: GOLDDETL 0x0045c650 */
 /* ADDRESS: GOLDDE 0x0046bdd0 */
-void d2_SetValueGaugeFlags(int index, int flags)
+void d2_SetValueGaugeFlags(int index, D2_GAUGE_FLAGS_PARAM flags)
 {
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[index].payload.fields.value_098 = flags;
 }
+#undef D2_GAUGE_FLAGS_PARAM
 
 /* --- d2_CreateButton.c --- */
 typedef struct {

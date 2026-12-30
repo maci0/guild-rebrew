@@ -139,7 +139,7 @@ extern int srv_AllPlayersSynced; /* 0x11764090: every player sent 0x20 */
 #include <process.h>
 
 /* Command layer (local externs: server.c uses different signatures) */
-int lb_ExLobbyServerCommand(unsigned int*, int);
+int lb_ExLobbyServerCommand(unsigned int*, unsigned char*);
 
 #if !(defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT))
 /* Preserve the native compiler declaration order. */
@@ -735,7 +735,7 @@ cleanup_and_exit:
 }
 
 /* ADDRESS: SERVERDE 0x10009590 */
-int srv_Init(void)
+void srv_Init(void)
 {
 	char path[0x104];
 	char msg[0x400];
@@ -1251,7 +1251,7 @@ int srv_LoadBuf(void)
 				if (connection_flags & 0x200) {
 					err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x5df, "LOBBY mode", 1);
 					if (*LB_SLOT(0x18) == 0x5f) {
-						if (lb_ExLobbyServerCommand(conn, (int) LB_SLOT(0x18)) == -1) {
+						if (lb_ExLobbyServerCommand(conn, (unsigned char*) LB_SLOT(0x18)) == -1) {
 							return -1;
 						}
 						sprintf(logbuf_lo, "status after lb_ExLobbyServerCommand: %i", *conn);

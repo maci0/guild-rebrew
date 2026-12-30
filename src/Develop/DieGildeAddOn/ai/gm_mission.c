@@ -2091,7 +2091,7 @@ int d2_DispatchMissionBriefing(void)
 /* ADDRESS: GOLD 0x004b6110 */
 /* ADDRESS: GOLDDE 0x004b6110 */
 /* ADDRESS: GOLDDETL 0x004a4570 */
-int mis_MissionCompleteSingleplayer(int flags)
+void mis_MissionCompleteSingleplayer(int flags)
 {
 	int level;
 	Req m;
