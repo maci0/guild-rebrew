@@ -79,22 +79,45 @@ static u32 over(u32 d, u32 s, u32 a)
 	return s + (rb | ag);
 }
 
+/* Keep the x87 coverage and gradient calculations in registers. Passing
+ * their intermediate values as floats rounds some beam edges differently. */
+#ifdef _MSC_VER
+#define PIXEL_INLINE __forceinline
+#else
+#define PIXEL_INLINE
+#endif
+
+static PIXEL_INLINE void over_four(u32* d, __m128i c)
+{
+	const __m128i zero = _mm_setzero_si128();
+	const __m128i whole = _mm_set1_epi16(256);
+	__m128i to, low, high, keep_low, keep_high;
+
+	/* 256 less the alpha, which counts from 0 to 256. */
+	low = _mm_unpacklo_epi8(c, zero);
+	high = _mm_unpackhi_epi8(c, zero);
+	keep_low = _mm_shufflehi_epi16(_mm_shufflelo_epi16(low, 0xff), 0xff);
+	keep_high = _mm_shufflehi_epi16(_mm_shufflelo_epi16(high, 0xff), 0xff);
+	keep_low = _mm_sub_epi16(whole, _mm_add_epi16(keep_low, _mm_srli_epi16(keep_low, 7)));
+	keep_high = _mm_sub_epi16(whole, _mm_add_epi16(keep_high, _mm_srli_epi16(keep_high, 7)));
+	to = _mm_loadu_si128((const __m128i*) d);
+	low = _mm_srli_epi16(_mm_mullo_epi16(_mm_unpacklo_epi8(to, zero), keep_low), 8);
+	high = _mm_srli_epi16(_mm_mullo_epi16(_mm_unpackhi_epi8(to, zero), keep_high), 8);
+	_mm_storeu_si128((__m128i*) d, _mm_add_epi32(c, _mm_packus_epi16(low, high)));
+}
+
 /* over() for a row, four pixels at a time. */
 static void blend_row(u32* d, const u32* s, int n, u32 a)
 {
 	const __m128i zero = _mm_setzero_si128();
 	const __m128i ones = _mm_cmpeq_epi8(zero, zero);
-	const __m128i whole = _mm_set1_epi16(256);
 	const __m128i share = _mm_set1_epi16((short) a);
 	int i;
 
 	for (i = 0; i + 4 <= n; i += 4) {
 		__m128i c = _mm_loadu_si128((const __m128i*) (s + i));
-		__m128i to;
 		__m128i low;
 		__m128i high;
-		__m128i keep_low;
-		__m128i keep_high;
 
 		if (a == 256 && (_mm_movemask_epi8(_mm_cmpeq_epi8(c, ones)) & 0x8888) == 0x8888) {
 			_mm_storeu_si128((__m128i*) (d + i), c);
@@ -108,17 +131,7 @@ static void blend_row(u32* d, const u32* s, int n, u32 a)
 			high = _mm_srli_epi16(_mm_mullo_epi16(_mm_unpackhi_epi8(c, zero), share), 8);
 			c = _mm_packus_epi16(low, high);
 		}
-		/* 256 less the alpha, which counts from 0 to 256. */
-		low = _mm_unpacklo_epi8(c, zero);
-		high = _mm_unpackhi_epi8(c, zero);
-		keep_low = _mm_shufflehi_epi16(_mm_shufflelo_epi16(low, 0xff), 0xff);
-		keep_high = _mm_shufflehi_epi16(_mm_shufflelo_epi16(high, 0xff), 0xff);
-		keep_low = _mm_sub_epi16(whole, _mm_add_epi16(keep_low, _mm_srli_epi16(keep_low, 7)));
-		keep_high = _mm_sub_epi16(whole, _mm_add_epi16(keep_high, _mm_srli_epi16(keep_high, 7)));
-		to = _mm_loadu_si128((const __m128i*) (d + i));
-		low = _mm_srli_epi16(_mm_mullo_epi16(_mm_unpacklo_epi8(to, zero), keep_low), 8);
-		high = _mm_srli_epi16(_mm_mullo_epi16(_mm_unpackhi_epi8(to, zero), keep_high), 8);
-		_mm_storeu_si128((__m128i*) (d + i), _mm_add_epi32(c, _mm_packus_epi16(low, high)));
+		over_four(d + i, c);
 	}
 	for (; i < n; i++) {
 		if (s[i]) {
@@ -940,14 +953,6 @@ static void path_drop(Gfx* g)
 	g->contours = 0;
 }
 
-/* Keep the x87 coverage and gradient calculations in registers. Passing
- * their intermediate values as floats rounds some beam edges differently. */
-#ifdef _MSC_VER
-#define PIXEL_INLINE __forceinline
-#else
-#define PIXEL_INLINE
-#endif
-
 static PIXEL_INLINE u32 premultiply(u32 color)
 {
 	u32 a = color >> 24;
@@ -1151,6 +1156,11 @@ static void fill_stripe(Gfx* g, Box b, float ox, float ux, __m128i colors)
 	}
 }
 
+static PIXEL_INLINE int no_edges(const float* row)
+{
+	return _mm_movemask_ps(_mm_cmpeq_ps(_mm_loadu_ps(row), _mm_setzero_ps())) == 15;
+}
+
 /* The sunbeams rotate through a stationary gradient. Keep the premultiplied
  * colors in each worker's band, independent of the path bounds and coverage. */
 static void fill_radial_band(Gfx* g, Box b, float ox, float oy, float scale, u32 inner, u32 outer)
@@ -1186,13 +1196,41 @@ static void fill_radial_band(Gfx* g, Box b, float ox, float oy, float scale, u32
 		float sum = 0;
 		float dy = (float) y + 0.5f - oy;
 
-		for (x = 0; x < w; x++) {
+		x = 0;
+		while (x < w) {
 			float v;
 
-			if (sum >= -0.002f && sum <= 0.002f && x + 4 <= w &&
-				_mm_movemask_ps(_mm_cmpeq_ps(_mm_loadu_ps(row + x), _mm_setzero_ps())) == 15) {
-				x += 3;
-				continue;
+			/* Between edges the running coverage stays constant. Skip the gaps
+			 * in long runs and blend the fully covered, cached colors in fours. */
+			if (x + 4 <= w && no_edges(row + x)) {
+				v = sum < 0 ? -sum : sum;
+				if (v <= 0.002f) {
+					x += 4;
+					while (x + 16 <= w) {
+						__m128 first = _mm_or_ps(_mm_loadu_ps(row + x), _mm_loadu_ps(row + x + 4));
+						__m128 last = _mm_or_ps(_mm_loadu_ps(row + x + 8), _mm_loadu_ps(row + x + 12));
+
+						if (_mm_movemask_ps(_mm_cmpeq_ps(_mm_or_ps(first, last), _mm_setzero_ps())) != 15) {
+							break;
+						}
+						x += 16;
+					}
+					continue;
+				}
+				if (v >= 0.998f) {
+					do {
+						__m128i c = _mm_loadu_si128((const __m128i*) (source + x));
+
+						if (_mm_movemask_epi8(_mm_cmpeq_epi32(c, _mm_setzero_si128()))) {
+							break;
+						}
+						over_four(d + x, c);
+						x += 4;
+					} while (x + 4 <= w && no_edges(row + x));
+					if (x == w) {
+						break;
+					}
+				}
 			}
 			sum += row[x];
 			v = sum < 0 ? -sum : sum;
@@ -1206,6 +1244,7 @@ static void fill_radial_band(Gfx* g, Box b, float ox, float oy, float scale, u32
 				}
 				d[x] = over(d[x], source[x], v >= 0.998f ? 256 : (u32) (v * 256 + 0.5f));
 			}
+			x++;
 		}
 	}
 }

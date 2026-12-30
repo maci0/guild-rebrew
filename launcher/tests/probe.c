@@ -728,7 +728,7 @@ static int radial_bands(void)
 	image_new(&whole, 288, 96);
 	image_new(&band, 288, 96);
 	gfx_begin(&g, &whole, 1);
-	for (i = 0; i < 40 && ok; i++) {
+	for (i = 0; i < 56 && ok; i++) {
 		int x = i >= 24 ? 13 : 7;
 		int y = i >= 28 ? 29 : 24;
 		int w = i >= 32 ? 231 : 256;
@@ -742,7 +742,16 @@ static int radial_bands(void)
 				g.clip = box_make(x, y, x + w, y + 24);
 			}
 			g.alpha = i == 36 ? 0.6f : 1;
-			gfx_rect(&g, 0.25f + (i % 4) * 15, 0, 224.5f, 96);
+			if (i < 40) {
+				gfx_rect(&g, 0.25f + (i % 4) * 15, 0, 224.5f, 96);
+			}
+			else {
+				/* A thin beam in a wide gap visits every position in a 16-pixel run.
+				 * The lower beam starts with a row of half-covered pixels. */
+				gfx_rect(&g, 17.25f, 0, 48, 96);
+				gfx_rect(&g, 109.5f + (i - 40), 0, 0.75f, 96);
+				gfx_rect(&g, 161, 33.5f, 91, 40);
+			}
 			gfx_fill_radial(&g, i >= 4 ? 111 : 106, i >= 8 ? 52 : 44, i >= 12 ? 148 : 132, inner, outer);
 		}
 		for (j = y; j < y + 24 && ok; j++) {
