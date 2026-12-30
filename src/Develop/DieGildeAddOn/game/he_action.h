@@ -108,26 +108,16 @@ void msg_Beichte(void* entity, void* recipient, int church);
 
 #ifndef REBREW_SERVER
 void he_ChargeOrCurseZigeuner(char* o, int lvl);
-#endif
 
-#ifndef REBREW_SERVER
 int he_CountEntityActions(unsigned short* e, char* b, int* out);
-#endif
 
-#ifndef REBREW_SERVER
 int he_IsEntityEligibleForAccident(unsigned short* e);
-#endif
 
-#ifndef REBREW_SERVER
 void he_NotifyContractBatch(void* recipient, int sourceName, int count, int total);
 void he_RunFreeAction(char* u);
-#endif
 
-#ifndef REBREW_SERVER
 void he_NotifyDomizilStatus(void* recipient, void* subject, int variant);
-#endif
 
-#ifndef REBREW_SERVER
 void he_NotifyFriedhofEvent0x414f(
 	void* entity,
 	void* otherEntity,
@@ -136,41 +126,25 @@ void he_NotifyFriedhofEvent0x414f(
 	int amount,
 	int bonus
 );
-#endif
 
-#ifndef REBREW_SERVER
 void he_NotifyHeimsuchung(void* subject, void* recipient, void* target);
-#endif
 
-#ifndef REBREW_SERVER
 void he_NotifyStorageTransfer(void* entity, void* otherEntity, int count, int tableIndex);
-#endif
 
-#ifndef REBREW_SERVER
 void he_RunAction0x9b(void* action);
-#endif
 
-#ifndef REBREW_SERVER
 void he_RunNone(void* event);
-#endif
 
-#ifndef REBREW_SERVER
 void he_SetEntityScriptFlag(char* obj, unsigned int flag);
 void he_ScheduleDelayedAction(char* o);
-#endif
 
-#ifndef REBREW_SERVER
 void he_ShowZigeunerMessage(char* a, char* b);
 void he_StartAction0x82SkillModifier(char* e);
 void he_StartAction0x93(char* e);
-#endif
 
-#ifndef REBREW_SERVER
 void he_StartAction0x9b(char* e);
 void he_StartAhmAction0x98(char* o);
-#endif
 
-#ifndef REBREW_SERVER
 void he_StartVorkommenGefundenMsg(void);
 void he_AllocGeliebte(char* action);
 void he_AllocWerbung(char* e);
@@ -181,13 +155,9 @@ void he_StartSideChange(char* e);
 void he_StartTaschendieb(char* p);
 void he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode);
 void he_UpdateEvent0a0(char* p);
-#endif
 
-#ifndef REBREW_SERVER
 void he_RunDuellChallenge(void* o);
-#endif
 
-#ifndef REBREW_SERVER
 void he_AllocPamphlet(unsigned char* action);
 #endif
 int he_GetEntityHomeTarget(char* h, int* out1, int* out2, int* out3);

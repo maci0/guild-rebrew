@@ -16,7 +16,6 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
@@ -302,12 +301,8 @@ typedef struct {
 	char pad10[0x24 - 0x10];
 } Offer;
 
-#if !defined(REBREW_SERVER)
 float gm_CityPopulationSlope;
 GRAPH_SAMPLE gm_CityHistorySamples[16];
-#else
-extern GRAPH_SAMPLE gm_CityHistorySamples[16];
-#endif
 
 char d3sm_3D2SuperMap(char*, int, int*, int*, int*);
 char* gm_StartFilteredEntitySearch(int, int, ...);
@@ -769,9 +764,6 @@ typedef struct {
 } CITY_HISTORY_SAMPLE;
 /* SIZE 0x14 */
 
-extern GRAPH_SAMPLE gm_CityHistorySamples[16];
-/* ADDRESS: GOLD 0x4f88c0 */
-
 /* ADDRESS: GOLDDETL 0x004e6a90 */
 /* ADDRESS: GOLD 0x004f88c0 */
 /* ADDRESS: GOLDDE 0x004f88c0 */
@@ -981,11 +973,7 @@ void gm_CollectOccupancyStats(float* out)
 	slot0_e = 0;
 	sum_b = 0;
 	slot1_e = 0;
-#if defined(REBREW_GOLD)
 	rec = (char*) spiel_BuildingStateData.lpGebaeudeINST;
-#else
-	rec = (char*) spiel_BuildingStateData.lpGebaeudeINST;
-#endif
 	for (n = 0x100; n != 0; n--) {
 		if (*(unsigned char*) rec != 0 && *(unsigned char*) rec < 0x44 && *(unsigned short*) (rec + 0x27) != 0xffff) {
 			proto = &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(unsigned char*) rec];
@@ -3240,9 +3228,7 @@ int gm_HeadSetRotationIdx = 0;
 int gm_HeadIconAllocCursor = 0;
 
 /* Head sets built from an entity's own model name and portrait. */
-#if !defined(REBREW_SERVER)
 SIM_GLOBALS sim_Globals;
-#endif
 
 /* ADDRESS: GOLDTL 0x004fda30 */
 /* ADDRESS: GOLDDETL 0x004e9560 */
@@ -4297,7 +4283,6 @@ int sim_GetPlayersMaxAge(char* p)
 #if defined(REBREW_SERVERDE)
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/client_types.h"
 void* memset(void*, int, unsigned int);
@@ -5841,8 +5826,8 @@ void sim_WalkDirectory(char* dir, int arg, void (*visit)(char* path))
 	strcat(path, "*");
 	h = _findfirst(path, &fd);
 	if (h == -1) {
-		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		err_DoLog("D:\\Develop\\DieGildeAddOn\\game\\sim.c", __LINE__, "sim_WalkDirectory(): Can't open directory", 1);
+		/* Retain the reconstructed diagnostic line number across source edits. */
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\game\\sim.c", 5845, "sim_WalkDirectory(): Can't open directory", 1);
 		return;
 	}
 	do {
