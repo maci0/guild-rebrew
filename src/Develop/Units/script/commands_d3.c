@@ -822,7 +822,7 @@ int ecmd_AttachAnim(char** character, char** animation, int* kind)
 /* ADDRESS: GOLDTL 0x0040eed0 */
 /* ADDRESS: GOLDDETL 0x0040dcd0 */
 /* ADDRESS: GOLDDE 0x0040dfc0 */
-int ecmd_PreloadAnim(char*** arg1, char** arg2)
+int ecmd_PreloadAnim(char*** object_ref, char** anim_name)
 {
 	D3_ANIMATION_OPTIONS opt;
 	char buf1[0x100];
@@ -830,8 +830,8 @@ int ecmd_PreloadAnim(char*** arg1, char** arg2)
 	char* anim;
 	char* obj;
 
-	obj = (char*) *arg1;
-	strcpy(buf1, *arg2);
+	obj = (char*) *object_ref;
+	strcpy(buf1, *anim_name);
 	strcat(buf1, ".baf");
 	strcpy(buf2, buf1);
 	anim = bio_strip(buf2);

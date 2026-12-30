@@ -1396,7 +1396,7 @@ typedef struct {
 typedef struct Ent_d2_ShowThievesGuildSpyDialog {
 	unsigned short id;     /* +0x00 */
 	char pad2[2];          /* +0x02 */
-	int field4;            /* +0x04 */
+	int entity_id;         /* +0x04 */
 	char pad8[0x180];      /* +0x08 .. +0x187 */
 	unsigned char flag188; /* +0x188 */
 	char pad189[0x21c - 0x189];
@@ -18187,14 +18187,14 @@ int d2_ShowThievesGuildSpyDialog(void* sourceEntity, char* obj)
 							msg.value = (*(Ent_d2_ShowThievesGuildSpyDialog(*)[1])(
 								(char*) spiel_ActorSlots.gm_EntitySlotTable
 							))[gm_LocalPlayerSlot]
-											.field4;
+											.entity_id;
 							msg.flag = 1;
 							msg.owner = *((int*) (obj + 1));
 							msg.owner2 = *((int*) (((unsigned char*) d2_VisitedBuilding) + 1));
 							t = (char*) &(*(Ent_d2_ShowThievesGuildSpyDialog(*)[1])(
 								(char*) spiel_ActorSlots.gm_EntitySlotTable
 							))[0]
-									.field4;
+									.entity_id;
 							i = 0;
 							do {
 								if (i >= 8) {
@@ -18208,7 +18208,7 @@ int d2_ShowThievesGuildSpyDialog(void* sourceEntity, char* obj)
 							} while ((int) t < (int) &(*(Ent_d2_ShowThievesGuildSpyDialog(*)[1])(
 												   (char*) spiel_ActorSlots.gm_EntitySlotTable
 											   ))[768]
-												   .field4);
+												   .entity_id);
 							if (i) {
 								cm_SendCopyEntityData(&msg);
 								ret = 1;

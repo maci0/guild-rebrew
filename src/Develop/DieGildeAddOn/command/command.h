@@ -62,7 +62,7 @@ extern int cm_LastObjectId;
 int cm_RecvSceneInitPacket(void);
 void cm_RecycleCommandQueueNode(char* node);
 void cm_RequestCancelEntityEvent(int entity_id);
-int cm_RequestChTalkAction(char* actorName, int arg1, int arg2, char* targetName);
+int cm_RequestChTalkAction(char* actorName, int destX, int destY, char* targetName);
 void cm_RequestChangePlayerHe(int entity_id, int kind, int unused);
 void cm_RequestChrMoveToUniverse(
 	int character_id,

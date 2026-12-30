@@ -826,21 +826,21 @@ int amt_RequestBewerbung(char* entityRecord, int officeKind)
 /* ADDRESS: GOLDDETL 0x004d4530 */
 /* ADDRESS: SERVERDE 0x1000a5f0 */
 /* ADDRESS: GOLDDE 0x004e6360 */
-int amt_ChkAmtsbewerbung(int* arg1)
+int amt_ChkAmtsbewerbung(int* cmd)
 {
 	unsigned char* rec;
 	unsigned char holder;
 	OFFICE_SLOT* p;
 	int i;
 
-	rec = gm_LookupEntityRecordById(arg1[0]);
+	rec = gm_LookupEntityRecordById(cmd[0]);
 	if (rec == 0 || rec[0x168] != 0) {
 		return 0;
 	}
 
 	i = 0;
 	for (; i < 30; i++) {
-		if (((OFFICE_SLOT*) amt_OfficeSlots)[i].id == ((unsigned char*) arg1)[4]) {
+		if (((OFFICE_SLOT*) amt_OfficeSlots)[i].id == ((unsigned char*) cmd)[4]) {
 			break;
 		}
 	}
@@ -853,14 +853,14 @@ int amt_ChkAmtsbewerbung(int* arg1)
 		return 0;
 	}
 	holder = ((OFFICE_SLOT*) amt_OfficeSlots)[i].mamt;
-	if (((unsigned char*) arg1)[6] != holder) {
+	if (((unsigned char*) cmd)[6] != holder) {
 		return 0;
 	}
 
-	if (((unsigned char*) arg1)[5] != 0xff) {
+	if (((unsigned char*) cmd)[5] != 0xff) {
 		i = 0;
 		for (; i < 30; i++) {
-			if (((OFFICE_SLOT*) amt_OfficeSlots)[i].id == ((unsigned char*) arg1)[5]) {
+			if (((OFFICE_SLOT*) amt_OfficeSlots)[i].id == ((unsigned char*) cmd)[5]) {
 				break;
 			}
 		}
@@ -879,18 +879,18 @@ int amt_ChkAmtsbewerbung(int* arg1)
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x1000b290 */
 /* ADDRESS: SERVERDE 0x1000a6c0 */
-unsigned int amt_ValidateAndAssignOffice(unsigned int* arg1)
+unsigned int amt_ValidateAndAssignOffice(unsigned int* req)
 {
 	unsigned char* cmd;
-	unsigned int* arg1_alias;
+	unsigned int* req_alias;
 	unsigned char* rec;
 	unsigned char x5;
-	unsigned int arg1_value;
+	unsigned int req_value;
 	int f0v;
 	OFFICE_ROLE_TEMPLATE copy;
 	int i;
 	int j;
-	cmd = (unsigned char*) arg1;
+	cmd = (unsigned char*) req;
 	rec = gm_LookupEntityRecordById(*(int*) cmd);
 	if (rec == 0) {
 		return 0;
@@ -910,8 +910,8 @@ unsigned int amt_ValidateAndAssignOffice(unsigned int* arg1)
 	if (i >= 30) {
 		return 0;
 	}
-	(*(unsigned char*) &arg1) = cmd[6];
-	if ((*(unsigned char*) &arg1) != ((OFFICE_SLOT*) amt_OfficeSlots)[i].mamt) {
+	(*(unsigned char*) &req) = cmd[6];
+	if ((*(unsigned char*) &req) != ((OFFICE_SLOT*) amt_OfficeSlots)[i].mamt) {
 		return 0;
 	}
 	x5 = cmd[5];
@@ -929,14 +929,14 @@ unsigned int amt_ValidateAndAssignOffice(unsigned int* arg1)
 		}
 		copy = amt_OfficeRoleTemplates[((OFFICE_SLOT*) amt_OfficeSlots)[i].mamt];
 #if defined(REBREW_SERVERDE)
-		arg1_alias = (unsigned int*) &arg1;
-		arg1_value = *(volatile unsigned int*) arg1_alias;
+		req_alias = (unsigned int*) &req;
+		req_value = *(volatile unsigned int*) req_alias;
 #else
-		arg1_alias = (unsigned int*) &arg1;
-		arg1_value = *arg1_alias;
+		req_alias = (unsigned int*) &req;
+		req_value = *req_alias;
 #endif
 		f0v = copy.f0;
-		if (f0v != (int) (arg1_value & 0xff) || copy.f10 == 0) {
+		if (f0v != (int) (req_value & 0xff) || copy.f10 == 0) {
 			return 0;
 		}
 		{
@@ -949,7 +949,7 @@ unsigned int amt_ValidateAndAssignOffice(unsigned int* arg1)
 				((OFFICE_SLOT*) amt_OfficeSlots)[j].pcount >= 4) {
 				return 0;
 			}
-			rec[0x168] = (unsigned char) arg1_value;
+			rec[0x168] = (unsigned char) req_value;
 			((OFFICE_SLOT*) amt_OfficeSlots)[i].pcount++;
 			((OFFICE_SLOT*) amt_OfficeSlots)[j].pcount++;
 			return 1;
@@ -962,7 +962,7 @@ unsigned int amt_ValidateAndAssignOffice(unsigned int* arg1)
 			((OFFICE_SLOT*) amt_OfficeSlots)[i].pcount >= 4) {
 			return 0;
 		}
-		rec[0x168] = (*(unsigned char*) &arg1);
+		rec[0x168] = (*(unsigned char*) &req);
 		((OFFICE_SLOT*) amt_OfficeSlots)[i].pcount++;
 		return 1;
 	}
@@ -970,17 +970,17 @@ unsigned int amt_ValidateAndAssignOffice(unsigned int* arg1)
 
 /* ADDRESS: SERVER 0x1000b440 */
 /* ADDRESS: SERVERDE 0x1000a870 */
-int amt_ValidateCommand(char* arg1)
+int amt_ValidateCommand(char* cmd)
 {
 	int i;
 
-	if (((unsigned char*) arg1)[6] == 0xff) {
+	if (((unsigned char*) cmd)[6] == 0xff) {
 		return 1;
 	}
 
 	i = 0;
 	for (; i < 42; i++) {
-		if (((OFFICE_SLOT*) amt_OfficeSlots)[i].id == ((unsigned char*) arg1)[0]) {
+		if (((OFFICE_SLOT*) amt_OfficeSlots)[i].id == ((unsigned char*) cmd)[0]) {
 			break;
 		}
 	}
@@ -994,13 +994,13 @@ int amt_ValidateCommand(char* arg1)
 	if (((OFFICE_SLOT*) amt_OfficeSlots)[i].msetter != -1) {
 		return 0;
 	}
-	if (*(int*) (arg1 + 7) != -1) {
-		if (gm_LookupEntityRecordById(*(int*) (arg1 + 7)) == 0) {
+	if (*(int*) (cmd + 7) != -1) {
+		if (gm_LookupEntityRecordById(*(int*) (cmd + 7)) == 0) {
 			return 0;
 		}
 	}
-	if (*(int*) (arg1 + 1) != -1) {
-		if (gm_LookupEntityRecordById(*(int*) (arg1 + 1)) == 0) {
+	if (*(int*) (cmd + 1) != -1) {
+		if (gm_LookupEntityRecordById(*(int*) (cmd + 1)) == 0) {
 			return 0;
 		}
 	}
@@ -1652,7 +1652,7 @@ void amt_SetOfficeType0x27Handle(int v)
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x1000b880 */
 /* ADDRESS: SERVERDE 0x1000aca0 */
-int amt_SwapOfficeHolders(int* arg1)
+int amt_SwapOfficeHolders(int* cmd)
 {
 	OFFICE_SLOT* slot_a;
 	OFFICE_SLOT* slot_b;
@@ -1661,18 +1661,18 @@ int amt_SwapOfficeHolders(int* arg1)
 	char* ent_c;
 	int i;
 
-	ent_a = (char*) gm_LookupEntityRecordById(arg1[0]);
+	ent_a = (char*) gm_LookupEntityRecordById(cmd[0]);
 	if (ent_a == 0) {
 		return 0;
 	}
-	if (*(int*) (ent_a + 0x194) < *(int*) ((char*) arg1 + 6)) {
+	if (*(int*) (ent_a + 0x194) < *(int*) ((char*) cmd + 6)) {
 		return 0;
 	}
 
 	/* find office slot A by type byte */
 	i = 0;
 	while (1) {
-		if ((char) ((OFFICE_SLOT*) amt_OfficeSlots)[i].id == *((char*) arg1 + 4)) {
+		if ((char) ((OFFICE_SLOT*) amt_OfficeSlots)[i].id == *((char*) cmd + 4)) {
 			break;
 		}
 		i++;
@@ -1692,7 +1692,7 @@ int amt_SwapOfficeHolders(int* arg1)
 	/* find office slot B by type byte */
 	i = 0;
 	while (1) {
-		if ((char) ((OFFICE_SLOT*) amt_OfficeSlots)[i].id == *((char*) arg1 + 5)) {
+		if ((char) ((OFFICE_SLOT*) amt_OfficeSlots)[i].id == *((char*) cmd + 5)) {
 			break;
 		}
 		i++;
@@ -1713,7 +1713,7 @@ int amt_SwapOfficeHolders(int* arg1)
 	i = slot_a->mplayerid;
 	slot_a->mplayerid = slot_b->mplayerid;
 	slot_b->mplayerid = i;
-	*(int*) (ent_a + 0x194) -= *(int*) ((char*) arg1 + 6);
+	*(int*) (ent_a + 0x194) -= *(int*) ((char*) cmd + 6);
 	return 1;
 }
 

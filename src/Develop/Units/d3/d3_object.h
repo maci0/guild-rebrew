@@ -141,7 +141,7 @@ void d3_RegisterObject(char* object);
 
 #ifndef REBREW_SERVER
 int GetBFTagID(int value, int* p);
-int ecmd_PreloadAnim(char*** arg1, char** arg2);
+int ecmd_PreloadAnim(char*** object_ref, char** anim_name);
 void cmb_Done(int dlg);
 char cmb_GetBestConquerFieldHelper(int node);
 char d3_DeleteUniverse(int idx);
