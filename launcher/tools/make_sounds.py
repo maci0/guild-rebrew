@@ -47,6 +47,7 @@ SOUNDS = [
     "burst",
     "star",
     "fanfare",
+    "quack",
     "hole",
     "lute",
     "day",

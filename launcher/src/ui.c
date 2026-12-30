@@ -1719,7 +1719,7 @@ int ui_hot(void)
 {
 	int what = u.hover ? ON_NOTHING : scene_at(u.mouse.x, u.mouse.y);
 
-	return u.hover != 0 || what == ON_LIGHT || (ui.motion && (what == ON_CLOUD || what == ON_CHURCH));
+	return u.hover != 0 || what == ON_LIGHT || (ui.motion && what != ON_NOTHING);
 }
 
 static void edit(int which)
@@ -1997,7 +1997,7 @@ Command ui_press(void)
 			return CMD_NONE;
 		}
 		if (what != ON_NOTHING && ui.motion) {
-			scene_click(u.mouse.x, u.mouse.y);
+			scene_click(what, u.mouse.x, u.mouse.y, &u.arms);
 			return CMD_NONE;
 		}
 		return CMD_DRAG;

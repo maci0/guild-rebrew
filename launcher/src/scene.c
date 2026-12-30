@@ -303,11 +303,22 @@ int scene_at(float x, float y)
 	if (x < 640) {
 		return ON_NOTHING;
 	}
-	if (life_swan_at(x, y)) {
-		return ON_SWAN;
-	}
 	if (y > WATER_Y + 3) {
-		return ON_WATER;
+		return life_at(x, y);
+	}
+	dx = x - sc.mill.x - sc.off[LAYER_HILLS];
+	dy = y - sc.mill.y;
+	if (dx * dx + dy * dy < 34 * 34) {
+		return ON_MILL;
+	}
+	if (x > 1080 && x < 1194 && y > 430 && y < 565) {
+		return ON_CRANE;
+	}
+	dx = x - sc.off[LAYER_FRONT];
+	if ((fabs(dx - 1063) < 14 && y > 465 && y < 515) ||
+		(dx > sc.flag.x - 4 && dx < sc.flag.x + 38 && y > sc.flag.y - 5 && y < sc.flag.y + 27) ||
+		(fabs(x - SHIP_X) < 28 && y > 490 && y < 551)) {
+		return ON_BANNER;
 	}
 	if (x > 878 && x < 992 && y > 190 && y < 400) {
 		return ON_CHURCH;
@@ -315,23 +326,21 @@ int scene_at(float x, float y)
 	return y > 176 && y < 330 ? ON_CLOUD : ON_NOTHING;
 }
 
-void scene_click(float x, float y)
+void scene_click(int what, float x, float y, const Arms* arms)
 {
-	switch (scene_at(x, y)) {
+	switch (what) {
 	case ON_CLOUD:
 		fx_shower();
 		break;
 	case ON_CHURCH:
 		life_doves();
 		break;
-	case ON_SWAN:
-		life_honk(x);
-		fx_touch(x, y + 6, 2);
-		break;
-	case ON_WATER:
-		fx_splash(x, y);
+	case ON_BANNER:
+		fx_gold(x, y, 35, 110);
+		fx_fireworks(arms, 6);
 		break;
 	default:
+		life_click(what, x, y);
 		break;
 	}
 }

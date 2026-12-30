@@ -17,8 +17,7 @@ void life_stir(float step);
 /* A flock leaves the church tower. */
 void life_doves(void);
 void life_free(void);
-/* Whether a swan swims here. */
-int life_swan_at(float x, float y);
-void life_honk(float x);
+int life_at(float x, float y);
+void life_click(int what, float x, float y);
 
 #endif

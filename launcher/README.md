@@ -14,7 +14,13 @@ Never modifies game EXEs: starts suspended, verifies expected bytes at every pat
 
 - **GOG (EN/DE)**: start + fixes. **Steam**: start only (Steam's wrapper hides the bytes before start). **Others**: start; fixes only for the four known EXEs.
 - **Keys**: `Tab`/`Shift+Tab`/arrows (focus), `Ctrl+Tab`/`Ctrl+Shift+Tab` (page), `Space` (toggle), `Enter` (activate/play), `PgUp`/`PgDn`/`Home`/`End` (scroll fixes).
-- Town tracks system clock/season ("Keep the town alive" stops motion; Windows' no-animation setting starts it still; some elements are clickable).
+- The town follows the system clock and season. Turn off "Keep the town alive" to stop motion. The launcher starts still if Windows animations are disabled.
+
+## Explore the town
+
+With motion enabled, look for the hand cursor. Trace a wake through the river or click to send out ripples. The green-headed mallard quacks twice, the swans honk, and the heron startles a fish. Click the ferry to hurry the oarsman, the crane to work the hoist, or the windmill to give its sails a gust.
+
+The ship's sail, the gate banner and the flag above it set off fireworks in your coat of arms' colors. The church bells scatter the doves.
 
 ## Build and test
 

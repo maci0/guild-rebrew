@@ -60,6 +60,13 @@ def run(probe: Path, *args: str | Path) -> bytes:
     ).stdout
 
 
+def test_town_clicks_change_each_target_without_starting_the_game(probe: Path) -> None:
+    idle = run(probe, "town", "0").splitlines()
+    clicked = run(probe, "town", "1").splitlines()
+    assert len(idle) == len(clicked) == 7
+    assert all(a != b for a, b in zip(idle, clicked, strict=True))
+
+
 def test_subframe_steps_advance_the_town_clock(probe: Path) -> None:
     run(probe, "clock")
 

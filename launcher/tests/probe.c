@@ -4,6 +4,7 @@
  *   probe blend              the fast mixing of rows against its formula
  *   probe jpeg FILE half     the size of the picture and its samples, or "damaged"
  *   probe sound              level of each sound, of silence and of all together
+ *   probe town 0|1          compare idle scenery with town clicks
  *   probe clock              advances the town clock with 10-microsecond steps
  *   probe weather            weather checksums as individual scene inputs change
  *   probe sail               ship checksums as the coat of arms changes at a fixed time
@@ -377,6 +378,84 @@ static int open_frame(Image* frame, float hour, int season)
 	return 1;
 }
 
+/* Same clock and pointer path in both runs. Only the button presses differ. */
+static int town_clicks(int press)
+{
+	static const struct {
+		int x, y, what;
+	} target[] = {
+		{849, 689, ON_DUCK},
+		{702, 660, ON_SWAN},
+		{790, 618, ON_WATER},
+		{994, 637, ON_HERON},
+		{1096, 625, ON_BOAT},
+		{666, 336, ON_MILL},
+		{1105, 485, ON_CRANE}
+	};
+	Image frame = {0, 0, 0};
+	int i;
+
+	if (!open_frame(&frame, 14, SUMMER)) {
+		return 2;
+	}
+	ui_tick(0.001f);
+	ui_key(KEY_ESCAPE);
+	settle(&frame);
+	for (i = 0; i < (int) (sizeof(target) / sizeof(target[0])); i++) {
+		float x = (float) target[i].x;
+		float y = (float) target[i].y;
+
+		ui_mouse(x, y);
+		if (scene_at(x, y) != target[i].what || !ui_hot()) {
+			fprintf(stderr, "missed target %d\n", i);
+			return 1;
+		}
+		ui.motion = 0;
+		if (ui_hot() || ui_press() != CMD_DRAG || ui_release() != CMD_NONE) {
+			return 1;
+		}
+		ui.motion = 1;
+		if (press && (ui_press() != CMD_NONE || ui_release() != CMD_NONE)) {
+			return 1;
+		}
+	}
+	for (i = 0; i < 6; i++) {
+		ui_tick(0.1f);
+	}
+	ui_paint(&frame);
+	for (i = 0; i < (int) (sizeof(target) / sizeof(target[0])); i++) {
+		int x = target[i].x;
+		int y = target[i].y;
+		int j;
+		u32 pixels = 0;
+
+		for (j = -25; j <= 25; j++) {
+			Image row = {51, 1, frame.px + (y + j) * frame.w + x - 25};
+			pixels ^= checksum(&row);
+		}
+		printf("%u\n", pixels);
+	}
+	if (scene_at(812, 520) != ON_BANNER || scene_at(1060, 484) != ON_BANNER || scene_at(1070, 350) != ON_BANNER) {
+		return 1;
+	}
+	ui_mouse(812, 520);
+	if (ui_press() != CMD_NONE || ui_release() != CMD_NONE) {
+		return 1;
+	}
+	ui_tick(0.1f);
+	ui_paint(&frame);
+	if (sc.dim <= 0 || ui.state != STATE_IDLE) {
+		return 1;
+	}
+	ui_mouse(810, 405);
+	if (ui_hot() || ui_press() != CMD_DRAG) {
+		return 1;
+	}
+	ui_release();
+	ui_mouse(604, 602);
+	return !ui_hot() || ui_press() != CMD_NONE || ui_release() != CMD_PLAY;
+}
+
 static Image previous;
 static u32 expected;
 static int copies;
@@ -603,6 +682,9 @@ int main(int argc, char** argv)
 	else if (!strcmp(what, "sound")) {
 		sound();
 	}
+	else if (!strcmp(what, "town") && argc == 3) {
+		return town_clicks(atoi(argv[2]));
+	}
 	else if (!strcmp(what, "clock")) {
 		return animation_clock();
 	}
@@ -624,7 +706,8 @@ int main(int argc, char** argv)
 	else {
 		fprintf(
 			stderr,
-			"usage: probe layout | blend | jpeg FILE 0|1 | sound | clock | weather | sail | present | bands | frames "
+			"usage: probe layout | blend | jpeg FILE 0|1 | sound | town 0|1 | clock | weather | sail | present | bands "
+			"| frames "
 			"COUNT HOUR [SEASON]\n"
 		);
 		return 2;

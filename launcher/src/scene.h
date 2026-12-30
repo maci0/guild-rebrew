@@ -20,7 +20,13 @@ enum {
 	ON_CLOUD,
 	ON_CHURCH,
 	ON_WATER,
-	ON_SWAN
+	ON_SWAN,
+	ON_DUCK,
+	ON_HERON,
+	ON_BOAT,
+	ON_MILL,
+	ON_CRANE,
+	ON_BANNER
 };
 
 /* Paints everything that stands still. `hour` runs from 0 to 24. */
@@ -46,7 +52,7 @@ void scene_live(Gfx* g, const Arms* arms, int first, SceneFinish finish, void* d
 /* What lies under a point of the window. */
 int scene_at(float x, float y);
 /* Lets the town answer to a click. */
-void scene_click(float x, float y);
+void scene_click(int what, float x, float y, const Arms* arms);
 /* Fireworks in the colors of the arms, for some seconds. */
 void scene_celebrate(const Arms* arms, float seconds);
 /* Hands of the tower clock follow this time, which may differ from the hour of the light. */
