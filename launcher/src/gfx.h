@@ -2,13 +2,7 @@
 #ifndef LAUNCHER_GFX_H
 #define LAUNCHER_GFX_H
 
-#ifdef _MSC_VER
-#pragma warning(disable : 4514) /* unused inline functions in the header of the SSE2 instructions */
-#endif
-
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "numbers.h"
 
 /* Pixels are premultiplied 0xAARRGGBB, the memory order of a 32-bit DIB. */
 typedef struct {
@@ -33,28 +27,31 @@ typedef struct {
 	float a, b, c, d, e, f;
 } Matrix;
 
+/* The colors of a radial gradient that stays where it is, 0 where nothing has needed one yet. */
 typedef struct {
 	Image pixels;
-	int x, y;
+	int x, y; /* of its corner in the target */
 	float ox, oy, scale;
 	u32 inner, outer;
 } RadialBand;
 
-/* The drawing state: target, clip in pixels, transform from units to pixels and the path under construction. */
+/* Points in pixels. Each contour runs from its first point to that of the next one. */
 typedef struct {
-	Image* im;
-	Box clip;
-	Matrix m;
 	Point* pt;
 	int points;
 	int point_cap;
 	int* first;
 	int contours;
 	int contour_cap;
-	Point* spare_pt;
-	int spare_point_cap;
-	int* spare_first;
-	int spare_contour_cap;
+} Path;
+
+/* The drawing state: target, clip in pixels, transform from units to pixels and the path under construction. */
+typedef struct {
+	Image* im;
+	Box clip;
+	Matrix m;
+	Path path;
+	Path spare; /* the buffers for the outline of a stroke */
 	Point at;
 	float alpha;
 	float zoom; /* pixels in a unit before any transform */
@@ -143,19 +140,5 @@ void gfx_sky(Gfx* g, const float* y, const u32* color, int count, const Box* are
 
 /* Three box blurs, close to a gaussian. */
 void mask_blur(u8* mask, int w, int h, int radius);
-
-float noise1(float x, int seed);
-float noise2(float x, float y, int seed);
-u32 rnd(u32* state);
-float rnd_float(u32* state, float low, float high);
-float clampf(float v, float low, float high);
-/* A step toward a value that ends there. */
-float toward(float v, float to, float step);
-float smooth(float t);
-/* Repeats the range from `low` to `high` along all numbers. */
-float wrap(float v, float low, float high);
-/* floor() and ceil() as integers. The library functions reload the state of the FPU each time. */
-int below(double v);
-int above(double v);
 
 #endif

@@ -301,29 +301,29 @@ static const Cached* get_glyph(int face, const u8* glyph, float px, int sub)
 	memset(&none, 0, sizeof(none));
 	gfx_begin(&g, &none, 1);
 	glyph_path(&g, f, glyph, (float) sub / SUBPIXELS, 0, px);
-	for (i = 0; i < g.points; i++) {
-		if (g.pt[i].x < x0) {
-			x0 = g.pt[i].x;
+	for (i = 0; i < g.path.points; i++) {
+		if (g.path.pt[i].x < x0) {
+			x0 = g.path.pt[i].x;
 		}
-		if (g.pt[i].x > x1) {
-			x1 = g.pt[i].x;
+		if (g.path.pt[i].x > x1) {
+			x1 = g.path.pt[i].x;
 		}
-		if (g.pt[i].y < y0) {
-			y0 = g.pt[i].y;
+		if (g.path.pt[i].y < y0) {
+			y0 = g.path.pt[i].y;
 		}
-		if (g.pt[i].y > y1) {
-			y1 = g.pt[i].y;
+		if (g.path.pt[i].y > y1) {
+			y1 = g.path.pt[i].y;
 		}
 	}
-	if (g.points) {
+	if (g.path.points) {
 		c->x = below(x0);
 		c->y = below(y0);
 		c->w = below(x1) + 1 - c->x;
 		c->h = below(y1) + 1 - c->y;
 		c->mask = (u8*) gfx_alloc((unsigned int) (c->w * c->h));
-		for (i = 0; i < g.points; i++) {
-			g.pt[i].x -= (float) c->x;
-			g.pt[i].y -= (float) c->y;
+		for (i = 0; i < g.path.points; i++) {
+			g.path.pt[i].x -= (float) c->x;
+			g.path.pt[i].y -= (float) c->y;
 		}
 		gfx_mask(&g, c->mask, c->w, c->h);
 	}
