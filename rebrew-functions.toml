@@ -1410784,48 +1410784,48 @@ source_hash = "777ad5b22f956ed659891733d1ee36f0c15c84392d9218cac4fe4b243f2b4472"
 evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x493fa4, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_Open1.GOLDTL]
-source_hash = "ebde6c5e135e50129f0eb9125660695f11405668c5dc3ffd8cba22d92a98caa1"
-evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 60 sites from 0x004a1154 through 0x004a3451. The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
+source_hash = "d065f21fd01ba4122a8bae2074edefa316ebe1daf3452b7ad3fda53f7a082332"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 60 sites from 0x004a1154 through 0x004a3451. The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md). The same instructions now expand from AM_CLEAR_BYTES; before and after function measurements agree."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_Open1.GOLD]
-source_hash = "ebde6c5e135e50129f0eb9125660695f11405668c5dc3ffd8cba22d92a98caa1"
-evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 60 sites from 0x004a1714 through 0x004a3a11. The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
+source_hash = "d065f21fd01ba4122a8bae2074edefa316ebe1daf3452b7ad3fda53f7a082332"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 60 sites from 0x004a1714 through 0x004a3a11. The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md). The same instructions now expand from AM_CLEAR_BYTES; before and after function measurements agree."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_Open1.GOLDDE]
-source_hash = "ebde6c5e135e50129f0eb9125660695f11405668c5dc3ffd8cba22d92a98caa1"
-evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 60 sites from 0x004a1714 through 0x004a3a11. The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
+source_hash = "d065f21fd01ba4122a8bae2074edefa316ebe1daf3452b7ad3fda53f7a082332"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 60 sites from 0x004a1714 through 0x004a3a11. The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md). The same instructions now expand from AM_CLEAR_BYTES; before and after function measurements agree."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_PssblAmtsbewerbung.GOLDTL]
-source_hash = "d49a08ac297679460ce4da102cc512cb08376e705dee685d5e7ae6b51377572a"
-evidence = "Reviewed native fixed-EBX zero-fill at 0x496ea7..0x496ec7: LEA ECX,[EDI+EDI*2], AND ECX,3, SUB EBX,ECX and rep stosb/stosd. Native sets count 24 at 0x496e9d and destination at 0x496ea4. Batch 5 changes surrounding C order and branch layout only; inline core unchanged. Evidence: .scratch/fleet/recorded/b5/native-496e60.json. Reviewed 2026-12-01 after a C-only keep (ai_SelectBestMethod prototype id as int, a common return of r, the German day-word address): no __asm or #pragma line changed (git diff), and rebrew diff 0x00496e60 shows the fill core 0x496ea7..0x496ec7 and the stores at 0x496e9d and 0x496ea4 equal instruction for instruction. Reviewed 2026-12-16. Inferred original inline fill at 0x496ea7 through 0x496ec7. All three clients home the 24-byte count and destination, reload EBX and EDI, align with LEA ECX,[EDI+EDI*2] and AND ECX,3, then run three REP passes with the residual count in EBX. This fixed register and alignment pattern recurs in ai_RegisterSocialMethods. The 14 fill instructions are unchanged."
+source_hash = "78d4858b679e2eae638ba0e928d45072f75b1def03b3d273ace03d075e3aca9f"
+evidence = "Reviewed native fixed-EBX zero-fill at 0x496ea7..0x496ec7: LEA ECX,[EDI+EDI*2], AND ECX,3, SUB EBX,ECX and rep stosb/stosd. Native sets count 24 at 0x496e9d and destination at 0x496ea4. Batch 5 changes surrounding C order and branch layout only; inline core unchanged. Evidence: .scratch/fleet/recorded/b5/native-496e60.json. Reviewed 2026-12-01 after a C-only keep (ai_SelectBestMethod prototype id as int, a common return of r, the German day-word address): no __asm or #pragma line changed (git diff), and rebrew diff 0x00496e60 shows the fill core 0x496ea7..0x496ec7 and the stores at 0x496e9d and 0x496ea4 equal instruction for instruction. Reviewed 2026-12-16. Inferred original inline fill at 0x496ea7 through 0x496ec7. All three clients home the 24-byte count and destination, reload EBX and EDI, align with LEA ECX,[EDI+EDI*2] and AND ECX,3, then run three REP passes with the residual count in EBX. This fixed register and alignment pattern recurs in ai_RegisterSocialMethods. The 14 fill instructions are unchanged. The same instructions now expand from AM_CLEAR_BYTES; before and after function measurements agree."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_PssblAmtsbewerbung.GOLD]
-source_hash = "d49a08ac297679460ce4da102cc512cb08376e705dee685d5e7ae6b51377572a"
-evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x004974cf (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
+source_hash = "78d4858b679e2eae638ba0e928d45072f75b1def03b3d273ace03d075e3aca9f"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x004974cf (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md). The same instructions now expand from AM_CLEAR_BYTES; before and after function measurements agree."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_PssblAmtsbewerbung.GOLDDE]
-source_hash = "d49a08ac297679460ce4da102cc512cb08376e705dee685d5e7ae6b51377572a"
-evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x004974df (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
+source_hash = "78d4858b679e2eae638ba0e928d45072f75b1def03b3d273ace03d075e3aca9f"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x004974df (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md). The same instructions now expand from AM_CLEAR_BYTES; before and after function measurements agree."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_PssblAmtsbewerbung.GOLDDETL]
-source_hash = "d49a08ac297679460ce4da102cc512cb08376e705dee685d5e7ae6b51377572a"
-evidence = "Reviewed 2026-12-16. Inferred original inline fill at 0x485947 through 0x485967. All three clients home the 24-byte count and destination, reload EBX and EDI, align with LEA ECX,[EDI+EDI*2] and AND ECX,3, then run three REP passes with the residual count in EBX. This fixed register and alignment pattern recurs in ai_RegisterSocialMethods. The 14 fill instructions are unchanged."
+source_hash = "78d4858b679e2eae638ba0e928d45072f75b1def03b3d273ace03d075e3aca9f"
+evidence = "Reviewed 2026-12-16. Inferred original inline fill at 0x485947 through 0x485967. All three clients home the 24-byte count and destination, reload EBX and EDI, align with LEA ECX,[EDI+EDI*2] and AND ECX,3, then run three REP passes with the residual count in EBX. This fixed register and alignment pattern recurs in ai_RegisterSocialMethods. The 14 fill instructions are unchanged. The same instructions now expand from AM_CLEAR_BYTES; before and after function measurements agree."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_PssblBetriebBauen.GOLDTL]
-source_hash = "c33617526e838cccbd5647f91ba910aadc42d575f5fcf15ebe7fbf5791f1f3c8"
-evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x004987eb (stosb/stosd/stosb), 0x00498816 (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
+source_hash = "70c37f993472fb1931a38cc1ea51d5d9436466b37560d8f7d1240b7e86d420e9"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x004987eb (stosb/stosd/stosb), 0x00498816 (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md). The same instructions now expand from AM_CLEAR_BYTES; before and after function measurements agree."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_PssblBetriebBauen.GOLD]
-source_hash = "c33617526e838cccbd5647f91ba910aadc42d575f5fcf15ebe7fbf5791f1f3c8"
-evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00498ddb (stosb/stosd/stosb), 0x00498e06 (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
+source_hash = "70c37f993472fb1931a38cc1ea51d5d9436466b37560d8f7d1240b7e86d420e9"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00498ddb (stosb/stosd/stosb), 0x00498e06 (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md). The same instructions now expand from AM_CLEAR_BYTES; before and after function measurements agree."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_PssblBetriebBauen.GOLDDE]
-source_hash = "c33617526e838cccbd5647f91ba910aadc42d575f5fcf15ebe7fbf5791f1f3c8"
-evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00498deb (stosb/stosd/stosb), 0x00498e16 (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
+source_hash = "70c37f993472fb1931a38cc1ea51d5d9436466b37560d8f7d1240b7e86d420e9"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00498deb (stosb/stosd/stosb), 0x00498e16 (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md). The same instructions now expand from AM_CLEAR_BYTES; before and after function measurements agree."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_PssblBetriebBauen.GOLDDETL]
-source_hash = "c33617526e838cccbd5647f91ba910aadc42d575f5fcf15ebe7fbf5791f1f3c8"
-evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x0048725b (stosb/stosd/stosb), 0x00487286 (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
+source_hash = "70c37f993472fb1931a38cc1ea51d5d9436466b37560d8f7d1240b7e86d420e9"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x0048725b (stosb/stosd/stosb), 0x00487286 (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md). The same instructions now expand from AM_CLEAR_BYTES; before and after function measurements agree."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he_events.c".he_RunWerbung.GOLDTL]
 source_hash = "1bc7a55677a74ccd4de2798c221c97576751c0440f7f8363bc71b1ff0fe0deb2"
