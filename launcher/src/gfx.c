@@ -181,13 +181,26 @@ void image_compose(Image* to, const Image* back, const Image* front, int x, int 
 			memcpy(d + rows.x0, under + rows.x0, (size_t) (b.x0 - rows.x0) * sizeof(u32));
 		}
 		s = front->px + (j - y) * front->w + (b.x0 - x);
-		for (i = b.x0; i + 4 <= b.x1; i += 4, s += 4) {
+		/* At alpha 254 even the brightest background contributes less than
+		 * one unit. Test the top seven bits of all eight alphas together. */
+		for (i = b.x0; i + 8 <= b.x1; i += 8, s += 8) {
+			__m128i left = _mm_loadu_si128((const __m128i*) s);
+			__m128i right = _mm_loadu_si128((const __m128i*) (s + 4));
+			__m128i mask = _mm_or_si128(_mm_and_si128(left, right), _mm_set1_epi8(1));
+
+			if ((_mm_movemask_epi8(_mm_cmpeq_epi8(mask, ones)) & 0x8888) != 0x8888) {
+				left = over_four(under + i, left);
+				right = over_four(under + i + 4, right);
+			}
+			_mm_storeu_si128((__m128i*) (d + i), left);
+			_mm_storeu_si128((__m128i*) (d + i + 4), right);
+		}
+		if (i + 4 <= b.x1) {
 			__m128i c = _mm_loadu_si128((const __m128i*) s);
 
-			if ((_mm_movemask_epi8(_mm_cmpeq_epi8(c, ones)) & 0x8888) != 0x8888) {
-				c = over_four(under + i, c);
-			}
-			_mm_storeu_si128((__m128i*) (d + i), c);
+			_mm_storeu_si128((__m128i*) (d + i), over_four(under + i, c));
+			i += 4;
+			s += 4;
 		}
 		for (; i < b.x1; i++, s++) {
 			d[i] = over(under[i], *s, 256);

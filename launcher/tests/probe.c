@@ -274,6 +274,23 @@ static void blend(void)
 			wrong += result[i] != mixed(0xeb953a76u, ramp[i], (u32) round);
 		}
 	}
+	/* Alpha 254 hides every channel of the town. At 253 a bright
+	 * background still contributes one unit. Move that edge across a row. */
+	for (round = 0; round <= 8; round++) {
+		u32 white[256];
+		Image back = {256, 1, white};
+
+		image_clear(&back, HEX(0xffffff));
+		for (i = 0; i < 256; i++) {
+			u32 alpha = (i & 7) == round ? 253 : (i & 8) ? 254 : 255;
+
+			ramp[i] = (alpha << 24) | 0x362112u;
+		}
+		image_compose(&out, &back, &row, 0, 0, box_make(0, 0, 256, 1));
+		for (i = 0; i < 256; i++) {
+			wrong += result[i] != mixed(white[i], ramp[i], 256);
+		}
+	}
 	image_new(&to, 61, 40);
 	image_new(&from, 53, 37);
 	for (round = 0; round < 64; round++) {
