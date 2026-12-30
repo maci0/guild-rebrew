@@ -683,11 +683,16 @@ void arms_banner(Gfx* g, const Arms* arms, float x, float y, float w, float h, f
 	int ph = (int) (h * zoom) + 1;
 	int x0 = below(x * g->m.a + g->m.e + 0.5f);
 	int y0 = below(y * g->m.d + g->m.f + 0.5f);
+	int reach = (int) (h * 0.16f * zoom) + 1;
 	Image flag;
 	Gfx f;
 	int i;
 	int j;
 
+	/* Include the full bend of the cloth and its interpolated bottom row. */
+	if (x0 >= g->clip.x1 || x0 + pw <= g->clip.x0 || y0 - reach >= g->clip.y1 || y0 + ph + reach < g->clip.y0) {
+		return;
+	}
 	memset(&flag, 0, sizeof(flag));
 	image_new(&flag, pw, ph);
 	image_clear(&flag, colors[arms->tincture[0]]);

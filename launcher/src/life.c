@@ -35,7 +35,9 @@ static void smoke(Gfx* g, int layer, float seconds)
 	int k;
 
 	for (i = 0; i < sc.smokes; i++) {
-		if (sc.smoke_layer[i] != layer) {
+		/* The puffs rise 52 units and grow to just under 12 units in radius. */
+		if (sc.smoke_layer[i] != layer || (sc.smoke[i].y - 64) * sc.zoom >= g->clip.y1 ||
+			(sc.smoke[i].y + 12) * sc.zoom <= g->clip.y0) {
 			continue;
 		}
 		for (k = 0; k < 6; k++) {
@@ -759,14 +761,21 @@ static void lamps(Gfx* g, int layer, float seconds)
 {
 	int i;
 
+	if (sc.now.night == 0) {
+		return;
+	}
 	for (i = 0; i < sc.lamps; i++) {
 		const Lamp* l = sc.lamp + i;
-		float power = window_light(l, i, seconds);
+		float power;
 		float r = l->w * 2.6f;
 		float cx = l->x + l->w / 2;
 		float cy = l->y + l->h / 2;
 
-		if (l->layer != layer || power <= 0 || !seen(g, cx - r, cy - r, 2 * r, 2 * r)) {
+		if (l->layer != layer || !seen(g, cx - r, cy - r, 2 * r, 2 * r)) {
+			continue;
+		}
+		power = window_light(l, i, seconds);
+		if (power <= 0) {
 			continue;
 		}
 		power *= 0.86f + 0.14f * noise1(seconds * 2.2f + l->phase, i);
