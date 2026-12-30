@@ -673,12 +673,12 @@ int* cmb_GetPlayerWeaponPlayerBar(char* obj)
 /* ADDRESS: GOLDDETL 0x004bbdb0 */
 /* ADDRESS: GOLDTL 0x004ce610 */
 /* ADDRESS: SERVERDE 0x1000b960 */
-void* cmb_GetPlayerWeapon(void* arg1)
+void* cmb_GetPlayerWeapon(void* player)
 {
 	unsigned short* query;
 	int* entry;
 
-	query = gm_ff_Objekt(*(int*) ((char*) arg1 + 0x178), 1, 5);
+	query = gm_ff_Objekt(*(int*) ((char*) player + 0x178), 1, 5);
 	while (query != 0) {
 		entry = cmb_GetWeaponDesc(*(unsigned short*) query);
 		if (entry != 0) {

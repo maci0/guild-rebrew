@@ -2094,7 +2094,7 @@ int ahm_fio_SaveAhmInfo(void* file, BUILDING_RECORD* obj)
 /* ADDRESS: GOLDDETL 0x004db210 */
 /* ADDRESS: SERVERDE 0x1000b790 */
 /* ADDRESS: GOLDDE 0x004ed040 */
-int ahm_AllocAhmInfo(void* stream, int arg2)
+int ahm_AllocAhmInfo(void* stream, int entity)
 {
 	char buf[0x3c];
 	int i;
@@ -2125,10 +2125,10 @@ int ahm_AllocAhmInfo(void* stream, int arg2)
 			return 0;
 		}
 	}
-	if (*(int*) (arg2 + 0x65) == 0) {
-		*(int*) (arg2 + 0x65) = (int) m_alloc(0x3c, "ahm_AllocAhmInfo");
+	if (*(int*) (entity + 0x65) == 0) {
+		*(int*) (entity + 0x65) = (int) m_alloc(0x3c, "ahm_AllocAhmInfo");
 	}
-	memcpy((void*) *(int*) (arg2 + 0x65), buf, 0x3c);
+	memcpy((void*) *(int*) (entity + 0x65), buf, 0x3c);
 	return 1;
 }
 

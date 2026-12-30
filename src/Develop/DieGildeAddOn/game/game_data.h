@@ -717,11 +717,11 @@ unsigned short gm_AllocClientSpieler(
 	int type,
 	int mother_id,
 	int father_id,
-	int arg4,
+	int initial_age,
 	char* location,
-	int arg6,
-	int arg7,
-	int arg8
+	int occupation_code,
+	int worker_role_id,
+	int gender
 );
 void main_AllocHumanPlayer(void);
 void gm_DealFifthCard(void);

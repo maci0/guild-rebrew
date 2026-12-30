@@ -342,7 +342,7 @@ extern GM_RECIPE_ENTRY gm_RecipeTable[37];
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 #if defined(REBREW_SERVER)
-void amt_GarbageInJail(char* entity, int arg2);
+void amt_GarbageInJail(char* entity, int clear_office);
 #endif
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
@@ -1948,7 +1948,7 @@ void amt_GarbageInJail(char* obj, int flag)
 #else
 /* ADDRESS: SERVER 0x1000ba30 */
 /* ADDRESS: SERVERDE 0x1000ae50 */
-void amt_GarbageInJail(char* entity, int arg2)
+void amt_GarbageInJail(char* entity, int clear_office)
 {
 	OFFICE_SLOT* slot;
 	unsigned short default_val;
@@ -1959,7 +1959,7 @@ void amt_GarbageInJail(char* entity, int arg2)
 	result = 0;
 	slot = (OFFICE_SLOT*) amt_OfficeSlots;
 	for (i = 0; i < 0x2a; i++) {
-		if (slot[i].mplayerid == *(int*) (entity + 4) && arg2 != 0) {
+		if (slot[i].mplayerid == *(int*) (entity + 4) && clear_office != 0) {
 			slot[i].mplayerid = -1;
 			slot[i].msetter = -1;
 			slot[i].status = (default_val > 0xb) ? 4 : 3;
@@ -1981,7 +1981,7 @@ void amt_GarbageInJail(char* entity, int arg2)
 			}
 		}
 	}
-	if (arg2 != 0) {
+	if (clear_office != 0) {
 		*(char*) (entity + 0x166) = 0;
 		*(char*) (entity + 0x169) = 0;
 	}

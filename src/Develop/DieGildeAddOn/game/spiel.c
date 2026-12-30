@@ -11778,11 +11778,11 @@ unsigned short gm_AllocClientSpieler(
 	int type,
 	int mother_id,
 	int father_id,
-	int arg4,
+	int initial_age,
 	char* location,
-	int arg6,
-	int arg7,
-	int arg8
+	int occupation_code,
+	int worker_role_id,
+	int gender
 )
 {
 	char work[0x400];
@@ -11844,10 +11844,10 @@ unsigned short gm_AllocClientSpieler(
 	gm_NextEntityId++;
 	S(slot)->f_1e4 = 1.0f;
 	S(slot)->f_8 = 0x64;
-	S(slot)->age = arg4;
-	S(slot)->f_164 = arg6;
+	S(slot)->age = initial_age;
+	S(slot)->f_164 = occupation_code;
 	S(slot)->f_166 = 0;
-	S(slot)->f_165 = arg7;
+	S(slot)->f_165 = worker_role_id;
 	S(slot)->icon[0] = 0;
 	S(slot)->f_190 = 4;
 	S(slot)->f_194 = 0;
@@ -11910,7 +11910,7 @@ unsigned short gm_AllocClientSpieler(
 		}
 	}
 	if (B(slot, 2) == 0x15 || B(slot, 2) == 0x16) {
-		amt_InitRulerEntity(B(slot, 2), mother_id, arg4, slot);
+		amt_InitRulerEntity(B(slot, 2), mother_id, initial_age, slot);
 		return W(slot, 0);
 	}
 	if (location != 0) {
@@ -11931,21 +11931,21 @@ unsigned short gm_AllocClientSpieler(
 	if (type != 6 && type != 7 && type < 0xa) {
 		B(slot, 0x1b0) = (char) gm_RandomMod(8);
 	}
-	if (arg8 == 2) {
-		B(slot, 9) = (char) gm_RandomMod(arg8);
+	if (gender == 2) {
+		B(slot, 9) = (char) gm_RandomMod(gender);
 	}
 	else {
-		B(slot, 9) = (char) arg8;
+		B(slot, 9) = (char) gender;
 	}
 	if (type < 4 || type == 0xb) {
-		if (arg7 != 0) {
-			t = gm_EntityClassCheck(arg7);
+		if (worker_role_id != 0) {
+			t = gm_EntityClassCheck(worker_role_id);
 			if (t != 2) {
 				B(slot, 9) = (char) t;
 			}
 		}
-		else if (arg6 != 0) {
-			t = gm_IsInRange(arg6);
+		else if (occupation_code != 0) {
+			t = gm_IsInRange(occupation_code);
 			if (t != 2) {
 				B(slot, 9) = (char) t;
 			}
@@ -12084,9 +12084,9 @@ unsigned short gm_AllocClientSpieler(
 	else {
 		char* dst;
 
-		B(slot, 0x164) = arg6;
+		B(slot, 0x164) = occupation_code;
 		B(slot, 0x166) = 0;
-		B(slot, 0x165) = arg7;
+		B(slot, 0x165) = worker_role_id;
 		n = gm_MapEntityStatRange(B(slot, 0x164));
 		rnd = gm_RandomMod(8) & 0xffff;
 		if (B(slot, 2) != 3) {
@@ -12139,7 +12139,7 @@ unsigned short gm_AllocClientSpieler(
 		}
 		B(slot, 0xc) = (char) gm_RandomMod(2);
 		F(slot, 0x1d0) = (float) gm_RandomFloat01() * 0.5f + 0.25f;
-		if (arg7 != 0 && arg6 == 0) {
+		if (worker_role_id != 0 && occupation_code == 0) {
 			for (n = 0; n < 5; n++) {
 				B(slot, 0x80 + n) = gm_RandomStatModifier(B((char*) gm_CategoryStatTemplates + B(slot, 0x165) * 6, n));
 			}
@@ -14815,20 +14815,20 @@ int gm_CheckAndCollectEntityDebt(DEBT_ENTITY* e, int extra)
  * the arg1 test lets both no-match exits share one `xor eax,eax` and puts arg1 in edi / the index
  * in esi. */
 /* ADDRESS: SERVERDE 0x100182c0 */
-char* gm_FindEntityByOwner(int arg1)
+char* gm_FindEntityByOwner(int owner)
 {
 	int i;
 	int record_cursor;
 	char* record;
 
 	record = NULL;
-	if (arg1 == 0) {
+	if (owner == 0) {
 		return record;
 	}
 	i = 0;
 	record_cursor = (int) spiel_ActorSlots.gm_EntitySlotTable + 2;
 	while (record_cursor < (int) spiel_ActorSlots.gm_EntitySlotTable + 0x65402) {
-		if (*(char*) (record_cursor + 0x162) != 0 && *(int*) (record_cursor + 0x16a) == arg1) {
+		if (*(char*) (record_cursor + 0x162) != 0 && *(int*) (record_cursor + 0x16a) == owner) {
 			if (*(char*) record_cursor == 6 || *(char*) record_cursor == 7 || *(char*) record_cursor == 1 ||
 				*(char*) record_cursor == 2) {
 				record = (char*) ((int) spiel_ActorSlots.gm_EntitySlotTable + i * 0x21c);

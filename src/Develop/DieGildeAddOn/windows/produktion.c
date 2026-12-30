@@ -3461,7 +3461,7 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsig
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0058e210 */
 /* ADDRESS: GOLDDE 0x0058e130 */
-int d2_BuildProduktionSlotGrid(char* arg0, char* arg1)
+int d2_BuildProduktionSlotGrid(char* building, char* actor)
 {
 	int tbl[17][4] = {
 		{2, 0, 0, 0},
@@ -3490,10 +3490,10 @@ int d2_BuildProduktionSlotGrid(char* arg0, char* arg1)
 	int dst;
 
 	for (i = 0, dst = ((int) &d2_WareInputLanes + 0xc); dst < ((int) &d2_WareInputLanes + 0x5c); i++, dst += 0x14) {
-		*(int*) dst = tbl[(unsigned char) arg0[0x1c]][i];
+		*(int*) dst = tbl[(unsigned char) building[0x1c]][i];
 	}
 
-	ent = (unsigned short*) gm_ff_Objekt(*(int*) (arg1 + 0x14), 1, 5);
+	ent = (unsigned short*) gm_ff_Objekt(*(int*) (actor + 0x14), 1, 5);
 	while (ent != 0) {
 		for (i = 0, id = *ent; i < 16; i++) {
 			if (*(int*) (((int) ((D2_TRADE_UI_SLOT*) produktion_Storage.d2_StockUiSlots)) + i * 0x38) == id) {
@@ -3521,16 +3521,16 @@ int d2_BuildProduktionSlotGrid(char* arg0, char* arg1)
 
 	for (i = 0; i < 16; i++) {
 		ent = (unsigned short*) gm_ff_Objekt(
-			*(int*) (arg0 + 0x14),
+			*(int*) (building + 0x14),
 			1,
 			0,
 			*(int*) (((int) ((D2_TRADE_UI_SLOT*) produktion_Storage.d2_StockUiSlots)) + i * 0x38)
 		);
 		if (ent != 0) {
 			*(int*) (((int) ((D2_TRADE_UI_SLOT*) produktion_Storage.d2_StockUiSlots) + 0x30) + i * 0x38) =
-				gm_GetMsgField(arg0, ent);
+				gm_GetMsgField(building, ent);
 			*(int*) (((int) ((D2_TRADE_UI_SLOT*) produktion_Storage.d2_StockUiSlots) + 0x34) + i * 0x38) =
-				gm_GetStorageSlotCapacity(arg0, *ent);
+				gm_GetStorageSlotCapacity(building, *ent);
 		}
 	}
 

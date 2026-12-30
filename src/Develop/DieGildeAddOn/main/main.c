@@ -759,25 +759,25 @@ void hst_SetHistoryScrollModeFlag(unsigned char v);
 void main_SetLanguageByName(char* language);
 
 /* ADDRESS: GOLDTL 0x00537fe0 */
-int __stdcall main_FilterMenuMessageHook(int arg0, int arg1, void* arg2)
+int __stdcall main_FilterMenuMessageHook(int nCode, int wParam, void* lParam)
 {
 	int x;
 	int s;
 
-	if (arg0 == 0) {
+	if (nCode == 0) {
 		x = GetAsyncKeyState(0x11);
 		s = (short) x >> 15;
-		if (*(int*) arg2 == 0x1b && s) {
+		if (*(int*) lParam == 0x1b && s) {
 			return 1;
 		}
-		if (*(int*) arg2 == 9 && (*(unsigned char*) ((char*) arg2 + 8) & 0x20)) {
+		if (*(int*) lParam == 9 && (*(unsigned char*) ((char*) lParam + 8) & 0x20)) {
 			return 1;
 		}
-		if (*(int*) arg2 == 0x1b && (*(unsigned char*) ((char*) arg2 + 8) & 0x20)) {
+		if (*(int*) lParam == 0x1b && (*(unsigned char*) ((char*) lParam + 8) & 0x20)) {
 			return 1;
 		}
 	}
-	return CallNextHookEx((HHOOK) main_MessageHook, arg0, arg1, (int) arg2);
+	return CallNextHookEx((HHOOK) main_MessageHook, nCode, wParam, (int) lParam);
 }
 
 /* ADDRESS: GOLDDETL 0x0051f960 */
