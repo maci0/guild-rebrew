@@ -73,6 +73,8 @@ static struct {
 	Image stage; /* the town alone, which the river mirrors */
 	Image paper;
 	Image sheet;
+	Image vine;
+	float painted_growth[FIXES_MAX];
 	Image title[2]; /* in dark and in light ink */
 	Arms arms;
 	u32 rules;
@@ -958,6 +960,32 @@ static void focus_ring(Gfx* g)
 	}
 }
 
+static void draw_vine(Gfx* g)
+{
+	int redraw = !u.vine.px;
+	int i;
+
+	/* A negative growth value delays a leaf. It still looks like growth zero. */
+	for (i = 0; i < fix_count; i++) {
+		float growth = clampf(u.grown[i], 0, 1);
+
+		if (growth != u.painted_growth[i]) {
+			u.painted_growth[i] = growth;
+			redraw = 1;
+		}
+	}
+	if (redraw) {
+		charter_vine(g, u.painted_growth, fix_count);
+		if (!u.vine.px) {
+			image_new(&u.vine, (int) ((L - SHEET_X) * u.zoom), u.sheet.h);
+		}
+		image_copy(&u.vine, &u.sheet, 0);
+	}
+	else {
+		image_copy(&u.sheet, &u.vine, 0);
+	}
+}
+
 static void draw_sheet(void)
 {
 	Gfx g;
@@ -968,7 +996,7 @@ static void draw_sheet(void)
 	image_copy(&u.sheet, &u.paper, 0);
 	gfx_begin(&g, &u.sheet, u.zoom);
 	gfx_translate(&g, -SHEET_X, -SHEET_Y);
-	charter_vine(&g, u.grown, fix_count);
+	draw_vine(&g);
 	tabs(&g);
 	charter_rule(&g, L, 106, R - L);
 	g.alpha = smooth(clampf(u.turn, 0, 1));
@@ -2275,6 +2303,7 @@ void ui_init(void)
 
 int ui_zoom(float zoom)
 {
+	image_free(&u.vine);
 	u.zoom = zoom;
 	u.still_old = 1;
 	u.sheet_old = 1;
@@ -2291,6 +2320,7 @@ int ui_zoom(float zoom)
 
 void ui_free(void)
 {
+	image_free(&u.vine);
 	image_free(&u.stage);
 	scene_free();
 	image_free(&u.paper);
