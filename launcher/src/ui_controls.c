@@ -1,3 +1,4 @@
+#include "cards.h"
 #include "view.h"
 
 #include <math.h>
@@ -186,7 +187,7 @@ void card(Gfx* g, float x, float y, float size, int classic)
 
 	gfx_translate(g, x, y);
 	gfx_scale(g, size, size);
-	gfx_picture(g, scene_card(classic, classic ? 12.0f : view.card_hour), 0, 0);
+	gfx_picture(g, town_card(classic, classic ? 12.0f : view.card_hour), 0, 0);
 	g->m = keep;
 }
 

@@ -1,3 +1,4 @@
+#include "cards.h"
 #include "view.h"
 
 #include <math.h>
@@ -13,7 +14,7 @@ static float card_x(int i)
 }
 
 /* The three ornaments occupy separate rows. Keep the two miniatures
- * together because scene_card uses the same canvas for both. */
+ * together because town_card uses the same canvas for both. */
 static void play_art(void* data, int part)
 {
 	const Gfx* page = (const Gfx*) data;
@@ -38,10 +39,10 @@ static void play_art(void* data, int part)
 		float lift = view.heat[ID_EDITION + i];
 		int gone = game && !game->exe[i][0];
 
-		charter_frame(g, cx, 256, SCENE_CARD_W, SCENE_CARD_H, t, view.sheen);
+		charter_frame(g, cx, 256, CARD_W, CARD_H, t, view.sheen);
 		card(g, cx, 256, 1, i == EDITION_CLASSIC);
 		if (t < 0.99f || gone) {
-			gfx_rect(g, cx, 256, SCENE_CARD_W, SCENE_CARD_H);
+			gfx_rect(g, cx, 256, CARD_W, CARD_H);
 			gfx_fill(g, color_alpha(HEX(0xe9d8b2), gone ? 0.72f : 0.42f * (1 - t) * (1 - lift * 0.8f)));
 		}
 	}
@@ -56,9 +57,9 @@ static void edition_choice(Gfx* g, int i)
 	int text = gone ? S_NO_EDITION : i == EDITION_TL ? S_TL_TEXT : S_CLASSIC_TEXT;
 	u32 c = color_mix(CHARTER_INK, RUBRIC, t);
 
-	spot(ID_EDITION + i, x - 6, 247, SCENE_CARD_W + 12, 150);
+	spot(ID_EDITION + i, x - 6, 247, CARD_W + 12, 150);
 	text_draw(g, FACE_BOLD, 18, x, 366, ALIGN_LEFT, c, tr(i == EDITION_TL ? S_TL : S_CLASSIC));
-	text_block(g, FACE_BODY, 14.5f, x, 384, SCENE_CARD_W, 16.5f, color_mix(FADED, CHARTER_INK, t), tr(text), 1);
+	text_block(g, FACE_BODY, 14.5f, x, 384, CARD_W, 16.5f, color_mix(FADED, CHARTER_INK, t), tr(text), 1);
 }
 
 /* The arms in words, and what they stand for. */

@@ -69,6 +69,8 @@ typedef struct {
 void* gfx_alloc(unsigned int bytes);
 /* Frees the old pixels, so `im` must start zeroed. */
 int image_new(Image* im, int w, int h);
+/* Keeps the pixels if the size is right. */
+int image_fit(Image* im, int w, int h);
 void image_free(Image* im);
 void image_clear(Image* im, u32 color);
 /* An `area` or `clip` of 0 means everything. */

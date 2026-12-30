@@ -43,7 +43,7 @@ void effects_sky(Gfx* g)
 	weather_rainbow(g);
 	celestial_lamp(g);
 	celestial_shooting_star(g);
-	heavens_sky(g);
+	heavens_draw(g);
 	if (town.title) {
 		draw_title(g);
 	}

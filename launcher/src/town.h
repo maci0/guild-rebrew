@@ -3,6 +3,7 @@
 #define LAUNCHER_TOWN_H
 
 #include "art.h"
+#include "daylight.h"
 #include "scene.h"
 
 #define PI 3.14159265f
@@ -26,14 +27,6 @@ enum {
 	LAYER_FRONT,
 	LAYERS
 };
-
-typedef struct {
-	float hour;
-	u32 sky[4]; /* zenith to horizon */
-	u32 haze;   /* what distance fades into */
-	u32 light;  /* multiplies every material */
-	float night;
-} Hour;
 
 typedef struct {
 	float x;
@@ -94,12 +87,6 @@ int town_fit(void);
 /* Brings up to `most` slices of the picture into the present light, or all of them after a jump. */
 void town_light(int most);
 void town_free(void);
-int image_fit(Image* im, int w, int h);
-/* A material in the present light, seen from a distance of 0 (near) to 1. */
-u32 lit(u32 base, float distance, float shade);
-u32 ink(float distance);
-/* The light on painted cloth. Night leaves it a little more than the walls get. */
-u32 cloth_light(void);
 void beam(Gfx* g, float x0, float y0, float x1, float y1, float w, u32 color);
 void merlons(Gfx* g, float x, float y, float w, float size, float distance, u32 color);
 void barrel(Gfx* g, float x, float y, float s);

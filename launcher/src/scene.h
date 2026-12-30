@@ -49,10 +49,6 @@ void scene_paint(float zoom, float hour, int season);
 void scene_title(const Image* title, float x, float y);
 /* How light the ink on the sky must be, 0 to 1. */
 float scene_ink(void);
-#define SCENE_CARD_W 216
-#define SCENE_CARD_H 84
-/* A corner of the town for a card: lit as at this solar hour, or `flat` in the bare colors of 2002. */
-const Image* scene_card(int flat, float hour);
 #define SCENE_MARGIN 14
 /* Moves the town on. The layers shift against each other as `mouse` moves. */
 void scene_step(float step, const Point* mouse);

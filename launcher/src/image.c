@@ -25,6 +25,14 @@ int image_new(Image* im, int w, int h)
 	return 1;
 }
 
+int image_fit(Image* im, int w, int h)
+{
+	if (im->w == w && im->h == h && im->px) {
+		return 1;
+	}
+	return image_new(im, w, h);
+}
+
 void image_free(Image* im)
 {
 	free(im->px);

@@ -49,10 +49,10 @@ compile win32 /W3 win32/launcher win32/errands win32/display win32/pool win32/de
     win32/patch win32/speaker win32/win win32/ftol & jobs="$jobs $!"
 compile pages /W4 ui ui_controls ui_input ui_paint ui_sheet ui_tick page_play page_fixes page_settings page_games & jobs="$jobs $!"
 compile charter /W4 charter candle seal arms strings fix_table & jobs="$jobs $!"
-compile town /W4 scene town town_map heavens & jobs="$jobs $!"
+compile town /W4 scene passes town town_map daylight cloud_shadows cards heavens dragon black_hole fall sky & jobs="$jobs $!"
 compile life /W4 life people birds house_windows street ship waterfowl ferry fish rings bank & jobs="$jobs $!"
 compile effects /W4 effects light sparks fireworks river weather aurora celestial & jobs="$jobs $!"
-compile base /W4 gfx coverage fill picture image numbers text art jpeg sky sound & jobs="$jobs $!"
+compile base /W4 gfx coverage fill picture image numbers text art jpeg sound & jobs="$jobs $!"
 # RC.EXE aborts under wibo, the other runner.
 REBREW_RUNNER=wine run rc resources /i launcher/res /fo "$out/launcher.res" $s/launcher.rc & jobs="$jobs $!"
 failed=0

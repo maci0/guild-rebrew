@@ -1,3 +1,4 @@
+#include "cards.h"
 #include "river.h"
 #include "sound.h"
 #include "sparks.h"
@@ -192,7 +193,7 @@ static int step_card(float seconds)
 		return 0;
 	}
 	if (view.inside && view.hover == ID_EDITION + EDITION_TL) {
-		hour = 5.9f + 15 * clampf((view.mouse.x - TEXT_LEFT - 5) / SCENE_CARD_W, 0, 1);
+		hour = 5.9f + 15 * clampf((view.mouse.x - TEXT_LEFT - 5) / CARD_W, 0, 1);
 	}
 	if ((float) fabs(hour - view.card_hour) <= 0.03f) {
 		return 0;

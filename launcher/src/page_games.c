@@ -1,3 +1,4 @@
+#include "cards.h"
 #include "view.h"
 
 #include <stdio.h>
@@ -30,7 +31,7 @@ static void no_games(Gfx* g)
 {
 	const char* title = tr(ui.searching ? S_SEARCHING : S_GAMES_EMPTY);
 
-	charter_frame(g, TEXT_LEFT + 92, 176, 1.32f * SCENE_CARD_W, 1.32f * SCENE_CARD_H, 1, 0.5f);
+	charter_frame(g, TEXT_LEFT + 92, 176, 1.32f * CARD_W, 1.32f * CARD_H, 1, 0.5f);
 	card(g, TEXT_LEFT + 92, 176, 1.32f, 0);
 	text_draw(g, FACE_LABEL, 26, (TEXT_LEFT + TEXT_RIGHT) / 2, 350, ALIGN_CENTER, CHARTER_INK, title);
 	text_block(g, FACE_BODY, 17, TEXT_LEFT + 40, 380, TEXT_RIGHT - TEXT_LEFT - 80, 21, CHARTER_INK, tr(S_GAMES_HOW), 1);
