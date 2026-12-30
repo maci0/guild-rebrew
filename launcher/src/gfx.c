@@ -703,6 +703,35 @@ static void cell_add(float* row, int w, int x, float v)
 	}
 }
 
+static void vertical_edge(float* acc, int w, int h, float x, float py, float qy, float dir)
+{
+	int column;
+	int last;
+	int y;
+	float share;
+
+	if (x >= (float) w) {
+		return;
+	}
+	column = x > 0 ? (int) x : 0;
+	share = x > 0 ? x - (float) column : 0;
+	py = py < 0 ? 0 : py;
+	last = qy >= (float) h ? h - 1 : (int) qy;
+	for (y = (int) py; y <= last; y++) {
+		float top = (float) y > py ? (float) y : py;
+		float bottom = (float) (y + 1) < qy ? (float) (y + 1) : qy;
+		float d = (bottom - top) * dir;
+		float* at = acc + y * w + column;
+
+		if (bottom > top) {
+			*at += d - d * share;
+			if (column + 1 < w) {
+				at[1] += d * share;
+			}
+		}
+	}
+}
+
 static void edge(float* acc, int w, int h, float px, float py, float qx, float qy)
 {
 	float dir = 1;
@@ -725,6 +754,11 @@ static void edge(float* acc, int w, int h, float px, float py, float qx, float q
 		dir = -1;
 	}
 	if (qy <= 0 || py >= (float) h) {
+		return;
+	}
+	/* A vertical edge uses the same columns and weights on every row. */
+	if (px == qx) {
+		vertical_edge(acc, w, h, px, py, qy, dir);
 		return;
 	}
 	slope = (qx - px) / (qy - py);
