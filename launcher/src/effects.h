@@ -15,6 +15,8 @@ void fx_weather(Gfx* g); /* in front of all */
 void fx_water(Gfx* g);
 /* Supply stable rows above the waterline while the foreground is being drawn. */
 void fx_water_from(Gfx* g, u32* const* rows);
+/* Extra pixels on either side of a reflection after fx_ready. */
+int fx_water_margin(void);
 /* How far a wave moves the reflection sideways, `d` units below the quay. */
 float water_wave(float d, float seconds);
 /* Pushes the surface of the river at a point of the window. */

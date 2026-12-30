@@ -663,11 +663,18 @@ static __forceinline __m128i ripple_pair(__m128 right, __m128 left, __m128 below
 #endif
 
 #define ROWS_PER_JOB 13
+#define WATER_JOBS ((POOL_H - 2 + ROWS_PER_JOB - 1) / ROWS_PER_JOB)
+static int displacement[WATER_JOBS];
 
 static void water_rows(void* data, int job)
 {
 	int width = *(const int*) data;
 	int start = 1 + job * ROWS_PER_JOB;
+	__m128i low_offset = _mm_setzero_si128();
+	__m128i high_offset = _mm_setzero_si128();
+	Ripple low_cell[4], high_cell[4];
+	int reach = 0;
+	int i;
 	int y;
 #ifdef _MSC_VER
 	__m128d bend = _mm_cvtps_pd(_mm_set1_ps(2.2f * sc.zoom));
@@ -712,6 +719,8 @@ static void water_rows(void* data, int job)
 			__m128i values = _mm_packs_epi32(low, high);
 
 			_mm_storeu_si128((__m128i*) (ripple[y] + x), values);
+			low_offset = _mm_min_epi16(low_offset, values);
+			high_offset = _mm_max_epi16(high_offset, values);
 			if (_mm_movemask_epi8(_mm_cmpeq_epi32(values, _mm_setzero_si128())) != 0xffff) {
 				if (x < first) {
 					first = x;
@@ -722,12 +731,37 @@ static void water_rows(void* data, int job)
 		fx.water_left[y] = pixel_at_cell(width, first);
 		fx.water_right[y] = pixel_at_cell(width, last > first ? last : first);
 	}
+	_mm_storeu_si128((__m128i*) low_cell, low_offset);
+	_mm_storeu_si128((__m128i*) high_cell, high_offset);
+	for (i = 0; i < 4; i++) {
+		if (-low_cell[i].offset > reach) {
+			reach = -low_cell[i].offset;
+		}
+		if (high_cell[i].offset > reach) {
+			reach = high_cell[i].offset;
+		}
+	}
+	displacement[job] = reach;
 }
 
 static void prepare_ripples(int width)
 {
-	gfx_each(water_rows, &width, (POOL_H - 2 + ROWS_PER_JOB - 1) / ROWS_PER_JOB);
+	gfx_each(water_rows, &width, WATER_JOBS);
 	fx.ripples_dirty = 0;
+}
+
+int fx_water_margin(void)
+{
+	int reach = 0;
+	int i;
+
+	for (i = 0; i < WATER_JOBS; i++) {
+		if (displacement[i] > reach) {
+			reach = displacement[i];
+		}
+	}
+	/* water_wave peaks below 6.3 units. Allow rounding and the adjacent sample. */
+	return reach + (int) (7 * sc.zoom) + 2;
 }
 
 static void place_rays(void);

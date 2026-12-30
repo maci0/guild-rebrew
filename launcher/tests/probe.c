@@ -1566,7 +1566,12 @@ static int bands(void)
 			b.clip[1] = box_make(0, 0, 48, 720);
 		}
 		if (i == 2) {
+			/* Pull land from the gap on both sides, then overlap the two margins. */
+			fx_touch(42, 600, 8);
+			fx_touch(618, 600, 8);
+			fx_ready(b.stage.w);
 			if (!reflected_clips(&b, &arms, g.clip, b.clip[1], 1) ||
+				!reflected_clips(&b, &arms, g.clip, box_make(0, 0, 612, 720), 1) ||
 				!reflected_clips(&b, &arms, box_make(0, 0, 1200, 720), box_make(0, 0, 0, 0), 1) ||
 				!reflected_clips(&b, &arms, box_make(510, 506, 618, 720), box_make(48, 0, 618, 42), 0)) {
 				return 1;

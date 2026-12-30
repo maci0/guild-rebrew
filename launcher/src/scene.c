@@ -185,7 +185,9 @@ typedef struct {
 	int bank;
 	int ship;
 	int save_top;
-	int save_split;
+	int save_side;
+	int save_left;
+	int save_right;
 	void (*prior)(void*);
 	SceneFinish finish;
 	void* data;
@@ -277,20 +279,11 @@ static void save_land(const Pass* p, Box rows, int main_clip)
 	const Image* im = p->g->im;
 	int y = rows.y0 > p->save_top ? rows.y0 : p->save_top;
 	int w = im->w;
+	int x = main_clip ? p->save_left : 0;
+	int end = main_clip ? p->save_right : p->save_side;
 
-	if (y >= rows.y1) {
-		return;
-	}
-	if (!p->save_split) {
-		memcpy(reflected[y], im->px + y * w, (size_t) (rows.y1 - y) * w * sizeof(u32));
-	}
-	else {
-		/* The left job also copies the untouched gap between the clips. */
-		int x = main_clip ? p->save_split : 0;
-		int count = main_clip ? w - x : p->save_split;
-		for (; y < rows.y1; y++) {
-			memcpy(reflected[y] + x, im->px + y * w + x, (size_t) count * sizeof(u32));
-		}
+	for (; y < rows.y1; y++) {
+		memcpy(reflected[y] + x, im->px + y * w + x, (size_t) (end - x) * sizeof(u32));
 	}
 }
 
@@ -480,7 +473,22 @@ void scene_live(
 		heavens_ready();
 	}
 	p.save_top = !lens && (first || prior) ? prepare_land(g, side, first, shore) : -1;
-	p.save_split = first ? g->clip.x0 : 0;
+	if (p.save_top >= 0) {
+		int margin = fx_water_margin();
+		int end = g->clip.x1 + margin;
+
+		/* Only copy land the river can sample. Where the margins overlap,
+		 * divide the gap without reading another worker's unfinished clip. */
+		p.save_side = first ? side->x1 + margin : 0;
+		if (p.save_side > g->clip.x0) {
+			p.save_side = g->clip.x0;
+		}
+		p.save_left = g->clip.x0 - margin;
+		if (p.save_left < p.save_side) {
+			p.save_left = p.save_side;
+		}
+		p.save_right = end < g->im->w ? end : g->im->w;
+	}
 	p.g = g;
 	p.side = side;
 	p.arms = arms;
