@@ -1617,6 +1617,242 @@ binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 [types."audio.sound_voice".GOLDDETL.offsets]
 
 
+[types.d3-water-region-memory.GOLDTL]
+file = "src/Develop/Units/d3/d3_memory.c"
+symbol = "D3_WATER_REGION_MEMORY"
+size = 344
+native_size = 344
+extent = "stride"
+evidence = "GoldTL d3_GetTerrainMemorySize 0x459d90 indexes the water-region array at floor +0x7da0 with 0x158 stride and reads a texture reference at offset 0. The floor loader allocates count times 0x158."
+cflags = "/O2 /Gd"
+source_hash = "ca1eaca65f4a88e0a1566a1a43e96070eb1ed3cf4888bbcb44eae2ec5ab1d589"
+headers_hash = "820b83f7b6f7f4eb2735bd59783a9995f9a802705e1f84cd0d06d58ff601033e"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types.d3-water-region-memory.GOLDTL.offsets]
+texture = 0
+
+[types.d3-event-slot.GOLDTL]
+file = "src/Develop/Units/d3/d3_event.c"
+symbol = "D3_EVENT_SLOT"
+size = 132
+native_size = 132
+extent = "stride"
+evidence = "Object and scene event registration allocate a 0x39c-byte table with seven slots and store the event ID at slot +0 and a NUL-terminated name at slot +4."
+cflags = "/O2 /Gd"
+source_hash = "0c7c40e52a56b0fa128b8c32904409862138443cddef28ae8b1fbe483498d225"
+headers_hash = "34c1809ff38d2fcc33f5b8f9b309cb6c5de226c9aac43b1ad15f0e7a111a4ac3"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types.d3-event-slot.GOLDTL.offsets]
+id = 0
+name = 4
+
+[types.d3-event-slot.GOLD]
+file = "src/Develop/Units/d3/d3_event.c"
+symbol = "D3_EVENT_SLOT"
+size = 132
+native_size = 132
+extent = "stride"
+evidence = "Object and scene event registration allocate a 0x39c-byte table with seven slots and store the event ID at slot +0 and a NUL-terminated name at slot +4."
+cflags = "/O2 /Gd"
+source_hash = "0c7c40e52a56b0fa128b8c32904409862138443cddef28ae8b1fbe483498d225"
+headers_hash = "34c1809ff38d2fcc33f5b8f9b309cb6c5de226c9aac43b1ad15f0e7a111a4ac3"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types.d3-event-slot.GOLD.offsets]
+id = 0
+name = 4
+
+[types.d3-event-slot.GOLDDETL]
+file = "src/Develop/Units/d3/d3_event.c"
+symbol = "D3_EVENT_SLOT"
+size = 132
+native_size = 132
+extent = "stride"
+evidence = "Object and scene event registration allocate a 0x39c-byte table with seven slots and store the event ID at slot +0 and a NUL-terminated name at slot +4."
+cflags = "/O2 /Gd"
+source_hash = "0c7c40e52a56b0fa128b8c32904409862138443cddef28ae8b1fbe483498d225"
+headers_hash = "34c1809ff38d2fcc33f5b8f9b309cb6c5de226c9aac43b1ad15f0e7a111a4ac3"
+context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types.d3-event-slot.GOLDDETL.offsets]
+id = 0
+name = 4
+
+[types.d3-event-slot.GOLDDE]
+file = "src/Develop/Units/d3/d3_event.c"
+symbol = "D3_EVENT_SLOT"
+size = 132
+native_size = 132
+extent = "stride"
+evidence = "Object and scene event registration allocate a 0x39c-byte table with seven slots and store the event ID at slot +0 and a NUL-terminated name at slot +4."
+cflags = "/O2 /Gd"
+source_hash = "0c7c40e52a56b0fa128b8c32904409862138443cddef28ae8b1fbe483498d225"
+headers_hash = "34c1809ff38d2fcc33f5b8f9b309cb6c5de226c9aac43b1ad15f0e7a111a4ac3"
+context_hash = "e0d310fe796f00e27ec299ada7c0b5267822c71cb59c91e3ff2d8ba3dac5a4a2"
+binary_hash = "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074"
+
+[types.d3-event-slot.GOLDDE.offsets]
+id = 0
+name = 4
+
+[types.d3-universe-context.GOLD]
+file = "src/Develop/Units/d3/d3_interface.c"
+symbol = "D3_UNIVERSE_CTX_VIEW"
+size = 992
+native_size = 992
+extent = "stride"
+evidence = "d3_SelectUniverse uses this stride to index the active and outgoing universes. It copies the 0x48-byte fog palette at +0xe0 and 0x2a0-byte lighting preset at +0x128. DirectDraw also stores hardware-rendering state at +0x3dc."
+cflags = "/O2 /Gd"
+source_hash = "40a02ec42ed263cafd9a4cd36a9c86937812e989f83dbff3ec5d2e4ef7d46ebb"
+headers_hash = "23479ce77157606c5e3f199796bd63f8a064a71b6ab63452866c12c5957e6c0d"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types.d3-universe-context.GOLD.offsets]
+kamera = 136
+nebelpalette = 224
+lichtvorgabe = 296
+zustandsflags = 984
+
+[types.d3-universe-context.GOLDDETL]
+file = "src/Develop/Units/d3/d3_interface.c"
+symbol = "D3_UNIVERSE_CTX_VIEW"
+size = 988
+native_size = 988
+extent = "stride"
+evidence = "d3_SelectUniverse uses this stride to index the active and outgoing universes. It copies the 0x48-byte fog palette at +0xe0 and 0x2a0-byte lighting preset at +0x128. DirectDraw also stores hardware-rendering state at +0x3dc."
+cflags = "/O2 /Gd"
+source_hash = "40a02ec42ed263cafd9a4cd36a9c86937812e989f83dbff3ec5d2e4ef7d46ebb"
+headers_hash = "23479ce77157606c5e3f199796bd63f8a064a71b6ab63452866c12c5957e6c0d"
+context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types.d3-universe-context.GOLDDETL.offsets]
+kamera = 136
+nebelpalette = 224
+lichtvorgabe = 296
+zustandsflags = 984
+
+[types.d3-universe-context.GOLDDE]
+file = "src/Develop/Units/d3/d3_interface.c"
+symbol = "D3_UNIVERSE_CTX_VIEW"
+size = 992
+native_size = 992
+extent = "stride"
+evidence = "d3_SelectUniverse uses this stride to index the active and outgoing universes. It copies the 0x48-byte fog palette at +0xe0 and 0x2a0-byte lighting preset at +0x128. DirectDraw also stores hardware-rendering state at +0x3dc."
+cflags = "/O2 /Gd"
+source_hash = "40a02ec42ed263cafd9a4cd36a9c86937812e989f83dbff3ec5d2e4ef7d46ebb"
+headers_hash = "23479ce77157606c5e3f199796bd63f8a064a71b6ab63452866c12c5957e6c0d"
+context_hash = "e0d310fe796f00e27ec299ada7c0b5267822c71cb59c91e3ff2d8ba3dac5a4a2"
+binary_hash = "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074"
+
+[types.d3-universe-context.GOLDDE.offsets]
+kamera = 136
+nebelpalette = 224
+lichtvorgabe = 296
+zustandsflags = 984
+
+[types.d3-universe-context.GOLDTL]
+file = "src/Develop/Units/d3/d3_interface.c"
+symbol = "D3_UNIVERSE_CTX_VIEW"
+size = 988
+native_size = 988
+extent = "stride"
+evidence = "GoldTL d3_SelectUniverse 0x4432d0 indexes the active and outgoing universes. It copies the 0x48-byte fog palette at +0xe0 and 0x2a0-byte lighting preset at +0x128."
+cflags = "/O2 /Gd"
+source_hash = "40a02ec42ed263cafd9a4cd36a9c86937812e989f83dbff3ec5d2e4ef7d46ebb"
+headers_hash = "23479ce77157606c5e3f199796bd63f8a064a71b6ab63452866c12c5957e6c0d"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types.d3-universe-context.GOLDTL.offsets]
+kamera = 136
+nebelpalette = 224
+lichtvorgabe = 296
+zustandsflags = 984
+
+[types.d3-quadtree-cell.GOLDTL]
+file = "src/Develop/Units/d3/d3_quad.c"
+symbol = "D3_QUADTREE_CELL"
+size = 68
+native_size = 72
+extent = "allocation"
+evidence = "d3q_AddAllInside allocates 0x48-byte nodes. This prefix holds four child links, the object count and the linked-list endpoints. The final dword is outside this prefix."
+cflags = "/O2 /Gd"
+source_hash = "2529d694d5d7cd8859436f55ce4ae4db3333f955394986480f242f3636b8301b"
+headers_hash = "4de10b16cb65f0124c9015346b367a023b81505178e0f92d4afb8796ceb22faf"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types.d3-quadtree-cell.GOLDTL.offsets]
+child = 0
+count = 48
+head = 60
+tail = 64
+
+[types.d3-quadtree-cell.GOLD]
+file = "src/Develop/Units/d3/d3_quad.c"
+symbol = "D3_QUADTREE_CELL"
+size = 68
+native_size = 72
+extent = "allocation"
+evidence = "d3q_AddAllInside allocates 0x48-byte nodes. This prefix holds four child links, the object count and the linked-list endpoints. The final dword is outside this prefix."
+cflags = "/O2 /Gd"
+source_hash = "2529d694d5d7cd8859436f55ce4ae4db3333f955394986480f242f3636b8301b"
+headers_hash = "4de10b16cb65f0124c9015346b367a023b81505178e0f92d4afb8796ceb22faf"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types.d3-quadtree-cell.GOLD.offsets]
+child = 0
+count = 48
+head = 60
+tail = 64
+
+[types.d3-quadtree-cell.GOLDDETL]
+file = "src/Develop/Units/d3/d3_quad.c"
+symbol = "D3_QUADTREE_CELL"
+size = 68
+native_size = 72
+extent = "allocation"
+evidence = "d3q_AddAllInside allocates 0x48-byte nodes. This prefix holds four child links, the object count and the linked-list endpoints. The final dword is outside this prefix."
+cflags = "/O2 /Gd"
+source_hash = "2529d694d5d7cd8859436f55ce4ae4db3333f955394986480f242f3636b8301b"
+headers_hash = "4de10b16cb65f0124c9015346b367a023b81505178e0f92d4afb8796ceb22faf"
+context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types.d3-quadtree-cell.GOLDDETL.offsets]
+child = 0
+count = 48
+head = 60
+tail = 64
+
+[types.d3-quadtree-cell.GOLDDE]
+file = "src/Develop/Units/d3/d3_quad.c"
+symbol = "D3_QUADTREE_CELL"
+size = 68
+native_size = 72
+extent = "allocation"
+evidence = "d3q_AddAllInside allocates 0x48-byte nodes. This prefix holds four child links, the object count and the linked-list endpoints. The final dword is outside this prefix."
+cflags = "/O2 /Gd"
+source_hash = "2529d694d5d7cd8859436f55ce4ae4db3333f955394986480f242f3636b8301b"
+headers_hash = "4de10b16cb65f0124c9015346b367a023b81505178e0f92d4afb8796ceb22faf"
+context_hash = "e0d310fe796f00e27ec299ada7c0b5267822c71cb59c91e3ff2d8ba3dac5a4a2"
+binary_hash = "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074"
+
+[types.d3-quadtree-cell.GOLDDE.offsets]
+child = 0
+count = 48
+head = 60
+tail = 64
+
 [types."movie.directshow_client".GOLDTL]
 file = "src/Develop/Units/movie/movie.c"
 symbol = "MovieClient"

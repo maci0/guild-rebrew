@@ -638,16 +638,16 @@ built_va = "0x5b3d4c"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005ebba4"]
-file = "src/Develop/DieGildeAddOn/game/ch_motion.h"
+file = "src/Develop/Units/d3/d3_math.c"
 name = "d3_ZeroVec4"
 kind = "GLOBAL"
-type = "float[4]"
+type = "const float[4]"
 size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-19T03:14:47+00:00"
+updated_at = "2026-12-30T05:16:00+00:00"
 storage_kind = "object"
-note = "Provisional native game declaration view used by shared character helpers. Size describes the declared accessed view, not a complete backing allocation. Original name, allocation extent and storage owner unknown; extern only, no data verdict. Existing float[4] declaration is also passed as a sixteen-byte vec4 view elsewhere; scene translation consumes its first three words."
+note = "The definition in d3_math.c owns the four-float zero vector. Other declarations refer to this storage."
 
 ["GOLD.0x005ebba4".verification]
 status = "DISPLACED"
@@ -25712,16 +25712,16 @@ built_va = "0x6b8300"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x00662d70"]
-type = "float[4]"
+type = "const float[4]"
 name = "d3_ZeroVec4"
 section = ".rdata"
-file = "src/Develop/Units/script/commands_d3.c"
-note = "Type conflict canonicalized: majority .c declaration 'float[4]' (5 of 7 .c files)."
-updated_by = "verify"
-updated_at = "2026-12-28T07:14:53+00:00"
+file = "src/Develop/Units/d3/d3_math.c"
+note = "The definition in d3_math.c owns the four-float zero vector. Other declarations refer to this storage."
+updated_by = "data"
+updated_at = "2026-12-30T05:15:33+00:00"
 size = 16
 moved_from = "src/Develop/Units/cmd/cmd_d3.c"
-status = "EXACT"
+storage_kind = "object"
 
 ["GOLDTL.0x00662d70".verification]
 status = "EXACT"
@@ -35133,11 +35133,14 @@ link_symbol = "??_C@_00A@?$AA@"
 ["GOLDDETL.0x00615c70"]
 kind = "GLOBAL"
 name = "d3_ZeroVec4"
-type = "float[4]"
+type = "const float[4]"
 section = ".rdata"
 size = 16
 updated_by = "data"
-updated_at = "2026-12-08T01:15:58+00:00"
+updated_at = "2026-12-30T05:16:29+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_math.c"
+note = "The definition in d3_math.c owns the four-float zero vector. Other declarations refer to this storage."
 
 ["GOLDDETL.0x006157e8"]
 kind = "GLOBAL"
@@ -174082,13 +174085,15 @@ moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
 ["GOLDDE.0x005ebba4"]
 name = "d3_ZeroVec4"
-type = "float[4]"
+type = "const float[4]"
 size = 16
 section = ".rdata"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-30T05:16:52+00:00"
+file = "src/Develop/Units/d3/d3_math.c"
+note = "The definition in d3_math.c owns the four-float zero vector. Other declarations refer to this storage."
 
 ["GOLDDE.0x005ebbb4"]
 name = "d3_ZeroRotationVec4"

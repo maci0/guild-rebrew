@@ -137,39 +137,39 @@ typedef struct {
 } Cfg;
 
 typedef struct {
-	char pad0[0x80];
-	char* f80;
-	char* f84;
-	int f88;
-	float f8c;
-	float f90;
-	float f94;
-	float f98;
-	float f9c;
-	float fa0;
-	char* fa4;
-	char* fa8;
-	int fac;
-	char padb0[8];
-	int fb8;
-	float fbc;
-	float fc0;
-	float fc4;
-	float fc8;
-	float fcc;
-	float fd0;
-	int fd4;
-	int fd8;
-	int fdc;
-	char fe0[0x48];
-	char f128[0x2a0];
-	char pad3c8[4];
-	int f3cc;
-	int f3d0;
-	char pad3d4[4];
-	int f3d8;
+	char unbekannt_00[0x80];
+	char* objektliste_kopf;
+	char* objektliste_ende;
+	int kamera;
+	float kamera_position_x;
+	float kamera_position_y;
+	float kamera_position_z;
+	float kamera_drehung_x;
+	float kamera_drehung_y;
+	float kamera_drehung_z;
+	char* partikelliste_kopf;
+	char* partikelliste_ende;
+	int boden;
+	char unbekannt_b0[8];
+	int himmel;
+	float umgebungslicht_rot;
+	float umgebungslicht_gruen;
+	float umgebungslicht_blau;
+	float lichtvektor_x;
+	float lichtvektor_y;
+	float lichtvektor_z;
+	int nebelfarbe;
+	int nebel_parameter_1;
+	int nebel_parameter_2;
+	char nebelpalette[0x48];
+	char lichtvorgabe[0x2a0];
+	char unbekannt_3c8[4];
+	int nebelmodus;
+	int nebel_flags;
+	char unbekannt_3d4[4];
+	int zustandsflags;
 #ifdef REBREW_GOLD
-	unsigned char f3dc;
+	unsigned char hardware_renderer;
 #endif
 } D3_UNIVERSE_CTX_VIEW;
 
@@ -1551,44 +1551,44 @@ char d3_SelectUniverse(int index, char force)
 			d3_MirrorClipContext = 0;
 			d3_SceneResourceCount = 0;
 		}
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].f80 =
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].objektliste_kopf =
 			*(char**) ((char*) &(*(char*) (&d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel)) + 0x1f0);
 #else
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].f80 =
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].objektliste_kopf =
 			(*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4));
 #endif
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].f84 =
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].objektliste_ende =
 			(*(char**) ((char*) d3_RootData.d3_SceneRootSentinel + 0x1f8));
-		if (((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].f80 ==
+		if (((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].objektliste_kopf ==
 				d3_RootData.d3_SceneRootSentinel &&
-			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].f84 ==
+			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].objektliste_ende ==
 				d3_RootData.d3_SceneRootSentinel) {
-			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].f84 = 0;
-			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].f80 = 0;
+			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].objektliste_ende = 0;
+			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].objektliste_kopf = 0;
 		}
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fa4 =
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].partikelliste_kopf =
 			d3_SceneRenderListHeadSentinel.next;
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fa8 =
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].partikelliste_ende =
 			(*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318));
-		if (((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fa4 ==
+		if (((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].partikelliste_kopf ==
 				d3_particle_Storage.d3ps_Tail &&
-			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fa8 ==
+			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].partikelliste_ende ==
 				d3_particle_Storage.d3ps_Tail) {
-			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fa8 = 0;
-			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fa4 = 0;
+			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].partikelliste_ende = 0;
+			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].partikelliste_kopf = 0;
 		}
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fac = d3_CurrentFloor;
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fb8 = d3_ActiveSky;
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].f3d8 = d3_UniverseStateFlags;
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fbc = d3l_AmbColor.x;
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fc0 = d3l_AmbColor.y;
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fc4 = d3l_AmbColor.z;
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fc8 = d3_SceneLightingVec.x;
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fcc = d3_SceneLightingVec.y;
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fd0 = d3_SceneLightingVec.z;
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].boden = d3_CurrentFloor;
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].himmel = d3_ActiveSky;
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].zustandsflags = d3_UniverseStateFlags;
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].umgebungslicht_rot = d3l_AmbColor.x;
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].umgebungslicht_gruen = d3l_AmbColor.y;
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].umgebungslicht_blau = d3l_AmbColor.z;
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].lichtvektor_x = d3_SceneLightingVec.x;
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].lichtvektor_y = d3_SceneLightingVec.y;
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].lichtvektor_z = d3_SceneLightingVec.z;
 		{
 			int cn = 0x2a0;
-			char* cp = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].f128;
+			char* cp = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].lichtvorgabe;
 #ifdef NOASM
 			{
 				char* copy_dst_ = (char*) (cp);
@@ -1627,17 +1627,17 @@ char d3_SelectUniverse(int index, char force)
 #endif
 		}
 #ifdef REBREW_GOLD
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fd4 = d3_FogColor;
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].nebelfarbe = d3_FogColor;
 #else
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fd4 =
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].nebelfarbe =
 			*(int*) ((int) &d3_UniverseStateFlags + 4);
 #endif
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fd8 =
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].nebel_parameter_1 =
 			*(int*) &d3_ScanHeadStorage.d3_SceneFogStart;
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fdc =
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].nebel_parameter_2 =
 			*(int*) &d3_FrameDepthBuffers.d3_SceneFogEnd;
 		{
-			char* cp = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fe0;
+			char* cp = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].nebelpalette;
 			int cn = 0x48;
 #ifdef NOASM
 			{
@@ -1676,27 +1676,27 @@ char d3_SelectUniverse(int index, char force)
 			/* clang-format on */
 #endif
 		}
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].f3cc = d3_SceneFogMode;
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].f3d0 = d3_SceneFogFlags;
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].nebelmodus = d3_SceneFogMode;
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].nebel_flags = d3_SceneFogFlags;
 #ifdef REBREW_GOLD
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].f3dc = d3_HardwareRendering;
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].hardware_renderer = d3_HardwareRendering;
 #endif
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].f88 = ((int) d3_MegaCamera);
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].kamera = ((int) d3_MegaCamera);
 		if (((int) d3_MegaCamera) != 0) {
-			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].f8c =
+			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].kamera_position_x =
 				*(float*) (((int) d3_MegaCamera) + 0x4c);
-			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].f90 =
+			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].kamera_position_y =
 				*(float*) (((int) d3_MegaCamera) + 0x50);
-			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].f94 =
+			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].kamera_position_z =
 				*(float*) (((int) d3_MegaCamera) + 0x54);
-			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].f98 =
+			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].kamera_drehung_x =
 				*(float*) (((int) d3_MegaCamera) + 0x84);
-			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].f9c =
+			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].kamera_drehung_y =
 				*(float*) (((int) d3_MegaCamera) + 0x88);
-			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fa0 =
+			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].kamera_drehung_z =
 				*(float*) (((int) d3_MegaCamera) + 0x8c);
 		}
-		if (((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].f80 == 0) {
+		if (((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].objektliste_kopf == 0) {
 #ifdef REBREW_GOLD
 			d3_InitUniverse((D3_UNIVERSE_VIEW_GOLD*) &((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index]);
 #else
@@ -1705,34 +1705,34 @@ char d3_SelectUniverse(int index, char force)
 		}
 #ifdef REBREW_GOLD
 		*(char**) ((char*) &(*(char*) (&d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel)) + 0x1f0) =
-			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].f80;
+			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].objektliste_kopf;
 #else
 		(*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)) =
-			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].f80;
+			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].objektliste_kopf;
 #endif
 		(*(char**) ((char*) d3_RootData.d3_SceneRootSentinel + 0x1f8)) =
-			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].f84;
-		d3_SceneRenderListHeadSentinel.next = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].fa4;
+			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].objektliste_ende;
+		d3_SceneRenderListHeadSentinel.next = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].partikelliste_kopf;
 		(*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318)) =
-			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].fa8;
-		d3_CurrentFloor = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].fac;
-		d3_ActiveSky = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].fb8;
-		d3_SceneFogMode = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].f3cc;
-		d3_SceneFogFlags = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].f3d0;
-		d3_UniverseStateFlags = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].f3d8;
-		d3l_AmbColor.x = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].fbc;
-		d3l_AmbColor.y = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].fc0;
-		d3l_AmbColor.z = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].fc4;
-		d3_SceneLightingVec.x = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].fc8;
+			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].partikelliste_ende;
+		d3_CurrentFloor = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].boden;
+		d3_ActiveSky = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].himmel;
+		d3_SceneFogMode = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].nebelmodus;
+		d3_SceneFogFlags = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].nebel_flags;
+		d3_UniverseStateFlags = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].zustandsflags;
+		d3l_AmbColor.x = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].umgebungslicht_rot;
+		d3l_AmbColor.y = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].umgebungslicht_gruen;
+		d3l_AmbColor.z = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].umgebungslicht_blau;
+		d3_SceneLightingVec.x = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].lichtvektor_x;
 		d3_ActiveCamera = 0;
-		d3_SceneLightingVec.y = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].fcc;
-		d3_SceneLightingVec.z = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].fd0;
+		d3_SceneLightingVec.y = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].lichtvektor_y;
+		d3_SceneLightingVec.z = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].lichtvektor_z;
 #ifdef REBREW_GOLD
 		d3_SceneFogDistance = d3l_AmbColor.x * 0.3f + d3l_AmbColor.y * 0.59f + d3l_AmbColor.z * 0.11f;
 #endif
 		{
 			int cn = 0x48;
-			char* cp = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].fe0;
+			char* cp = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].nebelpalette;
 #ifdef NOASM
 			{
 				char* copy_dst_ = (char*) (&d3_ActiveFogPalette);
@@ -1771,7 +1771,7 @@ char d3_SelectUniverse(int index, char force)
 #endif
 		}
 		{
-			char* cp = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].f128;
+			char* cp = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].lichtvorgabe;
 			int cn = 0x2a0;
 #ifdef NOASM
 			{
@@ -1813,17 +1813,17 @@ char d3_SelectUniverse(int index, char force)
 		d3_CurrentContextIndex = index;
 		d3_ActiveScene = (int) &((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index];
 		if (d3_DebugSelectedNode == ((int) d3_MegaCamera)) {
-			d3_DebugSelectedNode = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].f88;
+			d3_DebugSelectedNode = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].kamera;
 		}
-		(*(int*) &d3_MegaCamera) = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].f88;
+		(*(int*) &d3_MegaCamera) = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].kamera;
 		if (((int) d3_MegaCamera) != 0) {
 			d3_SetObjectPosition(
 				(char*) ((int) d3_MegaCamera),
-				&((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].f8c
+				&((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].kamera_position_x
 			);
 			d3_SetObjectAngle(
 				(char*) ((int) d3_MegaCamera),
-				&((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].f98
+				&((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].kamera_drehung_x
 			);
 			d3_SetActiveCamera((char*) ((int) d3_MegaCamera));
 		}
@@ -1848,9 +1848,9 @@ char d3_SelectUniverse(int index, char force)
 			d3_ModelListTables.d3_RenderedFaceCount = 0;
 #endif
 			((void (*)(int, int, int)) d3_SetFogMode)(
-				((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].fd8,
-				((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].fdc,
-				((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].fd4
+				((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].nebel_parameter_1,
+				((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].nebel_parameter_2,
+				((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].nebelfarbe
 			);
 		}
 	}
@@ -3670,9 +3670,9 @@ void d3_CaptureSceneLightingPreset(unsigned presetIndex, int visitFilter, char s
 	*(int*) (base + ((int) d3_CurrentLightingPreset + 0x4)) = t2;
 	t2 = *(int*) &d3_SceneLightingVec.x;
 	*(int*) (base + ((int) d3_CurrentLightingPreset + 0x8)) = t1;
-	t1 = *(int*) ((char*) &d3_SceneLightingVec + 0x4);
+	t1 = *(int*) &d3_SceneLightingVec.y;
 	*(int*) (base + ((int) d3_CurrentLightingPreset + 0xc)) = t2;
-	t2 = *(int*) ((char*) &d3_SceneLightingVec + 0x8);
+	t2 = *(int*) &d3_SceneLightingVec.z;
 	*(int*) (base + ((int) d3_CurrentLightingPreset + 0x10)) = t1;
 	*(int*) (base + ((int) d3_CurrentLightingPreset + 0x14)) = t2;
 	if (savePreset) {

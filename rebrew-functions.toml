@@ -1410112,8 +1410112,8 @@ source_hash = "4520170465ed3ee69e7ccc98634dab44e4d8e59a665208a04f265e326c9a3dc0"
 evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x004477aa (movsb/movsd/movsb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_interface.c".d3_SelectUniverse.GOLD]
-source_hash = "6c1d2cfcff87a82d433c093a53bf4d464731fb7270de52b4c6745b4d984974cf"
-evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00447a47 (movsb/movsd/movsb), 0x00447ab0 (movsb/movsd/movsb), 0x00447c78 (movsb/movsd/movsb), 0x00447cb0 (movsb/movsd/movsb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
+source_hash = "a698e2ab1c5c8b00e862fe555e0cdafabe4c966fe28364d1b4ec8dc8d6123797"
+evidence = "The native copies at 0x00447a47, 0x00447ab0, 0x00447c78 and 0x00447cb0 align with LEA ECX,[EDI+EDI*2], AND ECX,3 and SUB EBX,ECX, then copy bytes, dwords and tail bytes with REP MOVSB/MOVSD/MOVSB. MSVC 6 memcpy probes did not emit the alignment prelude (docs/handwritten-asm.md). The context field names changed; the inline blocks retain the reviewed instructions."
 
 [source.definitions."src/Develop/Units/d3/d3_interface.c".d3_SelectUniverse.GOLDDE]
 source_hash = "6c1d2cfcff87a82d433c093a53bf4d464731fb7270de52b4c6745b4d984974cf"

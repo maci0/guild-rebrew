@@ -289,8 +289,6 @@ typedef struct PoseState {
 	Edge slots[3];
 } PoseState;
 
-/* forward decl removed: d3_SetObjectPosition defined below */
-/* forward decl removed: d3_SetObjectAngle defined below */
 #if defined(REBREW_GOLDTL) || defined(REBREW_GOLD)
 int strcmp(const char* a, const char* b);
 #endif
@@ -902,8 +900,6 @@ void d3l_CalcAnimObject(char* object, char* morph_frame);
 void d3a_GetRealPos(D3_ANIMATION_CAMERA_STATE* cam, D3_ANIMATION_PATH_STATE* path, int frame, int time, float* out);
 #endif
 
-/* forward decl removed: d3_SetObjectPosition defined below */
-/* forward decl removed: d3_SetObjectAngle defined below */
 void d3r_WorldNormal(char*, float*, float*);
 typedef struct D3_SPLINE_KEY D3_SPLINE_KEY;
 void GetHermiteS(D3_SPLINE_KEY*, D3_SPLINE_KEY*, D3_SPLINE_KEY*);
@@ -1724,7 +1720,6 @@ char d3a_AdvanceObject(char* o, void* ctx)
 	return 1;
 }
 
-/* forward decl removed: m_free_debug from m_alloc.h */
 
 /* ADDRESS: GOLD 0x00433b10 */
 /* ADDRESS: GOLDTL 0x00433780 */
@@ -1961,7 +1956,7 @@ char* d3a_Find(const char* name)
 		if (stricmp(name, node) == 0) {
 			return node;
 		}
-		node = *(char**) (node + 0x160);
+		node = ((D3_ANIM*) node)->next;
 	}
 	return 0;
 }
@@ -1974,7 +1969,7 @@ char* d3a_Find(const char* name)
 	char* p;
 
 	for (p = (*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)); p != d3_SceneCtxData.d3_AnimListSentinel;
-		 p = *(char**) (p + 0x160)) {
+		 p = ((D3_ANIM*) p)->next) {
 		if (strcmpi(name, p) == 0) {
 			return p;
 		}
@@ -2405,7 +2400,6 @@ unsigned int d3_AnimCacheBudget = 0x400000;
 #if !defined(REBREW_GOLD)
 #pragma intrinsic(memcpy, strcpy, strcmp)
 
-/* forward decl removed: m_alloc from m_alloc.h */
 void m_free_debug(void* p);
 int _ftol(void);
 #if defined(REBREW_GOLDDETL)
@@ -4196,7 +4190,6 @@ struct D3_MESH_VERTEX_INTERFACE {
 };
 
 D3_MESH_INTERFACE* d3_CreateObjectMesh(char* e);
-/* forward decl removed: d3_BlendMeshVertices defined above */
 
 /* Returns the mesh to draw: the blended copy when the object is morphed, else the original. */
 /* ADDRESS: GOLDTL 0x00436930 */
