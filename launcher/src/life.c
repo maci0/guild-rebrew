@@ -47,6 +47,9 @@ static void smoke(Gfx* g, int layer, float seconds)
 			float y = sc.smoke[i].y - t * 52;
 			float r = 2.5f + t * 9;
 
+			if (!seen(g, x + sc.off[layer] - r - 1, y - r - 1, 2 * r + 2, 2 * r + 2)) {
+				continue;
+			}
 			gfx_ellipse(g, x, y, r, r);
 			gfx_fill_radial(g, x, y, r, color_alpha(c, 0.42f * (1 - t) * (t < 0.1f ? t * 10 : 1)), color_alpha(c, 0));
 		}
@@ -426,6 +429,10 @@ static void people(Gfx* g, const Arms* arms, float seconds)
 	int now = sc.now.night > 0.55f ? NIGHT : DAY;
 	int i;
 
+	/* The walkers and cart share the same vertical range. */
+	if (526 * sc.zoom >= g->clip.y1 || 570 * sc.zoom <= g->clip.y0) {
+		return;
+	}
 	for (i = 0; i < (int) (sizeof(walkers) / sizeof(walkers[0])); i++) {
 		float way = walkers[i].from + (float) fabs(walkers[i].speed) * seconds;
 		float x = wrap(walkers[i].speed > 0 ? way : -way, 0, 640) + 590;
@@ -473,18 +480,23 @@ static void bells(Gfx* g, float seconds)
 	int i;
 
 	for (i = 0; i < 4; i++) {
-		float swing = sc.ring > 0 ? 0.7f * (float) sin(seconds * 5.2f + (float) i * 1.3f) * clampf(sc.ring, 0, 1) : 0;
+		float swing;
 		float x = sc.bell[i].x;
 		float y = sc.bell[i].y;
 		Matrix keep = g->m;
 		Box clip = g->clip;
-		u32 bronze = lit(HEX(0xb98a3c), 0.1f, 0);
-		u32 dark = lit(HEX(0x3d2a12), 0.1f, 0);
-		u32 shine = lit(HEX(0xffe3a0), 0.1f, 0);
+		u32 bronze;
+		u32 dark;
+		u32 shine;
 
 		if (!seen(g, x - 14, y - 10, 28, 40)) {
 			continue;
 		}
+		swing = sc.ring > 0 ? 0.7f * (float) sin(seconds * 5.2f + (float) i * 1.3f) * clampf(sc.ring, 0, 1) : 0;
+		bronze = lit(HEX(0xb98a3c), 0.1f, 0);
+		dark = lit(HEX(0x3d2a12), 0.1f, 0);
+		shine = lit(HEX(0xffe3a0), 0.1f, 0);
+
 		/* It hangs behind the stone of the window. */
 		gfx_clip(g, x - 4.5f, y - 2, 9, 24);
 		gfx_translate(g, x, y);
@@ -559,15 +571,19 @@ static void gate_banner(Gfx* g, const Arms* arms, float seconds)
 {
 	float x = 1063;
 	float y = 468;
-	float sway = 1.4f * (float) sin(seconds * 1.1f);
-	u32 cloth = color_mul(cloth_light(), HEX(0xd8d2ca)); /* the wall is in the shade of its own stones */
-	u32 field = color_mul(tincture_color(arms->tincture[0]), cloth);
-	u32 trim = color_mul(tincture_color(arms->charge_tincture), cloth);
+	float sway;
+	u32 cloth;
+	u32 field;
+	u32 trim;
 	int i;
 
 	if (!seen(g, x - 16, y - 6, 32, 60)) {
 		return;
 	}
+	sway = 1.4f * (float) sin(seconds * 1.1f);
+	cloth = color_mul(cloth_light(), HEX(0xd8d2ca)); /* the wall is in the shade of its own stones */
+	field = color_mul(tincture_color(arms->tincture[0]), cloth);
+	trim = color_mul(tincture_color(arms->charge_tincture), cloth);
 	/* Its shadow on the wall. */
 	gfx_move(g, x - 7.6f, y + 1);
 	gfx_line(g, x + 10.6f, y + 1);
@@ -943,7 +959,9 @@ void life_back(Gfx* g)
 
 	on_layer(g, LAYER_BACK);
 	bells(g, sc.seconds);
-	clock_hands(g);
+	if (seen(g, sc.clock.x + sc.off[LAYER_BACK] - 10, sc.clock.y - 10, 20, 20)) {
+		clock_hands(g);
+	}
 	lamps(g, LAYER_BACK, sc.seconds);
 	procession(g, LAYER_BACK, sc.seconds);
 	gold_glints(g, sc.seconds);
@@ -1085,12 +1103,14 @@ void life_pier(Gfx* g, float seconds)
 	above.y1 = above.y1 < line + 1 ? above.y1 : line + 1;
 	image_blend(g->im, im, left, up, &above, 1);
 	/* Each pile parts the water. */
-	for (i = 0; i < 6; i++) {
-		float px = x - 40 + 16 * (float) i;
-		float r = 3.4f + 0.7f * (float) sin(seconds * 1.7f + (float) i);
+	if (seen(g, x - 46, WATER_Y + 3, 92, 7)) {
+		for (i = 0; i < 6; i++) {
+			float px = x - 40 + 16 * (float) i;
+			float r = 3.4f + 0.7f * (float) sin(seconds * 1.7f + (float) i);
 
-		gfx_ellipse(g, px, WATER_Y + 6.4f, r, 0.9f);
-		gfx_stroke(g, 0.5f, color_alpha(color_mix(sc.now.sky[3], HEX(0xffffff), 0.3f), 0.4f));
+			gfx_ellipse(g, px, WATER_Y + 6.4f, r, 0.9f);
+			gfx_stroke(g, 0.5f, color_alpha(color_mix(sc.now.sky[3], HEX(0xffffff), 0.3f), 0.4f));
+		}
 	}
 	beam(g, hook_at.x + sc.off[LAYER_FRONT], hook_at.y, hx, hy + 5, 0.7f, lit(HEX(0x8a7550), 0, 0.2f));
 	gfx_picture(g, net, hx + n->x, hy + n->y + 3.4f);
@@ -1392,6 +1412,9 @@ static void fish(Gfx* g)
 	}
 	x = fish_x + (t - 0.45f) * 34;
 	y = 640 - 72 * t * (0.9f - t) * 1.4f;
+	if (!seen(g, x - 10, y - 10, 20, 20)) {
+		return;
+	}
 	a = (t - 0.45f) * 2.6f;
 	gfx_translate(g, x, y);
 	gfx_rotate(g, a);

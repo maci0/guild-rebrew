@@ -7,6 +7,7 @@
 #include "town.h"
 
 #include <math.h>
+#include <string.h>
 
 #define SLICES_A_FRAME 40
 
@@ -142,7 +143,20 @@ static void layer(Gfx* g, int i)
 		art_blend_layer(g->im, sc.picture + i - 1, i - 1, x, &b);
 	}
 	else {
-		image_blend(g->im, &sc.sky, x, 0, &b, 1);
+		int row;
+
+		b = box_cut(b, box_make(x, 0, x + sc.sky.w, sc.sky.h));
+		if (box_empty(&b)) {
+			return;
+		}
+		/* sky_rows writes whole opaque rows. Untouched rows are transparent. */
+		for (row = b.y0; row < b.y1; row++) {
+			const u32* sky = sc.sky.px + row * sc.sky.w;
+
+			if (sky[0]) {
+				memcpy(g->im->px + row * g->im->w + b.x0, sky + b.x0 - x, (b.x1 - b.x0) * sizeof(u32));
+			}
+		}
 	}
 }
 
