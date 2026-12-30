@@ -16,7 +16,6 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d3/client_lighting.h"
 #include "Develop/Units/d3/d3_floor.h"
-#include "Develop/Units/d3/d3_floor.h"
 #include <string.h>
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/vfs/txt_text_ids.h"
@@ -43,19 +42,17 @@
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/vfs/vfs.h"
 
-#if !defined(REBREW_GOLD)
 #include "Develop/Units/d3/d3_object_view.h"
+#if !defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #endif
 /* clang-format on */
 
 #if defined(REBREW_GOLD)
-#define D3_OBJ_PARENT_OFF 0x1f8
-#define D3_OBJ_CHILD_OFF 0x1fc
-#define D3_OBJ_NEXT_OFF 0x1f0
+typedef D3_OBJECT_VIEW_GOLD SCENE_OBJECT_VIEW;
+#define SCENE_OBJECT_PARENT(node) (((SCENE_OBJECT_VIEW*) (node))->parent.p)
 /* Two flags of a building object: both are set for the prototype 0x1f, only the first for all others. */
-#define OBJECT_BUILDING_FLAGS_OFF 0x212
 #define OBJECT_BUILDING_FLAG 4
 #define OBJECT_BUILDING_GATE_FLAG 8
 /* Flag byte and flag that a gate clears. */
@@ -63,9 +60,9 @@
 #define OBJECT_GATE_FLAG 0x01
 
 /* SIZE 0x3e0 */
-struct GOLD_SCENE_CONTEXT_SLOT {
-	int p;
-	char pad[0x3dc];
+struct SCENE_CONTEXT_SLOT {
+	char* supermap;
+	char unbekannt_004[0x3dc];
 };
 
 typedef struct ObjektPrototype65 {
@@ -81,11 +78,9 @@ struct SC_UNIVERSE_USED_SLOT {
 
 typedef D3_FLOOR_GOLD FLOOR_TEXTURE_VIEW;
 #else
-#define D3_OBJ_PARENT_OFF 0x1fc
-#define D3_OBJ_CHILD_OFF 0x200
-#define D3_OBJ_NEXT_OFF 0x1f4
+typedef D3_OBJECT_VIEW_TL SCENE_OBJECT_VIEW;
+#define SCENE_OBJECT_PARENT(node) (((SCENE_OBJECT_VIEW*) (node))->eltern.p)
 /* Two flags of a building object: both are set for the prototype 0x1f, only the first for all others. */
-#define OBJECT_BUILDING_FLAGS_OFF 0x216
 #define OBJECT_BUILDING_FLAG 1
 #define OBJECT_BUILDING_GATE_FLAG 2
 /* Flag byte and flag that a gate clears. */
@@ -94,8 +89,8 @@ typedef D3_FLOOR_GOLD FLOOR_TEXTURE_VIEW;
 
 /* SIZE 0x3dc */
 struct SCENE_CONTEXT_SLOT {
-	int p;
-	char pad[0x3d8];
+	char* supermap;
+	char unbekannt_004[0x3d8];
 };
 
 typedef D3_OBJECT_VIEW_TL SLOT_RECORD_VIEW;
@@ -158,11 +153,11 @@ typedef struct {
 #pragma pack(pop)
 /* SIZE 0x2f4 */
 typedef struct {
-	char pad0[0x2ac];
+	char unbekannt_000[0x2ac];
 	unsigned short buy[16];
 	unsigned short sell[16];
-	char pad2ec[8];
-} Variant;
+	char unbekannt_2ec[8];
+} TOWN_TRADE_VIEW;
 
 #pragma pack(push, 1)
 /* 0x868050 */
@@ -211,7 +206,7 @@ typedef struct {
 	unsigned char office;
 	int id;
 	char pad5[0x20];
-	unsigned short unk_25;
+	unsigned short unbekannt_25;
 	unsigned short slot;
 	char pad29[0x33];
 	char condition;
@@ -226,7 +221,7 @@ typedef struct {
 		char* p;
 	} id;
 	char pad5[0x20];
-	unsigned short unk_25;
+	unsigned short unbekannt_25;
 	unsigned short slot;
 	char pad29[0x33];
 	union {
@@ -295,7 +290,7 @@ typedef struct {
 	char name[0x54];
 	short used;
 	char pad56[0x2f4 - 0x56];
-} Variant_gm_LoadCityMap;
+} TOWN_MAP_VIEW;
 
 /* SIZE 0x40 */
 typedef struct {
@@ -325,10 +320,10 @@ typedef struct {
 
 /* SIZE 0x2f4 */
 typedef struct {
-	char pad0[0x48];
-	signed char count;
-	char pad49[0x2f4 - 0x49];
-} Variant_gm_InitCityAndTradeState;
+	char unbekannt_000[0x48];
+	signed char max_spieler;
+	char unbekannt_049[0x2f4 - 0x49];
+} TOWN_PLAYER_LIMIT_VIEW;
 
 #pragma pack(push, 1)
 /* SIZE 0x6 */
@@ -363,8 +358,9 @@ typedef struct {
 
 /* SIZE 0x2f4 */
 typedef struct {
-	char name[0x2f4];
-} Variant_init_LocalData;
+	char name[0x40];
+	char unbekannt_040[0x2f4 - 0x40];
+} TOWN_NAME_VIEW;
 
 #pragma pack(push, 1)
 /* SIZE 0xa9 */
@@ -1040,44 +1036,8 @@ char init_Open(void)
 	return 0;
 }
 
-#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0050d490 */
 /* ADDRESS: GOLDDE 0x0050d490 */
-void init_KickGameScenes(void)
-{
-	int i;
-
-	d3_SelectUniverse(0, 0);
-	if (d3_SceneCellTree != 0) {
-		d3q_Delete(d3_SceneCellTree);
-		d3_SceneCellTree = 0;
-	}
-	d3_KickScene();
-	for (i = 0; i < 0x2dc; i++) {
-		if ((*(signed char (*)[1]) init_SceneContextIndices)[i] > 0) {
-			d3_SelectUniverse((*(signed char (*)[1]) init_SceneContextIndices)[i], 0);
-			d3_KickScene();
-			(*(signed char (*)[1]) init_SceneContextIndices)[i] = -1;
-		}
-	}
-	for (i = 0; i < 0x22; i++) {
-		if (d3_BuildingCategorySceneIndices[i] > 0) {
-			d3_SelectUniverse(d3_BuildingCategorySceneIndices[i], 0);
-			d3_KickScene();
-			d3_BuildingCategorySceneIndices[i] = -1;
-		}
-	}
-	for (i = 0; i < 64; i++) {
-		if (((struct GOLD_SCENE_CONTEXT_SLOT*) ((char*) d3_SceneCtxData.d3_Universes + 0xb0))[i].p != 0) {
-			d3sm_Destroy(
-				(char*) ((struct GOLD_SCENE_CONTEXT_SLOT*) ((char*) d3_SceneCtxData.d3_Universes + 0xb0))[i].p
-			);
-			((struct GOLD_SCENE_CONTEXT_SLOT*) ((char*) d3_SceneCtxData.d3_Universes + 0xb0))[i].p = 0;
-		}
-	}
-}
-
-#else
 /* ADDRESS: GOLDDETL 0x004fb600 */
 void init_KickGameScenes(void)
 {
@@ -1085,7 +1045,11 @@ void init_KickGameScenes(void)
 
 	d3_SelectUniverse(0, 0);
 	if (d3_SceneCellTree != 0) {
+#if defined(REBREW_GOLD)
+		d3q_Delete(d3_SceneCellTree);
+#else
 		((void (*)(int)) d3q_Delete)(d3_SceneCellTree);
+#endif
 		d3_SceneCellTree = 0;
 	}
 	d3_KickScene();
@@ -1104,14 +1068,13 @@ void init_KickGameScenes(void)
 		}
 	}
 	for (i = 0; i < 64; i++) {
-		if (((struct SCENE_CONTEXT_SLOT*) ((char*) d3_SceneCtxData.d3_Universes + 0xb0))[i].p != 0) {
-			d3sm_Destroy((char*) ((struct SCENE_CONTEXT_SLOT*) ((char*) d3_SceneCtxData.d3_Universes + 0xb0))[i].p);
-			((struct SCENE_CONTEXT_SLOT*) ((char*) d3_SceneCtxData.d3_Universes + 0xb0))[i].p = 0;
+		if (((struct SCENE_CONTEXT_SLOT*) (d3_SceneCtxData.d3_Universes + 0xb0))[i].supermap != 0) {
+			d3sm_Destroy(((struct SCENE_CONTEXT_SLOT*) (d3_SceneCtxData.d3_Universes + 0xb0))[i].supermap);
+			((struct SCENE_CONTEXT_SLOT*) (d3_SceneCtxData.d3_Universes + 0xb0))[i].supermap = 0;
 		}
 	}
 }
 
-#endif
 /* ADDRESS: GOLD 0x0050d550 */
 /* ADDRESS: GOLDTL 0x005109f0 */
 /* ADDRESS: GOLDDETL 0x004fb6c0 */
@@ -2515,7 +2478,7 @@ void init_LagerBestand(void)
 		if (w != 0) {
 			count = 0;
 			for (i = 0; i < 16; i++) {
-				if (((Variant*) gm_TownBaseBlock.gm_TownTable)[kind].buy[i] != 0) {
+				if (((TOWN_TRADE_VIEW*) gm_TownBaseBlock.gm_TownTable)[kind].buy[i] != 0) {
 					count++;
 				}
 			}
@@ -2524,7 +2487,7 @@ void init_LagerBestand(void)
 			count = 4;
 			cm_AppendPacketFieldDelta(4, 1, (char*) w - cm_AttrDeltaBase + 0xe, &count);
 			cm_RequestChangeAttribute();
-			p = ((Variant*) gm_TownBaseBlock.gm_TownTable)[kind].buy;
+			p = ((TOWN_TRADE_VIEW*) gm_TownBaseBlock.gm_TownTable)[kind].buy;
 			for (i = 16; i != 0; i--) {
 				if (*p != 0) {
 					cm_SendSellObjekt(w->id, -1, *p, 1, ((char) gm_ActiveTownIndex), 0);
@@ -2537,7 +2500,7 @@ void init_LagerBestand(void)
 		if (w != 0) {
 			count = 0;
 			for (i = 0; i < 16; i++) {
-				if (((Variant*) gm_TownBaseBlock.gm_TownTable)[kind].sell[i] != 0) {
+				if (((TOWN_TRADE_VIEW*) gm_TownBaseBlock.gm_TownTable)[kind].sell[i] != 0) {
 					count++;
 				}
 			}
@@ -2546,7 +2509,7 @@ void init_LagerBestand(void)
 			count = 4;
 			cm_AppendPacketFieldDelta(4, 1, (char*) w - cm_AttrDeltaBase + 0xe, &count);
 			cm_RequestChangeAttribute();
-			p = ((Variant*) gm_TownBaseBlock.gm_TownTable)[kind].sell;
+			p = ((TOWN_TRADE_VIEW*) gm_TownBaseBlock.gm_TownTable)[kind].sell;
 			for (i = 16; i != 0; i--) {
 				if (*p != 0) {
 					cm_SendSellObjekt(w->id, -1, *p, 1, ((char) gm_ActiveTownIndex), 0);
@@ -3123,7 +3086,7 @@ void init_Besitz(void)
 		gm_UpdateEconomyStats();
 		gebaeude = (Gebaeude*) ((unsigned short* (*)(int, ...)) gm_StartFilteredEntitySearch)(1, 6);
 		while (gebaeude) {
-			if (gebaeude->unk_25 == 0xffff && gebaeude->office != 'E' && gebaeude->office != 'D' &&
+			if (gebaeude->unbekannt_25 == 0xffff && gebaeude->office != 'E' && gebaeude->office != 'D' &&
 				gebaeude->office != 'F') {
 				char msg[0xf8];
 
@@ -3289,12 +3252,12 @@ void init_ObjectToDummy(char* name)
 		oo = q.list[j];
 		e = d3_SpawnObject(2, name);
 		d3_RegisterObject(e);
-		d3_MoveObject2Object((struct Ent*) e, *(struct Ent**) (oo + D3_OBJ_PARENT_OFF));
+		d3_MoveObject2Object((struct Ent*) e, (struct Ent*) SCENE_OBJECT_PARENT(oo));
 		d3_SetObjectPosition(e, (float*) (oo + 0x4c));
 		d3_SetObjectAngle(e, (float*) (oo + 0x84));
-		c = *(char**) (oo + D3_OBJ_CHILD_OFF);
+		c = ((SCENE_OBJECT_VIEW*) oo)->kinder.p;
 		while (c != 0) {
-			next = *(char**) (c + D3_OBJ_NEXT_OFF);
+			next = ((SCENE_OBJECT_VIEW*) c)->naechstes.p;
 			d3_MoveObject2Object((struct Ent*) c, (struct Ent*) e);
 			c = next;
 		}
@@ -3371,7 +3334,7 @@ int init_Manual(char* map)
 	}
 	cm_EndCommandSync();
 	for (i = 1; i < 4; i++) {
-		if (((Variant_gm_LoadCityMap*) gm_TownBaseBlock.gm_TownTable)[i].used != 0) {
+		if (((TOWN_MAP_VIEW*) gm_TownBaseBlock.gm_TownTable)[i].used != 0) {
 			cm_RequestMoveCredits((*(Figure_gm_LoadCityMap**) &gm_CityEntity)->id, -1, i, 200000000);
 		}
 	}
@@ -3391,7 +3354,7 @@ int init_Manual(char* map)
 	}
 	gm_UpdateAllTownSeasonPrices();
 	for (i = 0; i < 4; i++) {
-		if (((Variant_gm_LoadCityMap*) gm_TownBaseBlock.gm_TownTable)[i].name[0] == 0) {
+		if (((TOWN_MAP_VIEW*) gm_TownBaseBlock.gm_TownTable)[i].name[0] == 0) {
 			break;
 		}
 		gm_InitTownGoodsTable(i);
@@ -3685,7 +3648,7 @@ int init_Stadt(int variant)
 		}
 	}
 	k = variant;
-	if (((Variant_gm_InitCityAndTradeState*) gm_TownBaseBlock.gm_TownTable)[k].count - gm_PlayerCount > 0) {
+	if (((TOWN_PLAYER_LIMIT_VIEW*) gm_TownBaseBlock.gm_TownTable)[k].max_spieler - gm_PlayerCount > 0) {
 		wares[0] = 0x18;
 		wares[1] = 0x27;
 		wares[2] = 0x33;
@@ -3753,7 +3716,7 @@ int init_Stadt(int variant)
 			}
 		}
 		cm_DistributeStartingWares(
-			((Variant_gm_InitCityAndTradeState*) gm_TownBaseBlock.gm_TownTable)[k].count - gm_PlayerCount,
+			((TOWN_PLAYER_LIMIT_VIEW*) gm_TownBaseBlock.gm_TownTable)[k].max_spieler - gm_PlayerCount,
 			8,
 			wares
 		);
@@ -3804,8 +3767,8 @@ void init_RemoveTorchHelper(int x)
 	l.n = 0;
 	d3_EnumObjectsUniverse(d3_ActiveScene, x, 0x2c0, (void*) SearchTorchHelper, &l);
 	for (i = 0; i < l.n; i++) {
-		for (o = *(char**) (l.a[i] + D3_OBJ_CHILD_OFF); o != 0; o = next) {
-			next = *(char**) (o + D3_OBJ_NEXT_OFF);
+		for (o = ((SCENE_OBJECT_VIEW*) l.a[i])->kinder.p; o != 0; o = next) {
+			next = ((SCENE_OBJECT_VIEW*) o)->naechstes.p;
 			if (*(int*) (o + 0x218) >= 5 && strstr(o, "rLicht") != 0) {
 				d3_MoveObject2Object((struct Ent*) o, (struct Ent*) x);
 			}
@@ -3842,18 +3805,18 @@ char d3_ClassifyBuildingSceneObject(char* o)
 		}
 		if (t == 0) {
 			if (strstr(o, "_TOR_") == 0) {
-				o[OBJECT_BUILDING_FLAGS_OFF] =
-					(o[OBJECT_BUILDING_FLAGS_OFF] & ~OBJECT_BUILDING_GATE_FLAG) | OBJECT_BUILDING_FLAG;
+				((SCENE_OBJECT_VIEW*) o)->darstellungsflag.c =
+					(((SCENE_OBJECT_VIEW*) o)->darstellungsflag.c & ~OBJECT_BUILDING_GATE_FLAG) | OBJECT_BUILDING_FLAG;
 				return 1;
 			}
 		}
 		else if ((((BUILDING_PROTOTYPE*) t)->category) != 0x1f) {
-			o[OBJECT_BUILDING_FLAGS_OFF] =
-				(o[OBJECT_BUILDING_FLAGS_OFF] & ~OBJECT_BUILDING_GATE_FLAG) | OBJECT_BUILDING_FLAG;
+			((SCENE_OBJECT_VIEW*) o)->darstellungsflag.c =
+				(((SCENE_OBJECT_VIEW*) o)->darstellungsflag.c & ~OBJECT_BUILDING_GATE_FLAG) | OBJECT_BUILDING_FLAG;
 			return 1;
 		}
 		else {
-			o[OBJECT_BUILDING_FLAGS_OFF] |= OBJECT_BUILDING_FLAG | OBJECT_BUILDING_GATE_FLAG;
+			((SCENE_OBJECT_VIEW*) o)->darstellungsflag.c |= OBJECT_BUILDING_FLAG | OBJECT_BUILDING_GATE_FLAG;
 		}
 	}
 	return 1;
@@ -3870,8 +3833,8 @@ void init_PrepareScene(void)
 		 e = (char*) gm_FindNextFilteredEntity()) {
 		o = ((BUILDING_RECORD*) e)->scene_object.p;
 		if (o != 0) {
-			o[OBJECT_BUILDING_FLAGS_OFF] =
-				(o[OBJECT_BUILDING_FLAGS_OFF] & (~OBJECT_BUILDING_GATE_FLAG)) | OBJECT_BUILDING_FLAG;
+			((SCENE_OBJECT_VIEW*) o)->darstellungsflag.c =
+				(((SCENE_OBJECT_VIEW*) o)->darstellungsflag.c & (~OBJECT_BUILDING_GATE_FLAG)) | OBJECT_BUILDING_FLAG;
 			gm_UpdateBuildingSmokeEffect(e);
 		}
 	}
@@ -3988,7 +3951,7 @@ void init_LocalData(void)
 	if ((gm_ClientModeFlags & 0x40) == 0) {
 		gm_UpdateAllTownSeasonPrices();
 		for (i = 0; i < 4; i++) {
-			if (((Variant_init_LocalData*) gm_TownBaseBlock.gm_TownTable)[i].name[0] == 0) {
+			if (((TOWN_NAME_VIEW*) gm_TownBaseBlock.gm_TownTable)[i].name[0] == 0) {
 				break;
 			}
 			gm_InitTownGoodsTable(i);

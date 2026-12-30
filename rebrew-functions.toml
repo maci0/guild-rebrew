@@ -1411027,12 +1411027,12 @@ source_hash = "263ad96e95825a21a9ca464c083a994e251dddad2782ec96f84430b475f9a3ba"
 evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x004f4b00 (stosb/stosd/stosb), 0x004f4c03 (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/DieGildeAddOn/init/scene.c".init_Stadt.GOLD]
-source_hash = "ff59ea07e5a79ecb095a6a3e8695d3880566ad5b50f3d58eed466f6d0391ebd4"
-evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00511507 (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
+source_hash = "b3db83abf5b45f717a85ecbe2093bb3c00688070055d1889a9242bf00780dac0"
+evidence = "Reviewed native inline-fill signature at 0x00511507: fixed EDI destination and EBX length, LEA ECX,[EDI+EDI*2] and AND ECX,3 alignment, SUB EBX,ECX and REP STOSB/STOSD/STOSB. The same register-invariant family appears across native contexts in docs/handwritten-asm.md. The town-view rename preserves the assembly block and its operands."
 
 [source.definitions."src/Develop/DieGildeAddOn/init/scene.c".init_Stadt.GOLDDE]
-source_hash = "ff59ea07e5a79ecb095a6a3e8695d3880566ad5b50f3d58eed466f6d0391ebd4"
-evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x005114d7 (stosb/stosd/stosb). The byte, dword, and tail REP operations match the current inline blocks. The pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
+source_hash = "b3db83abf5b45f717a85ecbe2093bb3c00688070055d1889a9242bf00780dac0"
+evidence = "Reviewed native inline-fill signature at 0x005114d7: fixed EDI destination and EBX length, LEA ECX,[EDI+EDI*2] and AND ECX,3 alignment, SUB EBX,ECX and REP STOSB/STOSD/STOSB. The same register-invariant family appears across native contexts in docs/handwritten-asm.md. The town-view rename preserves the assembly block and its operands."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he.c".he_CloseForm.GOLD]
 source_hash = "a2b1a01951821a9eb55e8a6cb4a5e22f045a3a1f697d8a459a721791e2046f56"
