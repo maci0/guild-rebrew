@@ -11,7 +11,7 @@
  *   probe shadows            incremental cloud shadows against full relighting
  *   probe sail               ship checksums as the coat of arms changes at a fixed time
  *   probe present            previous image stays intact during the first land pass
- *   probe bands              tile coverage, ripples, ferry light and the black hole
+ *   probe bands              tile coverage, gradients, ripples, ferry light and the black hole
  *   probe frames COUNT HOUR [SEASON]  CPU time for animated 1200 by 720 frames
  *
  * The linker sends the calls of the text functions through __wrap_ versions, which note where text stands. */
@@ -578,8 +578,8 @@ static void copy_band(void* data, Box rows)
 	image_copy(&b->copy, &b->stage, &rows);
 }
 
-/* A ripple spanning two jobs must match a single unbroken stroke. */
-static int tiled_ripples(void)
+/* A stroke or gradient spanning two jobs must match a single drawing. */
+static int tiled_paths(void)
 {
 	Image whole = {0, 0, 0};
 	Image tiles = {0, 0, 0};
@@ -590,8 +590,8 @@ static int tiled_ripples(void)
 	image_new(&whole, 256, 72);
 	image_new(&tiles, 256, 72);
 	gfx_begin(&g, &whole, 1);
-	for (i = 0; i < 128 && ok; i++) {
-		float r = 36 + (float) i * 0.079f;
+	for (i = 0; i < 256 && ok; i++) {
+		float r = 36 + (float) (i / 2) * 0.079f;
 
 		image_clear(&whole, HEX(0x456789));
 		image_clear(&tiles, HEX(0x456789));
@@ -604,8 +604,15 @@ static int tiled_ripples(void)
 				g.clip.x0 = 130;
 				g.prefix = 130;
 			}
-			gfx_ellipse(&g, 127.7f, 36.5f, r, r * 0.26f);
-			gfx_stroke(&g, 1.1f, HEX(0xfff5d4));
+			if (i & 1) {
+				/* Only the left tile is narrow enough to reuse the dither pattern. */
+				gfx_ellipse(&g, 127.7f, 36.5f, r * 2, r * 0.7f);
+				gfx_fill_linear(&g, 42 + r, 0, HEX(0x841e09), 175, 0, HEX(0xffda67));
+			}
+			else {
+				gfx_ellipse(&g, 127.7f, 36.5f, r, r * 0.26f);
+				gfx_stroke(&g, 1.1f, HEX(0xfff5d4));
+			}
 		}
 		ok = !memcmp(whole.px, tiles.px, whole.w * whole.h * sizeof(u32));
 	}
@@ -727,7 +734,7 @@ static int bands(void)
 	}
 	image_free(&b.stage);
 	image_free(&b.copy);
-	return !tiled_ripples();
+	return !tiled_paths();
 }
 
 static int frames(int count, float hour, int season)

@@ -1074,6 +1074,58 @@ static u32 mix_dither(__m128i colors, float t, int x, int y)
 	return (u32) _mm_cvtsi128_si32(_mm_packus_epi16(channels, channels));
 }
 
+#define STRIPE_WIDTH 128
+
+/* The ribbons have a horizontal gradient. Only the dither changes down
+ * a column and it repeats every eight rows. Both colors are opaque. */
+static void fill_stripe(Gfx* g, Box b, float ox, float ux, __m128i colors)
+{
+	u32 tile[8][STRIPE_WIDTH];
+	int w = b.x1 - b.x0;
+	int x;
+	int y;
+
+	for (x = 0; x < w; x++) {
+		float dx = (float) (b.x0 + x) + 0.5f - ox;
+		float t = clampf(dx * ux, 0, 1);
+
+		for (y = 0; y < 8; y++) {
+			tile[y][x] = mix_dither(colors, t, b.x0 + x, y);
+		}
+	}
+	for (y = b.y0; y < b.y1; y++) {
+		const float* row = g->cells + (y - b.y0) * w;
+		const u32* source = tile[y & 7];
+		u32* d = g->im->px + y * g->im->w + b.x0;
+		float sum = 0;
+
+		for (x = 0; x < g->clip.x0 - b.x0; x++) {
+			sum += row[x];
+		}
+		while (x < w) {
+			float v;
+
+			/* Between edges, four zero deltas preserve the running coverage. */
+			if (x + 4 <= w && _mm_movemask_ps(_mm_cmpeq_ps(_mm_loadu_ps(row + x), _mm_setzero_ps())) == 15) {
+				v = sum < 0 ? -sum : sum;
+				if (v >= 0.998f) {
+					_mm_storeu_si128((__m128i*) (d + x), _mm_loadu_si128((const __m128i*) (source + x)));
+				}
+				if (v <= 0.002f || v >= 0.998f) {
+					x += 4;
+					continue;
+				}
+			}
+			sum += row[x];
+			v = sum < 0 ? -sum : sum;
+			if (v > 0.002f) {
+				d[x] = v >= 0.998f ? source[x] : over(d[x], source[x], (u32) (v * 256 + 0.5f));
+			}
+			x++;
+		}
+	}
+}
+
 /* t of a pixel is linear in x and y, or the distance from the center. */
 static void fill_gradient(Gfx* g, int radial, float ox, float oy, float ux, float uy, u32 c0, u32 c1)
 {
@@ -1085,6 +1137,11 @@ static void fill_gradient(Gfx* g, int radial, float ox, float oy, float ux, floa
 		int w = b.x1 - b.x0;
 		__m128i colors = dither_colors(c0, c1);
 
+		if (!radial && uy == 0 && g->alpha == 1 && (c0 & c1) >> 24 == 255 && w <= STRIPE_WIDTH && b.y1 - b.y0 >= 24) {
+			fill_stripe(g, b, ox, ux, colors);
+			path_drop(g);
+			return;
+		}
 		for (y = b.y0; y < b.y1; y++) {
 			const float* row = g->cells + (y - b.y0) * w;
 			u32* d = g->im->px + y * g->im->w + b.x0;
