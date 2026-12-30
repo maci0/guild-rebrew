@@ -93,10 +93,17 @@ def test_winter_night_aurora_stays_in_bounds(probe: Path) -> None:
 
 
 def test_weather_tracks_season_parallax_time_and_rain(probe: Path) -> None:
-    clear, snow, shifted, later, storm, dry, summer = run(probe, "weather").splitlines()
-    assert len({clear, snow, shifted, later, storm}) == 5
+    frames = run(probe, "weather").splitlines()
+    clear, snow, shifted, later, storm, dry, summer = frames[:7]
+    petals, leaves, drizzle, storm_again, snow_again = frames[7:12]
+    assert len({clear, snow, shifted, later, storm, petals, leaves, drizzle}) == 8
     assert dry == later
     assert summer == clear
+    assert storm_again == storm
+    assert snow_again == snow
+    # The nearest float to 67/520 lies just below the next drop.
+    below, boundary, above = frames[12:]
+    assert below == boundary != above
 
 
 def test_moving_cloud_shadows_match_full_relighting(probe: Path) -> None:

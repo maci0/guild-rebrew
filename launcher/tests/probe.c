@@ -834,7 +834,15 @@ static void weather(void)
 		{WINTER, 1, 6, 0},
 		{WINTER, 1, 6, 1},
 		{WINTER, 1, 6, 0},
-		{SUMMER, 1, 6, 0}
+		{SUMMER, 1, 6, 0},
+		{SPRING, 1, 6, 0},
+		{AUTUMN, 1, 6, 0},
+		{WINTER, 1, 6, 0.25f},
+		{WINTER, 1, 6, 1},
+		{WINTER, 0, 0, 0},
+		{SUMMER, 1, 0, 66.5f / 520},
+		{SUMMER, 1, 0, 67.0f / 520},
+		{SUMMER, 1, 0, 67.5f / 520}
 	};
 	Image frame = {0, 0, 0};
 	Gfx g;

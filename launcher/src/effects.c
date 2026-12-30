@@ -1394,37 +1394,60 @@ static Drop drops[DROPS];
 static int flake_count;
 static int drop_count;
 
+/* These paths repeat over whole scene units. Keep the quotient in int range. */
+static double weather_wrap(double value, double span)
+{
+	double turns = value / span;
+
+	if (turns > -2147483648.0 && turns < 2147483648.0) {
+		return value - (int) turns * span;
+	}
+	return fmod(value, span);
+}
+
 static void place_flakes(float seconds)
 {
-	u32 state = 4242;
+	static struct {
+		float x, y, fall;
+	} path[FLAKES];
+	static int season = -1;
 	int i;
 
-	flake_count = sc.season == WINTER ? FLAKES : sc.season == AUTUMN ? 26 : sc.season == SPRING ? 20 : 0;
-	for (i = 0; i < flake_count; i++) {
-		float x0 = rnd_float(&state, 0, SCENE_W + 60);
-		float y0 = rnd_float(&state, 0, SCENE_H);
-		float size = rnd_float(&state, 0.7f, 2.1f);
-		float phase = rnd_float(&state, 0, 6.28f);
-		float tone = rnd_float(&state, 0, 1);
-		float fall = sc.season == WINTER ? 14 + size * 13 : 20 + size * 9;
-		float y;
-		float x;
+	if (season != sc.season) {
+		u32 state = 4242;
 
-		if (i % 12 == 5 && sc.season == WINTER) {
-			size *= 1.9f; /* a few close to the eye */
+		season = sc.season;
+		flake_count = sc.season == WINTER ? FLAKES : sc.season == AUTUMN ? 26 : sc.season == SPRING ? 20 : 0;
+		for (i = 0; i < flake_count; i++) {
+			float x0 = rnd_float(&state, 0, SCENE_W + 60);
+			float y0 = rnd_float(&state, 0, SCENE_H);
+			float size = rnd_float(&state, 0.7f, 2.1f);
+			float phase = rnd_float(&state, 0, 6.28f);
+			float tone = rnd_float(&state, 0, 1);
+			float fall = sc.season == WINTER ? 14 + size * 13 : 20 + size * 9;
+
+			if (i % 12 == 5 && sc.season == WINTER) {
+				size *= 1.9f; /* a few close to the eye */
+			}
+			path[i].x = x0;
+			path[i].y = y0;
+			path[i].fall = fall;
+			flakes[i].size = size;
+			flakes[i].phase = phase;
+			flakes[i].tone = tone;
 		}
-		y = (float) fmod(y0 + seconds * fall, SCENE_H + 20) - 10;
+	}
+	for (i = 0; i < flake_count; i++) {
+		Flake* f = flakes + i;
+
+		f->y = (float) weather_wrap(path[i].y + seconds * path[i].fall, SCENE_H + 20) - 10;
 		/* Near flakes shift most with the mouse. */
-		x = (float) fmod(
-				x0 - seconds * 5 + 12 * (float) sin(seconds * 0.5f + phase) + sc.off[LAYER_FRONT] * size + SCENE_W * 40,
-				SCENE_W + 20
-			) -
-			10;
-		flakes[i].x = x;
-		flakes[i].y = y;
-		flakes[i].size = size;
-		flakes[i].phase = phase;
-		flakes[i].tone = tone;
+		f->x = (float) weather_wrap(
+				   path[i].x - seconds * 5 + 12 * (float) sin(seconds * 0.5f + f->phase) +
+					   sc.off[LAYER_FRONT] * f->size + SCENE_W * 40,
+				   SCENE_W + 20
+			   ) -
+			   10;
 	}
 }
 
@@ -1465,34 +1488,58 @@ static void falling(Gfx* g, float seconds)
 
 static void place_drops(float seconds)
 {
-	u32 state = 77;
+	static struct {
+		double y; /* Keep the full starting height returned on the x87 stack. */
+		float x, len, lean, speed, period;
+	} path[DROPS];
+	static int ready;
 	int i;
 
 	drop_count = 0;
-	if (sc.rain < 0.03f) {
+	if (!(sc.rain >= 0.03f)) {
 		return;
 	}
-	for (i = 0; i < DROPS && (float) i <= DROPS * sc.rain; i++) {
-		/* Far drops are many, short, slow and faint. Few fall close by. */
-		int near_ = i % 13 == 0;
-		int middle = !near_ && i % 4 == 0;
-		float len = near_ ? rnd_float(&state, 19, 27) : middle ? rnd_float(&state, 10, 16) : rnd_float(&state, 4, 8);
-		float speed = near_ ? 760.0f : middle ? 560.0f : 400.0f;
-		float lean = 0.2f + rnd_float(&state, -0.05f, 0.05f);
-		float x0 = rnd_float(&state, 600, SCENE_W + 160);
-		float y = (float) fmod(rnd_float(&state, 0, 640) + seconds * speed, near_ ? 640 : 520) + 200;
-		float x = x0 - (y - 200) * lean;
-		float power = (near_ ? 0.42f : middle ? 0.40f : 0.26f) * rnd_float(&state, 0.7f, 1.2f);
-		float thick = near_ ? 1.3f : middle ? 0.9f : 0.6f;
+	if (!ready) {
+		u32 state = 77;
 
-		drops[i].x = x;
-		drops[i].y = y;
-		drops[i].start_x = x + len * lean;
-		drops[i].start_y = y - len;
-		drops[i].thick = thick;
-		drops[i].power = power;
+		for (i = 0; i < DROPS; i++) {
+			/* Far drops are many, short, slow and faint. Few fall close by. */
+			int near_ = i % 13 == 0;
+			int middle = !near_ && i % 4 == 0;
+			float len = near_    ? rnd_float(&state, 19, 27)
+						: middle ? rnd_float(&state, 10, 16)
+								 : rnd_float(&state, 4, 8);
+			float speed = near_ ? 760.0f : middle ? 560.0f : 400.0f;
+			float lean = 0.2f + rnd_float(&state, -0.05f, 0.05f);
+			float x0 = rnd_float(&state, 600, SCENE_W + 160);
+			double y0 = rnd_float(&state, 0, 640);
+			float power = (near_ ? 0.42f : middle ? 0.40f : 0.26f) * rnd_float(&state, 0.7f, 1.2f);
+			float thick = near_ ? 1.3f : middle ? 0.9f : 0.6f;
+
+			path[i].x = x0;
+			path[i].y = y0;
+			path[i].len = len;
+			path[i].lean = lean;
+			path[i].speed = speed;
+			path[i].period = near_ ? 640.0f : 520.0f;
+			drops[i].thick = thick;
+			drops[i].power = power;
+		}
+		ready = 1;
 	}
-	drop_count = i;
+	/* Include the last whole index without rounding a partial drop up. */
+	drop_count = sc.rain >= 1 ? DROPS : (int) (DROPS * (double) sc.rain) + 1;
+	for (i = 0; i < drop_count; i++) {
+		float y = (float) weather_wrap(path[i].y + seconds * path[i].speed, path[i].period) + 200;
+
+		drops[i].x = path[i].x - (y - 200) * path[i].lean;
+		drops[i].y = y;
+	}
+	/* Anchor the streaks to the rounded positions, even on x87. */
+	for (i = 0; i < drop_count; i++) {
+		drops[i].start_x = drops[i].x + path[i].len * path[i].lean;
+		drops[i].start_y = drops[i].y - path[i].len;
+	}
 }
 
 static void rain(Gfx* g)
