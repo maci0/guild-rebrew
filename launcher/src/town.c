@@ -384,12 +384,8 @@ static void add_slices(int picture, int tall)
 
 static void paint_slice(void* data, int i)
 {
-	Slice* s = slice + (turn + i) % slices;
+	Slice* s = ((Slice**) data)[i];
 
-	(void) data;
-	if (!s->dirty) {
-		return;
-	}
 	s->dirty = 0;
 	if (s->picture < 0) {
 		sky_rows(&sc.sky, s->y, s->y + SLICE);
@@ -598,8 +594,11 @@ int town_fit(void)
 
 void town_light(int most)
 {
+	Slice* pending[SLICES];
 	int all = jumped();
 	int n;
+	int count = 0;
+	int i;
 
 	if (!slices) {
 		return;
@@ -625,7 +624,16 @@ void town_light(int most)
 	if (n < 1) {
 		return;
 	}
-	gfx_each(paint_slice, 0, n);
+	for (i = 0; i < n; i++) {
+		Slice* s = slice + (turn + i) % slices;
+
+		if (s->dirty) {
+			pending[count++] = s;
+		}
+	}
+	if (count) {
+		gfx_each(paint_slice, pending, count);
+	}
 	turn = (turn + n) % slices;
 	fresh += n;
 	if (fresh > slices) {

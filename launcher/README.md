@@ -30,6 +30,8 @@ uv run --no-project --with pytest --with pillow pytest launcher/tests/test_porta
 GUILD_ORIGINALS=original uv run --no-project --with unicorn --with capstone --with pytest pytest launcher/tests/test_fixes.py
 ```
 
+Run `"Guild Launcher.exe" --benchmark 4 > timing.txt` from a terminal to measure 300 animated 1200×720 frames in the winter town, using up to four render threads. The report separates draw time from the GDI blit and flush. Its throughput excludes message handling and display refresh.
+
 ## Files and credits
 
 `src/{launcher,games,config,patch,speaker}.c` (Win32/discovery/ini/patching/audio), `src/{ui,charter,seal,arms}.c` (UI/heraldry), `src/{scene,town,life,effects,heavens}.c` (town/people/weather/sky), `src/{art,jpeg,gfx,text,sound}.c` (pictures and their light/JPEG/shapes/letters/mixer), `fixes/fixes.toml` -> `tools/make_fixes.py` -> `src/fix_table.c`, `res/` (`{town,sounds,fonts}.bin`, icon, manifest), [`art/`](art/README.md) (Blender scripts).

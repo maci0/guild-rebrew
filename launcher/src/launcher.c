@@ -5,6 +5,7 @@
 #include "text.h"
 #include "win.h"
 
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -94,7 +95,7 @@ static void share(Job job, void* data, int count)
 	}
 }
 
-static void pool_open(void)
+static void pool_open(int limit)
 {
 	SYSTEM_INFO info;
 	DWORD id;
@@ -106,7 +107,7 @@ static void pool_open(void)
 	if (!pool.go || !pool.done) {
 		return;
 	}
-	for (i = 1; i < (int) info.dwNumberOfProcessors && i <= WORKERS_MAX; i++) {
+	for (i = 1; i < (int) info.dwNumberOfProcessors && i <= limit; i++) {
 		HANDLE thread = CreateThread(0, 0, worker, 0, 0, &id);
 
 		if (!thread) {
@@ -250,12 +251,17 @@ static int resize(float zoom)
 	return 1;
 }
 
-static void show(void)
+static BOOL show(void)
 {
 	HDC dc = GetDC(app.window);
+	BOOL ok;
 
-	BitBlt(dc, 0, 0, app.frame.w, app.frame.h, app.memory, 0, 0, SRCCOPY);
+	if (!dc) {
+		return FALSE;
+	}
+	ok = BitBlt(dc, 0, 0, app.frame.w, app.frame.h, app.memory, 0, 0, SRCCOPY);
 	ReleaseDC(app.window, dc);
+	return ok;
 }
 
 /* What the calendar and the clock say. */
@@ -856,32 +862,106 @@ static int fail(const char* english, const char* german)
 	return 1;
 }
 
+static int benchmark(void)
+{
+	enum {
+		WARMUP = 120,
+		FRAMES = 300
+	};
+	LARGE_INTEGER frequency;
+	LARGE_INTEGER start;
+	LARGE_INTEGER drawn;
+	LARGE_INTEGER blitted;
+	double draw = 0;
+	double present = 0;
+	int i;
+
+	if (!QueryPerformanceFrequency(&frequency)) {
+		return 2;
+	}
+	for (i = -WARMUP; i < FRAMES; i++) {
+		MSG message;
+
+		while (PeekMessageA(&message, 0, 0, 0, PM_REMOVE)) {
+			if (message.message == WM_QUIT) {
+				return 2;
+			}
+			DispatchMessageA(&message);
+		}
+		QueryPerformanceCounter(&start);
+		ui_tick(1.0f / 60);
+		ui_paint(&app.frame);
+		QueryPerformanceCounter(&drawn);
+		if (!show() || !GdiFlush()) {
+			return 2;
+		}
+		QueryPerformanceCounter(&blitted);
+		if (i >= 0) {
+			draw += (double) (drawn.QuadPart - start.QuadPart);
+			present += (double) (blitted.QuadPart - drawn.QuadPart);
+		}
+	}
+	printf(
+		"%d x %d, %d render thread(s), %d frames: %.2f us draw, %.2f us blit, %.2f frames/s\n",
+		app.frame.w,
+		app.frame.h,
+		pool.workers + 1,
+		FRAMES,
+		draw * 1e6 / ((double) frequency.QuadPart * FRAMES),
+		present * 1e6 / ((double) frequency.QuadPart * FRAMES),
+		(double) frequency.QuadPart * FRAMES / (draw + present)
+	);
+	return 0;
+}
+
 int WINAPI WinMain(HINSTANCE instance, HINSTANCE before, LPSTR command, int how)
 {
 	const void* data;
 	DWORD size;
 	BOOL animate = TRUE;
 	HWND other = FindWindowA(class_name, 0);
+	int measure = !strncmp(command, "--benchmark", 11) && (command[11] == ' ' || !command[11]);
+	int limit = WORKERS_MAX;
 	int code;
 
 	(void) instance;
 	(void) before;
-	(void) command;
 	(void) how;
+	if (measure && command[11]) {
+		char* end;
+		long threads = strtol(command + 12, &end, 10);
+
+		if (*end || threads < 1 || threads > WORKERS_MAX + 1) {
+			return 2;
+		}
+		limit = (int) threads - 1;
+	}
 	if (other) {
+		if (measure) {
+			fprintf(stderr, "Close the running launcher before benchmarking.\n");
+			return 2;
+		}
 		ShowWindow(other, SW_RESTORE);
 		SetForegroundWindow(other);
 		return 0;
 	}
 	CoInitialize(0);
 	timeBeginPeriod(1);
-	pool_open();
+	pool_open(limit);
 	ui_init();
 	if (SystemParametersInfoA(0x1042, 0, &animate, 0)) { /* SPI_GETCLIENTAREAANIMATION */
 		ui.motion = animate != 0;
 	}
-	config_load();
-	read_time();
+	if (measure) {
+		ui.motion = 1;
+		ui.hour = 14;
+		ui.minute = 0;
+		ui.season = WINTER;
+	}
+	else {
+		config_load();
+		read_time();
+	}
 	data = resource(RES_FONTS, &size);
 	if (!data || !text_load(data, size)) {
 		return fail("The launcher is damaged.", "Der Starter ist besch\344digt.");
@@ -891,23 +971,25 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE before, LPSTR command, int how)
 		return fail("The launcher is damaged.", "Der Starter ist besch\344digt.");
 	}
 	data = resource(RES_SOUNDS, &size);
-	if (data && sound_load(data, size)) {
+	if (!measure && data && sound_load(data, size)) {
 		sound_on(ui.sound);
 		sound_open();
 	}
-	if (!make_window() || !resize(best_zoom())) {
+	if (!make_window() || !resize(measure ? 1.0f : best_zoom())) {
 		return fail(
 			"There is not enough memory for the launcher.",
 			"Der Speicher reicht f\374r den Starter nicht aus."
 		);
 	}
 	ui.searching = 0;
-	find_games();
+	if (!measure) {
+		find_games();
+	}
 	ui_tick(0);
 	ui_paint(&app.frame);
 	ShowWindow(app.window, SW_SHOW);
 	SetForegroundWindow(app.window);
-	code = run();
+	code = measure ? benchmark() : run();
 	sound_close();
 	timeEndPeriod(1);
 	return code;
