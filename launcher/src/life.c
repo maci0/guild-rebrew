@@ -580,6 +580,7 @@ static void people(Gfx* g, const Arms* arms, float seconds)
 		{{HEX(0x2f3a4a), HEX(0x2f3a4a), HAT_BRIM, 1, ITEM_LANTERN, 104}, -7, 470, 559.0f, NIGHT}
 	};
 	int now = sc.now.night > 0.55f ? NIGHT : DAY;
+	int above_cart = g->clip.y1 <= 530 * sc.zoom;
 	int i;
 
 	/* The walkers and cart share the same vertical range. */
@@ -599,9 +600,13 @@ static void people(Gfx* g, const Arms* arms, float seconds)
 		if (walkers[i].look.item == ITEM_LANTERN) {
 			fx_glow(g, x - 5.4f, walkers[i].y - 8, 30, HEX(0xffb04a), 0.5f + 0.06f * (float) sin(seconds * 9));
 		}
+		/* Only the lantern glow and the tip of the halberd reach above the horse. */
+		if (above_cart && walkers[i].look.item != ITEM_HALBERD) {
+			continue;
+		}
 		person(g, x, walkers[i].y, walkers[i].speed > 0 ? 1.0f : -1.0f, way * 0.42f, &walkers[i].look, arms);
 	}
-	if (now == DAY) {
+	if (now == DAY && !above_cart) {
 		float way = 13 * seconds + 190;
 		float x = wrap(-way, 0, 1040) + 560;
 

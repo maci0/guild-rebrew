@@ -599,7 +599,7 @@ static void cut_to_mask(Gfx* g, const Image* layer, const u8* mask, int x0, int 
 	image_free(&out);
 }
 
-void arms_draw(Gfx* g, const Arms* arms, float x, float y, float w, u32 light, float bulge)
+static void shield_face(Gfx* g, const Arms* arms, float x, float y, float w, u32 light, float bulge)
 {
 	float h = w * SHIELD_TALL;
 	float zoom = gfx_zoom(g);
@@ -614,6 +614,10 @@ void arms_draw(Gfx* g, const Arms* arms, float x, float y, float w, u32 light, f
 	int i;
 	float line = w * 0.022f;
 
+	/* Cloth shifts pixels horizontally. The border can reach beyond the face. */
+	if (y0 >= g->clip.y1 || y0 + ph <= g->clip.y0) {
+		return;
+	}
 	memset(&layer, 0, sizeof(layer));
 	image_new(&layer, pw, ph);
 	image_clear(&layer, colors[arms->tincture[0]]);
@@ -670,6 +674,11 @@ void arms_draw(Gfx* g, const Arms* arms, float x, float y, float w, u32 light, f
 	free(mask);
 	gfx_end(&l);
 	image_free(&layer);
+}
+
+void arms_draw(Gfx* g, const Arms* arms, float x, float y, float w, u32 light, float bulge)
+{
+	shield_face(g, arms, x, y, w, light, bulge);
 	shield_path(g, x, y, w);
 	gfx_line(g, x, y);
 	gfx_stroke(g, w * 0.035f, HEX(0x2a1a12));

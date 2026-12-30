@@ -664,8 +664,23 @@ static void ellipse(Gfx* g, float cx, float cy, float rx, float ry, int reverse)
 		const Point* unit = circle[divisions - 1];
 		float height = reverse ? -ry : ry;
 
-		for (i = 1; i < n; i++) {
-			gfx_line(g, cx + rx * unit[i].x, cy + height * unit[i].y);
+		/* Stroke joins are already in pixels. Append their vertices
+		 * directly when the point buffer has room for the entire arc. */
+		if (g->m.a == 1 && g->m.d == 1 && !g->m.b && !g->m.c && !g->m.e && !g->m.f &&
+			g->points + n - 1 <= g->point_cap) {
+			Point* p = g->pt + g->points - 1;
+
+			for (i = 1; i < n; i++) {
+				p[i].x = cx + rx * unit[i].x;
+				p[i].y = cy + height * unit[i].y;
+			}
+			g->at = p[n - 1];
+			g->points += n - 1;
+		}
+		else {
+			for (i = 1; i < n; i++) {
+				gfx_line(g, cx + rx * unit[i].x, cy + height * unit[i].y);
+			}
 		}
 	}
 	else {
@@ -1343,10 +1358,14 @@ static void outline(Gfx* g, float w0, float w1, float w2)
 		float total = 0;
 		float done = 0;
 
-		for (i = from; i + 1 < to; i++) {
-			total += (float) sqrt(
-				(pt[i + 1].x - pt[i].x) * (pt[i + 1].x - pt[i].x) + (pt[i + 1].y - pt[i].y) * (pt[i + 1].y - pt[i].y)
-			);
+		/* Only tapered strokes need the length of the contour. */
+		if (w0 != w1 || w0 != w2) {
+			for (i = from; i + 1 < to; i++) {
+				total += (float) sqrt(
+					(pt[i + 1].x - pt[i].x) * (pt[i + 1].x - pt[i].x) +
+					(pt[i + 1].y - pt[i].y) * (pt[i + 1].y - pt[i].y)
+				);
+			}
 		}
 		if (total <= 0) {
 			total = 1;
@@ -1381,14 +1400,42 @@ static void outline(Gfx* g, float w0, float w1, float w2)
 	g->m = keep;
 }
 
+/* Reject the centerline before building the discs and quadrilaterals
+ * of a stroke. Leave a pixel beyond the widest radius for rounding. */
+static int outside_band(const Gfx* g, float width)
+{
+	float margin = width * gfx_zoom(g) * 0.5f + 1;
+	float top = (float) g->clip.y0 - margin;
+	float bottom = (float) g->clip.y1 + margin;
+	int i;
+
+	for (i = 0; i < g->points && g->pt[i].y < top; i++) {
+	}
+	if (i == g->points) {
+		return 1;
+	}
+	for (i = 0; i < g->points; i++) {
+		if (g->pt[i].y <= bottom) {
+			return 0;
+		}
+	}
+	return 1;
+}
+
 void gfx_stroke(Gfx* g, float width, u32 color)
 {
-	outline(g, width, width, width);
-	gfx_fill(g, color);
+	gfx_pen(g, width, width, width, color);
 }
 
 void gfx_pen(Gfx* g, float width0, float width1, float width2, u32 color)
 {
+	float widest = width0 > width1 ? width0 : width1;
+
+	widest = widest > width2 ? widest : width2;
+	if (outside_band(g, widest)) {
+		path_drop(g);
+		return;
+	}
 	outline(g, width0, width1, width2);
 	gfx_fill(g, color);
 }

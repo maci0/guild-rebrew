@@ -689,6 +689,26 @@ static int tiled_paths(void)
 		}
 		ok = !memcmp(whole.px, tiles.px, whole.w * whole.h * sizeof(u32));
 	}
+	/* Both centers lie outside the middle band. The wide ends still reach
+	 * it, and the vertical stroke crosses it with both endpoints outside. */
+	for (j = 0; j < 4; j++) {
+		gfx_reuse(&g, j ? &tiles : &whole, 1);
+		if (j) {
+			g.clip.y0 = (j - 1) * 24;
+			g.clip.y1 = j * 24;
+		}
+		gfx_move(&g, 10, 21);
+		gfx_line(&g, 112, 21);
+		gfx_line(&g, 231, 21);
+		gfx_pen(&g, 1, 14, 2, HEX(0x88ddff));
+		gfx_move(&g, 19, 51);
+		gfx_line(&g, 181, 51);
+		gfx_pen(&g, 2, 3, 14, HEX(0xff8844));
+		gfx_move(&g, 80, 8);
+		gfx_line(&g, 80, 65);
+		gfx_stroke(&g, 4, HEX(0xfff5d4));
+	}
+	ok = ok && !memcmp(whole.px, tiles.px, whole.w * whole.h * sizeof(u32));
 	gfx_end(&g);
 	image_free(&whole);
 	image_free(&tiles);
