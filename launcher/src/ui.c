@@ -71,6 +71,8 @@ Ui ui;
 static struct {
 	float zoom;
 	Image stage; /* the town alone, which the river mirrors */
+	Gfx controls;
+	Gfx overlay;
 	Image paper;
 	Image sheet;
 	Box sky_cover;
@@ -1311,12 +1313,9 @@ static void compose(void* data, Box rows)
 	}
 	/* The first 48 units contain the entire button row, including the focus ring. */
 	if (c->controls && !rows.y0 && rows.x1 > 1000 * u.zoom) {
-		Gfx g;
-
-		gfx_begin(&g, c->frame, u.zoom);
-		g.clip = rows;
-		draw_top(&g);
-		gfx_end(&g);
+		gfx_reuse(&u.controls, c->frame, u.zoom);
+		u.controls.clip = rows;
+		draw_top(&u.controls);
 	}
 }
 
@@ -1353,12 +1352,10 @@ static void draw_seal(Gfx* g, int ox, int oy)
 static void previous_seal(void* data)
 {
 	const Compose* c = (const Compose*) data;
-	Gfx g;
 
-	gfx_begin(&g, c->frame, u.zoom);
-	g.clip = c->previous;
-	draw_seal(&g, 0, 0);
-	gfx_end(&g);
+	gfx_reuse(&u.overlay, c->frame, u.zoom);
+	u.overlay.clip = c->previous;
+	draw_seal(&u.overlay, 0, 0);
 }
 
 Retained ui_paint(Image* frame)
@@ -1442,13 +1439,9 @@ Retained ui_paint(Image* frame)
 		keep.above_seal = box_make(part[1].x0, top.y1, part[0].x0, part[1].y0);
 	}
 	for (i = 0; i < parts; i++) {
-		Gfx g;
+		Gfx* g = &u.overlay;
 		Gfx s;
 		Compose c;
-		/* The steady seal, shadows and ribbons fit within these bounds. */
-		int seal_visible =
-			u.intro >= 0 || u.shake > 0 ||
-			((float) part[i].x0 < 712 * z && (float) part[i].x1 > 496 * z && (float) part[i].y1 > 496 * z);
 
 		c.controls = !sparkles && !open;
 		c.frame = frame;
@@ -1470,34 +1463,34 @@ Retained ui_paint(Image* frame)
 		}
 		scene_live(&s, side[i], &u.arms, i == 0, i ? previous_seal : 0, compose, &c);
 		gfx_end(&s);
-		if (i + 1 < parts) {
+		/* On partial frames previous_seal handles both clips. The nearest
+		 * corner (512, 682) is beyond the ribbons and the round shadow. */
+		if (parts > 1) {
 			continue;
 		}
-		gfx_begin(&g, frame, z);
-		g.clip = part[i];
+		gfx_reuse(g, frame, z);
 		if (open > 0) {
-			charter_roll(&g, edge_y, 5 + 15 * open);
+			charter_roll(g, edge_y, 5 + 15 * open);
 		}
-		if (seal_visible && (u.intro < 0 || u.intro > POUR)) {
-			Matrix keep = g.m;
+		if (u.intro < 0 || u.intro > POUR) {
+			Matrix keep = g->m;
 
-			gfx_translate(&g, (float) ox / z, (float) oy / z);
-			draw_seal(&g, ox, oy);
+			gfx_translate(g, (float) ox / z, (float) oy / z);
+			draw_seal(g, ox, oy);
 			if (u.intro > STAMP - 0.2f && !u.stamped) {
 				/* The shadow of the matrix as it comes down. */
 				float t = (u.intro - STAMP + 0.2f) / 0.2f;
 				float r = SEAL_R * (1.9f - 0.95f * t);
 
-				gfx_ellipse(&g, SEAL_X + 40 * (1 - t), SEAL_Y + 50 * (1 - t), r, r);
-				gfx_fill(&g, color_alpha(HEX(0x120806), 0.12f + 0.5f * t * t));
+				gfx_ellipse(g, SEAL_X + 40 * (1 - t), SEAL_Y + 50 * (1 - t), r, r);
+				gfx_fill(g, color_alpha(HEX(0x120806), 0.12f + 0.5f * t * t));
 			}
-			g.m = keep;
+			g->m = keep;
 		}
-		fx_over(&g);
+		fx_over(g);
 		if (!c.controls) {
-			draw_top(&g);
+			draw_top(g);
 		}
-		gfx_end(&g);
 	}
 	return keep;
 }
@@ -2390,6 +2383,8 @@ int ui_zoom(float zoom)
 
 void ui_free(void)
 {
+	gfx_end(&u.controls);
+	gfx_end(&u.overlay);
 	image_free(&u.vine);
 	image_free(&u.stage);
 	scene_free();

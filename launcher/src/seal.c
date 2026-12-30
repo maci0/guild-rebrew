@@ -455,14 +455,17 @@ void seal_ribbon(Gfx* g, float cx, float cy, const Arms* arms, float seconds)
 	u32 stripe = tincture_color(arms->charge_tincture);
 	float sway = 1.6f * (float) sin(seconds * 0.8f);
 
-	tail(
-		g,
-		cx - 20,
-		cy + 52,
-		-26,
-		sway,
-		color_mix(color, HEX(0x1a0d08), 0.15f),
-		color_mix(stripe, HEX(0x1a0d08), 0.12f)
-	);
+	/* The left ribbon starts eight units left of center and only bends farther left. */
+	if (g->m.c || g->m.a <= 0 || (cx - 8) * g->m.a + g->m.e >= (float) g->clip.x0) {
+		tail(
+			g,
+			cx - 20,
+			cy + 52,
+			-26,
+			sway,
+			color_mix(color, HEX(0x1a0d08), 0.15f),
+			color_mix(stripe, HEX(0x1a0d08), 0.12f)
+		);
+	}
 	tail(g, cx + 20, cy + 54, 24, sway * 0.8f, color, stripe);
 }

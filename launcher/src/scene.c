@@ -163,6 +163,7 @@ static void layer(Gfx* g, int i)
 /* Each band owns its path and coverage buffers until the pass joins. */
 #define CACHED_BANDS 48
 #define BAND_HEIGHT 24
+#define BANK_X 930
 static Gfx band_gfx[CACHED_BANDS];
 
 typedef struct {
@@ -206,6 +207,12 @@ static void draw_river(Gfx* g, const Arms* arms)
 	life_river(g);
 	life_bank(g, sc.seconds);
 	fx_weather(g);
+}
+
+static void draw_surface(Gfx* g, const Arms* arms)
+{
+	fx_water(g);
+	draw_river(g, arms);
 }
 
 static void draw_band(void* data, int i)
@@ -303,7 +310,7 @@ static void pass(Pass* p, int top, int low, int units, int ship, void (*draw)(Gf
 	}
 	/* Separate the reeds and heron from the swans and merchant ship. */
 	p->pairs = 0;
-	p->bank = (int) (930 * sc.zoom);
+	p->bank = (int) (BANK_X * sc.zoom);
 	if (draw == draw_river && p->split && p->rows[0].y1 > shore && p->rows[0].x0 < p->bank && p->rows[0].x1 > p->bank) {
 		int land = shore - p->rows[0].y0;
 
@@ -348,6 +355,16 @@ void scene_live(
 	p.prior = prior;
 	p.finish = 0;
 	p.data = data;
+	/* The bottom strip reflects land that is already finished. Draw its
+	 * single band alongside the seal, then join before copying the overlap. */
+	if (!first && !side && !lens && prior && !box_empty(&g->clip) && g->clip.y0 >= shore &&
+		g->clip.y1 - g->clip.y0 <= (int) (2 * BAND_HEIGHT * sc.zoom) && g->clip.x1 <= (int) (BANK_X * sc.zoom)) {
+		pass(&p, shore, g->im->h, 2 * BAND_HEIGHT, 0, draw_surface);
+		if (finish) {
+			finish(data, g->clip);
+		}
+		return;
+	}
 	/* The ship has its own buffer. Paint it alongside the land before drawing its reflection. */
 	pass(&p, 0, shore, BAND_HEIGHT, first, draw_land);
 	/* The water mirrors the finished land, and what floats covers both. */

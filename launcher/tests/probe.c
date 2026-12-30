@@ -674,6 +674,17 @@ static void finish_previous(void* data)
 	}
 }
 
+/* Complete the bottom strip before the previous seal. The strip must wait
+ * for the seal before copying into the overlapping frame. */
+static void strip_first(Job job, void* data, int count)
+{
+	if (count != 2) {
+		exit(1);
+	}
+	job(data, 1);
+	job(data, 0);
+}
+
 /* Each pixel inside either clip must finish exactly once, in any job order. */
 static void copy_band(void* data, Box rows)
 {
@@ -1023,6 +1034,7 @@ static int bands(void)
 		if (i == 3) {
 			g.clip = box_make(46, 682, 512, 720);
 			b.clip[1] = box_make(0, 0, 0, 0);
+			gfx_pool = strip_first;
 		}
 		if (i == 4) {
 			scene_hole();
@@ -1044,6 +1056,7 @@ static int bands(void)
 			copy_band,
 			&b
 		);
+		gfx_pool = 0;
 		for (k = 0; k < 2; k++) {
 			int y;
 
