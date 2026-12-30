@@ -9,9 +9,19 @@
 
 static Image ship_picture;
 static Gfx ship_gfx;
+static Image rigged;
+static Gfx rig;
 
 #define RINGS 8
 static struct {
+	int raised;
+	float hoist;
+	float leap;
+	float coins;
+	float clock;
+	float flock;
+	Point nest;
+	float heart[SMOKES];
 	float quack;
 	float honk[5];
 	float strike;
@@ -88,6 +98,79 @@ static float wrap(float v, float low, float high)
 	return low + (t < 0 ? t + high - low : t);
 }
 
+static int chimney_at(float x, float y)
+{
+	int i;
+	for (i = 0; i < sc.smokes; i++) {
+		if (fabs(x - sc.smoke[i].x - sc.off[sc.smoke_layer[i]]) < 13 && fabs(y - sc.smoke[i].y + 4) < 17) {
+			return i;
+		}
+	}
+	return -1;
+}
+
+static void smoke_heart(Gfx* g, int i)
+{
+	float t = 1 - play.heart[i] / 2.5f;
+	float x = sc.smoke[i].x + 22 * t * t;
+	float y = sc.smoke[i].y - 6 - t * 40;
+	float r = 3 + t * 13;
+	u32 c = color_alpha(HEX(0xffdfce), 0.9f * (1 - t * t));
+
+	gfx_move(g, x, y + r);
+	gfx_cubic(g, x - 2 * r, y - r * 0.35f, x - r * 0.55f, y - r * 1.55f, x, y - r * 0.5f);
+	gfx_cubic(g, x + r * 0.55f, y - r * 1.55f, x + 2 * r, y - r * 0.35f, x, y + r);
+	gfx_stroke(g, 1 + 4 * t, c);
+	fx_glow(g, x, y, 2 * r, HEX(0xff6222), 0.4f * (1 - t));
+}
+
+static float cat_x(void)
+{
+	return 769 + 28 * (float) sin(PI * play.leap);
+}
+
+static float cat_y(void)
+{
+	return 346 - 34 * (float) fabs(sin(2 * PI * play.leap));
+}
+
+static void roof_cat(Gfx* g)
+{
+	Matrix keep = g->m;
+	float flick = 3 * (float) sin(sc.seconds * 2.6f);
+	float stretch = (346 - cat_y()) / 34;
+	u32 fur = lit(HEX(0x241c22), 0, 0);
+	int i;
+	gfx_translate(g, cat_x(), cat_y());
+	if (play.leap > 0 && play.leap < 0.5f) {
+		gfx_scale(g, -1, 1);
+	}
+	gfx_scale(g, 1 + stretch * 0.4f, 1 - stretch * 0.3f);
+	gfx_move(g, -3, -2);
+	gfx_cubic(g, -16, 1, -9, -12, -16, -10 + flick);
+	gfx_pen(g, 3.5f, 2.6f, 1, fur);
+	gfx_ellipse(g, -1, -5, 5.5f, 5.7f);
+	gfx_fill(g, fur);
+	gfx_ellipse(g, 1, -9, 4, 5.5f);
+	gfx_fill(g, fur);
+	beam(g, 0, -6, 5 + 5 * stretch, -1, 2.6f, fur);
+	beam(g, -2, -11, 5, -11, 1.5f, HEX(0xdf4420));
+	gfx_move(g, -3, -14);
+	gfx_line(g, -3.6f, -22);
+	gfx_line(g, 1, -18);
+	gfx_line(g, 3, -18);
+	gfx_line(g, 7, -22);
+	gfx_line(g, 6, -14);
+	gfx_fill(g, fur);
+	gfx_ellipse(g, 1.6f, -15, 5.1f, 4.5f);
+	gfx_fill(g, fur);
+	for (i = 0; i < 2; i++) {
+		gfx_ellipse(g, 0.2f + 3.9f * (float) i, -15, 1.0f, sin(sc.seconds * 1.6f) > 0.99f ? 0.15f : 1.1f);
+		gfx_fill(g, HEX(0xffde66));
+	}
+	g->m = keep;
+}
+
 static void smoke(Gfx* g, int layer, float seconds)
 {
 	u32 c = color_mix(color_mix(HEX(0xd9d4cf), sc.now.haze, 0.35f), HEX(0x2a3354), sc.now.night * 0.4f);
@@ -95,6 +178,10 @@ static void smoke(Gfx* g, int layer, float seconds)
 	int k;
 
 	for (i = 0; i < sc.smokes; i++) {
+		if (sc.smoke_layer[i] == layer && play.heart[i] > 0 &&
+			seen(g, sc.smoke[i].x + sc.off[layer] - 34, sc.smoke[i].y - 80, 90, 94)) {
+			smoke_heart(g, i);
+		}
 		/* The puffs rise 52 units and grow to just under 12 units in radius. */
 		if (sc.smoke_layer[i] != layer || (sc.smoke[i].y - 64) * sc.zoom >= g->clip.y1 ||
 			(sc.smoke[i].y + 12) * sc.zoom <= g->clip.y0) {
@@ -120,6 +207,13 @@ static void clock_hands(Gfx* g)
 	float m = (float) sc.clock_minute * PI / 30 - PI / 2;
 	float h = ((float) sc.clock_hour + (float) sc.clock_minute / 60) * PI / 6 - PI / 2;
 
+	if (play.clock > 0) {
+		float t = 1 - play.clock / 2.5f;
+		float turn = smooth(t) * 2 * PI;
+		h += turn;
+		m += 12 * turn;
+		fx_glow(g, sc.clock.x, sc.clock.y, 20, HEX(0xffb642), 0.66f * (float) sin(t * PI));
+	}
 	beam(g, sc.clock.x, sc.clock.y, sc.clock.x + 7 * (float) cos(m), sc.clock.y + 7 * (float) sin(m), 1, INK);
 	beam(g, sc.clock.x, sc.clock.y, sc.clock.x + 4.6f * (float) cos(h), sc.clock.y + 4.6f * (float) sin(h), 1.5f, INK);
 }
@@ -1018,7 +1112,7 @@ void life_back(Gfx* g)
 
 	on_layer(g, LAYER_BACK);
 	bells(g, sc.seconds);
-	if (seen(g, sc.clock.x + sc.off[LAYER_BACK] - 10, sc.clock.y - 10, 20, 20)) {
+	if (seen(g, sc.clock.x + sc.off[LAYER_BACK] - 21, sc.clock.y - 21, 42, 42)) {
 		clock_hands(g);
 	}
 	lamps(g, LAYER_BACK, sc.seconds);
@@ -1026,7 +1120,37 @@ void life_back(Gfx* g)
 	gold_glints(g, sc.seconds);
 	smoke(g, LAYER_BACK, sc.seconds);
 	birds(g, sc.seconds);
+	if (seen(g, 745 + sc.off[LAYER_BACK], 288, 80, 62)) {
+		roof_cat(g);
+	}
 	g->m = keep;
+}
+
+/* Coins tumble from the gate, bounce once on the quay and roll away. */
+static void gate_coins(Gfx* g)
+{
+	int i;
+	for (i = 0; i < 13; i++) {
+		float t = 2 - play.coins - 0.045f * (float) i;
+		float angle = (float) i * 2.4f;
+		float x, y, w, bounce, fade;
+		if (t < 0 || t > 1.4f) {
+			continue;
+		}
+		x = 1062 + t * 51 * (float) sin(angle);
+		bounce = t < 0.8f ? (0.8f - t) * t * 315 : (t - 0.8f) * (1.4f - t) * 130;
+		y = 552 - bounce * (1 + 0.28f * (float) cos(angle));
+		w = 0.8f + 3.3f * (float) fabs(cos(t * 13 + angle));
+		fade = clampf((1.4f - t) * 4, 0, 1);
+		gfx_ellipse(g, x, y + 0.8f, w + 0.6f, 4.6f);
+		gfx_fill(g, color_alpha(HEX(0x793800), fade));
+		gfx_ellipse(g, x, y, w, 4);
+		gfx_fill_linear(g, x, y - 3, color_alpha(HEX(0xfff7ac), fade), x, y + 4, color_alpha(HEX(0xf29608), fade));
+		if (w > 2) {
+			gfx_ellipse(g, x, y, w * 0.65f, 2.7f);
+			gfx_stroke(g, 0.7f, color_alpha(HEX(0xb86108), fade));
+		}
+	}
 }
 
 void life_front(Gfx* g, const Arms* arms)
@@ -1042,11 +1166,70 @@ void life_front(Gfx* g, const Arms* arms)
 	lanterns(g, sc.seconds);
 	procession(g, LAYER_FRONT, sc.seconds);
 	people(g, arms, sc.seconds);
+	if (play.coins > 0 && seen(g, 975, 480, 175, 82)) {
+		gate_coins(g);
+	}
 	doves(g);
 	g->m = keep;
 }
 
 /* ---- The ship and the bank ---- */
+
+/* The painted sail shares a picture with the hull. Expose the mast and shrouds
+ * behind it, then gather each stripe toward the sloping yard. */
+static const Image* furl(const Image* cog, const ArtFrame* f, float lift)
+{
+	u32 rope = color_alpha(ink(0), 0.82f);
+	int i, j;
+	int left = below((-25 - f->x) * sc.zoom);
+	int right = above((27 - f->x) * sc.zoom);
+	int bottom = below((-36 - f->y) * sc.zoom);
+	if (left < 0 || right > cog->w || bottom > cog->h || f->y > -96 || !image_fit(&rigged, cog->w, cog->h)) {
+		return cog;
+	}
+	image_copy(&rigged, cog, 0);
+	for (i = left; i < right; i++) {
+		float x = ((float) i + 0.5f) / sc.zoom + f->x;
+		int top = below((-90.6f + 0.09f * x - f->y) * sc.zoom);
+		for (j = top; j < bottom; j++) {
+			rigged.px[j * cog->w + i] = 0;
+		}
+	}
+	gfx_reuse(&rig, &rigged, sc.zoom);
+	gfx_translate(&rig, -f->x, -f->y);
+	beam(&rig, 3, -91, 3, -35, 4.2f, lit(HEX(0x422412), 0, 0));
+	beam(&rig, 2, -91, 2, -35, 1.2f, lit(HEX(0x885531), 0, 0));
+	for (i = -1; i <= 1; i += 2) {
+		float side = (float) i;
+		for (j = 0; j < 3; j++) {
+			float reach = side * (5 + 3.2f * (float) j);
+			beam(&rig, 3 + reach * 0.24f, -91, 3 + reach, -36, 0.72f, rope);
+		}
+		beam(&rig, 3, -100, 3 + side * 26, -74, 0.72f, rope);
+	}
+	for (j = 0; j < 10; j++) {
+		float y = -40 - 5 * (float) j;
+		float r = 11.4f + (y + 36) * 0.155f;
+		beam(&rig, 3 - r, y, 3 + r, y, 0.48f, rope);
+	}
+	for (i = left; i < right; i++) {
+		float x = ((float) i + 0.5f) / sc.zoom + f->x;
+		int top = below((-90.6f + 0.09f * x - f->y) * sc.zoom);
+		float gather = 1 - lift * (0.84f + 0.048f * (float) cos((x - 2) * 0.49f));
+		for (j = top; j < bottom; j++) {
+			int from = top + (int) ((float) (j - top) / gather);
+			u32 pixel;
+			if (from >= bottom) {
+				break;
+			}
+			pixel = cog->px[from * cog->w + i];
+			if (pixel >> 24) {
+				rigged.px[j * cog->w + i] = pixel;
+			}
+		}
+	}
+	return &rigged;
+}
 
 /* The arms hang on the sail and take the light of the hour. */
 static void ship_colors(Gfx* g, const Arms* arms, float seconds)
@@ -1055,9 +1238,17 @@ static void ship_colors(Gfx* g, const Arms* arms, float seconds)
 	u32 field = color_mul(tincture_color(arms->tincture[0]), shine);
 	u32 other = color_mul(tincture_color(arms->charge_tincture), shine);
 	float t;
+	float lift = smooth(play.hoist);
+	Matrix keep = g->m;
 
-	g->alpha = 0.9f;
+	if (lift > 0) {
+		gfx_translate(g, 0, -91);
+		gfx_scale(g, 1, 1 - 0.84f * lift);
+		gfx_translate(g, 0, 91);
+	}
+	g->alpha = 0.9f * (1 - lift * lift);
 	arms_draw(g, arms, -10, -86, 24, shine, 3.6f + 0.5f * (float) sin(seconds * 0.6f));
+	g->m = keep;
 	g->alpha = 1;
 	/* A pennant streams from the masthead. */
 	gfx_move(g, 3, -124);
@@ -1106,6 +1297,9 @@ void life_ready(const Arms* arms)
 	gfx_reuse(&ship_gfx, &ship_picture, sc.zoom);
 	gfx_translate(&ship_gfx, pad / sc.zoom - f->x, pad / sc.zoom - f->y + (float) sin(sc.seconds * 0.9f));
 	gfx_rotate(&ship_gfx, (float) sin(sc.seconds * 0.7f + 1) * 0.013f);
+	if (play.hoist > 0) {
+		cog = furl(cog, f, smooth(play.hoist));
+	}
 	gfx_picture(&ship_gfx, cog, f->x, f->y);
 	ship_colors(&ship_gfx, arms, sc.seconds);
 }
@@ -1235,8 +1429,49 @@ static void heron(Gfx* g, float x, float y, float seconds)
 	gfx_fill(g, INK);
 }
 
+/* Butterflies in the sun, fireflies after dark. */
+static void meadow(Gfx* g)
+{
+	int i;
+	for (i = 0; i < 16; i++) {
+		float age = 3 - play.flock - 0.035f * (float) i;
+		float a = (float) i * 2.4f;
+		float x, y, w, fade;
+		if (age <= 0 || age >= 2.45f) {
+			continue;
+		}
+		x = play.nest.x + age * 42 * (float) sin(a) + 7 * (float) sin(7 * age + a);
+		y = play.nest.y - age * (37 + 13 * (float) cos(a)) + 5 * (float) cos(6 * age + a);
+		if (!seen(g, x - 12, y - 12, 24, 24)) {
+			continue;
+		}
+		fade = clampf((2.45f - age) * 2, 0, 1);
+		if (sc.now.night > 0.5f) {
+			fx_glow(g, x, y, 11, HEX(0xebff50), fade * (0.65f + 0.35f * (float) sin(a + 10 * age)));
+			gfx_ellipse(g, x, y, 1.4f, 1.4f);
+			gfx_fill(g, color_alpha(HEX(0xffffc8), fade));
+		}
+		else {
+			Matrix keep = g->m;
+			u32 wing = color_alpha(i % 3 == 0 ? HEX(0x75d6ff) : i % 3 == 1 ? HEX(0xffb025) : HEX(0xfffadc), fade);
+			int j;
+			gfx_translate(g, x, y);
+			gfx_rotate(g, 0.7f * (float) sin(a + 6 * age));
+			w = 0.3f + 2 * (float) fabs(sin(age * 18 + a));
+			for (j = -1; j <= 1; j += 2) {
+				gfx_ellipse(g, (float) j * w, -1, w, 2.6f);
+				gfx_fill(g, wing);
+				gfx_ellipse(g, (float) j * w * 0.72f, 1.5f, w * 0.72f, 1.6f);
+				gfx_fill(g, wing);
+			}
+			beam(g, 0, -2, 0, 2, 1, color_alpha(INK, fade));
+			g->m = keep;
+		}
+	}
+}
+
 /* The near bank closes the picture in the corner. The wind bends its reeds, not its ground. */
-void life_bank(Gfx* g, float seconds)
+static void reeds(Gfx* g, float seconds)
 {
 	const Image* im = sc.picture + ART_BANK;
 	const ArtFrame* f = art_frame(ART_BANK);
@@ -1286,6 +1521,14 @@ void life_bank(Gfx* g, float seconds)
 					0xff000000u | (color_mul(column[from * im->w], HEX(0xc4c4c4)) & 0xffffffu);
 			}
 		}
+	}
+}
+
+void life_bank(Gfx* g, float seconds)
+{
+	reeds(g, seconds);
+	if (play.flock > 0) {
+		meadow(g);
 	}
 }
 
@@ -1618,11 +1861,21 @@ int life_at(float x, float y)
 	int bx = (int) ((x - 1062 - f->x) * sc.zoom);
 	int by = (int) ((y - 704 - f->y) * sc.zoom);
 
+	if ((fabs(x - SHIP_X) < 58 && y > 546 && y < 591) || (fabs(x - SHIP_X) < 30 && y > 488 && y <= 546) ||
+		(x > SHIP_X - 6 && x < SHIP_X + 40 && y > 456 && y < 489)) {
+		return ON_SHIP;
+	}
+	if (y <= WATER_Y + 3) {
+		if (fabs(x - sc.off[LAYER_BACK] - cat_x()) < 15 && fabs(y - cat_y() + 10) < 15) {
+			return ON_CAT;
+		}
+		return chimney_at(x, y) >= 0 ? ON_CHIMNEY : ON_NOTHING;
+	}
 	if ((x > 967 && x < 1000 && y > 621 && y < 647) || (x > 990 && x < 1027 && y > 645 && y < 665)) {
 		return ON_HERON;
 	}
 	if (bank->px && bx >= 0 && bx < bank->w && by >= 0 && (by >= bank->h || bank->px[by * bank->w + bx] >> 24 > 128)) {
-		return ON_NOTHING;
+		return ON_REEDS;
 	}
 	if (y > BOAT_Y - 23 && y < BOAT_Y + 8 && fabs(x - boat_x()) < 28) {
 		return ON_BOAT;
@@ -1633,7 +1886,7 @@ int life_at(float x, float y)
 	if (y > 635 && y < 683 && swan_at(x, y) >= 0) {
 		return ON_SWAN;
 	}
-	if ((y < 591 && fabs(x - SHIP_X) < 53) || (y < 578 && fabs(x - PIER_X) < 49)) {
+	if (y < 578 && fabs(x - PIER_X) < 49) {
 		return ON_NOTHING;
 	}
 	return ON_WATER;
@@ -1644,6 +1897,39 @@ void life_click(int what, float x, float y)
 	int i;
 
 	switch (what) {
+	case ON_SHIP:
+		play.raised = !play.raised;
+		sound_play(play.raised ? SOUND_CRANE : SOUND_UNROLL, 0.52f, sound_pan(x));
+		ripple(SHIP_X + 48, 591);
+		break;
+	case ON_CAT:
+		if (play.leap <= 0) {
+			play.leap = 1;
+		}
+		sound_play(SOUND_CAT, 0.7f, sound_pan(x));
+		break;
+	case ON_GATE:
+		play.coins = 2;
+		fx_gold(x, y, 24, 72);
+		sound_play(SOUND_CHEST, 0.7f, sound_pan(x));
+		break;
+	case ON_CLOCK:
+		play.clock = 2.5f;
+		sound_play(SOUND_CHIME, 0.62f, sound_pan(x));
+		break;
+	case ON_REEDS:
+		play.flock = 3;
+		play.nest.x = x;
+		play.nest.y = y;
+		sound_play(SOUND_LEAF, 0.54f, sound_pan(x));
+		break;
+	case ON_CHIMNEY:
+		i = chimney_at(x, y);
+		if (i >= 0) {
+			play.heart[i] = 2.5f;
+			sound_play(SOUND_SMITH, 0.42f, sound_pan(x));
+		}
+		break;
 	case ON_WATER:
 		fx_splash(x, y);
 		ripple(x, y);
@@ -1698,6 +1984,14 @@ static void reactions(float step)
 	}
 	for (i = 0; i < 5; i++) {
 		play.honk[i] = clampf(play.honk[i] - step, 0, 1);
+	}
+	play.hoist = clampf(play.hoist + (play.raised ? step : -step), 0, 1);
+	play.leap = clampf(play.leap - step, 0, 1);
+	play.coins = clampf(play.coins - step, 0, 2);
+	play.clock = clampf(play.clock - step, 0, 2.5f);
+	play.flock = clampf(play.flock - step, 0, 3);
+	for (i = 0; i < sc.smokes; i++) {
+		play.heart[i] = clampf(play.heart[i] - step, 0, 2.5f);
 	}
 	play.quack = clampf(play.quack - step, 0, 1);
 	play.winch = clampf(play.winch - step, 0, 3);
@@ -1782,6 +2076,8 @@ void life_river(Gfx* g)
 void life_free(void)
 {
 	memset(&play, 0, sizeof(play));
+	gfx_end(&rig);
+	image_free(&rigged);
 	gfx_end(&ship_gfx);
 	image_free(&ship_picture);
 }

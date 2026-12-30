@@ -320,6 +320,7 @@ int scene_at(float x, float y)
 {
 	float dx = x - sc.lamp_x;
 	float dy = y - sc.lamp_y;
+	int what;
 
 	if (dx * dx + dy * dy < 46 * 46) {
 		return ON_LIGHT;
@@ -327,8 +328,9 @@ int scene_at(float x, float y)
 	if (x < 640) {
 		return ON_NOTHING;
 	}
-	if (y > WATER_Y + 3) {
-		return life_at(x, y);
+	what = life_at(x, y);
+	if (what != ON_NOTHING || y > WATER_Y + 3) {
+		return what;
 	}
 	dx = x - sc.mill.x - sc.off[LAYER_HILLS];
 	dy = y - sc.mill.y;
@@ -340,9 +342,17 @@ int scene_at(float x, float y)
 	}
 	dx = x - sc.off[LAYER_FRONT];
 	if ((fabs(dx - 1063) < 14 && y > 465 && y < 515) ||
-		(dx > sc.flag.x - 4 && dx < sc.flag.x + 38 && y > sc.flag.y - 5 && y < sc.flag.y + 27) ||
-		(fabs(x - SHIP_X) < 28 && y > 490 && y < 551)) {
+		(dx > sc.flag.x - 4 && dx < sc.flag.x + 38 && y > sc.flag.y - 5 && y < sc.flag.y + 27)) {
 		return ON_BANNER;
+	}
+	if (fabs(dx - 1062) < 15 && y > 518 && y < 558) {
+		return ON_GATE;
+	}
+	if (fabs(x - sc.clock.x - sc.off[LAYER_BACK]) < 14 && fabs(y - sc.clock.y) < 14) {
+		return ON_CLOCK;
+	}
+	if (x - sc.off[LAYER_HILLS] > 1096 && y > 252 && y < 344) {
+		return ON_CASTLE;
 	}
 	if (x > 878 && x < 992 && y > 190 && y < 400) {
 		return ON_CHURCH;
@@ -353,6 +363,10 @@ int scene_at(float x, float y)
 void scene_click(int what, float x, float y, const Arms* arms)
 {
 	switch (what) {
+	case ON_CASTLE:
+		heavens_dragon();
+		fx_gold(x, y, 25, 68);
+		break;
 	case ON_CLOUD:
 		fx_shower();
 		break;

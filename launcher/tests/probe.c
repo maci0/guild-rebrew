@@ -16,6 +16,7 @@
 #include "../src/art.h"
 #include "../src/effects.h"
 #include "../src/jpeg.h"
+#include "../src/life.h"
 #include "../src/scene.h"
 #include "../src/sound.h"
 #include "../src/text.h"
@@ -390,7 +391,14 @@ static int town_clicks(int press)
 		{994, 637, ON_HERON},
 		{1096, 625, ON_BOAT},
 		{666, 336, ON_MILL},
-		{1105, 485, ON_CRANE}
+		{1105, 485, ON_CRANE},
+		{812, 520, ON_SHIP},
+		{769, 336, ON_CAT},
+		{902, 336, ON_CLOCK},
+		{1003, 415, ON_CHIMNEY},
+		{1062, 542, ON_GATE},
+		{1102, 689, ON_REEDS},
+		{1144, 288, ON_CASTLE}
 	};
 	Image frame = {0, 0, 0};
 	int i;
@@ -401,6 +409,9 @@ static int town_clicks(int press)
 	ui_tick(0.001f);
 	ui_key(KEY_ESCAPE);
 	settle(&frame);
+	/* The first paint loads the bank. Light its alpha mask before hit testing. */
+	ui_tick(0.001f);
+	ui_paint(&frame);
 	for (i = 0; i < (int) (sizeof(target) / sizeof(target[0])); i++) {
 		float x = (float) target[i].x;
 		float y = (float) target[i].y;
@@ -435,10 +446,10 @@ static int town_clicks(int press)
 		}
 		printf("%u\n", pixels);
 	}
-	if (scene_at(812, 520) != ON_BANNER || scene_at(1060, 484) != ON_BANNER || scene_at(1070, 350) != ON_BANNER) {
+	if (scene_at(812, 575) != ON_SHIP || scene_at(1060, 484) != ON_BANNER || scene_at(1070, 350) != ON_BANNER) {
 		return 1;
 	}
-	ui_mouse(812, 520);
+	ui_mouse(1060, 484);
 	if (ui_press() != CMD_NONE || ui_release() != CMD_NONE) {
 		return 1;
 	}
@@ -697,8 +708,14 @@ static int sail(void)
 	image_new(&frame, SCENE_W, SCENE_H);
 	gfx_begin(&g, &frame, 1);
 	gfx_clip(&g, SHIP_X - 30, WATER_Y - 80, 60, 60);
-	for (i = 0; i < 3; i++) {
+	for (i = 0; i < 7; i++) {
 		Arms arms;
+		if (i == 3 || i == 5) {
+			life_click(ON_SHIP, 812, 575);
+		}
+		if (i >= 3) {
+			life_stir(0.5f);
+		}
 
 		arms_make(&arms, i == 1 ? 1u : 0u);
 		image_clear(&frame, 0);

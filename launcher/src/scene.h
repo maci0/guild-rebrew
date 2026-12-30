@@ -26,7 +26,14 @@ enum {
 	ON_BOAT,
 	ON_MILL,
 	ON_CRANE,
-	ON_BANNER
+	ON_BANNER,
+	ON_SHIP,
+	ON_CASTLE,
+	ON_CLOCK,
+	ON_CAT,
+	ON_CHIMNEY,
+	ON_GATE,
+	ON_REEDS
 };
 
 /* Paints everything that stands still. `hour` runs from 0 to 24. */

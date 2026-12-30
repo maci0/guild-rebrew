@@ -63,7 +63,7 @@ def run(probe: Path, *args: str | Path) -> bytes:
 def test_town_clicks_change_each_target_without_starting_the_game(probe: Path) -> None:
     idle = run(probe, "town", "0").splitlines()
     clicked = run(probe, "town", "1").splitlines()
-    assert len(idle) == len(clicked) == 7
+    assert len(idle) == len(clicked) == 14
     assert all(a != b for a, b in zip(idle, clicked, strict=True))
 
 
@@ -90,8 +90,11 @@ def test_weather_tracks_season_parallax_time_and_rain(probe: Path) -> None:
     assert summer == clear
 
 
-def test_sail_updates_when_rules_change_without_animation(probe: Path) -> None:
-    original, changed, restored = run(probe, "sail").splitlines()
+def test_sail_tracks_the_seal_and_furls_reversibly(probe: Path) -> None:
+    original, changed, restored, rising, raised, falling, down = run(probe, "sail").splitlines()
+    assert len({original, rising, raised}) == 3
+    assert rising == falling
+    assert down == original
     assert changed != original
     assert restored == original
 

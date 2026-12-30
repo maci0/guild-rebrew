@@ -40,7 +40,8 @@ static struct {
 	float hole;      /* 0 to 1 */
 	float hole_left; /* seconds */
 	float spin;      /* seconds since it opened */
-	float dragon;    /* seconds until it comes, below 0 while it flies */
+	int summoned;
+	float dragon; /* seconds until it comes, below 0 while it flies */
 } hv;
 
 /* ---- The fall ---- */
@@ -330,6 +331,13 @@ static void dragon_wing(Gfx* g, float flap, u32 skin, u32 bone)
 	gfx_pen(g, 1.3f, 0.9f, 0.3f, bone);
 }
 
+void heavens_dragon(void)
+{
+	hv.summoned = 1;
+	hv.dragon = -0.01f;
+	sound_play(SOUND_DRAGON, 0.55f, 0.75f);
+}
+
 static void dragon(Gfx* g)
 {
 	/* It flies from the right to the left and passes before the moon. */
@@ -344,15 +352,26 @@ static void dragon(Gfx* g)
 	Matrix keep = g->m;
 	int i;
 
-	if (t <= 0 || sc.now.night < 0.7f || sc.rain > 0.3f) {
+	if (t <= 0 || (!hv.summoned && (sc.now.night < 0.7f || sc.rain > 0.3f))) {
 		return;
 	}
-	x = sc.lamp_x + 330 - t * 66;
-	y = sc.lamp_y - 4 + 13 * (float) sin(t * 0.9f);
+	if (hv.summoned) {
+		float rise = smooth(clampf(t / 1.8f, 0, 1));
+		x = 1156 - t * 66;
+		y = 276 - 75 * rise + 10 * (float) sin(t * 1.8f);
+		s = 0.28f + 0.64f * rise;
+	}
+	else {
+		x = sc.lamp_x + 330 - t * 66;
+		y = sc.lamp_y - 4 + 13 * (float) sin(t * 0.9f);
+	}
 	if (!seen(g, x - 100, y - 60, 180, 120)) {
 		return;
 	}
 	c = color_mix(HEX(0x070a18), sc.now.sky[1], 0.12f);
+	if (hv.summoned) {
+		c = color_mix(HEX(0x742318), c, sc.now.night);
+	}
 	rim = color_mix(c, HEX(0xb9c6e6), 0.34f);
 	flap = (float) sin(t * 5.4f);
 	wag = (float) sin(t * 3);
@@ -421,6 +440,9 @@ static void dragon(Gfx* g)
 	dragon_wing(g, flap, color_mix(c, sc.now.sky[1], 0.08f), color_mix(c, rim, 0.3f));
 	g->m = keep;
 	/* Now and then it breathes fire. */
+	if (hv.summoned) {
+		t += 3.8f;
+	}
 	if (t > 6.2f && t < 7.8f) {
 		float a = (float) sin((t - 6.2f) / 1.6f * PI);
 		float mx = x - 39 * s;
@@ -712,6 +734,7 @@ int heavens_step(float step)
 	hv.dragon -= step;
 	if (hv.dragon < -13) {
 		hv.dragon = 34;
+		hv.summoned = 0;
 	}
 	hv.spin += step;
 	if (hv.hole_left > 0) {
@@ -731,6 +754,8 @@ void heavens_free(void)
 	image_free(&hv.space);
 	image_free(&hv.comet);
 	hv.comet_zoom = 0;
+	hv.summoned = 0;
+	hv.dragon = 0;
 	free(hv.bend);
 	free(hv.under);
 	hv.bend = 0;

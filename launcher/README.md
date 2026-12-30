@@ -20,7 +20,9 @@ Never modifies game EXEs: starts suspended, verifies expected bytes at every pat
 
 With motion enabled, look for the hand cursor. Trace a wake through the river or click to send out ripples. The green-headed mallard quacks twice, the swans honk, and the heron startles a fish. Click the ferry to hurry the oarsman, the crane to work the hoist, or the windmill to give its sails a gust.
 
-The ship's sail, the gate banner and the flag above it set off fireworks in your coat of arms' colors. The church bells scatter the doves.
+Click the merchant ship to gather its striped sail against the yard. Click again to let it down. The reeds hide butterflies by day and fireflies by night.
+
+Try the cat on the red roof, a smoking chimney, the clock face or the distant castle. The church bells scatter the doves. The gate spills coins, while its banner and the flag above it set off fireworks in your coat of arms' colors.
 
 ## Build and test
 
