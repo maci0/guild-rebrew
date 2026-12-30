@@ -200,7 +200,7 @@ static void draw_band(void* data, int i)
 	}
 }
 
-static void pass(const Gfx* g, const Arms* arms, int top, int low, void (*draw)(Gfx* g, const Arms* arms))
+static void pass(const Gfx* g, const Arms* arms, int top, int low, int units, void (*draw)(Gfx* g, const Arms* arms))
 {
 	Pass p;
 
@@ -208,7 +208,7 @@ static void pass(const Gfx* g, const Arms* arms, int top, int low, void (*draw)(
 	p.arms = arms;
 	p.top = top > g->clip.y0 ? top : g->clip.y0;
 	p.low = low < g->clip.y1 ? low : g->clip.y1;
-	p.band = (int) (24 * sc.zoom);
+	p.band = (int) (units * sc.zoom);
 	p.draw = draw;
 	if (p.low > p.top && g->clip.x1 > g->clip.x0) {
 		gfx_each(draw_band, &p, (p.low - p.top + p.band - 1) / p.band);
@@ -223,9 +223,10 @@ void scene_live(Gfx* g, const Arms* arms)
 	life_ready(arms);
 	heavens_ready();
 	/* The water mirrors the finished land, and what floats covers both. */
-	pass(g, arms, 0, shore, draw_land);
-	pass(g, arms, shore, g->im->h, draw_water);
-	pass(g, arms, 0, g->im->h, draw_river);
+	pass(g, arms, 0, shore, 24, draw_land);
+	pass(g, arms, shore, g->im->h, 24, draw_water);
+	/* Wider bands repeat less work for moving objects spanning several rows. */
+	pass(g, arms, 0, g->im->h, 48, draw_river);
 	heavens_lens(g);
 }
 

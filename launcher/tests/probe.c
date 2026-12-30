@@ -4,11 +4,12 @@
  *   probe blend              the fast mixing of rows against its formula
  *   probe jpeg FILE half     the size of the picture and its samples, or "damaged"
  *   probe sound              level of each sound, of silence and of all together
- *   probe frames COUNT HOUR  CPU time to step and draw COUNT animated frames at 1200 by 720
+ *   probe frames COUNT HOUR [SEASON]  CPU time for animated 1200 by 720 frames
  *
  * The linker sends the calls of the text functions through __wrap_ versions, which note where text stands. */
 #include "../src/art.h"
 #include "../src/jpeg.h"
+#include "../src/scene.h"
 #include "../src/sound.h"
 #include "../src/text.h"
 #include "../src/ui.h"
@@ -337,7 +338,7 @@ static void sound(void)
 	free(data);
 }
 
-static int frames(int count, float hour)
+static int frames(int count, float hour, int season)
 {
 	Image frame = {0, 0, 0};
 	u32 size;
@@ -349,7 +350,7 @@ static int frames(int count, float hour)
 	int i;
 
 	ui_init();
-	if (count < 1 || !text_load(fonts, size) || !image_new(&frame, 1200, 720)) {
+	if (count < 1 || season < SPRING || season > WINTER || !text_load(fonts, size) || !image_new(&frame, 1200, 720)) {
 		return 2;
 	}
 	town = load("res/town.bin", &size);
@@ -358,6 +359,7 @@ static int frames(int count, float hour)
 	}
 	ui.motion = 1;
 	ui.hour = hour;
+	ui.season = season;
 	set_games(1);
 	settle(&frame);
 	start = clock();
@@ -395,11 +397,11 @@ int main(int argc, char** argv)
 	else if (!strcmp(what, "sound")) {
 		sound();
 	}
-	else if (!strcmp(what, "frames") && argc == 4) {
-		return frames(atoi(argv[2]), (float) atof(argv[3]));
+	else if (!strcmp(what, "frames") && (argc == 4 || argc == 5)) {
+		return frames(atoi(argv[2]), (float) atof(argv[3]), argc == 5 ? atoi(argv[4]) : SUMMER);
 	}
 	else {
-		fprintf(stderr, "usage: probe layout | blend | jpeg FILE 0|1 | sound | frames COUNT HOUR\n");
+		fprintf(stderr, "usage: probe layout | blend | jpeg FILE 0|1 | sound | frames COUNT HOUR [SEASON]\n");
 		return 2;
 	}
 	return 0;
