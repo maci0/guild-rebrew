@@ -247,6 +247,10 @@ static u32 mixed(u32 to, u32 from, u32 share)
 static void blend(void)
 {
 	static const float shares[4] = {1, 0.5f, 0.13f, 0.996f};
+	u32 ramp[256];
+	u32 result[256];
+	Image row = {256, 1, ramp};
+	Image out = {256, 1, result};
 	Image to = {0, 0, 0};
 	Image from = {0, 0, 0};
 	u32 state = 1400;
@@ -254,6 +258,22 @@ static void blend(void)
 	int round;
 	int i;
 
+	/* Cross every source alpha with every global weight. Different channel
+	 * values expose swaps and carries between the packed pairs. */
+	for (i = 0; i < 256; i++) {
+		u32 a = (u32) i;
+
+		ramp[i] = a << 24 | (a / 2) << 16 | a << 8 | a / 3;
+	}
+	for (round = 0; round <= 256; round++) {
+		for (i = 0; i < 256; i++) {
+			result[i] = 0xeb953a76u;
+		}
+		image_blend(&out, &row, 0, 0, 0, (float) round / 256);
+		for (i = 0; i < 256; i++) {
+			wrong += result[i] != mixed(0xeb953a76u, ramp[i], (u32) round);
+		}
+	}
 	image_new(&to, 61, 40);
 	image_new(&from, 53, 37);
 	for (round = 0; round < 64; round++) {

@@ -87,23 +87,26 @@ static u32 over(u32 d, u32 s, u32 a)
 #define PIXEL_INLINE
 #endif
 
+/* Move red and blue to the upper bytes before multiplying, then take
+ * the high half of each product. Green and alpha use bits 8..15. */
+static PIXEL_INLINE __m128i scale_four(__m128i pixels, __m128i factor)
+{
+	__m128i rb = _mm_mulhi_epu16(_mm_slli_epi16(pixels, 8), factor);
+	__m128i ag = _mm_mullo_epi16(_mm_srli_epi16(pixels, 8), factor);
+
+	return _mm_or_si128(rb, _mm_slli_epi16(_mm_srli_epi16(ag, 8), 8));
+}
+
 static PIXEL_INLINE void over_four(u32* d, __m128i c)
 {
 	const __m128i zero = _mm_setzero_si128();
-	const __m128i whole = _mm_set1_epi16(256);
-	__m128i to, low, high, keep_low, keep_high;
+	__m128i inverse = _mm_xor_si128(c, _mm_cmpeq_epi8(zero, zero));
+	__m128i keep = _mm_add_epi32(_mm_srli_epi32(inverse, 24), _mm_srli_epi32(inverse, 31));
+	__m128i to = _mm_loadu_si128((const __m128i*) d);
 
-	/* 256 less the alpha, which counts from 0 to 256. */
-	low = _mm_unpacklo_epi8(c, zero);
-	high = _mm_unpackhi_epi8(c, zero);
-	keep_low = _mm_shufflehi_epi16(_mm_shufflelo_epi16(low, 0xff), 0xff);
-	keep_high = _mm_shufflehi_epi16(_mm_shufflelo_epi16(high, 0xff), 0xff);
-	keep_low = _mm_sub_epi16(whole, _mm_add_epi16(keep_low, _mm_srli_epi16(keep_low, 7)));
-	keep_high = _mm_sub_epi16(whole, _mm_add_epi16(keep_high, _mm_srli_epi16(keep_high, 7)));
-	to = _mm_loadu_si128((const __m128i*) d);
-	low = _mm_srli_epi16(_mm_mullo_epi16(_mm_unpacklo_epi8(to, zero), keep_low), 8);
-	high = _mm_srli_epi16(_mm_mullo_epi16(_mm_unpackhi_epi8(to, zero), keep_high), 8);
-	_mm_storeu_si128((__m128i*) d, _mm_add_epi32(c, _mm_packus_epi16(low, high)));
+	/* Expand inverse alpha from 0..255 to 0..256 for both channel pairs. */
+	keep = _mm_or_si128(keep, _mm_slli_epi32(keep, 16));
+	_mm_storeu_si128((__m128i*) d, _mm_add_epi32(c, scale_four(to, keep)));
 }
 
 /* over() for a row, four pixels at a time. */
@@ -116,8 +119,6 @@ static void blend_row(u32* d, const u32* s, int n, u32 a)
 
 	for (i = 0; i + 4 <= n; i += 4) {
 		__m128i c = _mm_loadu_si128((const __m128i*) (s + i));
-		__m128i low;
-		__m128i high;
 
 		if (a == 256 && (_mm_movemask_epi8(_mm_cmpeq_epi8(c, ones)) & 0x8888) == 0x8888) {
 			_mm_storeu_si128((__m128i*) (d + i), c);
@@ -127,9 +128,7 @@ static void blend_row(u32* d, const u32* s, int n, u32 a)
 			continue;
 		}
 		if (a != 256) {
-			low = _mm_srli_epi16(_mm_mullo_epi16(_mm_unpacklo_epi8(c, zero), share), 8);
-			high = _mm_srli_epi16(_mm_mullo_epi16(_mm_unpackhi_epi8(c, zero), share), 8);
-			c = _mm_packus_epi16(low, high);
+			c = scale_four(c, share);
 		}
 		over_four(d + i, c);
 	}
