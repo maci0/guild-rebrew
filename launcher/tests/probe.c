@@ -760,11 +760,18 @@ static int reflected_rows(Image* whole, Image* strips)
 		fx_touch(638, 718, 0.05f);
 		fx_touch(1190, 718, -2);
 		fx_step(0.02f);
+		/* A resize between wake ticks must rescale the displacement. */
+		sc.zoom = 0.625f;
+		fx_ready(750);
+		sc.zoom = 1;
 		fx_ready(whole->w);
 		g.im = whole;
 		g.clip.x0 = 0;
 		g.clip.x1 = whole->w;
 		fx_water(&g);
+		/* Force a fresh calculation at the final size without moving the water. */
+		fx_touch(638, 718, 0);
+		fx_ready(strips->w);
 		g.im = strips;
 		for (x = 0; x < strips->w; x += width) {
 			g.clip.x0 = x;

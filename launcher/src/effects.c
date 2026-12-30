@@ -65,7 +65,7 @@ static struct {
 	int wave_phase;
 	u32 rain_seed;
 	unsigned char stirred[POOL_H];
-	int water_bounds_dirty;
+	int ripples_dirty;
 	int water_left[POOL_H];
 	int water_right[POOL_H];
 	/* Fireworks. */
@@ -640,41 +640,95 @@ static int pixel_at_cell(int width, int value)
 	return left;
 }
 
-/* Any nonzero input to the slope calculation can disturb these four cells. */
-static int water_disturbed(const float* row, int x)
-{
-	__m128i left = _mm_loadu_si128((const __m128i*) (row + x - 1));
-	__m128i right = _mm_loadu_si128((const __m128i*) (row + x + 1));
-	__m128i above = _mm_loadu_si128((const __m128i*) (row + x - POOL_W));
-	__m128i below = _mm_loadu_si128((const __m128i*) (row + x + POOL_W));
-	__m128i bits = _mm_or_si128(_mm_or_si128(left, right), _mm_or_si128(above, below));
+/* Between wake ticks, reuse the slopes until a touch or resize. The wave
+ * and reflected scene still move every frame. Signed shorts cover the full
+ * window and the light range even before the final clamps. */
+typedef struct {
+	short offset;
+	short light;
+} Ripple;
 
-	return _mm_movemask_epi8(_mm_cmpeq_epi32(_mm_and_si128(bits, _mm_set1_epi32(0x7fffffff)), _mm_setzero_si128())) !=
-		   0xffff;
+static Ripple ripple[POOL_H][POOL_W];
+
+#ifdef _MSC_VER
+/* Match the Windows renderer's unrounded slopes and factored bend. */
+static __forceinline __m128i ripple_pair(__m128 right, __m128 left, __m128 below, __m128 above, __m128d bend)
+{
+	__m128d dx = _mm_sub_pd(_mm_cvtps_pd(right), _mm_cvtps_pd(left));
+	__m128d dy = _mm_sub_pd(_mm_cvtps_pd(below), _mm_cvtps_pd(above));
+	__m128d offset = _mm_mul_pd(_mm_add_pd(_mm_mul_pd(dx, _mm_set1_pd(2.4f)), dy), bend);
+	__m128d light = _mm_mul_pd(_mm_sub_pd(dy, _mm_mul_pd(dx, _mm_set1_pd(0.5))), _mm_set1_pd(105));
+
+	return _mm_unpacklo_epi32(_mm_cvttpd_epi32(offset), _mm_cvttpd_epi32(light));
+}
+#endif
+
+#define ROWS_PER_JOB 13
+
+static void water_rows(void* data, int job)
+{
+	int width = *(const int*) data;
+	int start = 1 + job * ROWS_PER_JOB;
+	int y;
+#ifdef _MSC_VER
+	__m128d bend = _mm_cvtps_pd(_mm_set1_ps(2.2f * sc.zoom));
+#else
+	__m128 bend = _mm_set1_ps(2.2f * sc.zoom);
+#endif
+
+	for (y = start; y < start + ROWS_PER_JOB && y < POOL_H - 1; y++) {
+		const float* row = fx.pool[fx.front][y];
+		int first = POOL_W - 1;
+		int last = 1;
+		int x;
+
+		if (!fx.stirred[y]) {
+			continue;
+		}
+		/* Four cells at a time across the 400 interior columns. */
+		for (x = 1; x < POOL_W - 1; x += 4) {
+			__m128 left = _mm_loadu_ps(row + x - 1);
+			__m128 right = _mm_loadu_ps(row + x + 1);
+			__m128 above = _mm_loadu_ps(fx.pool[fx.front][y - 1] + x);
+			__m128 below = _mm_loadu_ps(fx.pool[fx.front][y + 1] + x);
+#ifdef _MSC_VER
+			__m128i low = ripple_pair(right, left, below, above, bend);
+			__m128i high = ripple_pair(
+				_mm_movehl_ps(right, right),
+				_mm_movehl_ps(left, left),
+				_mm_movehl_ps(below, below),
+				_mm_movehl_ps(above, above),
+				bend
+			);
+#else
+			__m128 dx = _mm_sub_ps(right, left);
+			__m128 dy = _mm_sub_ps(below, above);
+			__m128i offset =
+				_mm_cvttps_epi32(_mm_add_ps(_mm_mul_ps(_mm_mul_ps(dx, bend), _mm_set1_ps(2.4f)), _mm_mul_ps(dy, bend)));
+			__m128i light =
+				_mm_cvttps_epi32(_mm_mul_ps(_mm_sub_ps(dy, _mm_mul_ps(dx, _mm_set1_ps(0.5f))), _mm_set1_ps(105)));
+			__m128i low = _mm_unpacklo_epi32(offset, light);
+			__m128i high = _mm_unpackhi_epi32(offset, light);
+#endif
+			__m128i values = _mm_packs_epi32(low, high);
+
+			_mm_storeu_si128((__m128i*) (ripple[y] + x), values);
+			if (_mm_movemask_epi8(_mm_cmpeq_epi32(values, _mm_setzero_si128())) != 0xffff) {
+				if (x < first) {
+					first = x;
+				}
+				last = x + 4;
+			}
+		}
+		fx.water_left[y] = pixel_at_cell(width, first);
+		fx.water_right[y] = pixel_at_cell(width, last > first ? last : first);
+	}
 }
 
-static void water_bounds(int width)
+static void prepare_ripples(int width)
 {
-	int y;
-
-	for (y = 1; y < POOL_H - 1; y++) {
-		int first = 1;
-		int last = POOL_W - 1;
-
-		if (fx.stirred[y]) {
-			const float* row = fx.pool[fx.front][y];
-
-			while (first < last && !water_disturbed(row, first)) {
-				first += 4;
-			}
-			while (last > first && !water_disturbed(row, last - 4)) {
-				last -= 4;
-			}
-			fx.water_left[y] = pixel_at_cell(width, first);
-			fx.water_right[y] = pixel_at_cell(width, last);
-		}
-	}
-	fx.water_bounds_dirty = 0;
+	gfx_each(water_rows, &width, (POOL_H - 2 + ROWS_PER_JOB - 1) / ROWS_PER_JOB);
+	fx.ripples_dirty = 0;
 }
 
 static void place_aurora(int width);
@@ -692,8 +746,8 @@ void fx_ready(int width)
 	place_flakes(sc.seconds);
 	place_drops(sc.seconds);
 	if (zoom == sc.zoom && width == last_width) {
-		if (fx.water_bounds_dirty) {
-			water_bounds(width);
+		if (fx.ripples_dirty) {
+			prepare_ripples(width);
 		}
 		return;
 	}
@@ -705,7 +759,7 @@ void fx_ready(int width)
 		cell[i] = (u16) (c > POOL_W - 2 ? POOL_W - 2 : c);
 		cell_end[cell[i]] = i + 1;
 	}
-	water_bounds(width);
+	prepare_ripples(width);
 	for (i = 0; i < 256; i++) {
 		float t = (float) i / 255;
 
@@ -739,7 +793,7 @@ void fx_touch(float x, float y, float force)
 		}
 		fx.stirred[cy + j] = 1;
 	}
-	fx.water_bounds_dirty = 1;
+	fx.ripples_dirty = 1;
 }
 
 void fx_splash(float x, float y)
@@ -809,7 +863,7 @@ static void move_water(void)
 	}
 	memcpy(fx.stirred, next, sizeof(next));
 	fx.front = !fx.front;
-	fx.water_bounds_dirty = 1;
+	fx.ripples_dirty = 1;
 }
 
 static u32 mean(u32 a, u32 b)
@@ -972,7 +1026,6 @@ void fx_water(Gfx* g)
 	int w = im->w;
 	u32 deep = color_mul(HEX(0x2f5560), color_mix(sc.now.light, HEX(0xffffff), 0.1f));
 	u32 shine = color_mix(sc.now.sky[3], HEX(0xffffff), 0.35f);
-	float bend = 2.2f * sc.zoom;
 	int y;
 	int x;
 
@@ -995,7 +1048,7 @@ void fx_water(Gfx* g)
 		int band = (int) (clampf(crest - 0.9f, 0, 1) * 90 * (1 - depth * 0.3f));
 		int cy = (int) d + 1;
 		int live;
-		const float* row;
+		const Ripple* row;
 		u32* o = im->px + y * w;
 		int a0;
 		int a1;
@@ -1017,7 +1070,7 @@ void fx_water(Gfx* g)
 
 		cy = cy > POOL_H - 2 ? POOL_H - 2 : cy;
 		live = fx.stirred[cy];
-		row = fx.pool[fx.front][cy];
+		row = ripple[cy];
 		trb = (deep & 0x00ff00ffu) * (u32) tint;
 		tgg = (deep >> 8 & 0xffu) * (u32) tint;
 		from -= reach;
@@ -1063,15 +1116,12 @@ void fx_water(Gfx* g)
 			limit = x < skip_start ? skip_start : g->clip.x1;
 			if (live) {
 				int column = cell[x < 4096 ? x : 4095];
-				const float* p = row + column;
-				float dx = p[1] - p[-1];
-				float dy = p[POOL_W] - p[-POOL_W];
 
 				if (cell_end[column] < limit && cell_end[column] > x) {
 					limit = cell_end[column];
 				}
-				offset += (int) (dx * bend * 2.4f + dy * bend);
-				light += (int) ((dy - dx * 0.5f) * 105);
+				offset += row[column].offset;
+				light += row[column].light;
 			}
 			/* A displaced cell or an incomplete vector needs individual samples. */
 			if (offset != shift || x < left_end || limit > middle_end) {
