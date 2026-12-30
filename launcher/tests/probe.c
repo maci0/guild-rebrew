@@ -280,8 +280,10 @@ static void blend(void)
 		float share = shares[round % 4];
 		u32 a = (u32) (share * 256 + 0.5f);
 		u32 before[61 * 40];
+		Image back = {61, 40, before};
 		int x = round % 11 - 3;
 		int y = round % 7 - 2;
+		Box clip = box_make(round % 6, round % 4, 61 - round % 9, 40 - round % 5);
 
 		for (i = 0; i < to.w * to.h; i++) {
 			to.px[i] = 0xff000000u | (rnd(&state) & 0xffffffu);
@@ -303,6 +305,24 @@ static void blend(void)
 
 			wrong += to.px[i] != (inside ? mixed(before[i], from.px[fy * from.w + fx], a) : before[i]);
 		}
+		/* The unrolled part can end before, within or after this band. */
+		from.h = round % 38;
+		image_clear(&to, 0);
+		image_compose(&to, &back, &from, x, y, clip);
+		for (i = 0; i < to.w * to.h; i++) {
+			int col = i % to.w;
+			int row = i / to.w;
+			int fx = col - x;
+			int fy = row - y;
+			int inside = fx >= 0 && fx < from.w && fy >= 0 && fy < from.h;
+			u32 expected = inside ? mixed(before[i], from.px[fy * from.w + fx], 256) : before[i];
+
+			if (col < clip.x0 || col >= clip.x1 || row < clip.y0 || row >= clip.y1) {
+				expected = 0;
+			}
+			wrong += to.px[i] != expected;
+		}
+		from.h = 37;
 	}
 	printf("%d\n", wrong);
 }

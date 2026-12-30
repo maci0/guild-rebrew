@@ -78,6 +78,9 @@ void image_clear(Image* im, u32 color);
 void image_copy(Image* to, const Image* from, const Box* area);
 void image_blend(Image* to, const Image* from, int x, int y, const Box* clip, float alpha);
 
+/* Composite over a separate background. The rows must fit both back and to. */
+void image_compose(Image* to, const Image* back, const Image* front, int x, int y, Box rows);
+
 /* Blend premultiplied pixels into an already clipped span. */
 void image_over_span(u32* to, const u32* from, int width);
 

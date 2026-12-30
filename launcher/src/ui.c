@@ -1356,14 +1356,15 @@ typedef struct {
 static void compose(void* data, Box rows)
 {
 	const Compose* c = (const Compose*) data;
+	Image sheet = u.sheet;
 
-	image_copy(c->frame, &u.stage, &rows);
+	if (c->y + sheet.h > c->edge) {
+		sheet.h = c->edge - c->y;
+	}
+	image_compose(c->frame, &u.stage, &sheet, c->x, c->y, rows);
 	rows.y1 = rows.y1 < c->edge ? rows.y1 : c->edge;
-	if (rows.y1 > rows.y0) {
-		image_blend(c->frame, &u.sheet, c->x, c->y, &rows, 1);
-		if (c->gloom >= 0.04f) {
-			candle(c->frame, &rows, c->x, c->y, c->gloom);
-		}
+	if (rows.y1 > rows.y0 && c->gloom >= 0.04f) {
+		candle(c->frame, &rows, c->x, c->y, c->gloom);
 	}
 	/* The first 48 units contain the entire button row, including the focus ring. */
 	if (c->controls && !rows.y0 && rows.x1 > 1000 * u.zoom) {

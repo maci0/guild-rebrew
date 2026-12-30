@@ -97,7 +97,7 @@ static PIXEL_INLINE __m128i scale_four(__m128i pixels, __m128i factor)
 	return _mm_or_si128(rb, _mm_slli_epi16(_mm_srli_epi16(ag, 8), 8));
 }
 
-static PIXEL_INLINE void over_four(u32* d, __m128i c)
+static PIXEL_INLINE __m128i over_four(const u32* d, __m128i c)
 {
 	const __m128i zero = _mm_setzero_si128();
 	__m128i inverse = _mm_xor_si128(c, _mm_cmpeq_epi8(zero, zero));
@@ -106,7 +106,7 @@ static PIXEL_INLINE void over_four(u32* d, __m128i c)
 
 	/* Expand inverse alpha from 0..255 to 0..256 for both channel pairs. */
 	keep = _mm_or_si128(keep, _mm_slli_epi32(keep, 16));
-	_mm_storeu_si128((__m128i*) d, _mm_add_epi32(c, scale_four(to, keep)));
+	return _mm_add_epi32(c, scale_four(to, keep));
 }
 
 /* over() for a row, four pixels at a time. */
@@ -130,7 +130,7 @@ static void blend_row(u32* d, const u32* s, int n, u32 a)
 		if (a != 256) {
 			c = scale_four(c, share);
 		}
-		over_four(d + i, c);
+		_mm_storeu_si128((__m128i*) (d + i), over_four(d + i, c));
 	}
 	for (; i < n; i++) {
 		if (s[i]) {
@@ -153,6 +153,48 @@ void image_blend(Image* to, const Image* from, int x, int y, const Box* clip, fl
 	}
 	for (j = b.y0; j < b.y1; j++) {
 		blend_row(to->px + j * to->w + b.x0, from->px + (j - y) * from->w - x + b.x0, b.x1 - b.x0, a);
+	}
+}
+
+void image_compose(Image* to, const Image* back, const Image* front, int x, int y, Box rows)
+{
+	const __m128i zero = _mm_setzero_si128();
+	const __m128i ones = _mm_cmpeq_epi8(zero, zero);
+	Box b = box_cut(rows, box_make(x, y, x + front->w, y + front->h));
+	int j;
+
+	if (box_empty(&b)) {
+		image_copy(to, back, &rows);
+		return;
+	}
+	for (j = rows.y0; j < rows.y1; j++) {
+		u32* d = to->px + j * to->w;
+		const u32* under = back->px + j * back->w;
+		const u32* s;
+		int i;
+
+		if (j < b.y0 || j >= b.y1) {
+			memcpy(d + rows.x0, under + rows.x0, (size_t) (rows.x1 - rows.x0) * sizeof(u32));
+			continue;
+		}
+		if (rows.x0 < b.x0) {
+			memcpy(d + rows.x0, under + rows.x0, (size_t) (b.x0 - rows.x0) * sizeof(u32));
+		}
+		s = front->px + (j - y) * front->w + (b.x0 - x);
+		for (i = b.x0; i + 4 <= b.x1; i += 4, s += 4) {
+			__m128i c = _mm_loadu_si128((const __m128i*) s);
+
+			if ((_mm_movemask_epi8(_mm_cmpeq_epi8(c, ones)) & 0x8888) != 0x8888) {
+				c = over_four(under + i, c);
+			}
+			_mm_storeu_si128((__m128i*) (d + i), c);
+		}
+		for (; i < b.x1; i++, s++) {
+			d[i] = over(under[i], *s, 256);
+		}
+		if (rows.x1 > b.x1) {
+			memcpy(d + b.x1, under + b.x1, (size_t) (rows.x1 - b.x1) * sizeof(u32));
+		}
 	}
 }
 
@@ -1354,7 +1396,7 @@ static void fill_radial_band(Gfx* g, Box b, float ox, float oy, float scale, u32
 						if (_mm_movemask_epi8(_mm_cmpeq_epi32(c, _mm_setzero_si128()))) {
 							break;
 						}
-						over_four(d + x, c);
+						_mm_storeu_si128((__m128i*) (d + x), over_four(d + x, c));
 						x += 4;
 					} while (x + 4 <= w && no_edges(row + x));
 					if (x == w) {
