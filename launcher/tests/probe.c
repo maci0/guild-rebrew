@@ -501,21 +501,23 @@ static int present(void)
 typedef struct {
 	Image stage;
 	Image copy;
-	Box clip;
-	int next;
+	Box clip[2];
+	int next[2];
 } Bands;
 
 /* The portable runner executes jobs in index order. */
 static void copy_band(void* data, Box rows)
 {
 	Bands* b = (Bands*) data;
+	int k = rows.x0 == b->clip[0].x0 ? 0 : 1;
+	const Box* clip = b->clip + k;
 
-	if (rows.x0 != b->clip.x0 || rows.x1 != b->clip.x1 || rows.y0 != b->next || rows.y1 <= rows.y0 ||
-		rows.y1 > b->clip.y1) {
+	if (rows.x0 != clip->x0 || rows.x1 != clip->x1 || rows.y0 != b->next[k] || rows.y1 <= rows.y0 ||
+		rows.y1 > clip->y1) {
 		exit(1);
 	}
 	image_copy(&b->copy, &b->stage, &rows);
-	b->next = rows.y1;
+	b->next[k] = rows.y1;
 }
 
 static int bands(void)
@@ -533,16 +535,28 @@ static int bands(void)
 	scene_paint(1, 14, WINTER);
 	scene_step(0, 0);
 	gfx_begin(&g, &b.stage, 1);
-	for (i = 0; i < 2; i++) {
-		if (i) {
-			scene_hole();
-			scene_step(1, 0);
-			gfx_clip(&g, 603, 19, 585, 678);
+	for (i = 0; i < 4; i++) {
+		/* A full frame, two tall clips, then a water-only clip paired with sky. */
+		if (i == 1) {
+			g.clip = box_make(616, 0, 1200, 720);
+			b.clip[1] = box_make(0, 0, 48, 720);
 		}
-		b.clip = g.clip;
-		b.next = b.clip.y0;
-		scene_live(&g, &arms, 1, copy_band, &b);
-		if (b.next != b.clip.y1 || memcmp(b.stage.px, b.copy.px, b.stage.w * b.stage.h * sizeof(u32)) != 0) {
+		if (i == 2) {
+			g.clip = box_make(510, 580, 618, 720);
+			b.clip[1] = box_make(48, 0, 618, 42);
+		}
+		if (i == 3) {
+			scene_hole();
+			g.clip = box_make(603, 19, 1188, 697);
+			b.clip[1] = box_make(0, 0, 48, 720);
+		}
+		scene_step(i == 3 ? 1.0f : 0.02f, 0);
+		b.clip[0] = g.clip;
+		b.next[0] = b.clip[0].y0;
+		b.next[1] = b.clip[1].y0;
+		scene_live(&g, i ? &b.clip[1] : 0, &arms, 1, copy_band, &b);
+		if (b.next[0] != b.clip[0].y1 || b.next[1] != b.clip[1].y1 || memcmp(&g.clip, &b.clip[0], sizeof(Box)) != 0 ||
+			memcmp(b.stage.px, b.copy.px, b.stage.w * b.stage.h * sizeof(u32)) != 0) {
 			return 1;
 		}
 	}
@@ -655,7 +669,7 @@ static int sail(void)
 
 		arms_make(&arms, i == 1 ? 1u : 0u);
 		image_clear(&frame, 0);
-		scene_live(&g, &arms, 1, 0, 0);
+		scene_live(&g, 0, &arms, 1, 0, 0);
 		printf("%08lx\n", (unsigned long) checksum(&frame));
 	}
 	gfx_end(&g);

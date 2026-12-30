@@ -1268,6 +1268,7 @@ typedef struct {
 	Image* frame;
 	int x;
 	int y;
+	int controls;
 	int edge; /* the charter is not unrolled below */
 } Compose;
 
@@ -1280,6 +1281,15 @@ static void compose(void* data, Box rows)
 	if (rows.y1 > rows.y0) {
 		image_blend(c->frame, &u.sheet, c->x, c->y, &rows, 1);
 		candle(c->frame, &rows, c->x, c->y);
+	}
+	/* The first 48 units contain the entire button row, including the focus ring. */
+	if (c->controls && !rows.y0 && rows.x1 > 1000 * u.zoom) {
+		Gfx g;
+
+		gfx_begin(&g, c->frame, u.zoom);
+		g.clip = rows;
+		draw_top(&g);
+		gfx_end(&g);
 	}
 }
 
@@ -1295,12 +1305,15 @@ static float fall_time(void)
 
 void ui_paint(Image* frame)
 {
-	Box part[5];
+	Box part[3];
+	Box left;
+	Box top;
+	const Box* side[3] = {0, 0, 0};
 	int parts = 0;
 	int i;
 	float z = u.zoom;
 	float hour = (float) fmod(ui.hour + u.shift, 24);
-	int sparkles = ui.motion && fx_over_alive();
+	int sparkles = fx_over_alive();
 	float open = u.intro >= 0 && u.intro < UNROLL ? 1 - u.intro / UNROLL : 0;
 	float edge_y = SCENE_H;
 	int ox = 0;
@@ -1330,7 +1343,7 @@ void ui_paint(Image* frame)
 			scene_fall_open();
 		}
 		gfx_begin(&s, &u.stage, z);
-		scene_live(&s, &u.arms, 1, 0, 0);
+		scene_live(&s, 0, &u.arms, 1, 0, 0);
 		gfx_end(&s);
 		/* It starts at rest, rushes and settles. */
 		t = t * t * t * (t * (6 * t - 15) + 10);
@@ -1361,11 +1374,14 @@ void ui_paint(Image* frame)
 		u.all_old = 0;
 	}
 	else {
-		/* Only the town and the seal move. */
+		/* Draw the left edge with the town, then the top edge with the seal.
+		 * The bottom strip overlaps both pairs and samples their reflections. */
+		left = box_make(0, 0, (int) (48 * z), frame->h);
+		top = box_make(left.x1, 0, (int) (618 * z), (int) (42 * z));
+		side[0] = &left;
+		side[1] = &top;
 		part[parts++] = box_make((int) (616 * z), 0, frame->w, frame->h);
 		part[parts++] = box_make((int) (510 * z), (int) (506 * z), (int) (618 * z), frame->h);
-		part[parts++] = box_make(0, 0, (int) (618 * z), (int) (42 * z));
-		part[parts++] = box_make(0, (int) (40 * z), (int) (48 * z), frame->h);
 		part[parts++] = box_make((int) (46 * z), (int) (682 * z), (int) (512 * z), frame->h);
 	}
 	for (i = 0; i < parts; i++) {
@@ -1377,13 +1393,14 @@ void ui_paint(Image* frame)
 			u.intro >= 0 || u.shake > 0 ||
 			((float) part[i].x0 < 712 * z && (float) part[i].x1 > 496 * z && (float) part[i].y1 > 496 * z);
 
+		c.controls = !sparkles && !open;
 		c.frame = frame;
 		c.x = (int) (SHEET_X * z) + ox;
 		c.y = (int) (SHEET_Y * z) + oy;
 		c.edge = (int) (edge_y * z);
 		gfx_begin(&s, &u.stage, z);
 		s.clip = box_cut(part[i], box_make(0, 0, u.stage.w, u.stage.h));
-		scene_live(&s, &u.arms, i == 0, compose, &c);
+		scene_live(&s, side[i], &u.arms, i == 0, compose, &c);
 		gfx_end(&s);
 		gfx_begin(&g, frame, z);
 		g.clip = part[i];
@@ -1419,7 +1436,9 @@ void ui_paint(Image* frame)
 			g.m = keep;
 		}
 		fx_over(&g);
-		draw_top(&g);
+		if (!c.controls) {
+			draw_top(&g);
+		}
 		gfx_end(&g);
 	}
 }

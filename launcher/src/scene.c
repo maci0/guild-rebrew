@@ -161,15 +161,16 @@ static void layer(Gfx* g, int i)
 }
 
 /* Each band owns its path and coverage buffers until the pass joins. */
-#define CACHED_BANDS 32
+#define CACHED_BANDS 48
 static Gfx band_gfx[CACHED_BANDS];
 
 typedef struct {
 	const Gfx* g;
 	const Arms* arms;
 	int band; /* rows */
-	int top;
-	int low;
+	const Box* side;
+	Box rows[2];
+	int split; /* first job in the side clip */
 	int ship;
 	SceneFinish finish;
 	void* data;
@@ -208,7 +209,8 @@ static void draw_band(void* data, int i)
 	const Pass* p = (const Pass*) data;
 	Gfx local;
 	Gfx* g;
-	Box rows = p->g->clip;
+	Box rows;
+	int index;
 
 	if (p->ship) {
 		if (!i) {
@@ -217,8 +219,13 @@ static void draw_band(void* data, int i)
 		}
 		i--;
 	}
-	rows.y0 = p->top + i * p->band;
-	rows.y1 = rows.y0 + p->band < p->low ? rows.y0 + p->band : p->low;
+	/* Each clip starts at its own top. Keep the cache index unique across both. */
+	rows = p->rows[i >= p->split];
+	index = i >= p->split ? i - p->split : i;
+	rows.y0 += index * p->band;
+	if (rows.y1 > rows.y0 + p->band) {
+		rows.y1 = rows.y0 + p->band;
+	}
 	if (p->draw) {
 		if (i < CACHED_BANDS) {
 			g = band_gfx + i;
@@ -243,17 +250,26 @@ void (*scene_first_pass)(Job job, void* data, int count) = gfx_each;
 
 static void pass(Pass* p, int top, int low, int units, int ship, void (*draw)(Gfx* g, const Arms* arms))
 {
-	Box clip = p->g->clip;
-	int jobs = ship != 0;
+	int jobs = 0;
+	int k;
 
-	p->top = top > clip.y0 ? top : clip.y0;
-	p->low = low < clip.y1 ? low : clip.y1;
 	p->band = (int) (units * sc.zoom);
 	p->ship = ship;
 	p->draw = draw;
-	if (p->low > p->top && clip.x1 > clip.x0) {
-		jobs += (p->low - p->top + p->band - 1) / p->band;
+	for (k = 0; k < (p->side ? 2 : 1); k++) {
+		Box clip = k ? *p->side : p->g->clip;
+
+		clip.y0 = top > clip.y0 ? top : clip.y0;
+		clip.y1 = low < clip.y1 ? low : clip.y1;
+		p->rows[k] = clip;
+		if (!box_empty(&clip)) {
+			jobs += (clip.y1 - clip.y0 + p->band - 1) / p->band;
+		}
+		if (!k) {
+			p->split = jobs;
+		}
 	}
+	jobs += ship != 0;
 	if (ship) {
 		scene_first_pass(draw_band, p, jobs);
 	}
@@ -262,7 +278,7 @@ static void pass(Pass* p, int top, int low, int units, int ship, void (*draw)(Gf
 	}
 }
 
-void scene_live(Gfx* g, const Arms* arms, int first, SceneFinish finish, void* data)
+void scene_live(Gfx* g, const Box* side, const Arms* arms, int first, SceneFinish finish, void* data)
 {
 	int shore = (int) (WATER_Y * sc.zoom);
 	int lens = heavens_pull() > 0;
@@ -273,6 +289,7 @@ void scene_live(Gfx* g, const Arms* arms, int first, SceneFinish finish, void* d
 		heavens_ready();
 	}
 	p.g = g;
+	p.side = side;
 	p.arms = arms;
 	p.finish = 0;
 	p.data = data;
@@ -285,6 +302,13 @@ void scene_live(Gfx* g, const Arms* arms, int first, SceneFinish finish, void* d
 	pass(&p, 0, g->im->h, 48, 0, draw_river);
 	if (lens) {
 		heavens_lens(g);
+		if (side) {
+			Box keep = g->clip;
+
+			g->clip = *side;
+			heavens_lens(g);
+			g->clip = keep;
+		}
 		if (finish) {
 			p.finish = finish;
 			pass(&p, 0, g->im->h, 48, 0, 0);
