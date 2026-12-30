@@ -15,6 +15,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d3.object".GOLDTL.offsets]
 
+
 [types."d3.object".GOLD]
 file = "src/Develop/Units/d3/d3_object.h"
 symbol = "D3_OBJECT"
@@ -29,6 +30,8 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.object".GOLD.offsets]
+
+
 [types."d3.object_draw_data".GOLDTL]
 file = "src/Develop/Units/d3/d3_object.h"
 symbol = "D3_OBJECT_DRAW_DATA"
@@ -44,6 +47,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d3.object_draw_data".GOLDTL.offsets]
 
+
 [types."d3.object_draw_data".GOLD]
 file = "src/Develop/Units/d3/d3_object.h"
 symbol = "D3_OBJECT_DRAW_DATA"
@@ -58,6 +62,8 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.object_draw_data".GOLD.offsets]
+
+
 [types."d3.draw_part".GOLDTL]
 file = "src/Develop/Units/d3/d3_object.h"
 symbol = "D3_DRAW_PART"
@@ -73,6 +79,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d3.draw_part".GOLDTL.offsets]
 
+
 [types."d3.draw_part".GOLD]
 file = "src/Develop/Units/d3/d3_object.h"
 symbol = "D3_DRAW_PART"
@@ -87,6 +94,8 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.draw_part".GOLD.offsets]
+
+
 [types."d3.animation-options".GOLDTL]
 file = "src/Develop/Units/d3/d3_animation_options.h"
 symbol = "D3_ANIMATION_OPTIONS"
@@ -124,6 +133,7 @@ mode = 0
 layer = 1
 pad2 = 2
 pad8 = 9
+
 [types."client.display_counter".GOLDTL]
 file = "src/Develop/client_types.h"
 symbol = "DISPLAY_COUNTER"
@@ -139,6 +149,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."client.display_counter".GOLDTL.offsets]
 
+
 [types."client.display_counter".GOLD]
 file = "src/Develop/client_types.h"
 symbol = "DISPLAY_COUNTER"
@@ -153,6 +164,8 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."client.display_counter".GOLD.offsets]
+
+
 [types."d3.object-animation-frame".GOLDTL]
 file = "src/Develop/Units/d3/d3_object_anim.h"
 symbol = "D3_OBJ_ANIM_FRAME"
@@ -167,6 +180,8 @@ context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d3.object-animation-frame".GOLDTL.offsets]
+
+
 [types."d3.object-animation-flags".GOLDTL]
 file = "src/Develop/Units/d3/d3_object_anim.h"
 symbol = "D3_OBJ_ANIM_FLAGS"
@@ -181,6 +196,8 @@ context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d3.object-animation-flags".GOLDTL.offsets]
+
+
 [types."d3.object_aux_slot".GOLDTL]
 file = "src/Develop/Units/d3/d3_object.h"
 symbol = "D3_OBJECT_AUX_SLOT"
@@ -196,6 +213,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d3.object_aux_slot".GOLDTL.offsets]
 
+
 [types."d3.object_aux_slot".GOLD]
 file = "src/Develop/Units/d3/d3_object.h"
 symbol = "D3_OBJECT_AUX_SLOT"
@@ -210,6 +228,8 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.object_aux_slot".GOLD.offsets]
+
+
 [types."amt.office_slot".SERVER]
 file = "src/Develop/DieGildeAddOn/game/aemter.h"
 symbol = "OFFICE_SLOT"
@@ -246,6 +266,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."amt.office_slot".GOLDTL.offsets]
 
+
 [types."amt.office_slot".GOLD]
 file = "src/Develop/DieGildeAddOn/game/aemter.h"
 symbol = "OFFICE_SLOT"
@@ -266,6 +287,7 @@ mamt = 8
 pcount = 12
 status = 16
 msetter = 20
+
 [types."ch.action_queue_slot".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/ch_queue.h"
 symbol = "CH_QUEUE_SLOT"
@@ -281,6 +303,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."ch.action_queue_slot".GOLDTL.offsets]
 
+
 [types."ch.action_queue_slot".GOLD]
 file = "src/Develop/DieGildeAddOn/game/ch_queue.h"
 symbol = "CH_QUEUE_SLOT"
@@ -295,6 +318,8 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."ch.action_queue_slot".GOLD.offsets]
+
+
 [types."ch.action_dispatch_entry".GOLDTL]
 file = "src/Develop/client_types.h"
 symbol = "CH_ACTION_DECLARATION"
@@ -310,6 +335,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."ch.action_dispatch_entry".GOLDTL.offsets]
 
+
 [types."ch.action_dispatch_entry".GOLD]
 file = "src/Develop/client_types.h"
 symbol = "CH_ACTION_DECLARATION"
@@ -324,6 +350,8 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."ch.action_dispatch_entry".GOLD.offsets]
+
+
 [types."ch.dummy_picks".GOLDTL]
 file = "src/Develop/Units/character/character.c"
 symbol = "CH_DUMMY_PICKS"
@@ -339,6 +367,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."ch.dummy_picks".GOLDTL.offsets]
 
+
 [types."ch.dummy_picks".GOLD]
 file = "src/Develop/Units/character/character.c"
 symbol = "CH_DUMMY_PICKS"
@@ -353,6 +382,8 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."ch.dummy_picks".GOLD.offsets]
+
+
 [types."event.validator_view".GOLDTL]
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
 symbol = "Kind"
@@ -368,6 +399,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."event.validator_view".GOLDTL.offsets]
 
+
 [types."event.validator_view".GOLD]
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
 symbol = "Kind"
@@ -382,6 +414,8 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."event.validator_view".GOLD.offsets]
+
+
 [types."client.timer_callback_slot".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/client_timer.h"
 symbol = "TIMER_CALLBACK_SLOT"
@@ -417,6 +451,7 @@ binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 funktion = 0
 periode = 4
 pausiert = 8
+
 [types."am.effect".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/client_method_registry.h"
 symbol = "AM_EFFECT"
@@ -432,6 +467,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."am.effect".GOLDTL.offsets]
 
+
 [types."am.effect".GOLD]
 file = "src/Develop/DieGildeAddOn/game/client_method_registry.h"
 symbol = "AM_EFFECT"
@@ -446,6 +482,8 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."am.effect".GOLD.offsets]
+
+
 [types."am.method".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/client_method_registry.h"
 symbol = "AM_METHOD"
@@ -460,6 +498,7 @@ context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."am.method".GOLDTL.offsets]
+
 
 [types."am.method".GOLD]
 file = "src/Develop/DieGildeAddOn/game/client_method_registry.h"
@@ -476,6 +515,7 @@ binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."am.method".GOLD.offsets]
 
+
 [types."am.method".GOLDDETL]
 file = "src/Develop/DieGildeAddOn/game/client_method_registry.h"
 symbol = "AM_METHOD"
@@ -490,6 +530,8 @@ context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
 [types."am.method".GOLDDETL.offsets]
+
+
 [types."d3.universe-view".GOLDTL]
 file = "src/Develop/DieGildeAddOn/init/scene.c"
 symbol = "D3_UNIVERSE_VIEW"
@@ -521,6 +563,7 @@ binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.universe-view".GOLD.offsets]
 verwendet = 981
+
 [types."lc.gebaeude-bauplatz-result".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/client_placement.h"
 symbol = "LC_GEBAEUDE_BAUPLATZ"
@@ -536,6 +579,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."lc.gebaeude-bauplatz-result".GOLDTL.offsets]
 
+
 [types."lc.gebaeude-bauplatz-result".GOLD]
 file = "src/Develop/DieGildeAddOn/game/client_placement.h"
 symbol = "LC_GEBAEUDE_BAUPLATZ"
@@ -550,6 +594,8 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."lc.gebaeude-bauplatz-result".GOLD.offsets]
+
+
 [types."d3.object-selection-list32".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/client_placement.h"
 symbol = "LC_OBJECT_LIST"
@@ -565,6 +611,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d3.object-selection-list32".GOLDTL.offsets]
 
+
 [types."d3.object-selection-list32".GOLD]
 file = "src/Develop/DieGildeAddOn/game/client_placement.h"
 symbol = "LC_OBJECT_LIST"
@@ -579,6 +626,8 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.object-selection-list32".GOLD.offsets]
+
+
 [types."dd.device_record".GOLD]
 file = "src/Develop/Units/dd_vesa/dd_device.h"
 symbol = "DD_DEVICE"
@@ -598,6 +647,7 @@ description = 16
 name = 272
 desc = 528
 info = 780
+
 [types."dd.driver_record".GOLD]
 file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 symbol = "DD_DRIVER"
@@ -612,6 +662,8 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."dd.driver_record".GOLD.offsets]
+
+
 [types."town.cell_record".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/season_slots.h"
 symbol = "SEASON_SLOT"
@@ -651,6 +703,7 @@ demand_factor = 8
 basis_stock = 32
 price_factor = 36
 entries = 64
+
 [types."town.row_record".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/season_slots.h"
 symbol = "SEASON_TABLE"
@@ -684,6 +737,7 @@ binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 [types."town.row_record".GOLD.offsets]
 population = 0
 slots = 16
+
 [types."scene.resource_record".GOLD]
 file = "src/Develop/Units/d3/client_scene_resources.h"
 symbol = "SCENE_RESOURCE"
@@ -713,6 +767,7 @@ shifted = 116
 value = 120
 result = 124
 extra = 125
+
 [types."scene.progress_context".GOLDTL]
 file = "src/Develop/Units/d3/client_scene_loader.h"
 symbol = "SCENE_PROGRESS_CONTEXT"
@@ -732,6 +787,7 @@ id = 4
 total = 8
 count = 12
 skip = 16
+
 [types."d2.text-window.tl".GOLDTL]
 file = "src/Develop/Units/d2.v1/d2.c"
 symbol = "D2_TEXT_WINDOW"
@@ -746,6 +802,8 @@ context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d2.text-window.tl".GOLDTL.offsets]
+
+
 [types."d2.text-entry.tl".GOLDTL]
 file = "src/Develop/Units/d2.v1/d2_gui.h"
 symbol = "D2_CONTROL_TL"
@@ -760,6 +818,8 @@ context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d2.text-entry.tl".GOLDTL.offsets]
+
+
 [types."ch.action_record".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/ch_action.h"
 symbol = "CH_ACTION"
@@ -825,6 +885,7 @@ unbekannt_170 = 368
 unbekannt_174 = 372
 unbekannt_178 = 376
 cancel_requested = 400
+
 [types."d2.win.tl".GOLDTL]
 file = "src/Develop/Units/d2.v1/d2_win.h"
 symbol = "D2_WIN"
@@ -850,6 +911,7 @@ slot = 636
 active = 656
 tex = 928
 alpha = 932
+
 [types.preset_character_record.GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/gm_preset_character_slot.h"
 symbol = "GM_PRESET_CHARACTER_SLOT"
@@ -874,6 +936,7 @@ appearance = 215
 unknown_f0 = 240
 state = 242
 padf3 = 243
+
 [types.headset_record.GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/head_set.h"
 symbol = "HEAD_SET"
@@ -891,6 +954,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 key = 0
 name = 4
 head = 52
+
 [types.mission_spec_record.GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/gm_mission_spec.h"
 symbol = "GM_MISSION_SPEC"
@@ -908,6 +972,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 f0 = 0
 key = 4
 data = 8
+
 [types.character_stat_record.GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/character_stat_record.h"
 symbol = "CharacterStatRecord"
@@ -923,6 +988,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types.character_stat_record.GOLDTL.offsets]
 w = 0
+
 [types.building_motion_record.GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/client_table_names.h"
 symbol = "BuildingMotionSet"
@@ -939,6 +1005,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 [types.building_motion_record.GOLDTL.offsets]
 key = 0
 names = 4
+
 [types.location_track_map.GOLDTL]
 file = "src/Develop/Units/Msx/id_group.h"
 symbol = "MSX_LOCATION_TRACK_MAP"
@@ -957,6 +1024,7 @@ kind = 0
 owner = 4
 season = 8
 names = 12
+
 [types.location_track_group.GOLDTL]
 file = "src/Develop/Units/Msx/id_group.h"
 symbol = "IdGroup"
@@ -975,6 +1043,7 @@ ids = 0
 name = 16
 score = 272
 active = 274
+
 [types.building_opening_hours.GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/client_game_tables.h"
 symbol = "BuildingHours"
@@ -992,6 +1061,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 key = 0
 lo = 4
 hi = 5
+
 [types.season_kind_record.GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/client_game_tables.h"
 symbol = "SeasonKindRecord"
@@ -1009,6 +1079,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 kind = 0
 value = 4
 flags = 8
+
 [types.camera_preset.GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/client_game_tables.h"
 symbol = "CameraPreset"
@@ -1025,6 +1096,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 [types.camera_preset.GOLDTL.offsets]
 height = 0
 angle = 4
+
 [types."client.special_object_offer".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/offer.h"
 symbol = "Offer"
@@ -1093,6 +1165,7 @@ flags = 16
 run = 20
 textId = 24
 level = 26
+
 [types.entity_defect_word.GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "ENTITY_DEFECT_WORD"
@@ -1108,6 +1181,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types.entity_defect_word.GOLDTL.offsets]
 
+
 [types.entity_defect_word.GOLDDETL]
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "ENTITY_DEFECT_WORD"
@@ -1122,6 +1196,8 @@ context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
 [types.entity_defect_word.GOLDDETL.offsets]
+
+
 [types."d3.flight_keyframe".GOLD]
 file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "D3_FLIGHT_KEYFRAME"
@@ -1136,6 +1212,8 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.flight_keyframe".GOLD.offsets]
+
+
 [types."main.graphics_config.gold".GOLD]
 file = "src/Develop/DieGildeAddOn/main/main.c"
 symbol = "D3_WINDOW_GFX_CONFIG"
@@ -1150,6 +1228,8 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."main.graphics_config.gold".GOLD.offsets]
+
+
 [types."d2.radio_slot".GOLDTL]
 file = "src/Develop/Units/d2.v1/d2_radio_slot.h"
 symbol = "D2_RADIO_SLOT"
@@ -1200,6 +1280,7 @@ binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 [types."d2.radio_slot".GOLDDETL.offsets]
 id = 0
 b = 4
+
 [types."d3snd.source".GOLDTL]
 file = "src/Develop/Units/Msx/client_sound.h"
 symbol = "SOUND_SOURCE"
@@ -1214,6 +1295,7 @@ context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d3snd.source".GOLDTL.offsets]
+
 
 [types."d3snd.source".GOLD]
 file = "src/Develop/Units/Msx/client_sound.h"
@@ -1230,6 +1312,7 @@ binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3snd.source".GOLD.offsets]
 
+
 [types."d3snd.source".GOLDDETL]
 file = "src/Develop/Units/Msx/client_sound.h"
 symbol = "SOUND_SOURCE"
@@ -1244,6 +1327,8 @@ context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
 [types."d3snd.source".GOLDDETL.offsets]
+
+
 [types."aux.bk_box".GOLDTL]
 file = "src/Develop/DieGildeAddOn/auxillary/bk_box.h"
 symbol = "BK_BOX"
@@ -1297,6 +1382,7 @@ binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 name = 0
 lo = 64
 hi = 80
+
 [types."am.method-result".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/client_method_result.h"
 symbol = "AM_METHOD_RESULT"
@@ -1350,6 +1436,7 @@ binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 type = 0
 object = 4
 param = 16
+
 [types."gm.law-entry".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/game_law_record.h"
 symbol = "GM_LAW_ENTRY"
@@ -1427,6 +1514,7 @@ sub = 29
 check = 32
 initial_count = 16
 severity = 12
+
 [types."gm.tax-slots".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/tax_slots.h"
 symbol = "GM_TAX_SLOTS"
@@ -1480,6 +1568,7 @@ binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 used = 0
 value = 8
 amount = 32
+
 [types."audio.sound_voice".GOLD]
 file = "src/Develop/client_types.h"
 symbol = "SOUND_VOICE"
@@ -1494,6 +1583,7 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."audio.sound_voice".GOLD.offsets]
+
 
 [types."audio.sound_voice".GOLDTL]
 file = "src/Develop/client_types.h"
@@ -1510,6 +1600,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."audio.sound_voice".GOLDTL.offsets]
 
+
 [types."audio.sound_voice".GOLDDETL]
 file = "src/Develop/client_types.h"
 symbol = "SOUND_VOICE"
@@ -1524,6 +1615,91 @@ context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
 [types."audio.sound_voice".GOLDDETL.offsets]
+
+
+[types."text.bank-entry".GOLDTL]
+file = "src/Develop/Units/text/text.c"
+symbol = "TEXT_BANK_ENTRY"
+size = 116
+native_size = 116
+extent = "stride"
+evidence = "Text-bank loader advances 0x74 bytes over 128 slots. Load and save use first/last index, text base and saved payload size at offsets 0x60/0x64/0x68/0x6c."
+cflags = "/O2 /Gd"
+source_hash = "521a4fe76fa47508cd16f27456e28a177a696c7826aa5a814e898f3d80a8599c"
+headers_hash = "ee184d49d361e6c8926aebf91acea069d1903a5924ce7e26a417a4fd3f19f88c"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types."text.bank-entry".GOLDTL.offsets]
+name = 0
+erster_eintrag = 96
+letzter_eintrag = 100
+text = 104
+textgroesse = 108
+unbekannt_70 = 112
+
+[types."text.bank-entry".GOLD]
+file = "src/Develop/Units/text/text.c"
+symbol = "TEXT_BANK_ENTRY"
+size = 116
+native_size = 116
+extent = "stride"
+evidence = "Text-bank loader advances 0x74 bytes over 128 slots. Load and save use first/last index, text base and saved payload size at offsets 0x60/0x64/0x68/0x6c."
+cflags = "/O2 /Gd"
+source_hash = "521a4fe76fa47508cd16f27456e28a177a696c7826aa5a814e898f3d80a8599c"
+headers_hash = "ee184d49d361e6c8926aebf91acea069d1903a5924ce7e26a417a4fd3f19f88c"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types."text.bank-entry".GOLD.offsets]
+name = 0
+erster_eintrag = 96
+letzter_eintrag = 100
+text = 104
+textgroesse = 108
+unbekannt_70 = 112
+
+[types."text.bank-entry".GOLDDETL]
+file = "src/Develop/Units/text/text.c"
+symbol = "TEXT_BANK_ENTRY"
+size = 116
+native_size = 116
+extent = "stride"
+evidence = "Text-bank loader advances 0x74 bytes over 128 slots. Load and save use first/last index, text base and saved payload size at offsets 0x60/0x64/0x68/0x6c."
+cflags = "/O2 /Gd"
+source_hash = "521a4fe76fa47508cd16f27456e28a177a696c7826aa5a814e898f3d80a8599c"
+headers_hash = "ee184d49d361e6c8926aebf91acea069d1903a5924ce7e26a417a4fd3f19f88c"
+context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types."text.bank-entry".GOLDDETL.offsets]
+name = 0
+erster_eintrag = 96
+letzter_eintrag = 100
+text = 104
+textgroesse = 108
+unbekannt_70 = 112
+
+[types."text.bank-entry".GOLDDE]
+file = "src/Develop/Units/text/text.c"
+symbol = "TEXT_BANK_ENTRY"
+size = 116
+native_size = 116
+extent = "stride"
+evidence = "Text-bank loader advances 0x74 bytes over 128 slots. Load and save use first/last index, text base and saved payload size at offsets 0x60/0x64/0x68/0x6c."
+cflags = "/O2 /Gd"
+source_hash = "521a4fe76fa47508cd16f27456e28a177a696c7826aa5a814e898f3d80a8599c"
+headers_hash = "ee184d49d361e6c8926aebf91acea069d1903a5924ce7e26a417a4fd3f19f88c"
+context_hash = "e0d310fe796f00e27ec299ada7c0b5267822c71cb59c91e3ff2d8ba3dac5a4a2"
+binary_hash = "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074"
+
+[types."text.bank-entry".GOLDDE.offsets]
+name = 0
+erster_eintrag = 96
+letzter_eintrag = 100
+text = 104
+textgroesse = 108
+unbekannt_70 = 112
 
 [types."vfs.stream".SERVER]
 file = "src/Develop/Units/vfs/vfs.c"
