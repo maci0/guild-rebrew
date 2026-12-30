@@ -354,13 +354,17 @@ static u32 gold_at(float t)
 	return color_mix(HEX(0xc58d1c), HEX(0xfff3b8), k * k);
 }
 
-static void gold_plate(Gfx* g, float x, float y, float s, float h, float r, float sheen)
+static void gold_plate(Gfx* g, float x, float y, float s, float h, float r, float sheen, float inset)
 {
 	int i;
 
 	gfx_round(g, x, y, s, h, r);
 	gfx_fill(g, INK_);
 	gfx_round(g, x + 1.1f, y + 1.1f, s - 2.2f, h - 2.2f, r);
+	/* Cut out the gradient under the opaque ink, leaving its antialiased edges intact. */
+	if (g->alpha == 1 && s > 2 * inset && h > 2 * inset) {
+		gfx_rect(g, x + s - inset, y + inset, 2 * inset - s, h - 2 * inset);
+	}
 	gfx_fill_linear(g, x, y, HEX(0xe8bb46), x + s, y + h, HEX(0xb87c14));
 	/* The shine crosses as a slanted band. */
 	for (i = 0; i < 2; i++) {
@@ -399,7 +403,7 @@ void charter_initial(Gfx* g, float x, float y, float s, const char* letter, floa
 	int k;
 	Box keep = g->clip;
 
-	gold_plate(g, x, y, s, s, s * 0.03f, sheen);
+	gold_plate(g, x, y, s, s, s * 0.03f, sheen, in + s * 0.02f + 2);
 	gfx_round(g, x + in, y + in, s - 2 * in, s - 2 * in, s * 0.02f);
 	gfx_fill(g, INK_);
 	gfx_round(g, x + in + 0.9f, y + in + 0.9f, s - 2 * in - 1.8f, s - 2 * in - 1.8f, s * 0.02f);
@@ -482,7 +486,7 @@ void charter_frame(Gfx* g, float x, float y, float w, float h, float t, float sh
 	if (t > 0.01f) {
 		float k = 5.5f * smooth(t);
 
-		gold_plate(g, x - k - 1, y - k - 1, w + 2 * k + 2, h + 2 * k + 2, 1.5f, sheen);
+		gold_plate(g, x - k - 1, y - k - 1, w + 2 * k + 2, h + 2 * k + 2, 1.5f, sheen, k + 3);
 		gfx_rect(g, x - 1.2f, y - 1.2f, w + 2.4f, h + 2.4f);
 		gfx_fill(g, INK_);
 	}

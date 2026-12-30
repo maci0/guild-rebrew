@@ -926,6 +926,28 @@ static u32 premultiply(u32 color)
 	return a << 24 | rb | gg;
 }
 
+static int axis_rect(const Gfx* g)
+{
+	const Point* p = g->pt;
+
+	return g->contours == 1 && g->points == 4 && p[0].y == p[1].y && p[1].x == p[2].x && p[2].y == p[3].y &&
+		   p[3].x == p[0].x && p[0].x >= -1e6f && p[0].y >= -1e6f && p[2].x <= 1e6f && p[2].y <= 1e6f &&
+		   p[0].x < p[2].x && p[0].y < p[2].y;
+}
+
+static void solid_span(u32* row, int start, int end, u32 color)
+{
+	__m128i pixels = _mm_set1_epi32((int) color);
+	int x;
+
+	for (x = start; x + 4 <= end; x += 4) {
+		_mm_storeu_si128((__m128i*) (row + x), pixels);
+	}
+	for (; x < end; x++) {
+		row[x] = color;
+	}
+}
+
 /* An integer-aligned rectangle has whole coverage on every pixel inside it. */
 static int fill_pixel_rect(Gfx* g, u32 color)
 {
@@ -935,12 +957,6 @@ static int fill_pixel_rect(Gfx* g, u32 color)
 	int y;
 	int solid = color >> 24 == 255;
 
-	if (g->contours != 1 || g->points != 4 || p[0].y != p[1].y || p[1].x != p[2].x || p[2].y != p[3].y ||
-		p[3].x != p[0].x ||
-		!(p[0].x >= -1e6f && p[0].y >= -1e6f && p[2].x <= 1e6f && p[2].y <= 1e6f && p[0].x < p[2].x &&
-		  p[0].y < p[2].y)) {
-		return 0;
-	}
 	b = box_make((int) p[0].x, (int) p[0].y, (int) p[2].x, (int) p[2].y);
 	if (b.x0 != p[0].x || b.y0 != p[0].y || b.x1 != p[2].x || b.y1 != p[2].y) {
 		return 0;
@@ -951,14 +967,7 @@ static int fill_pixel_rect(Gfx* g, u32 color)
 		int end = b.x1;
 
 		if (solid) {
-			__m128i pixels = _mm_set1_epi32((int) color);
-
-			for (x = b.x0; x + 4 <= end; x += 4) {
-				_mm_storeu_si128((__m128i*) (row + x), pixels);
-			}
-			for (; x < end; x++) {
-				row[x] = color;
-			}
+			solid_span(row, b.x0, end, color);
 		}
 		else {
 			for (x = b.x0; x < end; x++) {
@@ -969,15 +978,25 @@ static int fill_pixel_rect(Gfx* g, u32 color)
 	return 1;
 }
 
+static void fill_rect_edge(u32* d, u32 color, float sum)
+{
+	float v = sum < 0 ? -sum : sum;
+
+	if (v > 0.002f) {
+		*d = v >= 0.998f ? color : over(*d, color, (u32) (v * 256 + 0.5f));
+	}
+}
+
 void gfx_fill(Gfx* g, u32 color)
 {
 	Box b = g->clip;
 	u32 s = premultiply(color_alpha(color, g->alpha));
 	int solid = (s >> 24) == 255;
+	int rect = axis_rect(g);
 	int x;
 	int y;
 
-	if (s == 0 || fill_pixel_rect(g, s)) {
+	if (s == 0 || (rect && fill_pixel_rect(g, s))) {
 		path_drop(g);
 		return;
 	}
@@ -989,6 +1008,14 @@ void gfx_fill(Gfx* g, u32 color)
 			u32* d = g->im->px + y * g->im->w + b.x0;
 			float sum = 0;
 
+			/* Between the horizontal edges only the end pixels can have partial coverage.
+			 * The left edge contributes to the first two cells, the right to the last. */
+			if (rect && solid && w >= 8 && y > b.y0 && y + 1 < b.y1) {
+				fill_rect_edge(d, s, row[0]);
+				solid_span(d, 1, w - 1, s);
+				fill_rect_edge(d + w - 1, s, row[0] + row[1] + row[w - 1]);
+				continue;
+			}
 			for (x = 0; x < w; x++) {
 				float v;
 				int a;
