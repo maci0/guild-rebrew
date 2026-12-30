@@ -1003,6 +1003,9 @@ void fx_water(Gfx* g)
 		int right_end = right_start;
 		int skip_start;
 		int skip_end;
+		int column = -1;
+		int offset = shift;
+		int light = band;
 		const u32* source[4];
 
 		cy = cy > POOL_H - 2 ? POOL_H - 2 : cy;
@@ -1036,7 +1039,6 @@ void fx_water(Gfx* g)
 		skip_end = left_end > first ? left_end : right_end;
 		for (x = g->clip.x0; x < g->clip.x1; x++) {
 			int sx;
-			int light = band;
 			u32 c;
 			u32 rb;
 			u32 gg;
@@ -1047,17 +1049,21 @@ void fx_water(Gfx* g)
 				skip_end = right_end;
 				continue;
 			}
-			sx = x + shift;
 			if (live) {
-				const float* p = row + cell[x < 4096 ? x : 4095];
-				float dx = p[1] - p[-1];
-				float dy = p[POOL_W] - p[-POOL_W];
+				int next = cell[x < 4096 ? x : 4095];
 
-				if (dx != 0 || dy != 0) {
-					sx += (int) (dx * bend * 2.4f + dy * bend);
-					light += (int) ((dy - dx * 0.5f) * 105);
+				/* Adjacent pixels often share a ripple cell. Only its slope changes the shift and light. */
+				if (next != column) {
+					const float* p = row + next;
+					float dx = p[1] - p[-1];
+					float dy = p[POOL_W] - p[-POOL_W];
+
+					column = next;
+					offset = shift + (int) (dx * bend * 2.4f + dy * bend);
+					light = band + (int) ((dy - dx * 0.5f) * 105);
 				}
 			}
+			sx = x + offset;
 			sx = sx < 1 ? 1 : sx >= w - 1 ? w - 2 : sx;
 			c = mean(mean(im->px[a0 + sx], im->px[a1 + sx + 1]), mean(im->px[a2 + sx - 1], im->px[a3 + sx]));
 			rb = ((c & 0x00ff00ffu) * keep + trb) >> 8 & 0x00ff00ffu;
