@@ -83,6 +83,7 @@ static u32 over(u32 d, u32 s, u32 a)
 static void blend_row(u32* d, const u32* s, int n, u32 a)
 {
 	const __m128i zero = _mm_setzero_si128();
+	const __m128i ones = _mm_cmpeq_epi8(zero, zero);
 	const __m128i whole = _mm_set1_epi16(256);
 	const __m128i share = _mm_set1_epi16((short) a);
 	int i;
@@ -95,11 +96,11 @@ static void blend_row(u32* d, const u32* s, int n, u32 a)
 		__m128i keep_low;
 		__m128i keep_high;
 
-		if (!(s[i] | s[i + 1] | s[i + 2] | s[i + 3])) {
+		if (a == 256 && (_mm_movemask_epi8(_mm_cmpeq_epi8(c, ones)) & 0x8888) == 0x8888) {
+			_mm_storeu_si128((__m128i*) (d + i), c);
 			continue;
 		}
-		if (a == 256 && (s[i] & s[i + 1] & s[i + 2] & s[i + 3]) >= 0xff000000u) {
-			_mm_storeu_si128((__m128i*) (d + i), c);
+		if (_mm_movemask_epi8(_mm_cmpeq_epi32(c, zero)) == 0xffff) {
 			continue;
 		}
 		if (a != 256) {
