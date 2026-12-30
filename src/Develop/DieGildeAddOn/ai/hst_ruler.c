@@ -154,8 +154,6 @@ void cm_RequestChangeBits(int, int, int, int, int);
 void cm_AppendPacketFieldValue(int, int, short, char*);
 void cm_RequestChangeAttribute(void);
 void cm_RequestCopyEntityData(int, int, int, int);
-extern HST_HISTORICAL_ENTRY* hst_HistoricalOfficeEntries;
-extern HST_HISTORICAL_ENTRY* hst_HistoricalRulerEntries;
 unsigned int vfs_fread(char* buf, int size, int count, char* stream);
 int amt_GetAmtInstByType(int, void*);
 unsigned short* gm_LookupEntityRecordById(int);
@@ -752,19 +750,19 @@ char* gm_LookupHistoricalEntry(int id, int* kind)
 	int i;
 
 	for (i = 0; i < hst_HistoricalEntryCount; i++) {
-		if (*(int*) ((char*) hst_HistoricalOfficeEntries + i * 0x2c) == id) {
+		if (hst_HistoricalOfficeEntries[i].key == id) {
 			if (kind != 0) {
 				*kind = 0x27;
 			}
-			return (char*) hst_HistoricalOfficeEntries + i * 0x2c;
+			return (char*) &hst_HistoricalOfficeEntries[i];
 		}
 	}
 	for (i = 0; i < hst_HistoricalRulerEntryCount; i++) {
-		if (*(int*) ((char*) hst_HistoricalRulerEntries + i * 0x2c) == id) {
+		if (hst_HistoricalRulerEntries[i].key == id) {
 			if (kind != 0) {
 				*kind = 0x26;
 			}
-			return (char*) hst_HistoricalRulerEntries + i * 0x2c;
+			return (char*) &hst_HistoricalRulerEntries[i];
 		}
 	}
 	return 0;

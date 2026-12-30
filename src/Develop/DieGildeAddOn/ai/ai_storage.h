@@ -20,9 +20,9 @@ typedef struct AI_TURN_STATE {
 	GAME_TIMESTAMP last_timestamp;
 	int carry_accumulator;
 } AI_TURN_STATE;
-typedef char check_ai_NextTurnEntityIndex_size[sizeof(AI_TURN_STATE) == 24 ? 1 : -1];
-typedef char check_ai_NextTurnEntityIndex_last_off[offsetof(AI_TURN_STATE, last_timestamp) == 4 ? 1 : -1];
-typedef char check_ai_NextTurnEntityIndex_carry_off[offsetof(AI_TURN_STATE, carry_accumulator) == 20 ? 1 : -1];
+typedef char check_AI_TURN_STATE_size[sizeof(AI_TURN_STATE) == 24 ? 1 : -1];
+typedef char check_AI_TURN_STATE_last_timestamp_off[offsetof(AI_TURN_STATE, last_timestamp) == 4 ? 1 : -1];
+typedef char check_AI_TURN_STATE_carry_accumulator_off[offsetof(AI_TURN_STATE, carry_accumulator) == 20 ? 1 : -1];
 extern AI_TURN_STATE ai_NextTurnEntityIndex;
 
 typedef struct SIM_GLOBALS {
@@ -97,7 +97,7 @@ typedef char
 	check_cutscene_Workspace_cut_DuelFighterA_off[offsetof(CUTSCENE_WORKSPACE, cut_DuelFighterA) == 0 ? 1 : -1];
 typedef char
 	check_cutscene_Workspace_cut_DuelFighterB_off[offsetof(CUTSCENE_WORKSPACE, cut_DuelFighterB) == 4 ? 1 : -1];
-typedef char check_cutscene_Workspace_gm_ShuffledIndices_off[offsetof(CUTSCENE_WORKSPACE, cut_RndVal) == 32 ? 1 : -1];
+typedef char check_cutscene_Workspace_cut_RndVal_off[offsetof(CUTSCENE_WORKSPACE, cut_RndVal) == 32 ? 1 : -1];
 typedef char check_cutscene_Workspace_gm_TaskProgressCounter_off
 	[offsetof(CUTSCENE_WORKSPACE, gm_TaskProgressCounter) == 544 ? 1 : -1];
 typedef char check_cutscene_Workspace_cut_HiddenControlIndices_off
@@ -105,9 +105,9 @@ typedef char check_cutscene_Workspace_cut_HiddenControlIndices_off
 typedef char check_cutscene_Workspace_cut_RandomSeed_off[offsetof(CUTSCENE_WORKSPACE, cut_RandomSeed) == 2112 ? 1 : -1];
 typedef char
 	check_cutscene_Workspace_he_EventCallbacks_off[offsetof(CUTSCENE_WORKSPACE, he_EventCallbacks) == 2144 ? 1 : -1];
-typedef char check_cutscene_Workspace_cut_SceneScratchBuffer_off
+typedef char check_cutscene_Workspace_cut_PlayerBackup_off
 	[offsetof(CUTSCENE_WORKSPACE, cut_PlayerBackup) == 2400 ? 1 : -1];
-typedef char check_cutscene_Workspace_cut_CutsceneSpectators_off
+typedef char check_cutscene_Workspace_cut_CreatedPlayer_off
 	[offsetof(CUTSCENE_WORKSPACE, cut_CreatedPlayer) == 3552 ? 1 : -1];
 typedef char check_cutscene_Workspace_cut_SavedEventContextId_off
 	[offsetof(CUTSCENE_WORKSPACE, cut_SavedEventContextId) == 3616 ? 1 : -1];
@@ -119,7 +119,7 @@ typedef char
 	check_cutscene_Workspace_cut_DuelFighterA_off[offsetof(CUTSCENE_WORKSPACE, cut_DuelFighterA) == 0 ? 1 : -1];
 typedef char
 	check_cutscene_Workspace_cut_DuelFighterB_off[offsetof(CUTSCENE_WORKSPACE, cut_DuelFighterB) == 4 ? 1 : -1];
-typedef char check_cutscene_Workspace_gm_ShuffledIndices_off[offsetof(CUTSCENE_WORKSPACE, cut_RndVal) == 32 ? 1 : -1];
+typedef char check_cutscene_Workspace_cut_RndVal_off[offsetof(CUTSCENE_WORKSPACE, cut_RndVal) == 32 ? 1 : -1];
 typedef char check_cutscene_Workspace_gm_TaskProgressCounter_off
 	[offsetof(CUTSCENE_WORKSPACE, gm_TaskProgressCounter) == 544 ? 1 : -1];
 typedef char check_cutscene_Workspace_cut_HiddenControlIndices_off
@@ -127,9 +127,9 @@ typedef char check_cutscene_Workspace_cut_HiddenControlIndices_off
 typedef char check_cutscene_Workspace_cut_RandomSeed_off[offsetof(CUTSCENE_WORKSPACE, cut_RandomSeed) == 2624 ? 1 : -1];
 typedef char
 	check_cutscene_Workspace_he_EventCallbacks_off[offsetof(CUTSCENE_WORKSPACE, he_EventCallbacks) == 2656 ? 1 : -1];
-typedef char check_cutscene_Workspace_cut_SceneScratchBuffer_off
+typedef char check_cutscene_Workspace_cut_PlayerBackup_off
 	[offsetof(CUTSCENE_WORKSPACE, cut_PlayerBackup) == 2912 ? 1 : -1];
-typedef char check_cutscene_Workspace_cut_CutsceneSpectators_off
+typedef char check_cutscene_Workspace_cut_CreatedPlayer_off
 	[offsetof(CUTSCENE_WORKSPACE, cut_CreatedPlayer) == 4064 ? 1 : -1];
 typedef char check_cutscene_Workspace_cut_SavedEventContextId_off
 	[offsetof(CUTSCENE_WORKSPACE, cut_SavedEventContextId) == 4128 ? 1 : -1];
