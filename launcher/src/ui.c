@@ -73,6 +73,8 @@ static struct {
 	Image stage; /* the town alone, which the river mirrors */
 	Image paper;
 	Image sheet;
+	Box sky_cover;
+	int cover_old;
 	Image vine;
 	float painted_growth[FIXES_MAX];
 	Image title[2]; /* in dark and in light ink */
@@ -991,6 +993,7 @@ static void draw_sheet(void)
 	Gfx g;
 	int i;
 
+	u.cover_old = 1;
 	memset(u.picked, 0, sizeof(u.picked));
 	u.spots = TOP_SPOTS;
 	image_copy(&u.sheet, &u.paper, 0);
@@ -1029,6 +1032,27 @@ static void draw_sheet(void)
 		}
 	}
 	u.focus = 0;
+}
+
+/* Stay above the rows reflected in the river. With the integer source-over
+ * blend even alpha 254 leaves less than one unit of the background. */
+static Box covered_sky(int ox, int oy)
+{
+	float z = u.zoom;
+	Box b = box_make((int) (48 * z), (int) (48 * z), (int) (616 * z), (int) (360 * z));
+	int y;
+
+	for (y = b.y0; y < b.y1; y++) {
+		const u32* row = u.sheet.px + (y - oy) * u.sheet.w;
+		int x;
+
+		for (x = b.x0; x < b.x1; x++) {
+			if ((row[x - ox] >> 24) < 254) {
+				return box_make(0, 0, 0, 0);
+			}
+		}
+	}
+	return b;
 }
 
 /* ---- The window around the charter ---- */
@@ -1434,6 +1458,13 @@ Retained ui_paint(Image* frame)
 		c.edge = (int) (edge_y * z);
 		gfx_begin(&s, &u.stage, z);
 		s.clip = box_cut(part[i], box_make(0, 0, u.stage.w, u.stage.h));
+		if (parts == 1 && ui.season == WINTER && c.gloom >= 0.04f && !open && !u.shake) {
+			if (u.cover_old) {
+				u.sky_cover = covered_sky(c.x, c.y);
+				u.cover_old = 0;
+			}
+			s.covered = &u.sky_cover;
+		}
 		if (i) {
 			c.previous = part[i - 1];
 		}

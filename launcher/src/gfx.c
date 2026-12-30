@@ -438,6 +438,7 @@ void gfx_reuse(Gfx* g, Image* im, float zoom)
 	g->at.y = 0;
 	g->zoom = zoom;
 	g->prefix = 0;
+	g->covered = 0;
 	g->alpha = 1;
 }
 

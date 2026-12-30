@@ -809,6 +809,8 @@ static int reflected_rows(Image* whole, Image* strips)
 static int northern_lights(Image* whole, Image* strips)
 {
 	Box sky = box_make(17, 3, 401, 317);
+	Box cover = box_make(49, 41, 349, 295);
+	Image paper = {0, 0, 0};
 	Gfx g;
 	int y;
 	int ok;
@@ -834,6 +836,23 @@ static int northern_lights(Image* whole, Image* strips)
 		g.clip = box_cut(sky, box_make(sky.x0, y, sky.x1, y + 17));
 		fx_sky(&g);
 	}
+	ok = ok && !memcmp(whole->px, strips->px, whole->w * whole->h * sizeof(u32));
+	/* The hidden sky differs until the sheet is laid over it. Check the
+	 * lowest alpha that completely suppresses the background. */
+	image_clear(strips, HEX(0x182038));
+	g.covered = &cover;
+	for (y = sky.y0; y < sky.y1; y += 17) {
+		g.clip = box_cut(sky, box_make(sky.x0, y, sky.x1, y + 17));
+		fx_sky(&g);
+	}
+	ok = ok && checksum(whole) != checksum(strips);
+	image_new(&paper, cover.x1 - cover.x0, cover.y1 - cover.y0);
+	image_clear(&paper, 0xfedecaa3u);
+	image_blend(whole, &paper, cover.x0, cover.y0, 0, 1);
+	image_blend(strips, &paper, cover.x0, cover.y0, 0, 1);
+	image_free(&paper);
+	gfx_reuse(&g, whole, 1);
+	ok = ok && !g.covered;
 	gfx_end(&g);
 	return ok && !memcmp(whole->px, strips->px, whole->w * whole->h * sizeof(u32));
 }

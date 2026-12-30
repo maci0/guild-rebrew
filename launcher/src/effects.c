@@ -1287,10 +1287,14 @@ static __forceinline void light_fold(const Fold* f, u32* pixel, int stride, int 
 
 static void aurora(Gfx* g)
 {
+	const Box* cover = g->covered;
 	int band;
 
 	if (aurora_power < 0.02f || g->clip.y0 > (int) (330 * sc.zoom)) {
 		return;
+	}
+	if (cover && (g->clip.y0 < cover->y0 || g->clip.y1 > cover->y1)) {
+		cover = 0;
 	}
 	for (band = 0; band < 2; band++) {
 		int x;
@@ -1300,6 +1304,10 @@ static void aurora(Gfx* g)
 			const Fold* f;
 			int y, end;
 
+			if (cover && x >= cover->x0 && x < cover->x1) {
+				x = cover->x1 - 1;
+				continue;
+			}
 			if (x < FOLD_WIDTH) {
 				f = &folds[band][x];
 			}

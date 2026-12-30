@@ -261,6 +261,9 @@ static void draw_band(void* data, int i)
 			gfx_begin(g, p->g->im, sc.zoom);
 		}
 		g->clip = rows;
+		if (p->draw == draw_land && p->g->covered && heavens_pull() <= 0) {
+			g->covered = p->g->covered;
+		}
 		if (band < p->pairs && (i & 1)) {
 			g->prefix = rows.x0 - p->rows[0].x0;
 		}
