@@ -88,6 +88,6 @@ typedef struct GFX_SURFACE {
 
 GFX_SURFACE* gfx_CreateSurface(GFX_SURFACE* src, int flags);
 int gfx_LockSurface(GFX_SURFACE* surface);
-int gfx_UnlockSurface(GFX_SURFACE* surface);
+int gfx_UnlockSurface(void* object);
 
 #endif

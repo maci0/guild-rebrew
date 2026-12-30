@@ -1410439,47 +1410439,47 @@ source_hash = "b5eebc6f69b4d82bf4a0359e34c093fb48df9351208209f5da69595eb38e83a3"
 evidence = "The German GildeGold.exe body at 0x004abed0 equals Gold 0x004abed0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4abef4, 0x4abf8c, 0x4ac02c, 0x4ac0b3. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/Units/d2.v1/shp_blit.c".shp_ShowShapeBit16.GOLDTL]
-source_hash = "4c45aebee534e1271fe13aaa6a5fc5ae44eabf9efb7c91dd804729b199b0bcb2"
+source_hash = "e2a6ca68c1e77eb7351af7bbcb979e7fa281d6130fe6e192af47a20d4fd44a71"
 evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md. German base v1.01 gilde.dbg attributes shp_ShowShapeBit16 to Units/d2/shapes/shapes_bit16.asm. The validated base entry is 0x005F2D90. Native Europa1400Gold_TL.exe 0x0047A320 retains the manual register saves, 16-bit operations on row offsets, and mode and copy loops. The longest matching run contains 107 normalized instructions with branch targets and image addresses masked. See docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/d2.v1/shp_blit.c".shp_ShowShapeBit16.GOLD]
-source_hash = "4c45aebee534e1271fe13aaa6a5fc5ae44eabf9efb7c91dd804729b199b0bcb2"
+source_hash = "e2a6ca68c1e77eb7351af7bbcb979e7fa281d6130fe6e192af47a20d4fd44a71"
 evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md. German base v1.01 gilde.dbg attributes shp_ShowShapeBit16 to Units/d2/shapes/shapes_bit16.asm. The validated base entry is 0x005F2D90. Native Europa1400Gold.exe 0x0047CEF0 retains the manual register saves, 16-bit operations on row offsets, and mode and copy loops. The longest matching run contains 199 normalized instructions with branch targets and image addresses masked. See docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/d2.v1/shp_blit.c".shp_ShowShapeBit16.GOLDDE]
-source_hash = "4c45aebee534e1271fe13aaa6a5fc5ae44eabf9efb7c91dd804729b199b0bcb2"
+source_hash = "e2a6ca68c1e77eb7351af7bbcb979e7fa281d6130fe6e192af47a20d4fd44a71"
 evidence = "The German GildeGold.exe body at 0x0047cf00 equals Gold 0x0047cef0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. German base v1.01 gilde.dbg attributes shp_ShowShapeBit16 to Units/d2/shapes/shapes_bit16.asm. The validated base entry is 0x005F2D90. Native GildeGold.exe 0x0047CF00 retains the manual register saves, 16-bit operations on row offsets, and mode and copy loops. The longest matching run contains 199 normalized instructions with branch targets and image addresses masked. See docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/d2.v1/shp_blit.c".shp_ShowShapeBit16Clipped.GOLD]
-source_hash = "bebca2b4e39dbdfe11b7c24c685e73df69f524c57d21f975b73452a3ab715e44"
+source_hash = "ec9519b637b5241ae19272618171aa1296750fd984ced7b51b5002b89998250a"
 evidence = "German base v1.01 gilde.dbg attributes shp_ShowShapeBit16Clipped to Units/d2/shapes/shapes_bit16_clipped.asm. The validated base entry is 0x005F27A0. Native Europa1400Gold.exe 0x0047D200 retains the manual register saves and clipped pixel and row loops. The longest matching run contains 292 normalized instructions with branch targets and image addresses masked. See docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/d2.v1/shp_blit.c".shp_ShowShapeBit16Clipped.GOLDDE]
-source_hash = "bebca2b4e39dbdfe11b7c24c685e73df69f524c57d21f975b73452a3ab715e44"
+source_hash = "ec9519b637b5241ae19272618171aa1296750fd984ced7b51b5002b89998250a"
 evidence = "German base v1.01 gilde.dbg attributes shp_ShowShapeBit16Clipped to Units/d2/shapes/shapes_bit16_clipped.asm. The validated base entry is 0x005F27A0. Native GildeGold.exe 0x0047D210 retains the manual register saves and clipped pixel and row loops. The longest matching run contains 292 normalized instructions with branch targets and image addresses masked. See docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/d2.v1/shp_blit.c".shp_ShowShapeBit8.GOLD]
-source_hash = "824830b853dcb220bf137dbdc9f4bbe0f1d1220db94781454915a632ed7250ee"
+source_hash = "e579e615d23ee2d91928e01868a0926ff51a7fb19229ce05756fc975f9897b95"
 evidence = "German base v1.01 gilde.dbg attributes shp_ShowShapeBit8 to Units/d2/shapes/shapes_bit8.asm. The validated base entry is 0x005F26B4. Native Europa1400Gold.exe 0x0047D5F0 retains the manual register saves, odd-pixel bit test, and rep movsw loop. The longest matching run contains 70 normalized instructions with branch targets and image addresses masked. See docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/d2.v1/shp_blit.c".shp_ShowShapeBit8.GOLDDE]
-source_hash = "824830b853dcb220bf137dbdc9f4bbe0f1d1220db94781454915a632ed7250ee"
+source_hash = "e579e615d23ee2d91928e01868a0926ff51a7fb19229ce05756fc975f9897b95"
 evidence = "German base v1.01 gilde.dbg attributes shp_ShowShapeBit8 to Units/d2/shapes/shapes_bit8.asm. The validated base entry is 0x005F26B4. Native GildeGold.exe 0x0047D600 retains the manual register saves, odd-pixel bit test, and rep movsw loop. The longest matching run contains 70 normalized instructions with branch targets and image addresses masked. See docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/d2.v1/shp_blit.c".shp_ShowShapeBit8OnBit16.GOLD]
-source_hash = "f56cc9d85986c45c775237c0e0f99ea2acdb646481554c129267e2b543b67b50"
+source_hash = "0e497a6ae31ad280ee2a6459f872a3bdbe23851ace2547b79d8b45c0139a3081"
 evidence = "German base v1.01 gilde.dbg attributes shp_ShowShapeBit8OnBit16 to Units/d2/shapes/shapes_bit8onbit16.asm. The validated base entry is 0x005F2B64. Native Europa1400Gold.exe 0x0047D700 retains the manual register saves and palette-lookup and shadow loops. The longest matching run contains 180 normalized instructions with branch targets and image addresses masked. See docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/d2.v1/shp_blit.c".shp_ShowShapeBit8OnBit16.GOLDDE]
-source_hash = "f56cc9d85986c45c775237c0e0f99ea2acdb646481554c129267e2b543b67b50"
+source_hash = "0e497a6ae31ad280ee2a6459f872a3bdbe23851ace2547b79d8b45c0139a3081"
 evidence = "German base v1.01 gilde.dbg attributes shp_ShowShapeBit8OnBit16 to Units/d2/shapes/shapes_bit8onbit16.asm. The validated base entry is 0x005F2B64. Native GildeGold.exe 0x0047D710 retains the manual register saves and palette-lookup and shadow loops. The longest matching run contains 180 normalized instructions with branch targets and image addresses masked. See docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/d2.v1/shp_blit.c".shp_ShadeBoxAsm.GOLD]
-source_hash = "e737de4c09d4cd2981581b4e7f3b27f99c3e7ed87dbb2a99d2c6a28a1a48793f"
+source_hash = "2851fd1adf973ddfbc1d438cfd36b2b9fcdd0edc2e712bd09867d23a7dd06062"
 evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md. German base v1.01 gilde.dbg attributes shp_ShadeBoxAsm to Units/d2/shapes/shadebox.asm. The validated base entry is 0x005F307C. Native Europa1400Gold.exe 0x0047D950 retains the manual register saves and the in-place mask-and-shift pixel loop. The longest matching run contains 35 normalized instructions with branch targets and image addresses masked. See docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/d2.v1/shp_blit.c".shp_ShadeBoxAsm.GOLDDE]
-source_hash = "e737de4c09d4cd2981581b4e7f3b27f99c3e7ed87dbb2a99d2c6a28a1a48793f"
+source_hash = "2851fd1adf973ddfbc1d438cfd36b2b9fcdd0edc2e712bd09867d23a7dd06062"
 evidence = "The German GildeGold.exe body at 0x0047d960 equals Gold 0x0047d950 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. German base v1.01 gilde.dbg attributes shp_ShadeBoxAsm to Units/d2/shapes/shadebox.asm. The validated base entry is 0x005F307C. Native GildeGold.exe 0x0047D960 retains the manual register saves and the in-place mask-and-shift pixel loop. The longest matching run contains 35 normalized instructions with branch targets and image addresses masked. See docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/net/broadcast.c".bc_LookupServer.GOLDTL]
@@ -1410776,7 +1410776,7 @@ source_hash = "ed1d83f45c5b4e33bbba545f435001401648f01212ccb44d6578d833122621df"
 evidence = "Native zero fills at 0x0045e729 and 0x0045ea92 align using LEA ECX,[EDI+EDI*2], AND ECX,3 and SUB EBX,ECX, then write byte, dword and tail passes. The pinned MSVC 6 memset probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d2.v1/shp.c".d2_DrawScaledSprite16.GOLDTL]
-source_hash = "a40811aa678a38826d41633b1da5815ffd8c0ba3c34ec4049d781d22f7185d18"
+source_hash = "a5229f7058b0fc2f4a49e3b769791b398e4bd9d0fc358c783f91140eb2957a21"
 evidence = "Inline assembly row loops at native GOLDTL 0x478f02-0x478f43 and 0x478f4c-0x478f93 inside an EBP compiler frame: 'cmp ax, 0' (66 3d 00 00) where MSVC 6 C emits test, the 8.8 integer part read through ch and bh ('mov al, ch', 'cmp ch, byte ptr [ebp+0x13]'), 'shl eax, 1' (d1 e0) for the pixel scale and unsigned 'mul dword ptr [ebp+8]', with the loop source pointer reloaded from its frame slot every column. Byte agreement alone is not the claim; docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c".ai_ScheduleLevelTraining.GOLDTL]

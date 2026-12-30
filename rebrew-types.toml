@@ -1617,6 +1617,50 @@ binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 [types."audio.sound_voice".GOLDDETL.offsets]
 
 
+[types."d2.gfx_surface".GOLDDETL]
+file = "src/Develop/Units/d2.v1/gfx_surface.h"
+symbol = "GFX_SURFACE"
+size = 92
+native_size = 92
+extent = "allocation"
+evidence = "gfx_CreateSurface (GOLDTL 0x004770a0, GOLDDETL 0x00468e70) allocates and copies 0x5c bytes; shape-bank loads consume the pixel pointer, pitch, texture level, and texture dimensions."
+cflags = "/O2 /Gd"
+source_hash = "72576b465d1f84a49f59bb12ba9d84d6a58ca51462fb172c247579f9781f001e"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types."d2.gfx_surface".GOLDDETL.offsets]
+bits = 28
+pitch = 16
+handle = 32
+level = 36
+bytes = 76
+texture_width = 84
+texture_height = 88
+
+[types."d2.gfx_surface".GOLDTL]
+file = "src/Develop/Units/d2.v1/gfx_surface.h"
+symbol = "GFX_SURFACE"
+size = 92
+native_size = 92
+extent = "allocation"
+evidence = "gfx_CreateSurface (GOLDTL 0x004770a0, GOLDDETL 0x00468e70) allocates and copies 0x5c bytes; shape-bank loads consume the pixel pointer, pitch, texture level, and texture dimensions."
+cflags = "/O2 /Gd"
+source_hash = "72576b465d1f84a49f59bb12ba9d84d6a58ca51462fb172c247579f9781f001e"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types."d2.gfx_surface".GOLDTL.offsets]
+bits = 28
+pitch = 16
+handle = 32
+level = 36
+bytes = 76
+texture_width = 84
+texture_height = 88
+
 [types."text.bank-entry".GOLDTL]
 file = "src/Develop/Units/text/text.c"
 symbol = "TEXT_BANK_ENTRY"
