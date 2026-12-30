@@ -14,29 +14,12 @@
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
 #define MIN(a, b) (((a) < (b)) ? (a) : (b))
 
-typedef struct Ent {
-	char pad0[0xac];
+typedef struct AI_LAW_ENTITY_VIEW {
+	char unknown_000[0xac];
 	float mood;
-	char padb0[0x164 - 0xb0];
-	unsigned char job;
-} Ent;
-
-typedef struct AI_LAW_ENTITY AI_LAW_ENTITY;
-
-struct AI_LAW_ENTITY {
-	unsigned char pad_000[0xac];
-	float fac;
-	unsigned char pad_0b0[0xb4];
-	unsigned char f164;
-};
-
-typedef struct AIG_LAW_EVAL_BUF AIG_LAW_EVAL_BUF;
-
-struct AIG_LAW_EVAL_BUF {
-	char pad_00[0x18];
-	int idx;
-	char pad_1c[0x8];
-};
+	char unknown_0b0[0x164 - 0xb0];
+	unsigned char stat_category;
+} AI_LAW_ENTITY_VIEW;
 
 int gm_RandomMod(int);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
@@ -65,7 +48,7 @@ int aig_eval_RechtsprechungHaerte(char* obj, int unused, int* out)
 	kind = gm_MapEntityStatRange((unsigned char) obj[0x164]);
 	skill = gm_GetEntitySkill(obj, 4);
 	n = sim_GetAverageTalent(4) & 0xff;
-	sum = (skill - ((float) n + 1.0f) * 0.003968254f) * 0.023809524f;
+	sum = (skill - (n + 1.0f) * 0.003968254f) * 0.023809524f;
 	rechtschaffenheit_score = (*(float*) (obj + 0xf4) - 2.0) * *(float*) (obj + 0xfc);
 	gemeinheit_score = (*(float*) (obj + 0x100) - 2.0) * *(float*) (obj + 0x108);
 	sicherheit_score = (*(float*) (obj + 0x10c) - 2.0) * *(float*) (obj + 0x114);
@@ -79,7 +62,7 @@ int aig_eval_RechtsprechungHaerte(char* obj, int unused, int* out)
 	else {
 		sum += 4.0f;
 	}
-	q = (float) e / sum;
+	q = e / sum;
 	gm_GetLawEntry(0, &info);
 	if (q > 1.0f) {
 		if (sicherheit_score > rechtschaffenheit_score && info.value < 2) {
@@ -103,24 +86,24 @@ int aig_eval_RechtsprechungHaerte(char* obj, int unused, int* out)
 /* ADDRESS: GOLDTL 0x00490580 */
 /* ADDRESS: GOLDDETL 0x0047f430 */
 /* ADDRESS: GOLDDE 0x00490fc0 */
-int aig_eval_Folter(char* e, int unused, int* choice)
+int aig_eval_Folter(char* entity, int unused, int* choice)
 {
-	float y;
+	float rechtschaffenheit_score;
 	int n;
-	float z;
-	float w;
+	float sicherheit_score;
+	float gemeinheit_score;
 	GM_LAW_ENTRY info;
 	float m;
 	int job;
 	char* p;
 	float r;
 
-	job = gm_MapEntityStatRange(*(unsigned char*) (e + 0x164));
-	m = (gm_GetEntitySkill(e, 4) - (sim_GetAverageTalent(4) + 1.0f) * 0.003968254f) * 0.023809524f;
-	y = ((*(float*) (e + 0xf4) - 2.0) * *(float*) (e + 0xfc));
-	w = ((*(float*) (e + 0x100) - 2.0) * *(float*) (e + 0x108));
-	z = ((*(float*) (e + 0x10c) - 2.0) * *(float*) (e + 0x114));
-	n = gm_SumStraftatSeverity(*(int*) (e + 4));
+	job = gm_MapEntityStatRange(*(unsigned char*) (entity + 0x164));
+	m = (gm_GetEntitySkill(entity, 4) - (sim_GetAverageTalent(4) + 1.0f) * 0.003968254f) * 0.023809524f;
+	rechtschaffenheit_score = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
+	gemeinheit_score = ((*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108));
+	sicherheit_score = ((*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114));
+	n = gm_SumStraftatSeverity(*(int*) (entity + 4));
 	if (job == 0xb || job == 0xc) {
 		m = m + 7.0f;
 	}
@@ -130,22 +113,22 @@ int aig_eval_Folter(char* e, int unused, int* choice)
 	else {
 		m = m + 5.0f;
 	}
-	m = (float) n / ((float) (0x28 - (int) *(unsigned short*) (e + 0xa)) * 0.1f + m);
+	m = n / ((0x28 - *(unsigned short*) (entity + 0xa)) * 0.1f + m);
 	gm_GetLawEntry(1, &info);
 	if (m > 1.0f && info.value == 0) {
-		if (m > 1.4f || z > y) {
+		if (m > 1.4f || sicherheit_score > rechtschaffenheit_score) {
 			*choice = 1;
 			return 1;
 		}
 		return 0;
 	}
-	if (m < 0.5f && info.value == 1 && (w > y || *(unsigned char*) (e + 0x166) == 0x11)) {
+	if (m < 0.5f && info.value == 1 && (gemeinheit_score > rechtschaffenheit_score || *(unsigned char*) (entity + 0x166) == 0x11)) {
 		*choice = 0;
 		return 1;
 	}
 	p = amt_FindOfficeHolderByType(0x11);
 	if (p != 0) {
-		r = gm_CalcEntityFavor(*(unsigned short*) p, *(unsigned short*) e, 1);
+		r = gm_CalcEntityFavor(*(unsigned short*) p, *(unsigned short*) entity, 1);
 		if (info.value == 1) {
 			if (r > 0.75f) {
 				*choice = 0;
@@ -201,17 +184,17 @@ int aig_eval_Pamphlete(char* entity, int unused, int* out)
 	GM_LAW_ENTRY info;
 	float m;
 	float t;
-	float y;
-	float z;
-	float w;
+	float rechtschaffenheit_score;
+	float sicherheit_score;
+	float gemeinheit_score;
 	int job;
 
 	job = gm_MapEntityStatRange(*(unsigned char*) (entity + 0x164));
 	t = gm_GetEntitySkill(entity, 4);
 	m = (t - (sim_GetAverageTalent(4) + 1.0f) * 0.003968254f) * 0.023809524f;
-	y = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
-	w = ((*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108));
-	z = ((*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114));
+	rechtschaffenheit_score = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
+	gemeinheit_score = ((*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108));
+	sicherheit_score = ((*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114));
 	if (job == 7) {
 		m = m * 1.1f;
 	}
@@ -220,13 +203,13 @@ int aig_eval_Pamphlete(char* entity, int unused, int* out)
 	}
 	gm_GetLawEntry(3, &info);
 	if (m < 1.0f && info.value == 0) {
-		if (!(z > y)) {
+		if (!(sicherheit_score > rechtschaffenheit_score)) {
 			return 0;
 		}
 		*out = 1;
 		return 1;
 	}
-	if (!(m > 1.0) || info.value != 1 || !(w > y)) {
+	if (!(m > 1.0) || info.value != 1 || !(gemeinheit_score > rechtschaffenheit_score)) {
 		return 0;
 	}
 	*out = 0;
@@ -248,7 +231,7 @@ int aig_eval_Beleidigung(char* entity, int unused, int* out)
 
 	(void) unused;
 	gm_MapEntityStatRange((unsigned char) entity[0x164]);
-	score = (gm_GetEntitySkill(entity, 3) - ((float) (sim_GetAverageTalent(3) & 0xff) + 1.0f) * 0.00396825420f) *
+	score = (gm_GetEntitySkill(entity, 3) - ((sim_GetAverageTalent(3) & 0xff) + 1.0f) * 0.00396825420f) *
 			0.0238095243f;
 	rechtschaffenheit_score = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
 	gemeinheit_score = ((*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108));
@@ -275,7 +258,7 @@ int aig_eval_Beleidigung(char* entity, int unused, int* out)
 /* ADDRESS: GOLDTL 0x00490b20 */
 /* ADDRESS: GOLDDETL 0x0047f9d0 */
 /* ADDRESS: GOLDDE 0x00491560 */
-int aig_eval_Mietpreise(Ent* entity, int unused, int* out)
+int aig_eval_Mietpreise(AI_LAW_ENTITY_VIEW* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
 	int target;
@@ -289,7 +272,7 @@ int aig_eval_Mietpreise(Ent* entity, int unused, int* out)
 	else {
 		clamped = 4;
 	}
-	jobCategory = gm_MapEntityStatRange(entity->job);
+	jobCategory = gm_MapEntityStatRange(entity->stat_category);
 	if ((jobCategory == 8 || jobCategory == 9) && clamped > 1) {
 		clamped = 1;
 	}
@@ -305,13 +288,13 @@ int aig_eval_Mietpreise(Ent* entity, int unused, int* out)
 /* ADDRESS: GOLDTL 0x00490bb0 */
 /* ADDRESS: GOLDDETL 0x0047fa60 */
 /* ADDRESS: GOLDDE 0x004915f0 */
-int aig_eval_Baupreise(char* e, int unused, int* out)
+int aig_eval_Baupreise(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	int n;
 	int level;
 
-	n = ((*(float*) (e + 0xac) - 2.0f) * 5.0f);
+	n = ((*(float*) (entity + 0xac) - 2.0f) * 5.0f);
 	if (n < 4) {
 		level = n;
 	}
@@ -329,20 +312,20 @@ int aig_eval_Baupreise(char* e, int unused, int* out)
 /* ADDRESS: GOLDDETL 0x0047fac0 */
 /* ADDRESS: GOLDTL 0x00490c10 */
 /* ADDRESS: GOLDDE 0x00491650 */
-int aig_eval_Pachtpreise(AI_LAW_ENTITY* entity, int unused, int* out)
+int aig_eval_Pachtpreise(AI_LAW_ENTITY_VIEW* entity, int unused, int* out)
 {
-	AIG_LAW_EVAL_BUF buf;
+	GM_LAW_ENTRY law;
 	int v;
 	int t;
 
-	gm_MapEntityStatRange((unsigned char) entity->f164);
-	v = (int) ((entity->fac - 2.0f) * 5.0f);
-	t = v < 4 ? (int) ((entity->fac - 2.0f) * 5.0f) : 4;
+	gm_MapEntityStatRange(entity->stat_category);
+	v = ((entity->mood - 2.0f) * 5.0f);
+	t = v < 4 ? (int) ((entity->mood - 2.0f) * 5.0f) : 4;
 	if (t < 1) {
 		t = 1;
 	}
-	gm_GetLawEntry(7, &buf);
-	if (t != buf.idx) {
+	gm_GetLawEntry(7, &law);
+	if (t != law.value) {
 		*out = t;
 		return 1;
 	}
@@ -369,13 +352,13 @@ int aig_eval_Umsatzsteuer(char* entity, int unused, int* outResult)
 		levelRatio = sim_eval_StadtAusbau();
 		rangeSpan = law.maximum - law.minimum;
 		if (levelRatio < 0.33f) {
-			scaledVal = (float) rangeSpan * 0.22f + law.minimum;
+			scaledVal = rangeSpan * 0.22f + law.minimum;
 		}
 		else if (levelRatio < 0.66) {
-			scaledVal = (float) rangeSpan * 0.44f + law.minimum;
+			scaledVal = rangeSpan * 0.44f + law.minimum;
 		}
 		else {
-			scaledVal = (float) rangeSpan * 0.66f + law.minimum;
+			scaledVal = rangeSpan * 0.66f + law.minimum;
 		}
 		targetVal = scaledVal;
 		if (mode != 1 && mode != 2 && mode != 3 && mode != 5) {
@@ -383,8 +366,8 @@ int aig_eval_Umsatzsteuer(char* entity, int unused, int* outResult)
 		}
 		guildItem = (int) gm_GetGuildHall(1);
 		guildItem = (int) gm_ff_Objekt(*(int*) ((char*) guildItem + 0x5d), 2, 6, 0, 0x115);
-		treasuryStock = gm_SumQueryEntryValues(*(int*) ((char*) guildItem + 0x14), ((char) gm_ActiveTownIndex));
-		if (treasuryStock < 3 * (int) ((float) amt_GetAmtCost() * 0.25f)) {
+		treasuryStock = gm_SumQueryEntryValues(*(int*) ((char*) guildItem + 0x14), (gm_ActiveTownIndex));
+		if (treasuryStock < 3 * (int) (amt_GetAmtCost() * 0.25f)) {
 			targetVal = targetVal + 1 + (gm_RandomMod(3) & 0xffff);
 		}
 		if (law.value - 3 > targetVal) {
@@ -437,20 +420,20 @@ int aig_eval_Gildensteuer(char* actor, int unused, int* outValue)
 			f = sim_eval_StadtAusbau();
 			d = lawInfo.maximum - lawInfo.minimum;
 			if (f < 0.33f) {
-				r = ((float) d * 0.22f + lawInfo.minimum);
+				r = (d * 0.22f + lawInfo.minimum);
 			}
 			else if (f < 0.66) {
-				r = ((float) d * 0.44f + lawInfo.minimum);
+				r = (d * 0.44f + lawInfo.minimum);
 			}
 			else {
-				r = ((float) d * 0.66f + lawInfo.minimum);
+				r = (d * 0.66f + lawInfo.minimum);
 			}
 			if (mode == 1 || mode == 2 || mode == 3 || mode == 5) {
 				r--;
 			}
 			owner = (int) gm_GetGuildHall(1);
 			p = gm_ff_Objekt(((BUILDING_RECORD*) owner)->object_list_head.s32, 2, 6, 0, 0x115);
-			cur = gm_SumQueryEntryValues(p->children, ((char) gm_ActiveTownIndex));
+			cur = gm_SumQueryEntryValues(p->children, (gm_ActiveTownIndex));
 			if (cur < amt_GetAmtCost() * 3) {
 				r = r + 1 + (gm_RandomMod(3) & 0xffff);
 			}
@@ -472,7 +455,7 @@ int aig_eval_Gildensteuer(char* actor, int unused, int* outValue)
 /* ADDRESS: GOLDTL 0x00491000 */
 /* ADDRESS: GOLDDETL 0x0047feb0 */
 /* ADDRESS: GOLDDE 0x00491a40 */
-int aig_eval_Kirchenzehnt(Ent* e, int unused, int* out)
+int aig_eval_Kirchenzehnt(AI_LAW_ENTITY_VIEW* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
 	int r;
@@ -480,11 +463,11 @@ int aig_eval_Kirchenzehnt(Ent* e, int unused, int* out)
 	int x;
 	int c;
 
-	r = gm_MapEntityStatRange(e->job);
+	r = gm_MapEntityStatRange(entity->stat_category);
 	gm_GetLawEntry(0xb, &st);
 	d = st.maximum - st.minimum;
 	if (r == 7) {
-		x = ((e->mood - 2.0) * d + st.minimum);
+		x = ((entity->mood - 2.0) * d + st.minimum);
 		c = MIN(MAX(st.minimum, x), st.maximum);
 		if (c > st.value) {
 			*out = c;
@@ -492,7 +475,7 @@ int aig_eval_Kirchenzehnt(Ent* e, int unused, int* out)
 		}
 	}
 	else {
-		x = ((3.0f - e->mood) * d + st.minimum);
+		x = ((3.0f - entity->mood) * d + st.minimum);
 		c = MIN(MAX(st.minimum, x), st.maximum);
 		if (c < st.value) {
 			*out = c;
@@ -506,13 +489,13 @@ int aig_eval_Kirchenzehnt(Ent* e, int unused, int* out)
 /* ADDRESS: GOLDTL 0x004910e0 */
 /* ADDRESS: GOLDDETL 0x0047ff90 */
 /* ADDRESS: GOLDDE 0x00491b20 */
-int aig_eval_Zoll(Ent* entity, int unused, int* out)
+int aig_eval_Zoll(AI_LAW_ENTITY_VIEW* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
 	int range;
 	int difference;
 
-	range = gm_MapEntityStatRange(entity->job);
+	range = gm_MapEntityStatRange(entity->stat_category);
 	if ((*(int*) &gm_ClockTimestampNow) < 4) {
 		return 0;
 	}
@@ -537,14 +520,14 @@ int aig_eval_Zoll(Ent* entity, int unused, int* out)
 /* ADDRESS: GOLDTL 0x004911b0 */
 /* ADDRESS: GOLDDETL 0x00480060 */
 /* ADDRESS: GOLDDE 0x00491bf0 */
-int aig_eval_Erbschaftsteuer(Ent* e, int unused, int* out)
+int aig_eval_Erbschaftsteuer(AI_LAW_ENTITY_VIEW* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
 	float v;
 	int d;
 	int x;
 
-	v = MAX(MIN((3.0f - e->mood) * (*(float*) ((char*) e + 0x1c) * (1.0f / 700.0f)), 1.0f), 0.0f);
+	v = MAX(MIN((3.0f - entity->mood) * (*(float*) ((char*) entity + 0x1c) * (1.0f / 700.0f)), 1.0f), 0.0f);
 	gm_GetLawEntry(0xd, &st);
 	d = st.maximum - st.minimum;
 	x = (d * v + st.minimum);
@@ -559,13 +542,13 @@ int aig_eval_Erbschaftsteuer(Ent* e, int unused, int* out)
 /* ADDRESS: GOLDTL 0x00491270 */
 /* ADDRESS: GOLDDETL 0x00480120 */
 /* ADDRESS: GOLDDE 0x00491cb0 */
-int aig_eval_Wucherzinssatz(Ent* entity, int unused, int* out)
+int aig_eval_Wucherzinssatz(AI_LAW_ENTITY_VIEW* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
 	int r;
 	int d;
 
-	r = gm_MapEntityStatRange(entity->job);
+	r = gm_MapEntityStatRange(entity->stat_category);
 	if ((*(int*) &gm_ClockTimestampNow) < 4) {
 		return 0;
 	}
@@ -603,7 +586,7 @@ int aig_eval_Amtseinkommen(char* entity, char* unused, int* out)
 	sim_eval_StadtAusbau();
 	p = gm_GetGuildHall(1);
 	p = gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
-	v = gm_SumQueryEntryValues(*(int*) (p + 0x14), ((char) gm_ActiveTownIndex));
+	v = gm_SumQueryEntryValues(*(int*) (p + 0x14), (gm_ActiveTownIndex));
 	t = amt_GetAmtCost();
 	if (v < t * 3) {
 		lvl = 4;
@@ -632,23 +615,23 @@ int aig_eval_Amtseinkommen(char* entity, char* unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x004802f0 */
 /* ADDRESS: GOLDDE 0x00491e80 */
-int aig_eval_Bestechung(char* e, int unused, int* out)
+int aig_eval_Bestechung(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	double a;
 	double b;
 	float m;
 	float x;
-	float y;
-	float z;
+	float rechtschaffenheit_score;
+	float sicherheit_score;
 	int job;
 
-	job = gm_MapEntityStatRange(*(unsigned char*) (e + 0x164));
-	a = *(float*) (e + 0xd0) - 2.0;
-	b = *(float*) (e + 0xdc) - 2.0;
+	job = gm_MapEntityStatRange(*(unsigned char*) (entity + 0x164));
+	a = *(float*) (entity + 0xd0) - 2.0;
+	b = *(float*) (entity + 0xdc) - 2.0;
 	m = (a > b ? a : b);
-	y = (*(float*) (e + 0xf4) - 2.0) * *(float*) (e + 0xfc);
-	z = (*(float*) (e + 0x10c) - 2.0) * *(float*) (e + 0x114);
+	rechtschaffenheit_score = (*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc);
+	sicherheit_score = (*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114);
 	if (job == 11 || job == 12) {
 		x = m * 1.2f;
 	}
@@ -660,13 +643,13 @@ int aig_eval_Bestechung(char* e, int unused, int* out)
 	}
 	gm_GetLawEntry(0x10, &info);
 	if (x < 0.5f && info.value == 0) {
-		if (!(y > z)) {
+		if (!(rechtschaffenheit_score > sicherheit_score)) {
 			return 0;
 		}
 		*out = 1;
 		return 1;
 	}
-	if (!(x > 0.5) || info.value != 1 || !(z > y)) {
+	if (!(x > 0.5) || info.value != 1 || !(sicherheit_score > rechtschaffenheit_score)) {
 		return 0;
 	}
 	*out = 0;
@@ -680,30 +663,30 @@ int aig_eval_Bestechung(char* e, int unused, int* out)
 int aig_eval_Parfuems(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
-	float w;
-	float y;
-	float z;
+	float gemeinheit_score;
+	float rechtschaffenheit_score;
+	float sicherheit_score;
 	int job;
 
 	job = gm_MapEntityStatRange(*(unsigned char*) (entity + 0x164));
-	w = (*(float*) (entity + 0x100) - 2.0);
-	y = (*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc);
-	z = (*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114);
+	gemeinheit_score = (*(float*) (entity + 0x100) - 2.0);
+	rechtschaffenheit_score = (*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc);
+	sicherheit_score = (*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114);
 	if (job == 5 || job == 6) {
-		w = w * 1.5f;
+		gemeinheit_score = gemeinheit_score * 1.5f;
 	}
 	else if (job == 7) {
-		w = w * 0.9f;
+		gemeinheit_score = gemeinheit_score * 0.9f;
 	}
 	gm_GetLawEntry(0x11, &st);
-	if (w < 0.5f && st.value == 0) {
-		if (!(y > z)) {
+	if (gemeinheit_score < 0.5f && st.value == 0) {
+		if (!(rechtschaffenheit_score > sicherheit_score)) {
 			return 0;
 		}
 		*out = 1;
 		return 1;
 	}
-	if (!(w > 0.5) || st.value != 1 || !(z > y)) {
+	if (!(gemeinheit_score > 0.5) || st.value != 1 || !(sicherheit_score > rechtschaffenheit_score)) {
 		return 0;
 	}
 	*out = 0;
@@ -717,30 +700,30 @@ int aig_eval_Parfuems(char* entity, int unused, int* out)
 int aig_eval_Traenke(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
-	float w;
-	float y;
-	float z;
+	float gemeinheit_score;
+	float rechtschaffenheit_score;
+	float sicherheit_score;
 	int job;
 
 	job = gm_MapEntityStatRange(*(unsigned char*) (entity + 0x164));
-	w = (*(float*) (entity + 0x100) - 2.0);
-	y = (*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc);
-	z = (*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114);
+	gemeinheit_score = (*(float*) (entity + 0x100) - 2.0);
+	rechtschaffenheit_score = (*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc);
+	sicherheit_score = (*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114);
 	if (job == 5 || job == 6) {
-		w = w * 1.5f;
+		gemeinheit_score = gemeinheit_score * 1.5f;
 	}
 	else if (job == 7) {
-		w = w * 0.9f;
+		gemeinheit_score = gemeinheit_score * 0.9f;
 	}
 	gm_GetLawEntry(0x12, &st);
-	if (w < 0.5f && st.value == 0) {
-		if (!(y > z)) {
+	if (gemeinheit_score < 0.5f && st.value == 0) {
+		if (!(rechtschaffenheit_score > sicherheit_score)) {
 			return 0;
 		}
 		*out = 1;
 		return 1;
 	}
-	if (!(w > 0.5) || st.value != 1 || !(z > y)) {
+	if (!(gemeinheit_score > 0.5) || st.value != 1 || !(sicherheit_score > rechtschaffenheit_score)) {
 		return 0;
 	}
 	*out = 0;
@@ -826,27 +809,27 @@ int aig_eval_Verpruegeln(char* entity, int unused, int* out)
 	GM_LAW_ENTRY info;
 	float m;
 	float x;
-	float y;
-	float z;
-	float w;
+	float rechtschaffenheit_score;
+	float sicherheit_score;
+	float gemeinheit_score;
 	int job;
 
 	job = gm_MapEntityStatRange(*(unsigned char*) (entity + 0x164));
 	m = gm_GetEntitySkill(entity, 3);
 	m = (m - (sim_GetAverageTalent(3) + 1.0f) * 0.003968254f) * 0.023809524f;
-	y = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
-	w = ((*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108));
-	z = ((*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114));
+	rechtschaffenheit_score = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
+	gemeinheit_score = ((*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108));
+	sicherheit_score = ((*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114));
 	x = m * 1.1f;
 	gm_GetLawEntry(0x15, &info);
 	if (x < 1.0f && info.value == 0) {
-		if (!(z > y)) {
+		if (!(sicherheit_score > rechtschaffenheit_score)) {
 			return 0;
 		}
 		*out = 1;
 		return 1;
 	}
-	if (!(x > 1.0) || info.value != 1 || !(w > y)) {
+	if (!(x > 1.0) || info.value != 1 || !(gemeinheit_score > rechtschaffenheit_score)) {
 		return 0;
 	}
 	*out = 0;
@@ -855,22 +838,22 @@ int aig_eval_Verpruegeln(char* entity, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x004809b0 */
 /* ADDRESS: GOLDDE 0x00492540 */
-int aig_eval_Erpressung(char* e, int unused, int* out)
+int aig_eval_Erpressung(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float m;
 	float x;
-	float y;
-	float z;
-	float w;
+	float rechtschaffenheit_score;
+	float sicherheit_score;
+	float gemeinheit_score;
 	int job;
 
-	job = gm_MapEntityStatRange(*(unsigned char*) (e + 0x164));
-	m = gm_GetEntitySkill(e, 4);
+	job = gm_MapEntityStatRange(*(unsigned char*) (entity + 0x164));
+	m = gm_GetEntitySkill(entity, 4);
 	m = (m - (sim_GetAverageTalent(4) + 1.0f) * 0.003968254f) * 0.023809524f;
-	y = ((*(float*) (e + 0xf4) - 2.0) * *(float*) (e + 0xfc));
-	w = ((*(float*) (e + 0x100) - 2.0) * *(float*) (e + 0x108));
-	z = ((*(float*) (e + 0x10c) - 2.0) * *(float*) (e + 0x114));
+	rechtschaffenheit_score = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
+	gemeinheit_score = ((*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108));
+	sicherheit_score = ((*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114));
 	if (job == 11 || job == 12) {
 		x = m * 1.1f;
 	}
@@ -879,13 +862,13 @@ int aig_eval_Erpressung(char* e, int unused, int* out)
 	}
 	gm_GetLawEntry(0x16, &info);
 	if (x < 1.0f && info.value == 0) {
-		if (!(z > y)) {
+		if (!(sicherheit_score > rechtschaffenheit_score)) {
 			return 0;
 		}
 		*out = 1;
 		return 1;
 	}
-	if (!(x > 1.0) || info.value != 1 || !(w > y)) {
+	if (!(x > 1.0) || info.value != 1 || !(gemeinheit_score > rechtschaffenheit_score)) {
 		return 0;
 	}
 	*out = 0;
@@ -894,22 +877,22 @@ int aig_eval_Erpressung(char* e, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x00480af0 */
 /* ADDRESS: GOLDDE 0x00492680 */
-int aig_eval_Diebstahl(char* e, int unused, int* out)
+int aig_eval_Diebstahl(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float m;
 	float x;
-	float y;
-	float z;
-	float w;
+	float rechtschaffenheit_score;
+	float sicherheit_score;
+	float gemeinheit_score;
 	int job;
 
-	job = gm_MapEntityStatRange(*(unsigned char*) (e + 0x164));
-	m = gm_GetEntitySkill(e, 2);
+	job = gm_MapEntityStatRange(*(unsigned char*) (entity + 0x164));
+	m = gm_GetEntitySkill(entity, 2);
 	m = (m - (sim_GetAverageTalent(2) + 1.0f) * 0.003968254f) * 0.023809524f;
-	y = ((*(float*) (e + 0xf4) - 2.0) * *(float*) (e + 0xfc));
-	w = (*(float*) (e + 0x100) - 2.0) * *(float*) (e + 0x108);
-	z = (*(float*) (e + 0x10c) - 2.0) * *(float*) (e + 0x114);
+	rechtschaffenheit_score = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
+	gemeinheit_score = (*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108);
+	sicherheit_score = (*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114);
 	if (job == 11) {
 		x = m * 1.3f;
 	}
@@ -918,13 +901,13 @@ int aig_eval_Diebstahl(char* e, int unused, int* out)
 	}
 	gm_GetLawEntry(0x17, &info);
 	if (x < 1.0f && info.value == 0) {
-		if (!(z > y)) {
+		if (!(sicherheit_score > rechtschaffenheit_score)) {
 			return 0;
 		}
 		*out = 1;
 		return 1;
 	}
-	if (!(x > 1.0) || info.value != 1 || !(w > y)) {
+	if (!(x > 1.0) || info.value != 1 || !(gemeinheit_score > rechtschaffenheit_score)) {
 		return 0;
 	}
 	*out = 0;
@@ -933,34 +916,34 @@ int aig_eval_Diebstahl(char* e, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x00480c30 */
 /* ADDRESS: GOLDDE 0x004927c0 */
-int aig_eval_Sabotage(char* e, int unused, int* out)
+int aig_eval_Sabotage(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float m;
 	float x;
-	float y;
-	float z;
-	float w;
+	float rechtschaffenheit_score;
+	float sicherheit_score;
+	float gemeinheit_score;
 	int job;
 
-	job = gm_MapEntityStatRange(*(unsigned char*) (e + 0x164));
-	m = gm_GetEntitySkill(e, 2);
+	job = gm_MapEntityStatRange(*(unsigned char*) (entity + 0x164));
+	m = gm_GetEntitySkill(entity, 2);
 	x = (m - (sim_GetAverageTalent(2) + 1.0f) * 0.003968254f) * 0.023809524f;
-	y = ((*(float*) (e + 0xf4) - 2.0) * *(float*) (e + 0xfc));
-	w = ((*(float*) (e + 0x100) - 2.0) * *(float*) (e + 0x108));
-	z = ((*(float*) (e + 0x10c) - 2.0) * *(float*) (e + 0x114));
+	rechtschaffenheit_score = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
+	gemeinheit_score = ((*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108));
+	sicherheit_score = ((*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114));
 	if (job == 11 || job == 12) {
 		x *= 1.1f;
 	}
 	gm_GetLawEntry(0x18, &info);
 	if (x < 1.0f && info.value == 0) {
-		if (!(z > y)) {
+		if (!(sicherheit_score > rechtschaffenheit_score)) {
 			return 0;
 		}
 		*out = 1;
 		return 1;
 	}
-	if (!(x > 1.0) || info.value != 1 || !(w > y)) {
+	if (!(x > 1.0) || info.value != 1 || !(gemeinheit_score > rechtschaffenheit_score)) {
 		return 0;
 	}
 	*out = 0;
@@ -1013,17 +996,17 @@ int aig_eval_Entfuehrung(char* entity, int unused, int* out)
 	GM_LAW_ENTRY info;
 	float m;
 	float x;
-	float y;
-	float z;
-	float w;
+	float rechtschaffenheit_score;
+	float sicherheit_score;
+	float gemeinheit_score;
 	int job;
 
 	job = gm_MapEntityStatRange(*(unsigned char*) (entity + 0x164));
 	m = gm_GetEntitySkill(entity, 2);
 	m = (m - (sim_GetAverageTalent(2) + 1.0f) * 0.003968254f) * 0.023809524f;
-	y = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
-	w = (*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108);
-	z = (*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114);
+	rechtschaffenheit_score = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
+	gemeinheit_score = (*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108);
+	sicherheit_score = (*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114);
 	if (job == 11) {
 		x = m * 1.3f;
 	}
@@ -1032,13 +1015,13 @@ int aig_eval_Entfuehrung(char* entity, int unused, int* out)
 	}
 	gm_GetLawEntry(0x1a, &info);
 	if (x < 1.0f && info.value == 0) {
-		if (!(z > y)) {
+		if (!(sicherheit_score > rechtschaffenheit_score)) {
 			return 0;
 		}
 		*out = 1;
 		return 1;
 	}
-	if (!(x > 1.0) || info.value != 1 || !(w > y)) {
+	if (!(x > 1.0) || info.value != 1 || !(gemeinheit_score > rechtschaffenheit_score)) {
 		return 0;
 	}
 	*out = 0;
@@ -1047,35 +1030,35 @@ int aig_eval_Entfuehrung(char* entity, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x00480ff0 */
 /* ADDRESS: GOLDDE 0x00492b80 */
-int ai_EvaluateLaw0x08(char* e, int unused, int* out)
+int ai_EvaluateLaw0x08(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float m;
 	float s;
 	float x;
-	float y;
-	float z;
-	float w;
+	float rechtschaffenheit_score;
+	float sicherheit_score;
+	float gemeinheit_score;
 	int cnt;
 	int owned;
 	int i;
 	unsigned char* rec;
 
-	s = gm_GetEntitySkill(e, 2);
+	s = gm_GetEntitySkill(entity, 2);
 	m = (s - (sim_GetAverageTalent(2) + 1.0f) * 0.003968254f) * 0.023809524f;
-	y = ((*(float*) (e + 0xf4) - 2.0) * *(float*) (e + 0xfc));
-	w = ((*(float*) (e + 0x100) - 2.0) * *(float*) (e + 0x108));
-	z = ((*(float*) (e + 0x10c) - 2.0) * *(float*) (e + 0x114));
+	rechtschaffenheit_score = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
+	gemeinheit_score = ((*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108));
+	sicherheit_score = ((*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114));
 	cnt = 0;
 	owned = 0;
 	rec = spiel_BuildingStateData.lpGebaeudeINST;
 	for (i = 0; i < 0x100; i++, rec += 0xa9) {
 		if (rec[0] == 0x4b || rec[0] == 0x4c || rec[0] == 0x4d) {
 			cnt++;
-			if (e[2] != 5) {
+			if (entity[2] != 5) {
 				break;
 			}
-			if (*(unsigned short*) (rec + 0x27) == *(unsigned short*) e) {
+			if (*(unsigned short*) (rec + 0x27) == *(unsigned short*) entity) {
 				owned = 1;
 				break;
 			}
@@ -1085,7 +1068,7 @@ int ai_EvaluateLaw0x08(char* e, int unused, int* out)
 		return 0;
 	}
 	gm_GetLawEntry(8, &info);
-	if (e[2] == 5) {
+	if (entity[2] == 5) {
 		if (owned) {
 			if (info.value != 1) {
 				return 0;
@@ -1099,20 +1082,20 @@ int ai_EvaluateLaw0x08(char* e, int unused, int* out)
 		*out = 1;
 		return 1;
 	}
-	if (e[2] == 3) {
+	if (entity[2] == 3) {
 		x = m * 1.2f;
 	}
 	else {
 		x = m * 0.8f;
 	}
 	if (x < 1.0f && info.value == 0) {
-		if (!(z > y)) {
+		if (!(sicherheit_score > rechtschaffenheit_score)) {
 			return 0;
 		}
 		*out = 1;
 		return 1;
 	}
-	if (!(x > 1.0) || info.value != 1 || !(w > y)) {
+	if (!(x > 1.0) || info.value != 1 || !(gemeinheit_score > rechtschaffenheit_score)) {
 		return 0;
 	}
 	*out = 0;
@@ -1121,22 +1104,22 @@ int ai_EvaluateLaw0x08(char* e, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x004811c0 */
 /* ADDRESS: GOLDDE 0x00492d50 */
-int ai_EvalStrafrechtLaw1b(char* e, int unused, int* out)
+int ai_EvalStrafrechtLaw1b(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float m;
 	float x;
-	float y;
-	float z;
-	float w;
+	float rechtschaffenheit_score;
+	float sicherheit_score;
+	float gemeinheit_score;
 	int job;
 
-	job = gm_MapEntityStatRange(*(unsigned char*) (e + 0x164));
-	m = gm_GetEntitySkill(e, 2);
+	job = gm_MapEntityStatRange(*(unsigned char*) (entity + 0x164));
+	m = gm_GetEntitySkill(entity, 2);
 	m = (m - (sim_GetAverageTalent(2) + 1.0f) * 0.003968254f) * 0.023809524f;
-	y = ((*(float*) (e + 0xf4) - 2.0) * *(float*) (e + 0xfc));
-	w = (*(float*) (e + 0x100) - 2.0) * *(float*) (e + 0x108);
-	z = (*(float*) (e + 0x10c) - 2.0) * *(float*) (e + 0x114);
+	rechtschaffenheit_score = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
+	gemeinheit_score = (*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108);
+	sicherheit_score = (*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114);
 	if (job == 13) {
 		x = m * 1.4f;
 	}
@@ -1145,13 +1128,13 @@ int ai_EvalStrafrechtLaw1b(char* e, int unused, int* out)
 	}
 	gm_GetLawEntry(0x1b, &info);
 	if (x < 1.0f && info.value == 0) {
-		if (!(z > y)) {
+		if (!(sicherheit_score > rechtschaffenheit_score)) {
 			return 0;
 		}
 		*out = 1;
 		return 1;
 	}
-	if (!(x > 1.0) || info.value != 1 || !(w > y)) {
+	if (!(x > 1.0) || info.value != 1 || !(gemeinheit_score > rechtschaffenheit_score)) {
 		return 0;
 	}
 	*out = 0;
@@ -1160,22 +1143,22 @@ int ai_EvalStrafrechtLaw1b(char* e, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x00481300 */
 /* ADDRESS: GOLDDE 0x00492e90 */
-int ai_EvaluateLaw0x1c(char* e, int unused, int* out)
+int ai_EvaluateLaw0x1c(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float m;
 	float x;
-	float y;
-	float z;
-	float w;
+	float rechtschaffenheit_score;
+	float sicherheit_score;
+	float gemeinheit_score;
 	int job;
 
-	job = gm_MapEntityStatRange(*(unsigned char*) (e + 0x164));
-	m = gm_GetEntitySkill(e, 2);
+	job = gm_MapEntityStatRange(*(unsigned char*) (entity + 0x164));
+	m = gm_GetEntitySkill(entity, 2);
 	m = (m - (sim_GetAverageTalent(2) + 1.0f) * 0.003968254f) * 0.023809524f;
-	y = ((*(float*) (e + 0xf4) - 2.0) * *(float*) (e + 0xfc));
-	w = (*(float*) (e + 0x100) - 2.0) * *(float*) (e + 0x108);
-	z = (*(float*) (e + 0x10c) - 2.0) * *(float*) (e + 0x114);
+	rechtschaffenheit_score = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
+	gemeinheit_score = (*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108);
+	sicherheit_score = (*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114);
 	if (job == 14) {
 		x = m * 1.4f;
 	}
@@ -1184,13 +1167,13 @@ int ai_EvaluateLaw0x1c(char* e, int unused, int* out)
 	}
 	gm_GetLawEntry(0x1c, &info);
 	if (x < 1.0f && info.value == 0) {
-		if (!(z > y)) {
+		if (!(sicherheit_score > rechtschaffenheit_score)) {
 			return 0;
 		}
 		*out = 1;
 		return 1;
 	}
-	if (!(x > 1.0) || info.value != 1 || !(w > y)) {
+	if (!(x > 1.0) || info.value != 1 || !(gemeinheit_score > rechtschaffenheit_score)) {
 		return 0;
 	}
 	*out = 0;

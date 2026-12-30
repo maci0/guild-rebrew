@@ -15,7 +15,6 @@ typedef struct {
 	ENTITY_CANDIDATE* cur;
 	int step;
 } ENTITY_CANDIDATE_RING;
-extern ENTITY_CANDIDATE_RING* const ai_CandidateRingPtr;
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
@@ -191,7 +190,6 @@ typedef struct {
 	float f08;
 } AI_CANNON_FX_ROW;
 
-extern unsigned int gm_EntityCandidateCount;
 int amt_GetAmtProtByAmtType(int idx, Rec18* out);
 int amt_GetUsedAmtGroupByClass(int group, int max, Rec18* out);
 int amt_CollectOfficeCandidates(int k, int max, char** out);
@@ -350,7 +348,7 @@ void amt_GenTargets4Plr(AI_TURN_ENTITY* subjectArg)
 	subjekt = (ENTITY_SLOT*) subjectArg;
 	kandidaten_zahl = 0;
 	gm_EntityCandidateCount = 0;
-	memset(ai_ActionCandidates, 0, 0x180);
+	memset(ai_ActionCandidates, 0, sizeof(ai_ActionCandidates));
 	if (0 == subjekt->office_type.u8) {
 		zaehler = amt_GetUsedAmtGroupByClass(1, 6, out);
 		for (i = 0; i < zaehler; i++) {
@@ -1988,8 +1986,8 @@ int gm_GetCannonShotEndpoints(char* a, float* pa, char* b, float* pb)
 int gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 {
 	struct {
-		int col;
-		int row;
+		int fx_index;
+		int ammo_index;
 		union {
 			float level;
 			int cash;
@@ -2013,37 +2011,35 @@ int gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 	} shot;
 
 	float spread;
-	int state;
-	int off;
+	int power_percent;
 
-	int* p;
+	int* artillery_slot;
 
 	gm_CachedCannonActorId = -1;
 	((GM_CANNON_SHOT*) &gm_CannonShot)->building_id = -1;
-	p = (int*) gm_LookupSlot170ByKey(*(int*) (building + 1));
-	if (p == 0) {
+	artillery_slot = (int*) gm_LookupSlot170ByKey(*(int*) (building + 1));
+	if (artillery_slot == 0) {
 		return 0;
 	}
 	if (gm_GetCannonShotEndpoints(building, shot.origin, (char*) targetEnt, shot.target) != 0) {
 		return 0;
 	}
-	gm_GetArtilleryLimits(building, &shot.row, &shot.col);
-	shot.col = gm_RandomMod(shot.col + 1) & 0xffff;
-	gm_ComputeCannonShotStats(shot.col, shot.profile);
+	gm_GetArtilleryLimits(building, &shot.ammo_index, &shot.fx_index);
+	shot.fx_index = gm_RandomMod(shot.fx_index + 1) & 0xffff;
+	gm_ComputeCannonShotStats(shot.fx_index, shot.profile);
 	if (*(int*) (actor + 0x194) < shot.profile[1]) {
 		return 0;
 	}
 	shot.value.level = gm_GetCannonPowerScale(building);
-	shot.row = gm_RandomMod(shot.row + 1) & 0xffff;
+	shot.ammo_index = gm_RandomMod(shot.ammo_index + 1) & 0xffff;
 	d3_CalcParticleSphereMass(
 		flt_7874_0,
-		*(float*) (shot.col * 0xc + ((int) gm_CannonShotParameters + 0x8)),
+		gm_CannonShotParameters[shot.fx_index][2],
 		shot.entry.values
 	);
-	off = shot.col * 0xc;
 	d3_CalcSpeedRangeFromMass(
-		*(float*) (off + ((int) gm_CannonShotParameters)),
-		shot.value.level * *(float*) (off + ((int) gm_CannonShotParameters + 0x4)),
+		gm_CannonShotParameters[shot.fx_index][0],
+		shot.value.level * gm_CannonShotParameters[shot.fx_index][1],
 		(char*) shot.entry.values,
 		shot.range
 	);
@@ -2064,12 +2060,12 @@ int gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 		) != 0) {
 		return 0;
 	}
-	state = ((shot.trajectory - shot.bounds[0]) * 100.0f / (shot.bounds[1] - shot.bounds[0]));
-	spread = gm_CalcArtilleryVolleyCost(shot.col, state, shot.row + 1);
-	if (spread > *(float*) (p + 2 + shot.row)) {
+	power_percent = ((shot.trajectory - shot.bounds[0]) * 100.0f / (shot.bounds[1] - shot.bounds[0]));
+	spread = gm_CalcArtilleryVolleyCost(shot.fx_index, power_percent, shot.ammo_index + 1);
+	if (spread > *(float*) (artillery_slot + 2 + shot.ammo_index)) {
 		return 0;
 	}
-	if (gm_CanFireCannonShot(actor, shot.col, state, shot.row + 1, &shot.res.amount, &shot.res.cost) == 0) {
+	if (gm_CanFireCannonShot(actor, shot.fx_index, power_percent, shot.ammo_index + 1, &shot.res.amount, &shot.res.cost) == 0) {
 		return 0;
 	}
 	shot.value.cash = gm_SumQueryEntryValues(*(int*) (actor + 0x178), gm_ActiveTownIndex);
@@ -2093,9 +2089,9 @@ int gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 	((GM_CANNON_SHOT*) &gm_CannonShot)->damage = shot.res.amount;
 	((GM_CANNON_SHOT*) &gm_CannonShot)->cost = shot.res.cost;
 	((GM_CANNON_SHOT*) &gm_CannonShot)->trajectory = *(int*) &shot.trajectory;
-	((GM_CANNON_SHOT*) &gm_CannonShot)->power = state;
-	((GM_CANNON_SHOT*) &gm_CannonShot)->ammo_kind = shot.row + 1;
-	((GM_CANNON_SHOT*) &gm_CannonShot)->fx_index = shot.col;
+	((GM_CANNON_SHOT*) &gm_CannonShot)->power = power_percent;
+	((GM_CANNON_SHOT*) &gm_CannonShot)->ammo_kind = shot.ammo_index + 1;
+	((GM_CANNON_SHOT*) &gm_CannonShot)->fx_index = shot.fx_index;
 	((GM_CANNON_SHOT*) &gm_CannonShot)->entry = shot.entry;
 
 	return 1;
