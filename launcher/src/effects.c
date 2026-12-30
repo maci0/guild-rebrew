@@ -1134,7 +1134,8 @@ static void aurora(Gfx* g)
 			y0 = y0 < g->clip.y0 ? g->clip.y0 : y0;
 			for (y = y0; y < y1 && y < g->clip.y1; y++) {
 				float up = (low - (float) y / z) / tall;
-				float a = (float) curtain[(int) (up * 255)] * light;
+				int index = (int) (up * 255);
+				float a = (float) curtain[index < 0 ? 0 : index > 255 ? 255 : index] * light;
 				u32* o = g->im->px + y * g->im->w + x;
 
 				*o = brighter(
