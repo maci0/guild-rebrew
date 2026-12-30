@@ -174,6 +174,7 @@ typedef struct {
 	int pairs; /* river bands shared by two jobs */
 	int bank;
 	int ship;
+	void (*prior)(void*);
 	SceneFinish finish;
 	void* data;
 	void (*draw)(Gfx* g, const Arms* arms);
@@ -215,6 +216,13 @@ static void draw_band(void* data, int i)
 	int index;
 	int band;
 
+	if (p->prior) {
+		if (!i) {
+			p->prior(p->data);
+			return;
+		}
+		i--;
+	}
 	if (p->ship) {
 		if (!i) {
 			life_ready(p->arms);
@@ -297,16 +305,30 @@ static void pass(Pass* p, int top, int low, int units, int ship, void (*draw)(Gf
 
 		p->pairs = p->split - (land > 0 ? land / p->band : 0);
 	}
-	jobs += p->pairs + (ship != 0);
+	/* A strip along the bottom has no land jobs. In that case the
+	 * previous clip can finish alongside the water instead. */
+	if (!jobs && !ship && draw == draw_land) {
+		return;
+	}
+	jobs += p->pairs + (ship != 0) + (p->prior != 0);
 	if (ship) {
 		scene_first_pass(draw_band, p, jobs);
 	}
 	else if (jobs) {
 		gfx_each(draw_band, p, jobs);
 	}
+	p->prior = 0;
 }
 
-void scene_live(Gfx* g, const Box* side, const Arms* arms, int first, SceneFinish finish, void* data)
+void scene_live(
+	Gfx* g,
+	const Box* side,
+	const Arms* arms,
+	int first,
+	void (*prior)(void*),
+	SceneFinish finish,
+	void* data
+)
 {
 	int shore = (int) (WATER_Y * sc.zoom);
 	int lens = heavens_pull() > 0;
@@ -319,6 +341,7 @@ void scene_live(Gfx* g, const Box* side, const Arms* arms, int first, SceneFinis
 	p.g = g;
 	p.side = side;
 	p.arms = arms;
+	p.prior = prior;
 	p.finish = 0;
 	p.data = data;
 	/* The ship has its own buffer. Paint it alongside the land before drawing its reflection. */

@@ -1269,6 +1269,7 @@ typedef struct {
 	int x;
 	int y;
 	int controls;
+	Box previous;
 	int edge; /* the charter is not unrolled below */
 } Compose;
 
@@ -1302,6 +1303,37 @@ static float fall_time(void)
 #define UNROLL 0.95f
 #define POUR 0.78f
 #define STAMP 1.3f
+
+static void draw_seal(Gfx* g, int ox, int oy)
+{
+	if (u.stamped || u.intro < 0) {
+		seal_ribbon(g, SEAL_X, SEAL_Y, &u.arms, u.seconds);
+	}
+	seal_draw(
+		g,
+		SEAL_X + (float) ox / u.zoom,
+		SEAL_Y + (float) oy / u.zoom,
+		u.light,
+		u.melt,
+		u.press,
+		ui.state == STATE_STARTING ? 0.6f + 0.4f * (float) sin(u.seconds * 6)
+		: u.melt < 1               ? 1 - u.melt
+								   : u.heat[ID_PLAY] * 0.55f
+	);
+}
+
+/* On partial redraws the seal is stationary and no sparks cover it.
+ * Preserve each clip's original path coverage, including the overlap. */
+static void previous_seal(void* data)
+{
+	const Compose* c = (const Compose*) data;
+	Gfx g;
+
+	gfx_begin(&g, c->frame, u.zoom);
+	g.clip = c->previous;
+	draw_seal(&g, 0, 0);
+	gfx_end(&g);
+}
 
 Retained ui_paint(Image* frame)
 {
@@ -1344,7 +1376,7 @@ Retained ui_paint(Image* frame)
 			scene_fall_open();
 		}
 		gfx_begin(&s, &u.stage, z);
-		scene_live(&s, 0, &u.arms, 1, 0, 0);
+		scene_live(&s, 0, &u.arms, 1, 0, 0, 0);
 		gfx_end(&s);
 		/* It starts at rest, rushes and settles. */
 		t = t * t * t * (t * (6 * t - 15) + 10);
@@ -1403,8 +1435,14 @@ Retained ui_paint(Image* frame)
 		c.edge = (int) (edge_y * z);
 		gfx_begin(&s, &u.stage, z);
 		s.clip = box_cut(part[i], box_make(0, 0, u.stage.w, u.stage.h));
-		scene_live(&s, side[i], &u.arms, i == 0, compose, &c);
+		if (i) {
+			c.previous = part[i - 1];
+		}
+		scene_live(&s, side[i], &u.arms, i == 0, i ? previous_seal : 0, compose, &c);
 		gfx_end(&s);
+		if (i + 1 < parts) {
+			continue;
+		}
 		gfx_begin(&g, frame, z);
 		g.clip = part[i];
 		if (open > 0) {
@@ -1414,20 +1452,7 @@ Retained ui_paint(Image* frame)
 			Matrix keep = g.m;
 
 			gfx_translate(&g, (float) ox / z, (float) oy / z);
-			if (u.stamped || u.intro < 0) {
-				seal_ribbon(&g, SEAL_X, SEAL_Y, &u.arms, u.seconds);
-			}
-			seal_draw(
-				&g,
-				SEAL_X + (float) ox / z,
-				SEAL_Y + (float) oy / z,
-				u.light,
-				u.melt,
-				u.press,
-				ui.state == STATE_STARTING ? 0.6f + 0.4f * (float) sin(u.seconds * 6)
-				: u.melt < 1               ? 1 - u.melt
-										   : u.heat[ID_PLAY] * 0.55f
-			);
+			draw_seal(&g, ox, oy);
 			if (u.intro > STAMP - 0.2f && !u.stamped) {
 				/* The shadow of the matrix as it comes down. */
 				float t = (u.intro - STAMP + 0.2f) / 0.2f;

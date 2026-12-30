@@ -549,7 +549,17 @@ typedef struct {
 	Image copy;
 	Box clip[2];
 	u8 copied[SCENE_H][SCENE_W];
+	int ready;
 } Bands;
+
+static void finish_previous(void* data)
+{
+	Bands* b = (Bands*) data;
+
+	if (b->ready++) {
+		exit(1);
+	}
+}
 
 /* Each pixel inside either clip must finish exactly once, in any job order. */
 static void copy_band(void* data, Box rows)
@@ -565,7 +575,7 @@ static void copy_band(void* data, Box rows)
 			break;
 		}
 	}
-	if (k == 2 || box_empty(&rows)) {
+	if (!b->ready || k == 2 || box_empty(&rows)) {
 		exit(1);
 	}
 	for (y = rows.y0; y < rows.y1; y++) {
@@ -753,10 +763,11 @@ static int bands(void)
 	scene_paint(1, 14, WINTER);
 	scene_step(0, 0);
 	gfx_begin(&g, &b.stage, 1);
-	for (i = 0; i < 4; i++) {
+	for (i = 0; i < 5; i++) {
 		int k;
+		int first = i < 2 || i == 4;
 
-		/* A full frame, two tall clips, then a water-only clip paired with sky. */
+		/* Finish the previous clip alongside the sky, then alongside water alone. */
 		if (i == 1) {
 			g.clip = box_make(616, 0, 1200, 720);
 			b.clip[1] = box_make(0, 0, 48, 720);
@@ -766,14 +777,29 @@ static int bands(void)
 			b.clip[1] = box_make(48, 0, 618, 42);
 		}
 		if (i == 3) {
+			g.clip = box_make(46, 682, 512, 720);
+			b.clip[1] = box_make(0, 0, 0, 0);
+		}
+		if (i == 4) {
 			scene_hole();
 			g.clip = box_make(603, 19, 1188, 697);
 			b.clip[1] = box_make(0, 0, 48, 720);
 		}
-		scene_step(i == 3 ? 1.0f : 0.02f, 0);
+		if (first) {
+			scene_step(i == 4 ? 1.0f : 0.02f, 0);
+		}
+		b.ready = first;
 		b.clip[0] = g.clip;
 		memset(b.copied, 0, sizeof(b.copied));
-		scene_live(&g, i ? &b.clip[1] : 0, &arms, 1, copy_band, &b);
+		scene_live(
+			&g,
+			box_empty(b.clip + 1) ? 0 : b.clip + 1,
+			&arms,
+			first,
+			first ? 0 : finish_previous,
+			copy_band,
+			&b
+		);
 		for (k = 0; k < 2; k++) {
 			int y;
 
@@ -1030,7 +1056,7 @@ static int sail(void)
 
 		arms_make(&arms, i == 1 ? 1u : 0u);
 		image_clear(&frame, 0);
-		scene_live(&g, 0, &arms, 1, 0, 0);
+		scene_live(&g, 0, &arms, 1, 0, 0, 0);
 		printf("%08lx\n", (unsigned long) checksum(&frame));
 	}
 	gfx_end(&g);
