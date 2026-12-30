@@ -255,7 +255,7 @@
         "d2_DestroyForm",
         "sv_ZoomOut"
       ],
-      "src": "lc_KircheTaufe:143",
+      "src": "lc_KircheTaufe:142",
       "doc": "The player declines. The dialog closes without doing anything."
     },
     {

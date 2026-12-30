@@ -1168,7 +1168,7 @@ void he_UpdateEvent0a3(char* a)
 		return;
 	}
 	((HE_ACTION_RECORD*) a)->action_state = ((HE_ACTION_RECORD*) a)->action_state + 1;
-	gm_AddTime((GM_CLOCK_TIMESTAMP*) (a + 0x52), ((unsigned short (*)(unsigned short)) gm_RandomMod)(3) + 3, 0, 0);
+	gm_AddTime((GM_CLOCK_TIMESTAMP*) (a + 0x52), gm_RandomMod(3) + 3, 0, 0);
 	if (e->action_points.s32 >= 1) {
 		v = ((gm_RandomMod(2) + 1) < e->action_points.s32) ? (gm_RandomMod(2) + 1) : e->action_points.s32;
 		gm_ModifyHealth(e->entity_id.s32, -v);

@@ -100,7 +100,7 @@
         "queued = 1"
       ],
       "doc": "The player holds the first scroll arrow.",
-      "src": "io_WindowHandler:62"
+      "src": "io_WindowHandler:60"
     },
     {
       "from": "ready",
@@ -110,7 +110,7 @@
         "queued = -1"
       ],
       "doc": "The player holds the second scroll arrow.",
-      "src": "io_WindowHandler:71"
+      "src": "io_WindowHandler:69"
     },
     {
       "from": "ready",
@@ -120,7 +120,7 @@
         "queued = 1"
       ],
       "doc": "The player turns the wheel one way.",
-      "src": "io_WindowHandler:90"
+      "src": "io_WindowHandler:88"
     },
     {
       "from": "ready",
@@ -130,7 +130,7 @@
         "queued = -1"
       ],
       "doc": "The player turns the wheel the other way.",
-      "src": "io_WindowHandler:87"
+      "src": "io_WindowHandler:85"
     },
     {
       "from": "arrow",
@@ -140,7 +140,7 @@
         "d2_ScrollWindow"
       ],
       "doc": "The list moves by one step. Holding the button repeats this, which scrolls at a steady pace.",
-      "src": "io_WindowHandler:66"
+      "src": "io_WindowHandler:64"
     },
     {
       "from": "arrow",
@@ -149,7 +149,7 @@
         "queued = 0"
       ],
       "doc": "The last step is still moving or an input field has the mouse, so nothing is added.",
-      "src": "io_WindowHandler:66"
+      "src": "io_WindowHandler:64"
     },
     {
       "from": "wheel",
@@ -159,7 +159,7 @@
         "d2_ScrollWindow"
       ],
       "doc": "The list under the cursor moves by one step.",
-      "src": "io_WindowHandler:81"
+      "src": "io_WindowHandler:79"
     },
     {
       "from": "wheel",
@@ -168,7 +168,7 @@
         "queued = 0"
       ],
       "doc": "No scrollable window is under the cursor or an input field has the mouse.",
-      "src": "io_WindowHandler:81"
+      "src": "io_WindowHandler:79"
     }
   ],
   "notes": [

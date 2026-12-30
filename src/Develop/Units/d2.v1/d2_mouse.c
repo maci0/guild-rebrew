@@ -756,13 +756,13 @@ int d2_DrawMouseCursor(int x, int y)
 	px = d2_CursorScreenX + x;
 	py = d2_CursorScreenY + y;
 	if (!((char*) d2_CursorShapeBank)) {
-		d2_CursorShapeBank = (char*) ((int (*)(int)) d2_GetResourceData)(d2_FindResourceByName("_MOUSE_CURSOR"));
+		d2_CursorShapeBank = (char*) d2_GetResourceData(d2_FindResourceByName("_MOUSE_CURSOR"));
 	}
 #else
 	px = d2_CursorScreenX + x;
 	py = d2_CursorScreenY + y;
 	if (!d2_CursorShapeBank) {
-		d2_CursorShapeBank = ((char* (*)(int) ) d2_GetResourceData)(d2_FindResourceByName("_MOUSE_CURSOR"));
+		d2_CursorShapeBank = d2_GetResourceData(d2_FindResourceByName("_MOUSE_CURSOR"));
 	}
 #endif
 	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10))) {
@@ -952,9 +952,7 @@ done:
 		if ((((&(((Win*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[i]))->style) & 0x200) != 0 &&
 			((&(((Win*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[i]))->tip_on) == 1 &&
 			((&(((Win*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[i]))->tip) != 0) {
-			((char* (*)(int) ) d2_SelectFont)(
-				((&(((Win*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[i]))->tip)
-			);
+			d2_SelectFont(((&(((Win*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[i]))->tip));
 		}
 	}
 	if (d2_mouse_TailRegistry.d2_HoveredWindow != -1 &&
@@ -995,7 +993,7 @@ done:
 		}
 	}
 	if (sel != -1) {
-		((char* (*)(int) ) d2_SelectFont)(sel);
+		d2_SelectFont(sel);
 	}
 }
 
@@ -1571,7 +1569,7 @@ void d2_HandleTextInput(void)
 		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
 			(*(Combo**) &tp_d2_SelectedControl)->text_len = atoi((*(Combo**) &tp_d2_SelectedControl)->text);
 		}
-		d2_mouse_TailRegistry.d2_EditCursorPosX = ((int (*)(char*, int)) d2_MeasureTextWidth)(
+		d2_mouse_TailRegistry.d2_EditCursorPosX = d2_MeasureTextWidth(
 													  (*(Combo**) &tp_d2_SelectedControl)->text,
 													  (*(Combo**) &tp_d2_SelectedControl)->text_px
 												  ) +
@@ -1635,7 +1633,7 @@ void d2_HandleTextInput(void)
 			d2_TextCaretElementId = -1;
 		}
 		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 1) {
-			d2_mouse_TailRegistry.d2_EditCursorPosX = ((int (*)(char*, int)) d2_MeasureTextWidth)(
+			d2_mouse_TailRegistry.d2_EditCursorPosX = d2_MeasureTextWidth(
 														  (*(Combo**) &tp_d2_SelectedControl)->text,
 														  (*(Combo**) &tp_d2_SelectedControl)->text_px
 													  ) +
@@ -2025,14 +2023,14 @@ void io_SetCurrentInput(int slot)
 			d2_MeasureTextWidth(cur->text, cur->font) + (*(Item**) &tp_d2_SelectedControl)->x;
 		d2_mouse_TailRegistry.d2_EditCursorPosY = (*(Item**) &tp_d2_SelectedControl)->y;
 		if (d2_TextCaretElementId == -1) {
-			d2_TextCaretElementId = ((int (*)(int, int, int)) d2_CreateElement)(
+			d2_TextCaretElementId = d2_CreateElement(
 				d2_mouse_TailRegistry.d2_EditCursorPosX,
 				d2_mouse_TailRegistry.d2_EditCursorPosY - d2_TextCursorOffsetY,
 				d2_HeadlineGoldBigResourceId
 			);
 			return;
 		}
-		((void (*)(int, int, int)) d2_PositionControl)(
+		d2_PositionControl(
 			d2_mouse_TailRegistry.d2_EditCursorPosX,
 			d2_mouse_TailRegistry.d2_EditCursorPosY - d2_TextCursorOffsetY,
 			d2_TextCaretElementId
@@ -2089,8 +2087,8 @@ void io_SetCurrentInput(int slot)
 		p = (*(D2_DROPDOWN_ITEM**) &tp_d2_SelectedControl);
 	}
 	if ((p->flags & 1) != 0) {
-		d2_mouse_TailRegistry.d2_EditCursorPosX = ((int (*)(char*, int)) d2_MeasureTextWidth)(p->text, p->font) +
-												  (*(D2_DROPDOWN_ITEM**) &tp_d2_SelectedControl)->x;
+		d2_mouse_TailRegistry.d2_EditCursorPosX =
+			d2_MeasureTextWidth(p->text, p->font) + (*(D2_DROPDOWN_ITEM**) &tp_d2_SelectedControl)->x;
 		d2_mouse_TailRegistry.d2_EditCursorPosY = (*(D2_DROPDOWN_ITEM**) &tp_d2_SelectedControl)->y;
 		if (d2_TextCaretElementId == -1) {
 			d2_TextCaretElementId = d2_CreateElement(

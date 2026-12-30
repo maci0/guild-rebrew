@@ -1535,7 +1535,7 @@ void he_RunStammtisch(char* o)
 				*(GM_CLOCK_TIMESTAMP*) (o + 0xb0) = gm_ClockTimestampNow;
 				gm_AddTime((GM_CLOCK_TIMESTAMP*) (o + 0xb0), 0x18, 0, 0);
 				*(int*) (o + 0xb6) = 0;
-				*(short*) (o + 0xb4) = ((int (*)(int)) gm_RandomMod)(4) + 0x13;
+				*(short*) (o + 0xb4) = gm_RandomMod(4) + 0x13;
 				cm_SendSetHE(0, o);
 				return;
 			}
@@ -1551,7 +1551,7 @@ void he_RunStammtisch(char* o)
 			*(GM_CLOCK_TIMESTAMP*) (o + 0xb0) = gm_ClockTimestampNow;
 			gm_AddTime((GM_CLOCK_TIMESTAMP*) (o + 0xb0), 0x18, 0, 0);
 			*(int*) (o + 0xb6) = 0;
-			*(short*) (o + 0xb4) = ((int (*)(int)) gm_RandomMod)(4) + 0x13;
+			*(short*) (o + 0xb4) = gm_RandomMod(4) + 0x13;
 			cm_SendSetHE(0, o);
 			return;
 		}
