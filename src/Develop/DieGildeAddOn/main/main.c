@@ -761,17 +761,17 @@ int CALLBACK main_FilterMenuMessageHook(int nCode, int wParam, void* lParam)
 /* ADDRESS: GOLDDE 0x005315c0 */
 void main_TimerEvent(void)
 {
-	int t;
-	int h;
-	int m;
+	int elapsedSeconds;
+	int hours;
+	int minutes;
 
-	if (((*(unsigned short*) ((char*) &app_RuntimeRecords.gm_SyncGameTime + 0x4)) < 0x17 &&
-		 (*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4)) < 0x17) ||
+	if ((((GAME_TIMESTAMP*) &app_RuntimeRecords.gm_SyncGameTime)->hour < 0x17 &&
+		 ((GAME_TIMESTAMP*) &gm_ClockTimestampNow)->hour < 0x17) ||
 		(gm_ClientModeFlags & 0x80) != 0) {
-		t = ((io_GameOptions.io_OptGameSpeed * 0.00625f + 0.5) * gm_BaseGameSpeedStep);
-		h = t / 3600;
-		m = (t - h * 3600) / 60;
-		gm_AddTime((char*) &app_RuntimeRecords.gm_SyncGameTime, h, m, t - (h * 60 + m) * 60);
+		elapsedSeconds = ((io_GameOptions.io_OptGameSpeed * 0.00625f + 0.5) * gm_BaseGameSpeedStep);
+		hours = elapsedSeconds / 3600;
+		minutes = (elapsedSeconds - hours * 3600) / 60;
+		gm_AddTime((char*) &app_RuntimeRecords.gm_SyncGameTime, hours, minutes, elapsedSeconds - (hours * 60 + minutes) * 60);
 	}
 }
 
