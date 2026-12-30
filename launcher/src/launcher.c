@@ -25,6 +25,8 @@ static struct {
 	HDC memory;
 	HBITMAP bitmap;
 	Image frame;
+	Retained keep;
+	int shown;
 	float zoom;
 	int inside;
 	int dirty; /* the player changed something that is not on disk yet */
@@ -181,6 +183,7 @@ static int frame_new(int w, int h)
 		DeleteObject(app.bitmap);
 	}
 	app.bitmap = bitmap;
+	app.shown = 0;
 	app.frame.w = w;
 	app.frame.h = h;
 	app.frame.px = (u32*) bits;
@@ -280,10 +283,20 @@ static BOOL show(void)
 	BOOL ok;
 
 	if (!dc) {
+		app.shown = 0;
 		return FALSE;
+	}
+	/* This common DC is released after one copy. WM_PAINT still restores any exposed area. */
+	if (app.shown && !box_empty(&app.keep.paper)) {
+		const Box* a = &app.keep.paper;
+		const Box* b = &app.keep.above_seal;
+
+		ExcludeClipRect(dc, a->x0, a->y0, a->x1, a->y1);
+		ExcludeClipRect(dc, b->x0, b->y0, b->x1, b->y1);
 	}
 	ok = BitBlt(dc, 0, 0, app.frame.w, app.frame.h, app.memory, 0, 0, SRCCOPY);
 	ReleaseDC(app.window, dc);
+	app.shown = ok;
 	return ok;
 }
 
@@ -304,6 +317,7 @@ static void present(void)
 	}
 	ok = show();
 	if (!GdiFlush()) {
+		app.shown = 0;
 		ok = FALSE;
 	}
 	if (app.measuring) {
@@ -834,7 +848,7 @@ static int make_window(void)
 static void draw_frame(float seconds, DWORD now, int fast)
 {
 	if (ui_tick(seconds) || ui.motion || ui_stale()) {
-		ui_paint(&app.frame);
+		app.keep = ui_paint(&app.frame);
 		if (fast && pool.workers) {
 			app.pending = 1;
 		}
@@ -985,7 +999,7 @@ static int benchmark(void)
 		}
 		QueryPerformanceCounter(&start);
 		ui_tick(1.0f / 60);
-		ui_paint(&app.frame);
+		app.keep = ui_paint(&app.frame);
 		app.pending = 1;
 		/* Drain both batches so every timed frame includes its presentation. */
 		if (!pool.workers || i == -1 || i == FRAMES - 1) {
@@ -1089,7 +1103,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE before, LPSTR command, int how)
 		find_games();
 	}
 	ui_tick(0);
-	ui_paint(&app.frame);
+	app.keep = ui_paint(&app.frame);
 	ShowWindow(app.window, SW_SHOW);
 	SetForegroundWindow(app.window);
 	code = measure ? benchmark() : run(!strcmp(command, "--uncapped"));

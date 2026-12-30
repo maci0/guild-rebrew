@@ -1303,8 +1303,9 @@ static float fall_time(void)
 #define POUR 0.78f
 #define STAMP 1.3f
 
-void ui_paint(Image* frame)
+Retained ui_paint(Image* frame)
 {
+	Retained keep = {{0, 0, 0, 0}, {0, 0, 0, 0}};
 	Box part[3];
 	Box left;
 	Box top;
@@ -1320,7 +1321,7 @@ void ui_paint(Image* frame)
 	int oy = 0;
 
 	if (z <= 0) {
-		return;
+		return keep;
 	}
 	if (u.still_old || (float) fabs(hour - u.shown_hour) > 0.05f || ui.season != u.shown_season) {
 		u.shown_hour = hour;
@@ -1349,7 +1350,7 @@ void ui_paint(Image* frame)
 		t = t * t * t * (t * (6 * t - 15) + 10);
 		scene_fall(frame, &u.stage, FALL_H * (1 - t));
 		u.all_old = 1;
-		return;
+		return keep;
 	}
 	scene_clock((int) hour, u.shift_to > 0 ? (int) ((hour - (float) below(hour)) * 60) : ui.minute);
 	top_spots();
@@ -1383,6 +1384,8 @@ void ui_paint(Image* frame)
 		part[parts++] = box_make((int) (616 * z), 0, frame->w, frame->h);
 		part[parts++] = box_make((int) (510 * z), (int) (506 * z), (int) (618 * z), frame->h);
 		part[parts++] = box_make((int) (46 * z), (int) (682 * z), (int) (512 * z), frame->h);
+		keep.paper = box_make(left.x1, top.y1, part[1].x0, part[2].y0);
+		keep.above_seal = box_make(part[1].x0, top.y1, part[0].x0, part[1].y0);
 	}
 	for (i = 0; i < parts; i++) {
 		Gfx g;
@@ -1441,6 +1444,7 @@ void ui_paint(Image* frame)
 		}
 		gfx_end(&g);
 	}
+	return keep;
 }
 
 /* ---- Time ---- */

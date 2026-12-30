@@ -472,29 +472,62 @@ static void check_first_pass(Job job, void* data, int count)
 	copies++;
 }
 
+static int unchanged(const Image* old, const Image* now, Box box)
+{
+	int y;
+
+	if (box_empty(&box) || box.x0 < 0 || box.y0 < 0 || box.x1 > now->w || box.y1 > now->h) {
+		return 0;
+	}
+	for (y = box.y0; y < box.y1; y++) {
+		int at = y * now->w + box.x0;
+
+		if (memcmp(old->px + at, now->px + at, (box.x1 - box.x0) * sizeof(u32)) != 0) {
+			return 0;
+		}
+	}
+	return 1;
+}
+
 static int present(void)
 {
-	static const int steps[5] = {1, 54, 120, 1, 1};
+	static const int steps[] = {1, 54, 120, 1, 1, 1, 1};
+	Image old = {0, 0, 0};
 	int i;
 
-	if (!open_frame(&previous, 14, WINTER)) {
+	if (!open_frame(&previous, 14, WINTER) || !image_new(&old, previous.w, previous.h)) {
 		return 2;
 	}
 	ui_paint(&previous);
 	scene_first_pass = check_first_pass;
-	/* Falling sky, opening charter, then partial redraws. */
-	for (i = 0; i < 5; i++) {
+	/* Falling sky, opening charter, partial frames, then a language change and another partial frame. */
+	for (i = 0; i < (int) (sizeof(steps) / sizeof(steps[0])); i++) {
 		int ticks = steps[i];
+		Retained areas;
 
 		expected = checksum(&previous);
+		image_copy(&old, &previous, 0);
+		if (i == 5) {
+			ui.german = !ui.german;
+			ui_changed();
+		}
 		while (ticks--) {
 			ui_tick(0.1f);
 		}
-		ui_paint(&previous);
+		areas = ui_paint(&previous);
 		if (copies != i + 1 || checksum(&previous) == expected) {
 			return 1;
 		}
+		if (i < 3 || i == 5) {
+			if (!box_empty(&areas.paper) || !box_empty(&areas.above_seal)) {
+				return 1;
+			}
+		}
+		else if (!unchanged(&old, &previous, areas.paper) || !unchanged(&old, &previous, areas.above_seal)) {
+			return 1;
+		}
 	}
+	image_free(&old);
 	return 0;
 }
 

@@ -145,8 +145,14 @@ int ui_stale(void);
 int ui_lively(void);
 /* Call after a change of `ui` from outside. */
 void ui_changed(void);
+/* Rectangles that kept their previous pixels. Empty on a full redraw. */
+typedef struct {
+	Box paper;
+	Box above_seal;
+} Retained;
+
 /* Draws the next frame over the last one. */
-void ui_paint(Image* frame);
+Retained ui_paint(Image* frame);
 
 void ui_mouse(float x, float y);
 void ui_mouse_leave(void);
