@@ -21,11 +21,6 @@
 
 typedef void(__stdcall* MM_TIMER_CALLBACK)(unsigned int, unsigned int, unsigned long, unsigned long, unsigned long);
 
-extern volatile int tb_TimerInCallback;
-extern volatile int tb_AnimationTicks;
-extern volatile int tb_HalfRateTicks;
-extern volatile char tb_SlowDown;
-extern volatile int tb_SlowMotionSubTicks;
 __declspec(dllimport) unsigned int __stdcall timeSetEvent(
 	unsigned int,
 	unsigned int,
@@ -97,7 +92,7 @@ void CALLBACK tb_TimerEvent(unsigned int id, unsigned int msg, unsigned long use
 		}
 	}
 	if (tb_TimerOneshot != 0) {
-		(*(unsigned int*) &tb_TimerId) = timeSetEvent(tb_Period, (*tb_TimerCaps) + 5, tb_TimerEvent, 0, 0);
+		tb_TimerId = timeSetEvent(tb_Period, tb_TimerCaps[0] + 5, tb_TimerEvent, 0, 0);
 	}
 	tb_TimerInCallback = 0;
 }
@@ -133,18 +128,18 @@ void tb_Close(void)
 {
 	int r;
 
-	if (*(int*) &tb_TimerId != 0) {
-		r = timeKillEvent(*(int*) &tb_TimerId);
+	if (tb_TimerId != 0) {
+		r = timeKillEvent(tb_TimerId);
 		if (r == 0) {
-			*(int*) &tb_TimerId = r;
+			tb_TimerId = r;
 		}
 	}
-	timeEndPeriod(*(int*) &tb_TimerCaps + 5);
+	timeEndPeriod(tb_TimerCaps[0] + 5);
 }
 
 /* ADDRESS: GOLDDETL 0x00427c60 */
 /* ADDRESS: GOLDDE 0x0042e970 */
-int tb_OpenFunction(TIMER_CALLBACK a, unsigned int b)
+int tb_OpenFunction(TIMER_CALLBACK callback, unsigned int period)
 {
 	int i;
 
@@ -156,8 +151,8 @@ int tb_OpenFunction(TIMER_CALLBACK a, unsigned int b)
 		return 0;
 	}
 	i--;
-	tb_Function[i].funktion = a;
-	tb_Function[i].periode = b;
+	tb_Function[i].funktion = callback;
+	tb_Function[i].periode = period;
 	tb_Function[i].pausiert = 0;
 	return 1;
 }
@@ -169,11 +164,11 @@ int tb_OpenFunction(TIMER_CALLBACK a, unsigned int b)
 int tb_CloseFunction(TIMER_CALLBACK callback)
 {
 	int i;
-	TIMER_CALLBACK_SLOT* a;
+	TIMER_CALLBACK_SLOT* slot;
 
 	/* Native uses a signed address comparison; the cursor stays a pointer. */
-	for (i = 0, a = tb_Function; (int) a < (int) (tb_Function + 32); a++, i++) {
-		if (a->funktion == callback) {
+	for (i = 0, slot = tb_Function; (int) slot < (int) (tb_Function + 32); slot++, i++) {
+		if (slot->funktion == callback) {
 			tb_Function[i].funktion = 0;
 			return 1;
 		}
@@ -186,11 +181,11 @@ int tb_CloseFunction(TIMER_CALLBACK callback)
 int tb_PauseFunction(TIMER_CALLBACK callback, int paused)
 {
 	int i;
-	TIMER_CALLBACK_SLOT* a;
+	TIMER_CALLBACK_SLOT* slot;
 
 	/* Native uses a signed address comparison; the cursor stays a pointer. */
-	for (i = 0, a = tb_Function; (int) a < (int) (tb_Function + 32); a++, i++) {
-		if (a->funktion == callback) {
+	for (i = 0, slot = tb_Function; (int) slot < (int) (tb_Function + 32); slot++, i++) {
+		if (slot->funktion == callback) {
 			tb_Function[i].pausiert = paused;
 			return 1;
 		}
@@ -205,11 +200,11 @@ int tb_PauseFunction(TIMER_CALLBACK callback, int paused)
 int tb_FunctionPaused(TIMER_CALLBACK cb)
 {
 	int i;
-	TIMER_CALLBACK_SLOT* a;
+	TIMER_CALLBACK_SLOT* slot;
 
 	/* Native uses a signed address comparison; the cursor stays a pointer. */
-	for (i = 0, a = tb_Function; (int) a < (int) (tb_Function + 32); a++, i++) {
-		if (a->funktion == cb) {
+	for (i = 0, slot = tb_Function; (int) slot < (int) (tb_Function + 32); slot++, i++) {
+		if (slot->funktion == cb) {
 			return tb_Function[i].pausiert != 0;
 		}
 	}

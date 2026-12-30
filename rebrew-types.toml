@@ -1617,6 +1617,86 @@ binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 [types."audio.sound_voice".GOLDDETL.offsets]
 
 
+[types."trace.context_entry".GOLDTL]
+file = "src/Develop/Units/trace/trace.c"
+symbol = "TRACE_CONTEXT_ENTRY"
+size = 132
+native_size = 132
+extent = "stride"
+evidence = "Client tr_startup allocates count times 0x84 bytes and copies entries at that stride. GoldTL PushErrorContext at 0x0042e120 stores message, module and line at +0x0e, +0x3e and +0x70. The startup routine writes the head and tail guards at +0 and +0x74."
+cflags = "/O2 /Gd"
+source_hash = "d2a171bcc17a45be274fa8169eed210a03b307fb9279137a3eb55e54765a14f6"
+headers_hash = "4e0928d7c59c7d1d709244f2440b46fe3fdad3804ecedfbfa5cf798dfab7c9e9"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types."trace.context_entry".GOLDTL.offsets]
+head_guard = 0
+message = 14
+module = 62
+line = 112
+tail_guard = 116
+
+[types."trace.context_entry".GOLD]
+file = "src/Develop/Units/trace/trace.c"
+symbol = "TRACE_CONTEXT_ENTRY"
+size = 132
+native_size = 132
+extent = "stride"
+evidence = "Client tr_startup allocates count times 0x84 bytes and copies entries at that stride. GoldTL PushErrorContext at 0x0042e120 stores message, module and line at +0x0e, +0x3e and +0x70. The startup routine writes the head and tail guards at +0 and +0x74."
+cflags = "/O2 /Gd"
+source_hash = "d2a171bcc17a45be274fa8169eed210a03b307fb9279137a3eb55e54765a14f6"
+headers_hash = "4e0928d7c59c7d1d709244f2440b46fe3fdad3804ecedfbfa5cf798dfab7c9e9"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types."trace.context_entry".GOLD.offsets]
+head_guard = 0
+message = 14
+module = 62
+line = 112
+tail_guard = 116
+
+[types."trace.context_entry".GOLDDE]
+file = "src/Develop/Units/trace/trace.c"
+symbol = "TRACE_CONTEXT_ENTRY"
+size = 132
+native_size = 132
+extent = "stride"
+evidence = "Client tr_startup allocates count times 0x84 bytes and copies entries at that stride. GoldTL PushErrorContext at 0x0042e120 stores message, module and line at +0x0e, +0x3e and +0x70. The startup routine writes the head and tail guards at +0 and +0x74."
+cflags = "/O2 /Gd"
+source_hash = "d2a171bcc17a45be274fa8169eed210a03b307fb9279137a3eb55e54765a14f6"
+headers_hash = "4e0928d7c59c7d1d709244f2440b46fe3fdad3804ecedfbfa5cf798dfab7c9e9"
+context_hash = "e0d310fe796f00e27ec299ada7c0b5267822c71cb59c91e3ff2d8ba3dac5a4a2"
+binary_hash = "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074"
+
+[types."trace.context_entry".GOLDDE.offsets]
+head_guard = 0
+message = 14
+module = 62
+line = 112
+tail_guard = 116
+
+[types."trace.context_entry".GOLDDETL]
+file = "src/Develop/Units/trace/trace.c"
+symbol = "TRACE_CONTEXT_ENTRY"
+size = 132
+native_size = 132
+extent = "stride"
+evidence = "Client tr_startup allocates count times 0x84 bytes and copies entries at that stride. GoldTL PushErrorContext at 0x0042e120 stores message, module and line at +0x0e, +0x3e and +0x70. The startup routine writes the head and tail guards at +0 and +0x74."
+cflags = "/O2 /Gd"
+source_hash = "d2a171bcc17a45be274fa8169eed210a03b307fb9279137a3eb55e54765a14f6"
+headers_hash = "4e0928d7c59c7d1d709244f2440b46fe3fdad3804ecedfbfa5cf798dfab7c9e9"
+context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types."trace.context_entry".GOLDDETL.offsets]
+head_guard = 0
+message = 14
+module = 62
+line = 112
+tail_guard = 116
+
 [types.sbs_set_record.GOLDTL]
 file = "src/Develop/Units/Msx/sbs_set_record.h"
 symbol = "SBS_SET_RECORD"

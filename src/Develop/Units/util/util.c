@@ -33,7 +33,7 @@ int gm_RandomRange(int n)
 	return gm_RandomMod((unsigned short) (n + n + 1)) - n;
 }
 
-/* Returns a random float in [0, 1): rand() scaled by 1/32767. */
+/* Returns rand() scaled by 1/32767. */
 /* ADDRESS: GOLDDETL 0x00427f10 */
 /* ADDRESS: SERVERDE 0x10008660 */
 /* ADDRESS: GOLDDE 0x0042ec20 */
@@ -58,7 +58,7 @@ float gm_RandomQuadratic(void)
 #if defined(REBREW_SERVER)
 	return (rand_val < g_const_0_0 ? g_const_neg_1_0 : 1.0f) * rand_val * rand_val;
 #else
-	return (rand_val < 0.0f ? (-1.0f) : 1.0f) * rand_val * rand_val;
+	return (rand_val < 0.0f ? -1.0f : 1.0f) * rand_val * rand_val;
 #endif
 }
 
@@ -67,10 +67,10 @@ float gm_RandomQuadratic(void)
 /* ADDRESS: GOLDDE 0x0042ec70 */
 double gm_RandomFloat01Squared(void)
 {
-	double v;
+	double sample;
 
-	v = gm_RandomFloat01();
-	return v * v;
+	sample = gm_RandomFloat01();
+	return sample * sample;
 }
 
 /* ADDRESS: GOLDDETL 0x00427f70 */

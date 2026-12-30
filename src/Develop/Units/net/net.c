@@ -598,6 +598,8 @@ int nt_Send(void)
 
 #else
 
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+
 #pragma intrinsic(memcpy, memset)
 
 int nt_WsaInitialized = 0;
@@ -834,7 +836,7 @@ int nt_Recv(void)
 	char sequenceMessage[256];
 	int receivedCount;
 	int err;
-	char* packet;
+	CLIENT_QUEUED_PACKET* packet;
 
 	if (nt_ClientSocket == -1) {
 		goto ret_one;
@@ -877,27 +879,19 @@ int nt_Recv(void)
 	}
 	nt_ReceivedBytes += receivedCount;
 	nt_RecvOffset = nt_RecvOffset + receivedCount;
-	packet = nt_RecvBuffer;
-	if (nt_RecvOffset != NT_CMD_LEN(packet)) {
+	packet = (CLIENT_QUEUED_PACKET*) nt_RecvBuffer;
+	if (nt_RecvOffset != packet->packet_size) {
 		return 0;
 	}
-	if (*(int*) (packet + 4) != -1) {
-		if (*(int*) (packet + 8) != nt_LastRecvSequence + 1) {
-#if defined(REBREW_SERVER)
-			if (*(int*) (packet + 8) == cm_LastSyncCount) {
-#else
-			if (*(int*) (packet + 8) == command_FrontStore.cm_LastSyncCount) {
-#endif
+	if (packet->status_slot_index != -1) {
+		if (packet->command_tick != nt_LastRecvSequence + 1) {
+			if (packet->command_tick == command_FrontStore.cm_LastSyncCount) {
 				sprintf(
 					sequenceMessage,
 					"nt_Recv(): Received a Command with Count == cm_LastSyncCount, cmd->Count is %li, LastRequCnt is "
 					"%li",
-					*(int*) (nt_RecvBuffer + 8),
-#if defined(REBREW_SERVER)
-					cm_LastSyncCount
-#else
+					((CLIENT_QUEUED_PACKET*) nt_RecvBuffer)->command_tick,
 					command_FrontStore.cm_LastSyncCount
-#endif
 				);
 				goto purge;
 			}
@@ -905,7 +899,7 @@ int nt_Recv(void)
 				sprintf(
 					sequenceMessage,
 					"nt_Recv(): Received Sync, cmd->Count is %li, LastRequCnt is %li",
-					*(int*) (nt_RecvBuffer + 8),
+					((CLIENT_QUEUED_PACKET*) nt_RecvBuffer)->command_tick,
 					nt_LastRecvSequence
 				);
 				goto purge;
@@ -913,13 +907,13 @@ int nt_Recv(void)
 			sprintf(
 				sequenceMessage,
 				"nt_Recv(): Lost a Command, cmd->Count is %li, nt_LastRequCount is %li",
-				*(int*) (nt_RecvBuffer + 8),
+				((CLIENT_QUEUED_PACKET*) nt_RecvBuffer)->command_tick,
 				nt_LastRecvSequence
 			);
-			nt_LastRecvSequence = *(int*) (nt_RecvBuffer + 8);
+			nt_LastRecvSequence = ((CLIENT_QUEUED_PACKET*) nt_RecvBuffer)->command_tick;
 		}
 		else {
-			nt_LastRecvSequence = *(int*) (packet + 8);
+			nt_LastRecvSequence = packet->command_tick;
 		}
 	}
 purge:

@@ -7,27 +7,37 @@
 #include "Develop/Units/Error/error.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/ch_action_record.h"
 /* clang-format on */
 
 typedef struct CH_ACTOR_VALIDATE_SUB {
-	char pad_000[0x68];
+	char unknown_000[0x68];
 	void* f068;
 } CH_ACTOR_VALIDATE_SUB;
 
-/* SIZE 0x6c */
+/* Partial view through offset 0x83. */
 typedef struct VAL_OBJ {
-	char pad_000[0x34];
+	char unknown_000[0x34];
 	void* f034;
-	char pad_038[0x38];
-	void* f070;
-	void* f074;
+	char unknown_038[0x38];
+	CH_ACTOR_VALIDATE_SUB* f070;
+	CH_ACTOR_VALIDATE_SUB* f074;
 	void* f078;
-	void* f07c;
+	CH_ACTOR_VALIDATE_SUB* f07c;
 	void* f080;
 } CH_ACTOR_VALIDATE_OBJ;
 
 void d3_EnumObjectsUniverse(int scene, int node, int flags, int callback, int context);
 #endif
+
+typedef struct TRACE_CONTEXT_ENTRY {
+	char head_guard[0x0e];
+	char message[0x30];
+	char module[0x30];
+	char unknown_06e[2];
+	int line;
+	char tail_guard[0x10];
+} TRACE_CONTEXT_ENTRY;
 
 char* err_TraceGuardHeadStr = "*bRaIn DeaD%&";
 char* err_TraceGuardTailStr = "%aRscH Ab :-)";
@@ -41,7 +51,7 @@ char* err_TraceStackBase = 0;
 /* ADDRESS: GOLDDE 0x0042ea90 */
 int tr_startup(unsigned short count)
 {
-	char tmpl[0x84];
+	TRACE_CONTEXT_ENTRY template;
 	int len;
 	char* d;
 	char* p;
@@ -54,14 +64,14 @@ int tr_startup(unsigned short count)
 	if (err_TraceStackBase != 0) {
 		return -2;
 	}
-	err_TraceStackBase = m_alloc(count * 0x84, "tr_startup");
+	err_TraceStackBase = m_alloc(count * sizeof(TRACE_CONTEXT_ENTRY), "tr_startup");
 	if (err_TraceStackBase == 0) {
 		return -3;
 	}
 	err_TraceStackTop = err_TraceStackBase;
-	err_TraceStackEnd = err_TraceStackBase + count * 0x84;
-	len = 0x84;
-	d = tmpl;
+	err_TraceStackEnd = err_TraceStackBase + count * sizeof(TRACE_CONTEXT_ENTRY);
+	len = sizeof(TRACE_CONTEXT_ENTRY);
+	d = (char*) &template;
 #ifdef NOASM
 	{
 		char* fill_dst_ = (char*) (d);
@@ -97,11 +107,11 @@ int tr_startup(unsigned short count)
 	}
 	/* clang-format on */
 #endif
-	strncpy(tmpl, err_TraceGuardHeadStr, 0xd);
-	strncpy(tmpl + 0x74, err_TraceGuardTailStr, 0xd);
-	for (p = err_TraceStackTop; p < err_TraceStackEnd; p += 0x84) {
-		len2 = 0x84;
-		s = tmpl;
+	strncpy(template.head_guard, err_TraceGuardHeadStr, 0xd);
+	strncpy(template.tail_guard, err_TraceGuardTailStr, 0xd);
+	for (p = err_TraceStackTop; p < err_TraceStackEnd; p += sizeof(TRACE_CONTEXT_ENTRY)) {
+		len2 = sizeof(TRACE_CONTEXT_ENTRY);
+		s = (char*) &template;
 #ifdef NOASM
 		{
 			char* copy_dst_ = (char*) (p);
@@ -196,10 +206,10 @@ void PushErrorContext(char* msg, char* module, int line)
 #endif
 		return;
 	}
-	*(int*) (err_TraceStackTop + 0x70) = line;
-	strncpy(err_TraceStackTop + 0xe, msg, 0x2f);
-	strncpy(err_TraceStackTop + 0x3e, module, 0x2f);
-	err_TraceStackTop = err_TraceStackTop + 0x84;
+	((TRACE_CONTEXT_ENTRY*) err_TraceStackTop)->line = line;
+	strncpy(((TRACE_CONTEXT_ENTRY*) err_TraceStackTop)->message, msg, 0x2f);
+	strncpy(((TRACE_CONTEXT_ENTRY*) err_TraceStackTop)->module, module, 0x2f);
+	err_TraceStackTop = err_TraceStackTop + sizeof(TRACE_CONTEXT_ENTRY);
 }
 
 __inline static void trace_zero_fill(char* dst, int size)
@@ -250,10 +260,10 @@ __inline static void trace_zero_fill(char* dst, int size)
 void PopErrorContext(void)
 {
 	if (err_TraceStackTop != 0 && err_TraceStackTop > err_TraceStackBase) {
-		err_TraceStackTop -= 0x84;
-		trace_zero_fill(err_TraceStackTop + 0xe, 0x30);
-		trace_zero_fill(err_TraceStackTop + 0x3e, 0x30);
-		*(int*) (err_TraceStackTop + 0x70) = 0;
+		err_TraceStackTop -= sizeof(TRACE_CONTEXT_ENTRY);
+		trace_zero_fill(((TRACE_CONTEXT_ENTRY*) err_TraceStackTop)->message, 0x30);
+		trace_zero_fill(((TRACE_CONTEXT_ENTRY*) err_TraceStackTop)->module, 0x30);
+		((TRACE_CONTEXT_ENTRY*) err_TraceStackTop)->line = 0;
 	}
 	else {
 #ifdef NOASM
@@ -281,21 +291,26 @@ void tr_log(void)
 
 	p = err_TraceStackTop;
 	while (p > err_TraceStackBase) {
-		p -= 0x84;
-		err_DoLog(p + 0x3e, *(int*) (p + 0x70), p + 0xe, 0x400);
+		p -= sizeof(TRACE_CONTEXT_ENTRY);
+		err_DoLog(
+			((TRACE_CONTEXT_ENTRY*) p)->module,
+			((TRACE_CONTEXT_ENTRY*) p)->line,
+			((TRACE_CONTEXT_ENTRY*) p)->message,
+			0x400
+		);
 	}
 }
 
 /* SIZE 0x84 */
 /* ADDRESS: GOLDTL 0x0042e260 */
-void tr_Character(struct VAL_OBJ* o)
+void tr_Character(struct VAL_OBJ* character)
 {
-	void* p;
+	void* member;
 
-	if (o == 0) {
+	if (character == 0) {
 		return;
 	}
-	if (!m_is_valid_ptr(o)) {
+	if (!m_is_valid_ptr(character)) {
 		tr_log();
 #ifdef NOASM
 		{
@@ -313,8 +328,8 @@ void tr_Character(struct VAL_OBJ* o)
 		/* clang-format on */
 #endif
 	}
-	p = o->f034;
-	if (p != 0 && !m_is_valid_ptr(p)) {
+	member = character->f034;
+	if (member != 0 && !m_is_valid_ptr(member)) {
 		tr_log();
 #ifdef NOASM
 		{
@@ -332,7 +347,7 @@ void tr_Character(struct VAL_OBJ* o)
 		/* clang-format on */
 #endif
 	}
-	if (o->f070 != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f070)->f068) != 0 && !m_is_valid_ptr(p)) {
+	if (character->f070 != 0 && (member = character->f070->f068) != 0 && !m_is_valid_ptr(member)) {
 		tr_log();
 #ifdef NOASM
 		{
@@ -350,7 +365,7 @@ void tr_Character(struct VAL_OBJ* o)
 		/* clang-format on */
 #endif
 	}
-	if (o->f074 != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f074)->f068) != 0 && !m_is_valid_ptr(p)) {
+	if (character->f074 != 0 && (member = character->f074->f068) != 0 && !m_is_valid_ptr(member)) {
 		tr_log();
 #ifdef NOASM
 		{
@@ -368,8 +383,8 @@ void tr_Character(struct VAL_OBJ* o)
 		/* clang-format on */
 #endif
 	}
-	p = o->f078;
-	if (p != 0 && !m_is_valid_ptr(p)) {
+	member = character->f078;
+	if (member != 0 && !m_is_valid_ptr(member)) {
 		tr_log();
 #ifdef NOASM
 		{
@@ -387,7 +402,7 @@ void tr_Character(struct VAL_OBJ* o)
 		/* clang-format on */
 #endif
 	}
-	if (o->f07c != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f07c)->f068) != 0 && !m_is_valid_ptr(p)) {
+	if (character->f07c != 0 && (member = character->f07c->f068) != 0 && !m_is_valid_ptr(member)) {
 		tr_log();
 #ifdef NOASM
 		{
@@ -405,8 +420,8 @@ void tr_Character(struct VAL_OBJ* o)
 		/* clang-format on */
 #endif
 	}
-	p = o->f080;
-	if (p != 0 && !m_is_valid_ptr(p)) {
+	member = character->f080;
+	if (member != 0 && !m_is_valid_ptr(member)) {
 		tr_log();
 #ifdef NOASM
 		{
@@ -428,13 +443,16 @@ void tr_Character(struct VAL_OBJ* o)
 
 void ch_ValidateQueueTable(void)
 {
-	int o;
+	int queue_offset;
 	char* base;
 
 	base = ch_ActionQueue;
-	for (o = 0; o < 0xc5440; o += 0x194) {
-		if (*(unsigned char*) (base + o + 9) != 0) {
-			tr_Character((struct VAL_OBJ*) *(int*) (base + o + 0x14));
+	for (queue_offset = 0; queue_offset < 0xc5440; queue_offset += sizeof(CH_ACTION_RECORD)) {
+		CH_ACTION_RECORD* action;
+
+		action = (CH_ACTION_RECORD*) (base + queue_offset);
+		if (action->art.u8 != 0) {
+			tr_Character((struct VAL_OBJ*) action->besitzer);
 			base = ch_ActionQueue;
 		}
 	}

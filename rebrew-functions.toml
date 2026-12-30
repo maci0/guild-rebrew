@@ -1410483,35 +1410483,35 @@ source_hash = "2851fd1adf973ddfbc1d438cfd36b2b9fcdd0edc2e712bd09867d23a7dd06062"
 evidence = "The German GildeGold.exe body at 0x0047d960 equals Gold 0x0047d950 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. German base v1.01 gilde.dbg attributes shp_ShadeBoxAsm to Units/d2/shapes/shadebox.asm. The validated base entry is 0x005F307C. Native GildeGold.exe 0x0047D960 retains the manual register saves and the in-place mask-and-shift pixel loop. The longest matching run contains 35 normalized instructions with branch targets and image addresses masked. See docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/net/broadcast.c".bc_LookupServer.GOLDTL]
-source_hash = "4f34a4ce9970c9889841260c5c239dda447c572933399105c787199770a67260"
+source_hash = "7f9f44916c7ba3d251b3a4768716a49150715f9517abb26a4a30d04e33baf213"
 evidence = "Inference: very likely original inline assembly in TL parent fcn_00402370 at 0x402370; complete 26-byte fill core at 0x4023b2. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across the native family; operand homing is separately checked in both client building-table instances. This likelihood inference is independent of failed C searches. The core rejects a one-byte slide. Goal110 only renames the reserved asm operand out to hosts; complete non-CodeView sections and relocation records are identical in both client contexts. Original macro spelling and authorship remain unknown. This is no whole-function verdict, linked placement or storage/provider proof. Evidence: .scratch/goal110-full-runs/hosts-native-tl.json, warning-batch/result.json; docs/assembly-audit.md. The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/Units/net/broadcast.c".bc_LookupServer.GOLD]
-source_hash = "4f34a4ce9970c9889841260c5c239dda447c572933399105c787199770a67260"
+source_hash = "7f9f44916c7ba3d251b3a4768716a49150715f9517abb26a4a30d04e33baf213"
 evidence = "Inference: very likely original inline assembly in native GOLD parent fcn_00402370 at 0x401ea0; complete 26-byte fill cores at 0x401ee2. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across native contexts, with operand homing directly checked in both client building-table instances. This family inference is independent of failed C searches; compiler controls and archive exclusions only corroborate it. Goal108 independently checks these 1 cores and rejects a one-byte slide at each. The existing source block is preserved; helper names and original macro spelling/authorship are not recovered. This receipt supplies no full-function byte verdict, raw-link placement, provider or storage-owner proof. Evidence: .scratch/goal108-assembly-provenance/warning-core-checks.json and native-cores.json; docs/assembly-audit.md and docs/msvc6-allocator.md. Goal110: rename only the reserved assembly operand identifier out to hosts; all non-CodeView sections and relocation records are identical in both selected client compile contexts. The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/Units/net/broadcast.c".bc_LookupServer.GOLDDE]
-source_hash = "4f34a4ce9970c9889841260c5c239dda447c572933399105c787199770a67260"
+source_hash = "7f9f44916c7ba3d251b3a4768716a49150715f9517abb26a4a30d04e33baf213"
 evidence = "The German GildeGold.exe body at 0x00401ea0 equals Gold 0x00401ea0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x401ee2. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/Units/net/broadcast.c".bc_LookupServer.GOLDDETL]
-source_hash = "4f34a4ce9970c9889841260c5c239dda447c572933399105c787199770a67260"
+source_hash = "7f9f44916c7ba3d251b3a4768716a49150715f9517abb26a4a30d04e33baf213"
 evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: Inference: very likely original inline assembly in TL parent fcn_00402370 at 0x402370; complete 26-byte fill core at 0x4023b2. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across the native family; operand homing is separately checked in both client building-table instances. This likelihood inference is independent of failed C searches. The core rejects a one-byte slide. Goal110 only renames the reserved asm operand out to hosts; complete non-CodeView sections and relocation records are identical in both client contexts. Original macro spelling and authorship remain unknown. This is no whole-function verdict, linked placement or storage/provider proof. Evidence: .scratch/goal110-full-runs/hosts-native-tl.json, warning-batch/result.json; docs/assembly-audit.md. The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/Units/trace/trace.c".PushErrorContext.GOLDTL]
-source_hash = "5647ebb1ffd7e2285ec4e29791ec7c2c8079ec9a7e74240b8ef1b64e097bdc86"
+source_hash = "3784c2b237610a1f33cfa9459a5e3e6b23a77490c172d7546f526216019e2d15"
 evidence = "Native GOLDTL 0x42e120 PushErrorContext carries single int3 (0xCC) at 0x42e12f in overflow branch (verified via rebrew binary asm show 0x42e120: 0x0042e12f int3, then ret); C has no construct that emits it. Same reviewed int3 exception family as evt_AllocateLocalVariable GOLD evidence. Only this block is assembly; rest is C."
 
 [source.definitions."src/Develop/Units/trace/trace.c".PopErrorContext.GOLDTL]
-source_hash = "e804e97fb41229b479662b0fd3c8c7584bdec1fc29b149b4a097dbc2f4725999"
+source_hash = "b9d6738c95314214539ff187210221afcfcc8c289f5282abacf463f48d004ca8"
 evidence = "fill0_42e180 already documented for this file (GOLDTL source.definitions fill0_42e180): Reviewed fixed-EBX inline fill core at native 0x42e1af..0x42e1d5 and 0x42e1dc..0x42e205. PopErrorContext also carries single int3 (0xCC) in else branch mirroring PushErrorContext 0x42e12f family; C has no construct that emits it, and the fill cores are the documented original-assembly family. Only these blocks are assembly; rest is C."
 
 [source.definitions."src/Develop/Units/trace/trace.c".tr_startup.GOLD]
-source_hash = "c6b3ad617390fc97f5d35234781194cdc8566be8971d63116756bbd1d8327773"
+source_hash = "3c9b143d0b893396fcceffe4638e73b7301bbbcd5a66bb460227b755c5857bc7"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x42eb16, 0x42eb80. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
 [source.definitions."src/Develop/Units/trace/trace.c".tr_startup.GOLDDE]
-source_hash = "c6b3ad617390fc97f5d35234781194cdc8566be8971d63116756bbd1d8327773"
+source_hash = "3c9b143d0b893396fcceffe4638e73b7301bbbcd5a66bb460227b755c5857bc7"
 evidence = "The German GildeGold.exe body at 0x0042ea90 equals Gold 0x0042ea90 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy/fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x42eb16, 0x42eb80. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/Units/trace/trace.c".tr_shutdown.GOLD]
