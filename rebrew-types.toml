@@ -1522,3 +1522,117 @@ context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
 [types."audio.sound_voice".GOLDDETL.offsets]
+
+[types."vfs.stream".SERVER]
+file = "src/Develop/Units/vfs/vfs.c"
+symbol = "VFS_STREAM"
+size = 320
+native_size = 320
+extent = "allocation"
+evidence = "vfs_mopen 0x10009020 allocates 0x140 bytes. vfs_fclose 0x10008d10 passes +0x100 to zlib, writes the gzip trailer CRC from +0x138 and reads the stream mode at +0x13c."
+cflags = "/O2 /Gd"
+source_hash = "ce2d00fe3ae5ec8347c1b861a2932f114a4e46b2e2cd5aaab208c93d8f58fef2"
+headers_hash = "016ad240451f1a0446c09cd77eda2f4efff4d6792a1afc67d87d61811f522a7d"
+context_hash = "4f9e32a46021b407d604c4cdec0aa1ea6eda91091225b24dcd2bb776b8269baa"
+binary_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
+
+[types."vfs.stream".SERVER.offsets]
+path = 0
+backend = 256
+gzip_crc = 312
+mode = 316
+
+[types."vfs.stream".GOLDTL]
+file = "src/Develop/Units/vfs/vfs.c"
+symbol = "VFS_STREAM"
+size = 320
+native_size = 320
+extent = "allocation"
+evidence = "vfs_mopen 0x00430cb0 allocates 0x140 bytes. vfs_fclose 0x00430580 passes +0x100 to zlib, writes the gzip trailer CRC from +0x138 and reads the stream mode at +0x13c."
+cflags = "/O2 /Gd"
+source_hash = "ce2d00fe3ae5ec8347c1b861a2932f114a4e46b2e2cd5aaab208c93d8f58fef2"
+headers_hash = "016ad240451f1a0446c09cd77eda2f4efff4d6792a1afc67d87d61811f522a7d"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types."vfs.stream".GOLDTL.offsets]
+path = 0
+backend = 256
+gzip_crc = 312
+mode = 316
+
+[types."vfs.stream".GOLD]
+file = "src/Develop/Units/vfs/vfs.c"
+symbol = "VFS_STREAM"
+size = 320
+native_size = 320
+extent = "allocation"
+evidence = "vfs_mopen 0x004311d0 allocates 0x140 bytes. vfs_fclose 0x00430aa0 passes +0x100 to zlib, writes the gzip trailer CRC from +0x138 and reads the stream mode at +0x13c."
+cflags = "/O2 /Gd"
+source_hash = "ce2d00fe3ae5ec8347c1b861a2932f114a4e46b2e2cd5aaab208c93d8f58fef2"
+headers_hash = "016ad240451f1a0446c09cd77eda2f4efff4d6792a1afc67d87d61811f522a7d"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types."vfs.stream".GOLD.offsets]
+path = 0
+backend = 256
+gzip_crc = 312
+mode = 316
+
+[types."vfs.stream".GOLDDE]
+file = "src/Develop/Units/vfs/vfs.c"
+symbol = "VFS_STREAM"
+size = 320
+native_size = 320
+extent = "allocation"
+evidence = "vfs_mopen 0x004311d0 allocates 0x140 bytes. vfs_fclose 0x00430aa0 passes +0x100 to zlib, writes the gzip trailer CRC from +0x138 and reads the stream mode at +0x13c."
+cflags = "/O2 /Gd"
+source_hash = "ce2d00fe3ae5ec8347c1b861a2932f114a4e46b2e2cd5aaab208c93d8f58fef2"
+headers_hash = "016ad240451f1a0446c09cd77eda2f4efff4d6792a1afc67d87d61811f522a7d"
+context_hash = "e0d310fe796f00e27ec299ada7c0b5267822c71cb59c91e3ff2d8ba3dac5a4a2"
+binary_hash = "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074"
+
+[types."vfs.stream".GOLDDE.offsets]
+path = 0
+backend = 256
+gzip_crc = 312
+mode = 316
+
+[types."vfs.stream".GOLDDETL]
+file = "src/Develop/Units/vfs/vfs.c"
+symbol = "VFS_STREAM"
+size = 320
+native_size = 320
+extent = "allocation"
+evidence = "vfs_mopen 0x0042a4c0 allocates 0x140 bytes. vfs_fclose 0x00429d90 passes +0x100 to zlib, writes the gzip trailer CRC from +0x138 and reads the stream mode at +0x13c."
+cflags = "/O2 /Gd"
+source_hash = "ce2d00fe3ae5ec8347c1b861a2932f114a4e46b2e2cd5aaab208c93d8f58fef2"
+headers_hash = "016ad240451f1a0446c09cd77eda2f4efff4d6792a1afc67d87d61811f522a7d"
+context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types."vfs.stream".GOLDDETL.offsets]
+path = 0
+backend = 256
+gzip_crc = 312
+mode = 316
+
+[types."vfs.stream".SERVERDE]
+file = "src/Develop/Units/vfs/vfs.c"
+symbol = "VFS_STREAM"
+size = 320
+native_size = 320
+extent = "allocation"
+evidence = "vfs_mopen 0x100089c0 allocates 0x140 bytes. vfs_fclose 0x100086d0 passes +0x100 to zlib, writes the gzip trailer CRC from +0x138 and reads the stream mode at +0x13c."
+cflags = "/O2 /Gd"
+source_hash = "ce2d00fe3ae5ec8347c1b861a2932f114a4e46b2e2cd5aaab208c93d8f58fef2"
+headers_hash = "7aec8f0b3a02bddd6e5648c37813b95747fc289c4897fc4de0b11393b3eacc7e"
+context_hash = "2aa170a7c2a69e25e22309aa05043bb7df93760d581584c3bb0e21812430182e"
+binary_hash = "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06"
+
+[types."vfs.stream".SERVERDE.offsets]
+path = 0
+backend = 256
+gzip_crc = 312
+mode = 316

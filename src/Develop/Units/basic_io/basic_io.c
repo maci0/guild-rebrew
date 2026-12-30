@@ -13,51 +13,18 @@
 #define stream_write vfs_WriteInt32
 #endif
 
-typedef struct VFS_FILE VFS_FILE;
-
-typedef struct VFS_DIR VFS_DIR;
-
-typedef struct {
-	unsigned int biSize;
-	int biWidth;
-	int biHeight;
-	unsigned short biPlanes;
-	unsigned short biBitCount;
-	unsigned int biCompression;
-	unsigned int biSizeImage;
-	int biXPelsPerMeter;
-	int biYPelsPerMeter;
-	unsigned int biClrUsed;
-	unsigned int biClrImportant;
-} BmpInfoHeader;
-
-VFS_FILE* vfs_TFindFileAndDir(char*, VFS_DIR*, VFS_DIR**);
-char* vfs_fgets(char* buf, int size, void* f);
-int vfs_fread(char* buf, int size, int count, char* stream);
-void vfs_WriteInt32(int, int);
-
-#if !defined(REBREW_GOLDDETL)
-void bio_wr_int(int, int);
-#endif
-void bio_wr_byte(int, int);
-void vfs_fseek(void* f, int off, int whence);
-int dl1quant(void* dst, void* src, int w, int h, int mode, int pitch, void* fmt);
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern int vfs_ReadDwordTL(void* stream, void* dst);
-#endif
-
-#if !defined(REBREW_GOLDDE)
-void bio_wr_int(int a, int b);
-#endif
+int vfs_fread(char* buffer, int size, int count, char* stream);
+int vfs_fseek(char* stream, int offset, int origin);
+void vfs_WriteInt32(int stream, int value);
+void bio_wr_int(int stream, int value);
 
 /* ADDRESS: GOLDTL 0x00401180 */
 /* ADDRESS: GOLDDETL 0x00401180 */
 /* ADDRESS: GOLD 0x00401180 */
 /* ADDRESS: GOLDDE 0x00401180 */
-int bio_rd_byte(void* a, void* b)
+int bio_rd_byte(void* stream, void* destination)
 {
-	return vfs_fread(b, 1, 1, a);
+	return vfs_fread(destination, 1, 1, stream);
 }
 
 /* ADDRESS: GOLDTL 0x004011a0 */
@@ -79,16 +46,16 @@ void bio_rd_string(void* stream, char* text)
 /* ADDRESS: GOLDTL 0x004011d0 */
 /* ADDRESS: GOLDDETL 0x004011d0 */
 /* ADDRESS: GOLDDE 0x004011d0 */
-int bio_rd_int(void* a, void* b)
+int bio_rd_int(void* stream, void* destination)
 {
-	return vfs_fread(b, 4, 1, a);
+	return vfs_fread(destination, 4, 1, stream);
 }
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004011f0 */
-int vfs_ReadDwordTL(void* a, void* x)
+int vfs_ReadDwordTL(void* stream, void* destination)
 {
-	return vfs_fread(x, 4, 1, a);
+	return vfs_fread(destination, 4, 1, stream);
 }
 
 #endif
@@ -96,9 +63,9 @@ int vfs_ReadDwordTL(void* a, void* x)
 /* ADDRESS: GOLDTL 0x00401210 */
 /* ADDRESS: GOLDDETL 0x004011f0 */
 /* ADDRESS: GOLDDE 0x004011f0 */
-void bio_wr_byte(int a, int b)
+void bio_wr_byte(int stream, int value)
 {
-	vfs_fwrite(&b, 1, 1, (char*) a);
+	vfs_fwrite(&value, 1, 1, (char*) stream);
 }
 
 /* ADDRESS: GOLDDETL 0x00401210 */
@@ -112,18 +79,18 @@ void bio_wr_string(int stream, char* text)
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x00401260 */
-void vfs_WriteInt32(int a, int b)
+void vfs_WriteInt32(int stream, int value)
 {
-	vfs_fwrite(&b, 4, 1, (char*) a);
+	vfs_fwrite(&value, 4, 1, (char*) stream);
 }
 #endif
 
 #if defined(REBREW_GOLDDE)
 /* The German link places this writer before the vector readers. */
 /* ADDRESS: GOLDDE 0x00401240 */
-void bio_wr_int(int a, int b)
+void bio_wr_int(int stream, int value)
 {
-	vfs_fwrite(&b, 4, 1, (char*) a);
+	vfs_fwrite(&value, 4, 1, (char*) stream);
 }
 
 #endif
@@ -175,9 +142,9 @@ void bio_wr_vec4(int stream, int* values)
 }
 
 #if defined(REBREW_GOLDDETL)
-void vfs_WriteInt32(int a, int b)
+void vfs_WriteInt32(int stream, int value)
 {
-	vfs_fwrite(&b, 4, 1, (char*) a);
+	vfs_fwrite(&value, 4, 1, (char*) stream);
 }
 #endif
 
@@ -185,9 +152,9 @@ void vfs_WriteInt32(int a, int b)
 /* ADDRESS: GOLD 0x00401320 */
 /* ADDRESS: GOLDDETL 0x00401320 */
 /* ADDRESS: GOLDTL 0x00401360 */
-void bio_wr_int(int a, int b)
+void bio_wr_int(int stream, int value)
 {
-	vfs_fwrite(&b, 4, 1, (char*) a);
+	vfs_fwrite(&value, 4, 1, (char*) stream);
 }
 
 #endif
@@ -202,15 +169,15 @@ void bio_wr_buffer(int stream, int size, int buf)
 /* ADDRESS: GOLDTL 0x004013b0 */
 int bio_rd_buffer(void* inputStream, int* outBuffer, void* allocationTag)
 {
-	void* p;
+	void* buffer;
 	void* stream;
 	int size;
 
 	stream = inputStream;
 	vfs_ReadDwordTL(stream, &size);
-	p = m_alloc(size, allocationTag);
-	*outBuffer = (int) p;
-	vfs_fread(p, size, 1, stream);
+	buffer = m_alloc(size, allocationTag);
+	*outBuffer = (int) buffer;
+	vfs_fread(buffer, size, 1, stream);
 	return size;
 }
 
@@ -241,42 +208,6 @@ int bio_wr_array(int stream, int size, int count, int buffer)
 	return vfs_fwrite((void*) buffer, size, count, (char*) stream);
 }
 
-/* Block fill: store the low byte of value n times at dst, in the same three
- * steps. Asm for the same reason; no MSVC 6 memset spelling emits it. */
-__inline static void vfs_FillBytes(char* dst, int value, int n)
-{
-#ifdef NOASM
-	while (n-- > 0) {
-		*dst++ = (char) value;
-	}
-#else
-	/* clang-format off */
-	__asm {
-		mov edi, dst         ; edi = destination
-		mov eax, value       ; eax = fill value
-		mov ebx, n           ; ebx = byte count
-		mov ah, al           ; replicate the fill byte into ah
-		shl eax, 0x10        ; move the two fill bytes to the high word
-		mov ecx, eax         ; copy them
-		shr ecx, 0x10        ; back down to the low word
-		add eax, ecx         ; eax = fill byte in all four bytes
-		lea ecx, [edi+edi*2] ; ecx = 3 * destination
-		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
-		sub ebx, ecx         ; bytes left after the head
-		jle short FillTail   ; too short for the aligned path: do it all bytewise
-		rep stosb            ; fill one byte at a time
-		mov ecx, ebx         ; ecx = bytes after the head
-		and ebx, 3           ; ebx = tail bytes
-		shr ecx, 2           ; ecx = whole dwords
-		rep stosd            ; fill four bytes at a time
-	FillTail:
-		add ecx, ebx         ; ecx = remaining bytes
-		rep stosb            ; fill one byte at a time
-	}
-	/* clang-format on */
-#endif
-}
-
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00401470 */
 int bio_rd_array_debug(void* stream, int expected_count, void** array_out, const char* tag)
@@ -302,42 +233,42 @@ int bio_rd_array_debug(void* stream, int expected_count, void** array_out, const
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00401380 */
 /* ADDRESS: GOLDDE 0x00401380 */
-int bio_rd_array_quick(void* f, int count, void** out)
+int bio_rd_array_quick(void* inputStream, int count, void** arrayOut)
 {
 	void* stream;
-	int n;
+	int storedCount;
 
-	stream = f;
-	bio_rd_int(stream, &f);
-	bio_rd_int(stream, &n);
-	if (n != count) {
-		vfs_fseek(stream, n * *(int*) &f, 1);
-		*out = 0;
+	stream = inputStream;
+	bio_rd_int(stream, &inputStream);
+	bio_rd_int(stream, &storedCount);
+	if (storedCount != count) {
+		vfs_fseek(stream, storedCount * *(int*) &inputStream, 1);
+		*arrayOut = 0;
 		err_Inform("bio_rd_array_quick: Tried to load invalid array-sizes...");
 		return 0;
 	}
-	*out = m_alloc(*(int*) &f * count, "bio:bio_rd_array_quick");
-	vfs_fread(*out, count, *(int*) &f, stream);
-	return *(int*) &f;
+	*arrayOut = m_alloc(*(int*) &inputStream * count, "bio:bio_rd_array_quick");
+	vfs_fread(*arrayOut, count, *(int*) &inputStream, stream);
+	return *(int*) &inputStream;
 }
 #else
 /* ADDRESS: GOLDTL 0x00401500 */
 /* ADDRESS: GOLDDETL 0x00401380 */
-int bio_rd_array_quick(void* f, int count, void** out)
+int bio_rd_array_quick(void* inputStream, int count, void** arrayOut)
 {
 	int size;
-	int n;
+	int storedCount;
 
-	vfs_ReadDwordTL(f, &size);
-	vfs_ReadDwordTL(f, &n);
-	if (n != count) {
-		vfs_fseek(f, n * size, 1);
-		*out = 0;
+	vfs_ReadDwordTL(inputStream, &size);
+	vfs_ReadDwordTL(inputStream, &storedCount);
+	if (storedCount != count) {
+		vfs_fseek(inputStream, storedCount * size, 1);
+		*arrayOut = 0;
 		err_Inform("bio_rd_array_quick: Tried to load invalid array-sizes...");
 		return 0;
 	}
-	*out = m_alloc(size * count, "bio:bio_rd_array_quick");
-	vfs_fread(*out, count, size, f);
+	*arrayOut = m_alloc(size * count, "bio:bio_rd_array_quick");
+	vfs_fread(*arrayOut, count, size, inputStream);
 	return size;
 }
 #endif

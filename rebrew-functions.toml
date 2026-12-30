@@ -1411768,22 +1411768,6 @@ evidence = "The native GOLDDETL body contains the breakpoint instruction int 3 (
 source_hash = "58330633447c957bae465ce9900ab1e9f2c2f58918915ecde7bc3fda0793b69e"
 evidence = "The native GOLDTL body contains the breakpoint instruction int 3 (0xcc) at 0x409268, inside the function. No C statement of MSVC 6 emits it. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00409268 remain in their assertion branches and the source assembly blocks are unchanged."
 
-[source.definitions."src/Develop/Units/basic_io/basic_io.c".vfs_FillBytes.GOLD]
-source_hash = "9a82be35ae4cc22e1a2d1ace5e69cceb318b966bef1fd051a6b1ec15e476cd9a"
-evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x40181f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/basic_io/basic_io.c".vfs_FillBytes.GOLDDE]
-source_hash = "9a82be35ae4cc22e1a2d1ace5e69cceb318b966bef1fd051a6b1ec15e476cd9a"
-evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x40181f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/basic_io/basic_io.c".vfs_FillBytes.GOLDDETL]
-source_hash = "9a82be35ae4cc22e1a2d1ace5e69cceb318b966bef1fd051a6b1ec15e476cd9a"
-evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x40181f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/basic_io/basic_io.c".vfs_FillBytes.GOLDTL]
-source_hash = "9a82be35ae4cc22e1a2d1ace5e69cceb318b966bef1fd051a6b1ec15e476cd9a"
-evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x40199f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."
 
