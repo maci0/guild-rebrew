@@ -813,6 +813,44 @@ static int reflected_rows(Image* whole, Image* strips)
 	return ok;
 }
 
+/* Three-pixel clips force the scalar color mix. Compare fog over bright
+ * and dark channels at dawn, including saturated opacity in heavy rain. */
+static int mist_rows(Image* whole, Image* strips)
+{
+	u32 seed = 718;
+	Gfx g;
+	int i;
+
+	sc.now.hour = 6.8f;
+	sc.now.haze = HEX(0xd59147);
+	sc.season = AUTUMN;
+	for (i = 0; i < whole->w * whole->h; i++) {
+		whole->px[i] = strips->px[i] = rnd(&seed);
+	}
+	for (i = 0; i < 4; i++) {
+		int x;
+		u32 before = checksum(whole);
+
+		sc.zoom = 0.75f + (float) i * 0.125f;
+		sc.rain = i & 1 ? 1 : 0;
+		sc.seconds = 7.21f * (float) i;
+		gfx_begin(&g, whole, sc.zoom);
+		g.clip.x0 = 5;
+		fx_mist(&g);
+		g.im = strips;
+		for (x = 5; x < strips->w; x += 3) {
+			g.clip.x0 = x;
+			g.clip.x1 = x + 3 < strips->w ? x + 3 : strips->w;
+			fx_mist(&g);
+		}
+		gfx_end(&g);
+		if (checksum(whole) == before || memcmp(whole->px, strips->px, whole->w * whole->h * sizeof(u32)) != 0) {
+			return 0;
+		}
+	}
+	return 1;
+}
+
 /* Compare an unbroken night sky with odd-height strips. The aurora must
  * also turn off and come back at the same zoom and window size. */
 static int northern_lights(Image* whole, Image* strips)
@@ -987,7 +1025,7 @@ static int bands(void)
 		return 1;
 	}
 	gfx_end(&g);
-	if (!reflected_rows(&b.stage, &b.copy) || !northern_lights(&b.stage, &b.copy)) {
+	if (!reflected_rows(&b.stage, &b.copy) || !northern_lights(&b.stage, &b.copy) || !mist_rows(&b.stage, &b.copy)) {
 		return 1;
 	}
 	image_free(&b.stage);
