@@ -790,7 +790,7 @@ int ch_StartMovement(int a, int b, int c, int d, int e, char* text);
 float sim_GetPlayerVitality(void* e);
 
 void he_FreeHandlungsEinheit(char*);
-void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
+void gm_AddTime(void* clock, int hours, int minutes, int seconds);
 void* gm_ff_Objekt(int, int, int, int, int);
 int gm_time_DeltaTime(void*, void*);
 void cm_RequestRegularsTableAction(int*);
@@ -876,7 +876,7 @@ float sim_GetPlayerHealth(char*);
 char* ob_ObjectIsPotion(int);
 void d3t_PartCreateSphereFlow(int, char*, int, struct RGBA_COLOR, float*, int, int, float, float, float, float, float);
 void* gm_SearchTable67(int id);
-unsigned short* sim_StartEntityQueryByType(unsigned char* arg1);
+unsigned short* sim_StartEntityQueryByType(unsigned char* entity);
 extern float d3_UnitAxisVectors[3];
 int d3_CreateObject(int parent, float* position, float* rotation, char* model_id);
 void d3t_StartAnimation(int object, char* name, int flags);

@@ -193,10 +193,10 @@ void d3_UpdateObjectMatrices(char* obj, char* cam, int flag);
 void d3_RasterizeHeightTriangle(
 	float* uvs,
 	unsigned char* depths,
-	int arg2,
+	int base,
 	int width,
 	unsigned char flags,
-	int arg5,
+	int grid,
 	int steps
 );
 #endif

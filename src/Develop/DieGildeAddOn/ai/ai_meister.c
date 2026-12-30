@@ -72,7 +72,7 @@ int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 float eval_ObjektPreis2Credits(int id, int pct);
 int gm_AccumulateTyped2(void*);
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
+void gm_AddTime(void* clock, int hours, int minutes, int seconds);
 #endif
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 int gm_CalcEntityInventoryStats(void*, void*);
@@ -3657,7 +3657,7 @@ int ai_GetMaxActiveTradeActions(void);
 
 #if defined(REBREW_GOLDDETL)
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
+void gm_AddTime(void* clock, int hours, int minutes, int seconds);
 unsigned char* gv_FindLowestCostSlot(void* e, unsigned char lim);
 int ai_eval_CurrentTransporterCount(void);
 void he_MessageBoxQuickjump(int a, int b, void* text, int c, int d, int e, int f, int g, int h);
@@ -3781,7 +3781,7 @@ void ai_CalcMeisterFern(char* meister)
 
 #if defined(REBREW_GOLD)
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
+void gm_AddTime(void* clock, int hours, int minutes, int seconds);
 unsigned char* gv_FindLowestCostSlot(void* e, unsigned char lim);
 void he_MessageBoxQuickjump(int a, int b, void* text, int c, int d, int e, int f, int g, int h);
 void io_sprintf(void* out, int id, ...);

@@ -442,7 +442,7 @@ void gm_UnpackGameTimestamp(char* p, char* q)
 #if defined(REBREW_SERVER)
 void gm_time_GetNextEvent(void* clock, int unused, int hours, int minutes, int seconds)
 {
-	void sim_AdvanceGameClock(void* clock, int arg2, int arg3, int arg4);
+	void sim_AdvanceGameClock(void* clock, int hours_to_add, int minutes_to_add, int seconds_to_add);
 
 	(void) unused;
 	sim_AdvanceGameClock(clock, hours, minutes, seconds);

@@ -12368,7 +12368,7 @@ void d2_CloseWindow(int index);
 void d2_DestroyElement(int slot);
 int he_GetActiveKrediteByBorrower(int id, char* owner, char** out);
 int d2_GetFormWindow(int form_id, int window_index);
-int d2_CreateWindowScrollbar(int x, int y, int owner, int other, int arg5, int* id2, int* id1, int* id3);
+int d2_CreateWindowScrollbar(int x, int y, int owner, int other, int step, int* id2, int* id1, int* id3);
 int d2_AddElementToWindow(short x, short y, int image, int window);
 void* gm_SearchTable67(int id);
 void d2_PopulateInventoryGrid(int a, D2_GELD_INFO_TAB* b, int c, int d, int e);

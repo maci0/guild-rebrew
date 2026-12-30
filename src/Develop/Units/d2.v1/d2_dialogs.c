@@ -1618,7 +1618,7 @@ void d2_SetFormVisibility(int, int);
 /* ADDRESS: GOLD 0x005beba0 */
 /* ADDRESS: GOLDDE 0x005bea50 */
 /* ADDRESS: GOLDDETL 0x005ac850 */
-char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallbackTitleId, int (*cb)(char*, int))
+char* d2_RunOfficeListDialog(int officeKind, int filter, int titleId, int fallbackTitleId, int (*cb)(char*, int))
 {
 	D2_AMT_TARGET_ROW rec[8];
 	short* p;
@@ -1768,7 +1768,7 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 				d2_DrawOfficeCandidateGrid(
 					d2_CurrentWindowId,
 					officeKind,
-					arg1,
+					filter,
 					count,
 					(D2_PERSON_CARD_ITEM*) rec,
 					p ? p
@@ -1779,7 +1779,7 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 				d2_DrawPersonCardGrid(
 					d2_CurrentWindowId,
 					officeKind,
-					arg1,
+					filter,
 					count,
 					(D2_PERSON_CARD_ITEM*) rec,
 					(int) (p ? p

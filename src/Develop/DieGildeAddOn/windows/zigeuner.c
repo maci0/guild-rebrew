@@ -41,7 +41,7 @@ typedef struct {
 } ITEM;
 
 typedef struct {
-	int enabled, size, person_type_mask, fieldc, kind, field14;
+	int enabled, size, person_type_mask, person_type_mask_hi, kind, field14;
 	char field18[4];
 	unsigned short excluded[4];
 	char remainder[0x2c];
@@ -558,7 +558,7 @@ void d2_RunZigeunerBlutracheDialog(void* arg)
 							}
 						}
 						request.person_type_mask = *(int*) &gm_TargetPersonTypeMask;
-						request.fieldc = ((int*) &gm_TargetPersonTypeMask)[1];
+						request.person_type_mask_hi = ((int*) &gm_TargetPersonTypeMask)[1];
 						request.field14 = 2;
 						request.enabled = 1;
 						request.size = 0x400;
