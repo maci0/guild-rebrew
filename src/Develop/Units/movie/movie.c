@@ -52,9 +52,9 @@ extern struct Node* tp_VideoListHead;
 #undef UpdateWindow
 /* clang-format on */
 
-#define VCOM_QUERY(source, iid, out) \
-	((*(long(__stdcall**)(Com*, void*, void**)) v->interfaces.source->vt)( \
-		v->interfaces.source, (void*) (iid), (void**) &v->interfaces.out))
+#define VCOM_QUERY(source, iid, out)                                                                                   \
+	((*(long(__stdcall**)(Com*, void*, void**))                                                                        \
+		   v->interfaces.source->vt)(v->interfaces.source, (void*) (iid), (void**) &v->interfaces.out))
 #define VIDEO_FAIL()                                                                                                   \
 	ReleaseVideoInterfaces((char*) v);                                                                                 \
 	FreeVideoListNode((struct Node*) v);                                                                               \
@@ -87,16 +87,16 @@ typedef struct {
 } MOVIE_RECT;
 
 typedef struct MOVIE_INTERFACES {
-	Com* filter_graph; /* +0x11c in the video node */
-	Com* media_control; /* +0x120 in the video node */
-	Com* media_event; /* +0x124 in the video node */
-	Com* basic_video; /* +0x128 in the video node */
-	Com* basic_audio; /* +0x12c in the video node */
-	Com* video_window; /* +0x130 in the video node */
-	Com* overlay_mixer; /* +0x134 in the video node */
-	Com* direct_draw; /* +0x138 in the video node */
-	Com* direct_draw7; /* +0x13c in the video node */
-	Com* direct_draw_surface; /* +0x140 in the video node */
+	Com* filter_graph;         /* +0x11c in the video node */
+	Com* media_control;        /* +0x120 in the video node */
+	Com* media_event;          /* +0x124 in the video node */
+	Com* basic_video;          /* +0x128 in the video node */
+	Com* basic_audio;          /* +0x12c in the video node */
+	Com* video_window;         /* +0x130 in the video node */
+	Com* overlay_mixer;        /* +0x134 in the video node */
+	Com* direct_draw;          /* +0x138 in the video node */
+	Com* direct_draw7;         /* +0x13c in the video node */
+	Com* direct_draw_surface;  /* +0x140 in the video node */
 	Com* direct_draw_surface7; /* +0x144 in the video node */
 } MOVIE_INTERFACES;
 
@@ -518,16 +518,26 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 					VIDEO_FAIL();
 				}
 				MultiByteToWideChar(0, 2, name, strlen(name) + 1, wname, 0x104);
-				if ((*(long(__stdcall**)(Com*, void*, void*))(v->interfaces.filter_graph->vt + 0x34 / 4))(v->interfaces.filter_graph, wname, 0) < 0) {
+				if ((*(long(__stdcall**)(Com*, void*, void*))(v->interfaces.filter_graph->vt + 0x34 / 4))(
+						v->interfaces.filter_graph,
+						wname,
+						0
+					) < 0) {
 					VIDEO_FAIL();
 				}
 				if (VCOM_QUERY(filter_graph, ((int) &IID_IVideoWindow), video_window) < 0) {
 					VIDEO_FAIL();
 				}
-				if ((*(long(__stdcall**)(Com*, void*))(v->interfaces.video_window->vt + 0x74 / 4))(v->interfaces.video_window, v->hwnd) < 0) {
+				if ((*(long(__stdcall**)(Com*, void*))(v->interfaces.video_window->vt + 0x74 / 4))(
+						v->interfaces.video_window,
+						v->hwnd
+					) < 0) {
 					VIDEO_FAIL();
 				}
-				if ((*(long(__stdcall**)(Com*, int))(v->interfaces.video_window->vt + 0x24 / 4))(v->interfaces.video_window, 0x40000000) < 0) {
+				if ((*(long(__stdcall**)(Com*, int))(v->interfaces.video_window->vt + 0x24 / 4))(
+						v->interfaces.video_window,
+						0x40000000
+					) < 0) {
 					VIDEO_FAIL();
 				}
 				if (flags & 2) {
@@ -583,8 +593,11 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 				}
 				else {
 					GetClientRect(hwnd, (void*) &rc);
-					if ((*(long(__stdcall**)(Com*, int*, int*))(v->interfaces.basic_video->vt + 0x88 / 4))(v->interfaces.basic_video, &vw, &vh) <
-						0) {
+					if ((*(long(__stdcall**)(Com*, int*, int*))(v->interfaces.basic_video->vt + 0x88 / 4))(
+							v->interfaces.basic_video,
+							&vw,
+							&vh
+						) < 0) {
 						VIDEO_FAIL();
 					}
 					rc.left = ((rc.right - rc.left) >> 1) - (vw >> 1);
@@ -611,8 +624,14 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 						result
 					);
 				}
-				(*(long(__stdcall**)(Com*, int))(v->interfaces.video_window->vt + 0x94 / 4))(v->interfaces.video_window, -1);
-				(*(long(__stdcall**)(Com*, int))(v->interfaces.video_window->vt + 0x44 / 4))(v->interfaces.video_window, 0);
+				(*(long(__stdcall**)(Com*, int))(v->interfaces.video_window->vt + 0x94 / 4))(
+					v->interfaces.video_window,
+					-1
+				);
+				(*(long(__stdcall**)(Com*, int))(v->interfaces.video_window->vt + 0x44 / 4))(
+					v->interfaces.video_window,
+					0
+				);
 			}
 		}
 		else {
@@ -669,8 +688,11 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 				if (flags & 0x40) {
 					wflags |= 0x400;
 				}
-				if ((*(long(__stdcall**)(Com*, void*, int))(v->interfaces.direct_draw7->vt + 0x50 / 4))(v->interfaces.direct_draw7, hwnd, wflags) <
-					0) {
+				if ((*(long(__stdcall**)(Com*, void*, int))(v->interfaces.direct_draw7->vt + 0x50 / 4))(
+						v->interfaces.direct_draw7,
+						hwnd,
+						wflags
+					) < 0) {
 					VIDEO_FAIL();
 				}
 				if ((wflags & 0x10) && mode_w != 0 && mode_h != 0 && mode_bpp != 0) {
@@ -708,10 +730,16 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 					) < 0) {
 					VIDEO_FAIL();
 				}
-				if ((*(long(__stdcall**)(Com*, void*))(v->interfaces.overlay_mixer->vt + 0xc / 4))(v->interfaces.overlay_mixer, v->interfaces.direct_draw) < 0) {
+				if ((*(long(__stdcall**)(Com*, void*))(v->interfaces.overlay_mixer->vt + 0xc / 4))(
+						v->interfaces.overlay_mixer,
+						v->interfaces.direct_draw
+					) < 0) {
 					VIDEO_FAIL();
 				}
-				res = (*(long(__stdcall**)(Com*, void*))(v->interfaces.overlay_mixer->vt + 0x14 / 4))(v->interfaces.overlay_mixer, v->interfaces.direct_draw_surface);
+				res = (*(long(__stdcall**)(Com*, void*))(v->interfaces.overlay_mixer->vt + 0x14 / 4))(
+					v->interfaces.overlay_mixer,
+					v->interfaces.direct_draw_surface
+				);
 				if (res < 0) {
 					if (res == 0x80070057L) {
 						sprintf(msg, "SetDDrawSurface fehlgeschlagen\nE_INVALIDARG");
@@ -743,16 +771,26 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 					VIDEO_FAIL();
 				}
 				MultiByteToWideChar(0, 2, name, strlen(name) + 1, wname, 0x104);
-				if ((*(long(__stdcall**)(Com*, void*, void*))(v->interfaces.filter_graph->vt + 0x34 / 4))(v->interfaces.filter_graph, wname, 0) < 0) {
+				if ((*(long(__stdcall**)(Com*, void*, void*))(v->interfaces.filter_graph->vt + 0x34 / 4))(
+						v->interfaces.filter_graph,
+						wname,
+						0
+					) < 0) {
 					VIDEO_FAIL();
 				}
 				if (VCOM_QUERY(filter_graph, ((int) &IID_IVideoWindow), video_window) < 0) {
 					VIDEO_FAIL();
 				}
-				if ((*(long(__stdcall**)(Com*, void*))(v->interfaces.video_window->vt + 0x74 / 4))(v->interfaces.video_window, v->hwnd) < 0) {
+				if ((*(long(__stdcall**)(Com*, void*))(v->interfaces.video_window->vt + 0x74 / 4))(
+						v->interfaces.video_window,
+						v->hwnd
+					) < 0) {
 					VIDEO_FAIL();
 				}
-				if ((*(long(__stdcall**)(Com*, int))(v->interfaces.video_window->vt + 0x24 / 4))(v->interfaces.video_window, 0x40000000) < 0) {
+				if ((*(long(__stdcall**)(Com*, int))(v->interfaces.video_window->vt + 0x24 / 4))(
+						v->interfaces.video_window,
+						0x40000000
+					) < 0) {
 					VIDEO_FAIL();
 				}
 				if (flags & 2) {

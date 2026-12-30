@@ -239,9 +239,8 @@ typedef void(__stdcall* D2_COM_RESET_FN)(void*);
 #endif
 
 #if defined(REBREW_GOLD)
-#include "Develop/Units/dd_vesa/dd_vesa.h"
-
 #include "Develop/Units/d3/client_d3_dialog.h"
+#include "Develop/Units/dd_vesa/dd_vesa.h"
 extern int dd_DisplayMode;
 extern int dd_SurfacePitchPixels;
 int dd_Colword(unsigned char r, unsigned char g, unsigned char b);

@@ -5109,8 +5109,7 @@ int ch_GetNewPath(int character, int blocker_count, int* blockers)
 					walk->points = 0;
 				}
 				walk->points = m_alloc((k + tail_count) * sizeof(CH_PATH_POINT), "ch:GetNewPath");
-				count =
-					ch_GetWaypoints((char*) self, &ch_Storage.ch_Path, walk->points, (char*) map);
+				count = ch_GetWaypoints((char*) self, &ch_Storage.ch_Path, walk->points, (char*) map);
 				for (j = 0; j < tail_count; j++) {
 					walk->points[count + j].x = tail[j].x;
 					walk->points[count + j].y = tail[j].y;

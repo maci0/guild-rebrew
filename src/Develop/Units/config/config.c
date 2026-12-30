@@ -50,9 +50,8 @@ int cfg_GetInt(int key, int value_name)
 	DWORD size_bytes;
 
 	size_bytes = 4;
-	return RegQueryValueExA((HKEY) key, (LPCSTR) value_name, 0, 0, (LPBYTE) &value_name, &size_bytes) == 0
-			   ? value_name
-			   : 0;
+	return RegQueryValueExA((HKEY) key, (LPCSTR) value_name, 0, 0, (LPBYTE) &value_name, &size_bytes) == 0 ? value_name
+																										   : 0;
 }
 
 int cfg_GetIntSafe(int key, int value_name, int* out)

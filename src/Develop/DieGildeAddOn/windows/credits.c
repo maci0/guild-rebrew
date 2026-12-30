@@ -70,28 +70,12 @@ void d2_ShowCreditsScreen(void)
 	int frame_index;
 
 	frames_per_scroll_step = 4;
-	fade_state = d2_CreateFade(
-		0,
-		0,
-		d2_ViewportWidth,
-		d2_BoundsBlock.d2_ScreenHeight,
-		"BLACK",
-		0x3c,
-		1
-	);
+	fade_state = d2_CreateFade(0, 0, d2_ViewportWidth, d2_BoundsBlock.d2_ScreenHeight, "BLACK", 0x3c, 1);
 	while ((*fade_state & 4) == 0) {
 		MASTER(0, 0x24087);
 	}
 	d2_DestroyFade(fade_state);
-	d2_CreateFade(
-		0,
-		0,
-		d2_ViewportWidth,
-		d2_BoundsBlock.d2_ScreenHeight,
-		"BLACK",
-		0x3c,
-		10
-	);
+	d2_CreateFade(0, 0, d2_ViewportWidth, d2_BoundsBlock.d2_ScreenHeight, "BLACK", 0x3c, 10);
 	d2_ClearScreen();
 	d2_SetBackdropResource(0x7ad);
 	window_id = d2_CreateWindow(100, 0, 0x258, d2_BoundsBlock.d2_ScreenHeight, 0x10);
@@ -123,15 +107,7 @@ void d2_ShowCreditsScreen(void)
 			frames_per_scroll_step = 1;
 		}
 	}
-	fade_state = d2_CreateFade(
-		0,
-		0,
-		d2_ViewportWidth,
-		d2_BoundsBlock.d2_ScreenHeight,
-		"BLACK",
-		0x3c,
-		1
-	);
+	fade_state = d2_CreateFade(0, 0, d2_ViewportWidth, d2_BoundsBlock.d2_ScreenHeight, "BLACK", 0x3c, 1);
 	while ((*fade_state & 4) == 0) {
 		MASTER(0, 0x24087);
 		(*(GOLD_GUI_WINDOW**) &d2_CurrentWindow) = &((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[window_id];
@@ -152,15 +128,7 @@ void d2_ShowCreditsScreen(void)
 	d2_CloseWindow(window_id);
 	d2_SetBackdropResource(0x797);
 	d2_DestroyFade(fade_state);
-	d2_CreateFade(
-		0,
-		0,
-		d2_ViewportWidth,
-		d2_BoundsBlock.d2_ScreenHeight,
-		"BLACK",
-		0x3c,
-		10
-	);
+	d2_CreateFade(0, 0, d2_ViewportWidth, d2_BoundsBlock.d2_ScreenHeight, "BLACK", 0x3c, 10);
 	d2_SuppressOverlay = 0;
 }
 
@@ -175,35 +143,18 @@ void d2_ShowCreditsScreen(void)
 	int frame_index;
 
 	frames_per_scroll_step = 4;
-	fade_state = d2_CreateFade(
-		0,
-		0,
-		d2_ViewportWidth,
-		d2_BoundsBlock.d2_ScreenHeight,
-		"BLACK",
-		0x3c,
-		1
-	);
+	fade_state = d2_CreateFade(0, 0, d2_ViewportWidth, d2_BoundsBlock.d2_ScreenHeight, "BLACK", 0x3c, 1);
 	while ((*fade_state & 4) == 0) {
 		MASTER(0, 0x24087);
 	}
 	d2_DestroyFade(fade_state);
-	d2_CreateFade(
-		0,
-		0,
-		d2_ViewportWidth,
-		d2_BoundsBlock.d2_ScreenHeight,
-		"BLACK",
-		0x3c,
-		10
-	);
+	d2_CreateFade(0, 0, d2_ViewportWidth, d2_BoundsBlock.d2_ScreenHeight, "BLACK", 0x3c, 10);
 	d2_ClearScreen();
 	d2_SetBackdropResource(0x7ad);
 	window_id = d2_CreateWindow(100, 0, 0x258, d2_BoundsBlock.d2_ScreenHeight, 0x10);
 	d2_CenterWindow(window_id, 1);
 	io_Text((char*) (0x2004));
-	*(int*) &(*(D2_WIN**) &d2_CurrentWindow)->pad3c[0x21c] =
-		-d2_BoundsBlock.d2_ScreenHeight;
+	*(int*) &(*(D2_WIN**) &d2_CurrentWindow)->pad3c[0x21c] = -d2_BoundsBlock.d2_ScreenHeight;
 	frame_index = 0;
 	d2_SuppressOverlay = 1;
 	while (MASTER(d2_ShowCreditsScreen, 0x24087)) {
@@ -229,15 +180,7 @@ void d2_ShowCreditsScreen(void)
 			frames_per_scroll_step = 1;
 		}
 	}
-	fade_state = d2_CreateFade(
-		0,
-		0,
-		d2_ViewportWidth,
-		d2_BoundsBlock.d2_ScreenHeight,
-		"BLACK",
-		0x3c,
-		1
-	);
+	fade_state = d2_CreateFade(0, 0, d2_ViewportWidth, d2_BoundsBlock.d2_ScreenHeight, "BLACK", 0x3c, 1);
 	while ((*fade_state & 4) == 0) {
 		MASTER(0, 0x24087);
 		(*(D2_WIN**) &d2_CurrentWindow) = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[window_id];
@@ -258,15 +201,7 @@ void d2_ShowCreditsScreen(void)
 	d2_CloseWindow(window_id);
 	d2_SetBackdropResource(0x797);
 	d2_DestroyFade(fade_state);
-	d2_CreateFade(
-		0,
-		0,
-		d2_ViewportWidth,
-		d2_BoundsBlock.d2_ScreenHeight,
-		"BLACK",
-		0x3c,
-		10
-	);
+	d2_CreateFade(0, 0, d2_ViewportWidth, d2_BoundsBlock.d2_ScreenHeight, "BLACK", 0x3c, 10);
 	d2_SuppressOverlay = 0;
 }
 

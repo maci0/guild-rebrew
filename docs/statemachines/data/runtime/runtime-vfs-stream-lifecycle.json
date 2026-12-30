@@ -562,7 +562,7 @@
         "m_pool_free"
       ],
       "doc": "The C file is closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs_fclose:56"
+      "src": "vfs_fclose:55"
     },
     {
       "from": "gz-read",
@@ -577,7 +577,7 @@
         "m_pool_free"
       ],
       "doc": "The gzip file is closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs_fclose:53"
+      "src": "vfs_fclose:52"
     },
     {
       "from": "zip-read",
@@ -593,7 +593,7 @@
         "m_pool_free"
       ],
       "doc": "The member and its archive are closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs_fclose:49"
+      "src": "vfs_fclose:48"
     },
     {
       "from": "file-write",
@@ -608,7 +608,7 @@
         "m_pool_free"
       ],
       "doc": "The written file is flushed and closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs_fclose:56"
+      "src": "vfs_fclose:55"
     },
     {
       "from": "gz-write",
@@ -623,7 +623,7 @@
         "m_pool_free"
       ],
       "doc": "The gzip file is finished and closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs_fclose:53"
+      "src": "vfs_fclose:52"
     },
     {
       "from": "mem-read",
@@ -637,7 +637,7 @@
         "m_pool_free"
       ],
       "doc": "The caller keeps its buffer. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs_fclose:60"
+      "src": "vfs_fclose:59"
     },
     {
       "from": "mem-inflate",

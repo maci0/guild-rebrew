@@ -1263,29 +1263,39 @@ void upd_particle(D3_PARTICLE_EMITTER* emitter_state, int current_time)
 
 	for (particle_index = 0; particle_index < emitter_state->particleCapacity; particle_index++) {
 
-		elapsed_seconds = (unsigned int) (current_time - ((PARTICLE*) emitter_state->particles)[particle_index].spawn_time) * 0.001;
+		elapsed_seconds =
+			(unsigned int) (current_time - ((PARTICLE*) emitter_state->particles)[particle_index].spawn_time) * 0.001;
 		((PARTICLE*) emitter_state->particles)[particle_index].next_position_x =
-			((PARTICLE*) emitter_state->particles)[particle_index].position_x + ((PARTICLE*) emitter_state->particles)[particle_index].velocity_x;
+			((PARTICLE*) emitter_state->particles)[particle_index].position_x +
+			((PARTICLE*) emitter_state->particles)[particle_index].velocity_x;
 		((PARTICLE*) emitter_state->particles)[particle_index].next_position_y =
-			((PARTICLE*) emitter_state->particles)[particle_index].position_y + ((PARTICLE*) emitter_state->particles)[particle_index].velocity_y;
+			((PARTICLE*) emitter_state->particles)[particle_index].position_y +
+			((PARTICLE*) emitter_state->particles)[particle_index].velocity_y;
 		((PARTICLE*) emitter_state->particles)[particle_index].next_position_z =
-			((PARTICLE*) emitter_state->particles)[particle_index].position_z + ((PARTICLE*) emitter_state->particles)[particle_index].velocity_z;
+			((PARTICLE*) emitter_state->particles)[particle_index].position_z +
+			((PARTICLE*) emitter_state->particles)[particle_index].velocity_z;
 		((PARTICLE*) emitter_state->particles)[particle_index].point_size =
 			(elapsed_seconds + elapsed_seconds + ((PARTICLE*) emitter_state->particles)[particle_index].point_size);
-		((PARTICLE*) emitter_state->particles)[particle_index].velocity_y = (((PARTICLE*) emitter_state->particles)[particle_index].velocity_y - elapsed_seconds);
+		((PARTICLE*) emitter_state->particles)[particle_index].velocity_y =
+			(((PARTICLE*) emitter_state->particles)[particle_index].velocity_y - elapsed_seconds);
 		if (((PARTICLE*) emitter_state->particles)[particle_index].next_position_y < 0.0) {
 			((PARTICLE*) emitter_state->particles)[particle_index].next_position_x = 0.0f;
 			((PARTICLE*) emitter_state->particles)[particle_index].next_position_y = 100.0f;
 			((PARTICLE*) emitter_state->particles)[particle_index].next_position_z = 0.0f;
 			((PARTICLE*) emitter_state->particles)[particle_index].velocity_x = (rand() * 3.051851e-05f * 0.2 - 0.1);
-			((PARTICLE*) emitter_state->particles)[particle_index].velocity_y = (0.1 - (rand() * 3.051851e-05f + 1.0) * 0.2);
-			((PARTICLE*) emitter_state->particles)[particle_index].velocity_z = (-0.5 - ((PARTICLE*) emitter_state->particles)[particle_index].velocity_y);
+			((PARTICLE*) emitter_state->particles)[particle_index].velocity_y =
+				(0.1 - (rand() * 3.051851e-05f + 1.0) * 0.2);
+			((PARTICLE*) emitter_state->particles)[particle_index].velocity_z =
+				(-0.5 - ((PARTICLE*) emitter_state->particles)[particle_index].velocity_y);
 			((PARTICLE*) emitter_state->particles)[particle_index].spawn_time = current_time;
 			((PARTICLE*) emitter_state->particles)[particle_index].point_size = emitter_state->basePointSize.f32;
 		}
-		((PARTICLE*) emitter_state->particles)[particle_index].position_x = ((PARTICLE*) emitter_state->particles)[particle_index].next_position_x;
-		((PARTICLE*) emitter_state->particles)[particle_index].position_y = ((PARTICLE*) emitter_state->particles)[particle_index].next_position_y;
-		((PARTICLE*) emitter_state->particles)[particle_index].position_z = ((PARTICLE*) emitter_state->particles)[particle_index].next_position_z;
+		((PARTICLE*) emitter_state->particles)[particle_index].position_x =
+			((PARTICLE*) emitter_state->particles)[particle_index].next_position_x;
+		((PARTICLE*) emitter_state->particles)[particle_index].position_y =
+			((PARTICLE*) emitter_state->particles)[particle_index].next_position_y;
+		((PARTICLE*) emitter_state->particles)[particle_index].position_z =
+			((PARTICLE*) emitter_state->particles)[particle_index].next_position_z;
 		((PARTICLE*) emitter_state->particles)[particle_index].alpha =
 			(0.0 > ((PARTICLE*) emitter_state->particles)[particle_index].next_position_y * 1.5 - 20.0
 				 ? 0.0
@@ -1596,7 +1606,11 @@ int KillEmitter(int* allocation)
 		d3ps_Delete((char*) *allocation);
 	}
 	else {
-		evt_ScriptError(evt_CurrentScript, ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32, "KillEmitter: invalid handle...");
+		evt_ScriptError(
+			evt_CurrentScript,
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
+			"KillEmitter: invalid handle..."
+		);
 	}
 	return 0;
 }
@@ -1755,7 +1769,11 @@ int SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int* thi
 
 	allocation = *objectRef;
 	if (m_is_valid_ptr(allocation) == 0) {
-		evt_ScriptError(evt_CurrentScript, ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32, "SetEmitterSize: invalid handle...");
+		evt_ScriptError(
+			evt_CurrentScript,
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
+			"SetEmitterSize: invalid handle..."
+		);
 		return 0;
 	}
 	*(float*) (allocation + 0x68) = *firstValue;
@@ -1935,7 +1953,11 @@ int SetEmitterColor(char** a, char* r, char* g, char* b, char* al)
 
 	e = *a;
 	if (!m_is_valid_ptr(e)) {
-		evt_ScriptError(evt_CurrentScript, ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32, "SetEmitterColor: invalid handle...");
+		evt_ScriptError(
+			evt_CurrentScript,
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
+			"SetEmitterColor: invalid handle..."
+		);
 		return 0;
 	}
 	e[0xca] = *r;
@@ -1961,7 +1983,11 @@ int SetEmitterFlags(
 
 	allocation = *objectRef;
 	if (!m_is_valid_ptr(allocation)) {
-		evt_ScriptError(evt_CurrentScript, ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32, "SetEmitterFlags: invalid handle...");
+		evt_ScriptError(
+			evt_CurrentScript,
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
+			"SetEmitterFlags: invalid handle..."
+		);
 		return 0;
 	}
 	*(float*) (allocation + 0xac) = *scale * 0.01f;
@@ -2042,7 +2068,11 @@ int SetEmitterColor(char** a, char* r, char* g, char* b, char* al)
 
 	e = *a;
 	if (!m_is_valid_ptr(e)) {
-		evt_ScriptError(evt_CurrentScript, ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32, "SetEmitterColor: invalid handle...");
+		evt_ScriptError(
+			evt_CurrentScript,
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
+			"SetEmitterColor: invalid handle..."
+		);
 		return 0;
 	}
 	e[0xd2] = *r;
@@ -2068,7 +2098,11 @@ int SetEmitterFlags(
 
 	emitter = *objectRef;
 	if (!m_is_valid_ptr(emitter)) {
-		evt_ScriptError(evt_CurrentScript, ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32, "SetEmitterFlags: invalid handle...");
+		evt_ScriptError(
+			evt_CurrentScript,
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
+			"SetEmitterFlags: invalid handle..."
+		);
 		return 0;
 	}
 	*(float*) (emitter + 0xb4) = *scalePercent * 0.01f;
@@ -2209,7 +2243,11 @@ int TriggerEmitter(char** emitterRef)
 
 	emitter = *emitterRef;
 	if (m_is_valid_ptr(emitter) == 0) {
-		evt_ScriptError(evt_CurrentScript, ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32, "TriggerEmitter: invalid handle...");
+		evt_ScriptError(
+			evt_CurrentScript,
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
+			"TriggerEmitter: invalid handle..."
+		);
 		return 0;
 	}
 	emitter[0xcd] |= 2;
@@ -2248,7 +2286,11 @@ int SetParticlePos(char** a, int* x, int* y, int* z)
 
 	e = *a;
 	if (!m_is_valid_ptr(e)) {
-		evt_ScriptError(evt_CurrentScript, ((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32, "SetParticlePos: invalid handle...");
+		evt_ScriptError(
+			evt_CurrentScript,
+			((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32,
+			"SetParticlePos: invalid handle..."
+		);
 		return 0;
 	}
 	v[0] = *x;

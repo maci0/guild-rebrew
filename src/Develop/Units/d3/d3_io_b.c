@@ -606,10 +606,14 @@ int BFGetAlphaValue(void* stream, D3_BIN_MAT_ALPHA_VAL_CTX* material_context)
 void BFGetColorKeying(void* stream, D3_BIN_MAT_FLAGS_CTX* material_context)
 {
 	bio_rd_byte(stream, &stream);
-	*(unsigned char*) ((char*) material_context->base + material_context->idx * 0xe0 + 0xc2) = *(unsigned char*) &stream & 1;
-	*(unsigned char*) ((char*) material_context->base + material_context->idx * 0xe0 + 0xc5) = (*(unsigned char*) &stream >> 1) & 1;
-	*(unsigned char*) ((char*) material_context->base + material_context->idx * 0xe0 + 0xc6) = (*(unsigned char*) &stream >> 2) & 0xf;
-	*(unsigned char*) ((char*) material_context->base + material_context->idx * 0xe0 + 0xc3) = (*(unsigned char*) &stream >> 6) & 1;
+	*(unsigned char*) ((char*) material_context->base + material_context->idx * 0xe0 + 0xc2) =
+		*(unsigned char*) &stream & 1;
+	*(unsigned char*) ((char*) material_context->base + material_context->idx * 0xe0 + 0xc5) =
+		(*(unsigned char*) &stream >> 1) & 1;
+	*(unsigned char*) ((char*) material_context->base + material_context->idx * 0xe0 + 0xc6) =
+		(*(unsigned char*) &stream >> 2) & 0xf;
+	*(unsigned char*) ((char*) material_context->base + material_context->idx * 0xe0 + 0xc3) =
+		(*(unsigned char*) &stream >> 6) & 1;
 }
 
 /* SIZE 0x14 */

@@ -110,7 +110,8 @@ void gm_InitWeatherWave(int mode, int day, HOURLY_VALUES* richtung_x, HOURLY_VAL
 	d3_DefaultParticleColor[0] = gm_WeatherWave.richtung_x.stundenwerte[6];
 	d3_DefaultParticleColor[1] = 0;
 	d3_DefaultParticleColor[2] = gm_WeatherWave.richtung_z.stundenwerte[6];
-	d3_DefaultParticleColor[3] = fabs(sin(gm_WeatherWave.phase) * gm_WeatherWave.staerke_amplitude[6]) + gm_WeatherWave.grundstaerke[6];
+	d3_DefaultParticleColor[3] =
+		fabs(sin(gm_WeatherWave.phase) * gm_WeatherWave.staerke_amplitude[6]) + gm_WeatherWave.grundstaerke[6];
 }
 
 /* ADDRESS: GOLDDETL 0x005c9dc0 */
@@ -135,7 +136,8 @@ void gm_UpdateWeatherWave(void)
 		d3_DefaultParticleColor[0] = gm_WeatherWave.richtung_x.stundenwerte[hour];
 		d3_DefaultParticleColor[2] = gm_WeatherWave.richtung_z.stundenwerte[hour];
 		d3_DefaultParticleColor[3] =
-			((float) sin(gm_WeatherWave.phase) + 1.0f) * gm_WeatherWave.staerke_amplitude[hour] * 0.5f + gm_WeatherWave.grundstaerke[hour];
+			((float) sin(gm_WeatherWave.phase) + 1.0f) * gm_WeatherWave.staerke_amplitude[hour] * 0.5f +
+			gm_WeatherWave.grundstaerke[hour];
 		gm_WeatherWave.day = (*(GAME_TIMESTAMP*) &gm_ClockTimestampNow).unit_0;
 		gm_WeatherWave.hour = hour;
 		gm_WeatherWave.minute = (*(GAME_TIMESTAMP*) &gm_ClockTimestampNow).minute;

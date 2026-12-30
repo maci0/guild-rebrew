@@ -1664,10 +1664,12 @@ char d3sm_3D2SuperMap(float* tex, float* pt, int* outx, int* outy, float* out)
 		s = ((float) map->heights.up[map->grid_size * y + x] + 0.5f) * map->height_scale + map->origin_y;
 		fy = (pt[2] - (y * map->step_z + map->origin_z)) / map->step_z;
 		t10 = ((float) map->heights.up[map->grid_size * ((y + 1) & (map->grid_size - 1)) + x] + 0.5f) *
-				  map->height_scale + map->origin_y;
+				  map->height_scale +
+			  map->origin_y;
 		fx = (pt[0] - (x * map->step_x + map->origin_x)) / map->step_x;
 		t01 = ((float) map->heights.up[map->grid_size * y + ((x + 1) & (map->grid_size - 1))] + 0.5f) *
-				  map->height_scale + map->origin_y;
+				  map->height_scale +
+			  map->origin_y;
 		*out = (t01 - s) * fx + (t10 - s) * fy + s;
 	}
 	return 1;

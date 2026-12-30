@@ -46,8 +46,14 @@
 #endif
 
 #if !defined(REBREW_GOLD)
-typedef long(__stdcall*
-				 D3_DEVICE_CREATE_VERTEX_BUFFER_FN)(D3D_DEVICE_VIEW*, unsigned int, unsigned long, unsigned long, int, void**);
+typedef long(__stdcall* D3_DEVICE_CREATE_VERTEX_BUFFER_FN)(
+	D3D_DEVICE_VIEW*,
+	unsigned int,
+	unsigned long,
+	unsigned long,
+	int,
+	void**
+);
 
 typedef int(__stdcall* D3_VB_RELEASE_BUFFER_FN)(void* self);
 

@@ -11022,7 +11022,7 @@ int he_Open1(void)
 #elif defined(REBREW_GOLDDETL)
 	if (he_Register(41, (void*) he_StartSkillDuelEvent, (void*) he_FreeActionHandlerThunk) != 0) {
 #else
-	if (he_Register(41, (void*) he_InitializeAction41Time, (void*) he_FreeActionEvent41Thunk) != 0) {
+if (he_Register(41, (void*) he_InitializeAction41Time, (void*) he_FreeActionEvent41Thunk) != 0) {
 #endif
 		return 1;
 	}
@@ -11040,7 +11040,7 @@ int he_Open1(void)
 #elif defined(REBREW_GOLDDETL)
 	if (he_Register(45, (void*) he_FreeActionHandlerThunk, (void*) he_FreeActionHandlerThunk) != 0) {
 #else
-	if (he_Register(45, (void*) he_StartCourtAction, (void*) he_FinishCourtAction) != 0) {
+if (he_Register(45, (void*) he_StartCourtAction, (void*) he_FinishCourtAction) != 0) {
 #endif
 		return 1;
 	}
@@ -11059,7 +11059,7 @@ int he_Open1(void)
 #elif defined(REBREW_GOLDDETL)
 	if (he_Register(48, (void*) he_FreeActionHandlerThunk, (void*) he_FreeActionHandlerThunk) != 0) {
 #else
-	if (he_Register(48, (void*) he_StartFreeAction, (void*) he_RunFreeAction) != 0) {
+if (he_Register(48, (void*) he_StartFreeAction, (void*) he_RunFreeAction) != 0) {
 #endif
 		return 1;
 	}
@@ -11122,7 +11122,7 @@ int he_Open1(void)
 #elif defined(REBREW_GOLDDETL)
 	if (he_Register(84, (void*) he_StartFriedhofStealAction, (void*) he_RunMeisterpruefungPrompt) != 0) {
 #else
-	if (he_Register(84, (void*) he_StartMeisterpruefungPrompt, (void*) he_RunMeisterpruefungPrompt) != 0) {
+if (he_Register(84, (void*) he_StartMeisterpruefungPrompt, (void*) he_RunMeisterpruefungPrompt) != 0) {
 #endif
 		return 1;
 	}
@@ -11226,7 +11226,7 @@ int he_Open1(void)
 #elif defined(REBREW_GOLDDETL)
 	if (he_Register(112, (void*) he_StartSimUnfall, (void*) RunSimKrankheiten) != 0) {
 #else
-	if (he_Register(112, (void*) he_InitSimKrankheiten, (void*) RunSimKrankheiten) != 0) {
+if (he_Register(112, (void*) he_InitSimKrankheiten, (void*) RunSimKrankheiten) != 0) {
 #endif
 		return 1;
 	}
@@ -11253,7 +11253,7 @@ int he_Open1(void)
 #elif defined(REBREW_GOLDDETL)
 	if (he_Register(123, (void*) he_FreeActionHandlerThunk, (void*) he_FreeActionHandlerThunk) != 0) {
 #else
-	if (he_Register(123, (void*) he_FreeActionHandler123InitThunk, (void*) he_FreeActionHandler123StepThunk) != 0) {
+if (he_Register(123, (void*) he_FreeActionHandler123InitThunk, (void*) he_FreeActionHandler123StepThunk) != 0) {
 #endif
 		return 1;
 	}
@@ -11265,7 +11265,7 @@ int he_Open1(void)
 #elif defined(REBREW_GOLDDETL)
 	if (he_Register(126, (void*) he_InitInvitation, (void*) he_RunMeisterpruefungNoticePrompt) != 0) {
 #else
-	if (he_Register(126, (void*) he_StartMeisterpruefungNotice, (void*) he_RunMeisterpruefungNoticePrompt) != 0) {
+if (he_Register(126, (void*) he_StartMeisterpruefungNotice, (void*) he_RunMeisterpruefungNoticePrompt) != 0) {
 #endif
 		return 1;
 	}

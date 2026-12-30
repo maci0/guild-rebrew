@@ -1290,7 +1290,7 @@
       "GOLDTL 0x0040fb80",
       "GOLDTL 0x0040f9d0",
       "ecmd_CreateParticle:12",
-      "upd_particle:9"
+      "upd_particle:10"
     ],
     "basis": "source"
   },
@@ -1350,8 +1350,8 @@
     "text": "After the normal cost check, planner rejects cannon shots if 1/4 of actor cash cannot cover the cost.",
     "evidence": [
       "GOLDTL 0x004a6210",
-      "gm_ComputeCannonShot:83",
-      "gm_ComputeCannonShot:87"
+      "gm_ComputeCannonShot:79-86",
+      "gm_ComputeCannonShot:90"
     ],
     "basis": "source"
   },
@@ -1452,7 +1452,7 @@
     "evidence": [
       "GOLDTL 0x00588200",
       "GOLDTL 0x009a921c",
-      "d2_UpdateKanoneDialog:95"
+      "d2_UpdateKanoneDialog:81"
     ],
     "basis": "source"
   },
@@ -1700,7 +1700,7 @@
     "evidence": [
       "GOLDTL 0x00441720",
       "d3fl_Project:35",
-      "d3fl_Project:56"
+      "d3fl_Project:57"
     ],
     "basis": "source"
   },
@@ -2151,8 +2151,8 @@
     "evidence": [
       "GOLDTL 0x005455b0",
       "GOLDTL 0x00545670",
-      "d2_EvictOldestActionPopupSlot:13-22",
-      "he_OpenForm:20"
+      "d2_EvictOldestActionPopupSlot:13-23",
+      "he_OpenForm:22"
     ],
     "basis": "source"
   },

@@ -183,7 +183,8 @@ int init_ReadStadtFromProfile(char* name, int stadt_index)
 				umland[0] = (unsigned char) atoi(token);
 			}
 			else {
-				*(unsigned short*) ((char*) stadt + 0x142 + i * 0x12 + element_index * 2) = gm_GetObjektByName((token + 3));
+				*(unsigned short*) ((char*) stadt + 0x142 + i * 0x12 + element_index * 2) =
+					gm_GetObjektByName((token + 3));
 			}
 			token = strtok(0, ",");
 			element_index++;

@@ -752,8 +752,7 @@ char* shp_GrabBit16(
 		*(int*) block = total;
 	}
 	((SHP_SHAPE_HEADER*) b)->row_table_offset.s32 = ((SHP_SHAPE_HEADER*) b)->byte_size.s32;
-	((SHP_SHAPE_HEADER*) b)->byte_size.s32 +=
-		((SHP_SHAPE_HEADER*) b)->height.u16 << 2;
+	((SHP_SHAPE_HEADER*) b)->byte_size.s32 += ((SHP_SHAPE_HEADER*) b)->height.u16 << 2;
 	shp_WriteFrameOffsets(&offs[0], b);
 	b[0xd] = spriteMode;
 	*(int*) (b + 0x26) = runs;
@@ -869,8 +868,7 @@ char* shp_GrabBit16(
 					}
 				}
 				*(int*) q = *(int*) q * 2;
-				while ((unsigned int) (j + *(int*) (q + 4)) <
-						   ((SHP_SHAPE_HEADER*) b)->width.u16 &&
+				while ((unsigned int) (j + *(int*) (q + 4)) < ((SHP_SHAPE_HEADER*) b)->width.u16 &&
 					   *(unsigned short*) (g + (rowstride + originX + j + *(int*) (q + 4)) * 2) !=
 						   (unsigned short) color) {
 					(*(int*) (q + 4))++;
@@ -898,8 +896,7 @@ char* shp_GrabBit16(
 	}
 	((SHP_SHAPE_HEADER*) b)->row_table_offset.s32 = ((SHP_SHAPE_HEADER*) b)->byte_size.s32;
 	((SHP_SHAPE_HEADER*) b)->byte_size.s32 =
-		((SHP_SHAPE_HEADER*) b)->byte_size.s32 +
-		(((SHP_SHAPE_HEADER*) b)->height.u16 << 2);
+		((SHP_SHAPE_HEADER*) b)->byte_size.s32 + (((SHP_SHAPE_HEADER*) b)->height.u16 << 2);
 	shp_WriteFrameOffsets(&offs[0], b);
 	b[0xd] = spriteMode;
 	*(int*) (b + 0x26) = runs;

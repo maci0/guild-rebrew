@@ -1120,7 +1120,8 @@ void d3sndw_WaterUpdate(void)
 			case 2:
 				which = -1;
 				for (slot_or_entry_index = 0; slot_or_entry_index < count; slot_or_entry_index++) {
-					water_sample = (SOUND_SOURCE*) d3sndw_GetHandleForWaterSound(entries[slot_or_entry_index].id, &which);
+					water_sample =
+						(SOUND_SOURCE*) d3sndw_GetHandleForWaterSound(entries[slot_or_entry_index].id, &which);
 					if (water_sample != 0) {
 						if (water_sample->voice != 0) {
 							sb_SetVolume(water_sample->voice, entries[slot_or_entry_index].volume);

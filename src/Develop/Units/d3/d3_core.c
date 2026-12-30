@@ -1720,7 +1720,6 @@ char d3a_AdvanceObject(char* o, void* ctx)
 	return 1;
 }
 
-
 /* ADDRESS: GOLD 0x00433b10 */
 /* ADDRESS: GOLDTL 0x00433780 */
 /* ADDRESS: GOLDDETL 0x0042cd40 */

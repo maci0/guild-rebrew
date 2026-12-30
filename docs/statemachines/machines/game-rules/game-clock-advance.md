@@ -36,9 +36,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Day running | tick | `(last_hour < 23 && hour < 23) \|\| endless` | Day running | The synchronised game time gains (speed * 0.00625 + 0.5) * gm_BaseGameSpeedStep seconds, split into hours, minutes and seconds. |  | `gm_AddTime` | `main_TimerEvent:13` |
+| 0 | Day running | tick | `(last_hour < 23 && hour < 23) \|\| endless` | Day running | The synchronised game time gains (speed * 0.00625 + 0.5) * gm_BaseGameSpeedStep seconds, split into hours, minutes and seconds. |  | `gm_AddTime` | `main_TimerEvent:17` |
 | 1 | Day running | tick |  | Held at hour 23 | The current or the previous hour is 23, so no more time is added today. |  |  | `main_TimerEvent:9` |
-| 2 | Held at hour 23 | tick | `(last_hour < 23 && hour < 23) \|\| endless` | Day running | A new day has begun and both hour values are below 23 again, so the clock runs. |  | `gm_AddTime` | `main_TimerEvent:13` |
+| 2 | Held at hour 23 | tick | `(last_hour < 23 && hour < 23) \|\| endless` | Day running | A new day has begun and both hour values are below 23 again, so the clock runs. |  | `gm_AddTime` | `main_TimerEvent:17` |
 | 3 | Held at hour 23 | tick |  | Held at hour 23 | Still the end of the day. Nothing is added. |  |  | `main_TimerEvent:9` |
 
 ## Events

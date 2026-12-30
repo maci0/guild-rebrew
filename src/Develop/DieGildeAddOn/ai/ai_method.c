@@ -284,9 +284,12 @@ int am_Open(void)
 		if (loaded_method.type < METHOD_COUNT) {
 			ai_method_Tables.am_Methods[loaded_method.type].type = loaded_method.type;
 			strcpy(ai_method_Tables.am_Methods[loaded_method.type].name, loaded_method.name);
-			*(AM_EFFECTS*) ai_method_Tables.am_Methods[loaded_method.type].effects = *(AM_EFFECTS*) loaded_method.effects;
-			*(AM_EFFECTS*) ai_method_Tables.am_Methods[loaded_method.type].other_effects = *(AM_EFFECTS*) loaded_method.other_effects;
-			*(AM_EFFECTS*) ai_method_Tables.am_Methods[loaded_method.type].saved_effects = *(AM_EFFECTS*) loaded_method.saved_effects;
+			*(AM_EFFECTS*) ai_method_Tables.am_Methods[loaded_method.type].effects =
+				*(AM_EFFECTS*) loaded_method.effects;
+			*(AM_EFFECTS*) ai_method_Tables.am_Methods[loaded_method.type].other_effects =
+				*(AM_EFFECTS*) loaded_method.other_effects;
+			*(AM_EFFECTS*) ai_method_Tables.am_Methods[loaded_method.type].saved_effects =
+				*(AM_EFFECTS*) loaded_method.saved_effects;
 		}
 	}
 	vfs_fclose(input_file);
@@ -336,12 +339,17 @@ int am_RegisterMethod(AM_METHOD* method, char* read_profile)
 			for (effect_index = 0; !has_effect; effect_index++) {
 				if (effect_index >= 4) {
 					if (!has_effect) {
-						sprintf(value, "am_RegisterMethod(): Methode '%s' hat keinerlei Auswirkungen!!!", profile_section);
+						sprintf(
+							value,
+							"am_RegisterMethod(): Methode '%s' hat keinerlei Auswirkungen!!!",
+							profile_section
+						);
 					}
 					break;
 				}
 				if ((method->effects[effect_index].type != -1 && method->effects[effect_index].value != 0) ||
-					(method->other_effects[effect_index].type != -1 && method->other_effects[effect_index].value != 0)) {
+					(method->other_effects[effect_index].type != -1 &&
+					 method->other_effects[effect_index].value != 0)) {
 					has_effect = 1;
 				}
 			}
@@ -550,20 +558,29 @@ int ai_SelectBestMethod(int requesting_method, int entity_index, int callback_ar
 	}
 	for (method_index = 0; method_index < 73; method_index++) {
 		method = &ai_method_Tables.am_Methods[method_index];
-		if (method->type == am_METHOD_NONE || method->type == entity->saved_method || ai_IsMethodActive(method->type) != 0) {
+		if (method->type == am_METHOD_NONE || method->type == entity->saved_method ||
+			ai_IsMethodActive(method->type) != 0) {
 			continue;
 		}
 		ai_PushActiveMethod(ai_method_Tables.am_Methods[method_index].type);
 		first_candidate = *out1;
 		second_candidate = *out2;
 		if (method->score != 0) {
-			((int (*)(float*, float*, int, ENTITY_RECORD*, int, AM_METHOD_RESULT*, AM_METHOD_RESULT*))
-				 method->score)(&primary_score, &secondary_score, method_index, entity, callback_arg, &first_candidate, &second_candidate);
+			((int (*)(float*, float*, int, ENTITY_RECORD*, int, AM_METHOD_RESULT*, AM_METHOD_RESULT*)) method->score)(
+				&primary_score,
+				&secondary_score,
+				method_index,
+				entity,
+				callback_arg,
+				&first_candidate,
+				&second_candidate
+			);
 		}
 		if (primary_score >= best_primary_score || secondary_score >= best_secondary_score) {
 			if (method->start != 0) {
-				start_result = ((int (*)(int, ENTITY_RECORD*, int, AM_METHOD_RESULT*, AM_METHOD_RESULT*))
-						 method->start)(requesting_method, entity, callback_arg, &first_candidate, &second_candidate);
+				start_result = ((
+									int (*)(int, ENTITY_RECORD*, int, AM_METHOD_RESULT*, AM_METHOD_RESULT*)
+				) method->start)(requesting_method, entity, callback_arg, &first_candidate, &second_candidate);
 				if (start_result != 0) {
 					if (primary_score >= best_primary_score) {
 						best_primary_score = primary_score;

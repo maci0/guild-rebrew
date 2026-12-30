@@ -818,7 +818,8 @@ unsigned int d2_EvictOldestActionPopupSlot(void)
 	oldest_time = gm_ClockTimestampNow;
 	oldest_action = 0;
 	oldest_index = -1;
-	for (slot_index = 0, slot = d2_ActionPopupSlots; (int) slot < (int) (d2_ActionPopupSlots + 16); slot++, slot_index++) {
+	for (slot_index = 0, slot = d2_ActionPopupSlots; (int) slot < (int) (d2_ActionPopupSlots + 16);
+		 slot++, slot_index++) {
 		if (slot->p != 0 && slot->h != -1) {
 			if (gm_VergleicheDatum((GM_CLOCK_TIMESTAMP*) (slot->p + 0x44), &oldest_time) < 0) {
 				action = slot->p;
@@ -859,7 +860,9 @@ int he_OpenForm(char* action, short x, short y, int form_path, int icon_id)
 		((HE_ACTION_RECORD*) action)->slot = 0;
 		return 1;
 	}
-	for (slot_index = 0, control_address = ((int) &d2_ActionPopupSlots + 0x4); control_address < ((int) &d2_ActionPopupSlots + 0xc4); control_address += 0xc, slot_index++) {
+	for (slot_index = 0, control_address = ((int) &d2_ActionPopupSlots + 0x4);
+		 control_address < ((int) &d2_ActionPopupSlots + 0xc4);
+		 control_address += 0xc, slot_index++) {
 		if (*(int*) control_address == -1) {
 			goto found_slot;
 		}
@@ -880,7 +883,8 @@ found_slot:
 	d2_SetForm(d2_ActionPopupFormId, 0);
 	((HE_ACTION_RECORD*) action)->slot = &d2_ActionPopupSlots[slot_index];
 	((D2_ACTION_POPUP_SLOT*) ((HE_ACTION_RECORD*) action)->slot)->p = action;
-	((D2_ACTION_POPUP_SLOT*) ((HE_ACTION_RECORD*) action)->slot)->h = d2_AddElementToWindow(slot_index << 5, 0, icon_id, d2_CurrentWindowId);
+	((D2_ACTION_POPUP_SLOT*) ((HE_ACTION_RECORD*) action)->slot)->h =
+		d2_AddElementToWindow(slot_index << 5, 0, icon_id, d2_CurrentWindowId);
 	control_id = ((D2_ACTION_POPUP_SLOT*) ((HE_ACTION_RECORD*) action)->slot)->h;
 	((D2_GUI_CONTROL*) (d2_GuiElementTable))[control_id].value_058 = 1;
 	((D2_ACTION_POPUP_SLOT*) ((HE_ACTION_RECORD*) action)->slot)->x8 = d2_LoadForm(x, y, form_path);

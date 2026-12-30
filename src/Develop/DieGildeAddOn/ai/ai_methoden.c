@@ -83,32 +83,48 @@ typedef struct STUDIUM_DETAILS {
  * See docs/handwritten-asm.md for the native block-fill evidence.
  */
 #ifdef NOASM
-#define AM_CLEAR_BYTES(destination, byte_count, tail) \
-	{ \
-		char* clear_cursor = (char*) (destination); \
-		int clear_remaining = (int) (byte_count); \
-		while (clear_remaining-- > 0) { \
-			*clear_cursor++ = 0; \
-		} \
+#define AM_CLEAR_BYTES(destination, byte_count, tail)                                                                  \
+	{                                                                                                                  \
+		char* clear_cursor = (char*) (destination);                                                                    \
+		int clear_remaining = (int) (byte_count);                                                                      \
+		while (clear_remaining-- > 0) {                                                                                \
+			*clear_cursor++ = 0;                                                                                       \
+		}                                                                                                              \
 	}
 #else
-#define AM_CLEAR_BYTES(destination, byte_count, tail) \
-	{ \
-		__asm { mov edi, destination } \
-		__asm { mov ebx, byte_count } \
-		__asm { xor eax, eax } \
-		__asm { lea ecx, [edi+edi*2] } \
-		__asm { and ecx, 3 } \
-		__asm { sub ebx, ecx } \
-		__asm { jle short tail } \
-		__asm { rep stosb } \
-		__asm { mov ecx, ebx } \
-		__asm { and ebx, 3 } \
-		__asm { shr ecx, 2 } \
-		__asm { rep stosd } \
-		__asm { tail: } \
-		__asm { add ecx, ebx } \
-		__asm { rep stosb } \
+#define AM_CLEAR_BYTES(destination, byte_count, tail)                                                                  \
+	{                                                                                                                  \
+		__asm { mov edi, destination }                                                                                    \
+		__asm                                                                                                          \
+		{                                                                                                              \
+			mov ebx, byte_count                                                                                        \
+		}                                                                                                              \
+		__asm { xor eax, eax }                                                                                            \
+		__asm                                                                                                          \
+		{                                                                                                              \
+			lea ecx, [edi + edi * 2]                                                                                   \
+		}                                                                                                              \
+		__asm { and ecx, 3 }                                                                                              \
+		__asm                                                                                                          \
+		{                                                                                                              \
+			sub ebx, ecx                                                                                               \
+		}                                                                                                              \
+		__asm { jle short tail }                                                                                          \
+		__asm                                                                                                          \
+		{                                                                                                              \
+			rep stosb                                                                                                  \
+		}                                                                                                              \
+		__asm { mov ecx, ebx }                                                                                            \
+		__asm {and ebx, 3} __asm {shr ecx, 2} __asm                                                                    \
+		{                                                                                                              \
+			rep stosd                                                                                                  \
+		}                                                                                                              \
+		__asm { tail: }                                                                                                 \
+		__asm                                                                                                          \
+		{                                                                                                              \
+			add ecx, ebx                                                                                               \
+		}                                                                                                              \
+		__asm { rep stosb }                                                                                              \
 	}
 #endif
 
@@ -1348,7 +1364,8 @@ int am_EvalDesireBestechung(
 	}
 	if (actor->office_type != 0xd) {
 		catholic_judge_id = gm_RichterKatholisch != 0 ? ((ENTITY_RECORD_VIEW*) gm_RichterKatholisch)->entity_id : -1;
-		evangelical_judge_id = gm_RichterEvangelisch != 0 ? ((ENTITY_RECORD_VIEW*) gm_RichterEvangelisch)->entity_id : -1;
+		evangelical_judge_id =
+			gm_RichterEvangelisch != 0 ? ((ENTITY_RECORD_VIEW*) gm_RichterEvangelisch)->entity_id : -1;
 		for (entry = (Entry*) ((char* (*)(int, int, int) ) he_ff_Handlung)(1, 0, 0x2c); entry != 0;
 			 entry = (Entry*) he_fn_Handlung()) {
 			if (entry->id != actor->entity_id) {
@@ -1366,13 +1383,16 @@ int am_EvalDesireBestechung(
 			candidates[1] = gm_LookupEntityRecordById(entry->ref1);
 			candidates[2] = gm_LookupEntityRecordById(entry->ref2);
 			if (candidates[0] != 0 && candidates[0] != ai_FeudTargetEntity) {
-				favor[0] = gm_CalcEntityFavor(actor->entity_index, ((ENTITY_RECORD_VIEW*) candidates[0])->entity_index, 1);
+				favor[0] =
+					gm_CalcEntityFavor(actor->entity_index, ((ENTITY_RECORD_VIEW*) candidates[0])->entity_index, 1);
 			}
 			if (candidates[1] != 0 && candidates[1] != ai_FeudTargetEntity) {
-				favor[1] = gm_CalcEntityFavor(actor->entity_index, ((ENTITY_RECORD_VIEW*) candidates[1])->entity_index, 1);
+				favor[1] =
+					gm_CalcEntityFavor(actor->entity_index, ((ENTITY_RECORD_VIEW*) candidates[1])->entity_index, 1);
 			}
 			if (candidates[2] != 0 && candidates[2] != ai_FeudTargetEntity) {
-				favor[2] = gm_CalcEntityFavor(actor->entity_index, ((ENTITY_RECORD_VIEW*) candidates[2])->entity_index, 1);
+				favor[2] =
+					gm_CalcEntityFavor(actor->entity_index, ((ENTITY_RECORD_VIEW*) candidates[2])->entity_index, 1);
 			}
 			for (i = 0; i < 3; i++) {
 				if (favor[i] < best) {
@@ -2717,7 +2737,7 @@ int am_PssblBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 
 				clear_byte_count = 0x18;
 				clear_destination = &o1;
-			AM_CLEAR_BYTES(clear_destination, clear_byte_count, L104);
+				AM_CLEAR_BYTES(clear_destination, clear_byte_count, L104);
 			}
 			clear_byte_count = 0x18;
 			clear_destination = &o1; /* native clears o1 twice and leaves o2 as is */
@@ -4411,13 +4431,7 @@ int am_ExecUseObjDynastie(char* entity, int* itemReq, int* targetReq)
 /* ADDRESS: GOLD 0x0049b7b0 */
 /* ADDRESS: GOLDDETL 0x00489c30 */
 /* ADDRESS: GOLDDE 0x0049b7c0 */
-int am_PssblUseObjGemeinheit(
-	int kind,
-	char* e,
-	int busy,
-	struct Msg* first_result,
-	struct Msg* second_result
-)
+int am_PssblUseObjGemeinheit(int kind, char* e, int busy, struct Msg* first_result, struct Msg* second_result)
 {
 	Msg_ai_StartUseObjectGemeinheit* out1 = (Msg_ai_StartUseObjectGemeinheit*) first_result;
 	Msg_ai_StartUseObjectGemeinheit* out2 = (Msg_ai_StartUseObjectGemeinheit*) second_result;
@@ -6695,10 +6709,10 @@ int am_PssblKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 		remaining_slots = 0x100;
 		building_index = gm_RandomMod(remaining_slots);
 		for (;;) {
-			target_building =
-				&((BUILDING_RECORD*) spiel_BuildingStateData.lpGebaeudeINST)[building_index];
+			target_building = &((BUILDING_RECORD*) spiel_BuildingStateData.lpGebaeudeINST)[building_index];
 			if (target_building->type.c != 0 && target_building->slot_index.s16 == *target) {
-				building_prototype = &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[target_building->type.u8];
+				building_prototype =
+					&((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[target_building->type.u8];
 				if (((1 << building_prototype->category) & 0x7d4390) != 0 &&
 					target_building->ai_budget_allowance < step_and_thresholds[building_prototype->level]) {
 					break;

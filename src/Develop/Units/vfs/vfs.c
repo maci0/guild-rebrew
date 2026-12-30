@@ -1739,8 +1739,7 @@ int vfs_fclose(void* stream_ptr)
 		}
 		else {
 			if (stream->backend.handle != 0) {
-				if ((stream->mode.flags & 1) &&
-					(stream->mode.flags & 0x10)) {
+				if ((stream->mode.flags & 1) && (stream->mode.flags & 0x10)) {
 					unzCloseCurrentFile(stream->backend.handle);
 					unzClose(stream->backend.handle);
 				}
@@ -2036,8 +2035,7 @@ int vfs_fread(char* buf, int size, int count, char* stream)
 			goto done;
 		}
 		*(unsigned char*) (stream + 0x13c) = (unsigned char) (flags & ~4);
-		if (*(unsigned char*) buf != (int) g_gzip_magic_1f ||
-			*((unsigned char*) buf + 1) != (int) g_gzip_magic_8b) {
+		if (*(unsigned char*) buf != (int) g_gzip_magic_1f || *((unsigned char*) buf + 1) != (int) g_gzip_magic_8b) {
 			goto done;
 		}
 		sprintf(name, "vfs: gz-compressed file (\"%s\") in zip found!", stream);
@@ -2556,7 +2554,14 @@ finalize:
 		vfs_OpenStreamCount = vfs_OpenStreamCount + 1;
 		((vfs_mode_bits*) (stream + 0x13c))->read = *(unsigned char*) &read_mode;
 		((vfs_mode_bits*) (stream + 0x13c))->compressed = gzip_mode;
-		sprintf(stream, "0x%08X -> length: %u, read: %u compressed: %u", buf, size, (unsigned char) read_mode, gzip_mode);
+		sprintf(
+			stream,
+			"0x%08X -> length: %u, read: %u compressed: %u",
+			buf,
+			size,
+			(unsigned char) read_mode,
+			gzip_mode
+		);
 	}
 	result = stream;
 done:

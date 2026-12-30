@@ -2519,8 +2519,8 @@ char CalculateShadow(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* 
 	int r;
 
 	rec = 0;
-	if (d3_ShadowTextureSize != 0 && node->f218 < 5 && (node->flags & NODE_CASTS_SHADOW) != 0 &&
-		node->p1ec != 0 && (other->flags & NODE_CASTS_SHADOW) != 0 && other->f94 != 0.0) {
+	if (d3_ShadowTextureSize != 0 && node->f218 < 5 && (node->flags & NODE_CASTS_SHADOW) != 0 && node->p1ec != 0 &&
+		(other->flags & NODE_CASTS_SHADOW) != 0 && other->f94 != 0.0) {
 		m = node->p1ec;
 		i = 0;
 		do {
@@ -2738,12 +2738,9 @@ char d3_SubmitShadowPatch(void* obj, void* map)
 	patch->packed_color = color;
 	patch->triangle_count.s32 = 0;
 
-	if (d3_shadow_Storage.d3_ShadowRenderEnabled != 0 && patch->f10 != 0 &&
-		patch->f14 != 0 && patch->f98 == 0) {
-		if (!(patch->grid_x0 < patch->f14 && patch->grid_x1 >= 0 &&
-			  patch->grid_z0 < patch->f14 && patch->grid_z1 >= 0 &&
-			  patch->grid_x1 - patch->grid_x0 > 0 &&
-			  patch->grid_z1 - patch->grid_z0 > 0)) {
+	if (d3_shadow_Storage.d3_ShadowRenderEnabled != 0 && patch->f10 != 0 && patch->f14 != 0 && patch->f98 == 0) {
+		if (!(patch->grid_x0 < patch->f14 && patch->grid_x1 >= 0 && patch->grid_z0 < patch->f14 &&
+			  patch->grid_z1 >= 0 && patch->grid_x1 - patch->grid_x0 > 0 && patch->grid_z1 - patch->grid_z0 > 0)) {
 			return 0;
 		}
 		x0 = patch->grid_x0;
@@ -2775,8 +2772,7 @@ char d3_SubmitShadowPatch(void* obj, void* map)
 		h = z1 - z0;
 
 		ib = patch->index_buffer;
-		if (ib != 0 && (patch->vertex_capacity < (h + 1) * (w + 1) ||
-						patch->triangle_capacity < h * w * 2)) {
+		if (ib != 0 && (patch->vertex_capacity < (h + 1) * (w + 1) || patch->triangle_capacity < h * w * 2)) {
 			d8_vesa_Storage.d3_LastReleaseRefCount = (*(D3_BufferVtbl**) ib)->Release(ib);
 			patch->index_buffer = 0;
 			vb = patch->vertex_buffer;
@@ -2818,15 +2814,8 @@ char d3_SubmitShadowPatch(void* obj, void* map)
 			rect[2] = z0;
 			rect[3] = z1;
 			if (map != 0) {
-				patch->triangle_count.s32 = (int) d3_BuildShadowPatchFromMap(
-					patch->vertex_buffer,
-					ib,
-					map,
-					patch->f18,
-					rect,
-					&uv,
-					color
-				);
+				patch->triangle_count.s32 =
+					(int) d3_BuildShadowPatchFromMap(patch->vertex_buffer, ib, map, patch->f18, rect, &uv, color);
 			}
 			else {
 				patch->triangle_count.s32 = d3_BuildShadowPatchFromHeightGrid(

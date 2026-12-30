@@ -10946,11 +10946,7 @@ void ob_PlayerInventory(void)
 		return;
 	}
 	d2_DispatchTutorialInput(0x14, 0, 0, 0);
-	dlg = d2_LoadForm(
-		d2_ViewportWidth - 0x158,
-		d2_BoundsBlock.d2_ScreenHeight - 0x108,
-		"panel\\inventory_2"
-	);
+	dlg = d2_LoadForm(d2_ViewportWidth - 0x158, d2_BoundsBlock.d2_ScreenHeight - 0x108, "panel\\inventory_2");
 	d2_SetForm(dlg, 0);
 	*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3a8[0] = 0x18;
 	*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3a8[4] = 0x18;
@@ -12617,8 +12613,8 @@ int ob_PlayerStatsGebOpen(void)
 	d2_PlayerStatsBuildingCount =
 		d2_PopulateOwnerBuildingList(p, 0x80, (int*) ((int) &d2_PlayerStatsBuildingCount + 0x2a48));
 #else
-	d2_PlayerStatsBuildingCount =
-		d2_PopulateOwnerBuildingList(p, 0x80, (int*) ((int) &d2_PlayerStatsBuildingCount + 0x35c8));
+		d2_PlayerStatsBuildingCount =
+			d2_PopulateOwnerBuildingList(p, 0x80, (int*) ((int) &d2_PlayerStatsBuildingCount + 0x35c8));
 #endif
 	d2_SetForm(h, 0);
 	D2_WINDOW_SCROLLBAR(

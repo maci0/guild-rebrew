@@ -1579,13 +1579,20 @@ char d3_SelectUniverse(int index, char force)
 		}
 		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].boden = d3_CurrentFloor;
 		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].himmel = d3_ActiveSky;
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].zustandsflags = d3_UniverseStateFlags;
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].umgebungslicht_rot = d3l_AmbColor.x;
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].umgebungslicht_gruen = d3l_AmbColor.y;
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].umgebungslicht_blau = d3l_AmbColor.z;
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].lichtvektor_x = d3_SceneLightingVec.x;
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].lichtvektor_y = d3_SceneLightingVec.y;
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].lichtvektor_z = d3_SceneLightingVec.z;
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].zustandsflags =
+			d3_UniverseStateFlags;
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].umgebungslicht_rot =
+			d3l_AmbColor.x;
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].umgebungslicht_gruen =
+			d3l_AmbColor.y;
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].umgebungslicht_blau =
+			d3l_AmbColor.z;
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].lichtvektor_x =
+			d3_SceneLightingVec.x;
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].lichtvektor_y =
+			d3_SceneLightingVec.y;
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].lichtvektor_z =
+			d3_SceneLightingVec.z;
 		{
 			int cn = 0x2a0;
 			char* cp = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].lichtvorgabe;
@@ -1679,7 +1686,8 @@ char d3_SelectUniverse(int index, char force)
 		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].nebelmodus = d3_SceneFogMode;
 		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].nebel_flags = d3_SceneFogFlags;
 #ifdef REBREW_GOLD
-		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].hardware_renderer = d3_HardwareRendering;
+		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].hardware_renderer =
+			d3_HardwareRendering;
 #endif
 		((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].kamera = ((int) d3_MegaCamera);
 		if (((int) d3_MegaCamera) != 0) {
@@ -1712,7 +1720,8 @@ char d3_SelectUniverse(int index, char force)
 #endif
 		(*(char**) ((char*) d3_RootData.d3_SceneRootSentinel + 0x1f8)) =
 			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].objektliste_ende;
-		d3_SceneRenderListHeadSentinel.next = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].partikelliste_kopf;
+		d3_SceneRenderListHeadSentinel.next =
+			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].partikelliste_kopf;
 		(*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318)) =
 			((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].partikelliste_ende;
 		d3_CurrentFloor = ((D3_UNIVERSE_CTX_VIEW*) d3_SceneCtxData.d3_Universes)[index].boden;

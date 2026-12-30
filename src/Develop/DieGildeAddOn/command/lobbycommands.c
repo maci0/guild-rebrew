@@ -1,7 +1,7 @@
 #include "DieGildeAddOn/ai/ai_storage.h"
 #if defined(REBREW_SERVER)
-#include "Develop/rebrew_globals.h"
 #include "../../Units/Error/error.h"
+#include "Develop/rebrew_globals.h"
 #include "command.h"
 
 #include <stdio.h>
@@ -112,7 +112,6 @@ int lb_ExPlayerReadyStatus(unsigned int* player, unsigned char* msg)
 	err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x28c, "Got lb_ExPlayerReadyStatus", 1);
 	return 0;
 }
-
 
 /* Lobby handler: sends the current player list to a client.
  * Iterates player slots and writes connection info into the
@@ -622,7 +621,12 @@ void lb_AppendChatLog(int client_id, int channel, char* message)
 
 	player = (LB_PLAYER_RECORD*) lb_GetPlayerRecord(client_id);
 	if (player != 0) {
-		sprintf(lobby_ChatLineStorage.lb_ChatLogRecords[lb_ChatWriteIndex].text, "%s %s", player->first_name, player->last_name);
+		sprintf(
+			lobby_ChatLineStorage.lb_ChatLogRecords[lb_ChatWriteIndex].text,
+			"%s %s",
+			player->first_name,
+			player->last_name
+		);
 	}
 	else {
 		strcpy(lobby_ChatLineStorage.lb_ChatLogRecords[lb_ChatWriteIndex].text, "???????");

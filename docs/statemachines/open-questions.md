@@ -1395,7 +1395,7 @@ instruction, and edition differences.
 
 - Transitions were read from the GOLDTL decompile at 0x0049b1f0; am_PssblUseObjGemeinheit agrees with it, including the parent id 0x1c passed to ai_SelectBestMethod although the method's own id is 0x21.
 - Slot order (A_Obj.dat names, English from Text_E_Objekte.res via id*2+0x9a8): 0x169 Hasstirade "Tirade of Hatred", 0x16a Brief_aus_Rom "Letter from Rome", 0x177 Kroetenschleim "Toad Slime", 0x178 Unkendunk "Stink Bomb", 0x17d Schaedelbrand "Skullfire", 0x16d Blume_der_Zwietracht "Bloom of Discord", 0x17b Starkbier "Strong Beer", 0x22c Dunkler_Verfall "Powder of Dark Decline", 0x22b Hexerdokument_I "Sorcerer's Document I", 0x22d Hexerdokument_II "Sorcerer's Document II", 0x29a Dornroeschenspindel "Sleeping Beauty Spindle", 0x29c Voodoopuppe "Voodoo Doll".
-- The per-object switch was checked in the native code (GOLDTL 0x0049b4ed..0x0049b5ef). Ids 0x169..0x178 go through the index bytes at 0x0049b66c and the jump table at 0x0049b658: 0x169 and 0x16d to 0x0049b517 (type 7, two victims), 0x16a to 0x0049b5ce (type 7, one victim), 0x177 to 0x0049b556 (type 4, the victim's home building), 0x178 to 0x0049b581 (type 4, the found building); 0x17b, 0x17d, 0x22b..0x22d, 0x29a and 0x29c are compared directly and also reach 0x0049b5ce; any other id returns 0. This matches am_PssblUseObjGemeinheit:121-160.
+- The per-object switch was checked in the native code (GOLDTL 0x0049b4ed..0x0049b5ef). Ids 0x169..0x178 go through the index bytes at 0x0049b66c and the jump table at 0x0049b658: 0x169 and 0x16d to 0x0049b517 (type 7, two victims), 0x16a to 0x0049b5ce (type 7, one victim), 0x177 to 0x0049b556 (type 4, the victim's home building), 0x178 to 0x0049b581 (type 4, the found building); 0x17b, 0x17d, 0x22b..0x22d, 0x29a and 0x29c are compared directly and also reach 0x0049b5ce; any other id returns 0. This matches am_PssblUseObjGemeinheit:115-154.
 
 ### [AI method 0x22 UseObject (Sicherheit) (pick)](machines/ai/ai-start-use-object-sicherheit.md)
 
@@ -1765,7 +1765,7 @@ instruction, and edition differences.
 
 ### [Meister grave care trigger (Grabpflege)](machines/ai/ai-meister-grabpflege-latch.md)
 
-- The transitions were read from the GOLDTL decompile at 0x004831f0, which agrees with ai_StartGrabpflege:11-71.
+- The transitions were read from the GOLDTL decompile at 0x004831f0, which agrees with ai_StartGrabpflege:11-72.
 - Despite its name this routine is not a method pick callback. Its only caller is ai_PlanMasterProduction:279.
 
 ### [Meister product reset latch (bit 0x100)](machines/ai/ai-meister-building-update-hour-latch.md)
@@ -1862,7 +1862,7 @@ instruction, and edition differences.
 
 ### [Prerequisite method selection (ai_SelectBestMethod)](machines/ai/ai-sub-method-selection.md)
 
-- If a method has no score routine, s1 and s2 keep the values of the previous iteration (ai_SelectBestMethod:48); the model treats them as inputs.
+- If a method has no score routine, s1 and s2 keep the values of the previous iteration (ai_SelectBestMethod:49); the model treats them as inputs.
 - Addresses: GOLD 0x00495a40, GOLDDE 0x00495a50, GOLDTL 0x00495400 and GOLDDETL 0x00483ec0.
 - The file also contains am_PssblVerpruegeln and am_PssblAnschwaerzen, which belong to part 2 machines.
 
@@ -3218,7 +3218,7 @@ instruction, and edition differences.
 - When a human accuser gets an office holder sentenced to level 4 or more, his mission counter 0x13 goes up (0x004debf1). Sentences 4, 6 and 8 (the three blocking terms) against an office holder also raise field +0x6c of the accuser's per dynasty record (table 0x85a0a0, 0xac bytes per entry, reached through gm_GetEntityTableEntry; 0x004ded07). Nothing in GOLDTL reads that field except the save and load code (ls_SaveDynamicEntities 0x51f398, loader 0x522cf6): a scan of every .text reference into the table and of the code after all 56 calls of gm_GetEntityTableEntry found no other access, so it is a saved statistic without effect on play.
 - If the defendant carries special object 0x22e, the relation between him and each of the three judges drops by 26 points, while that between the accuser and each judge rises by 26 (0x004df01b to 0x004df093), and the base sentence is one level lower (gm_CalcProzessBasePenalty:58). Object 0x22e is the Necromancer's Robe (Nekromantenrobe), read from the object prototype data and the game's text data; its help text promises a better standing with judge and assessors and a worse one with the prosecutor during a trial, reversed after it. It is the last product of building type 0x4a Churchyard, the top level of the line 0x48 Graveyard, 0x49 God's Acre, 0x4a Churchyard (gm_ProducerInitDataTable:72, gm_DefaultBuildingItems:33), it is one of the ten protective objects the AI buys (am_PssblUseObjSicherheit:19), and an AI assessor deciding a vote shifts 0.1 of favour from the accuser to a defendant who carries it (ai_ShouldAcquitTrial:24). ob_PotionActive counts it only while its use counter at +0x21 is nonzero.
 - The votes of the assessors are read from the two answer slots directly after the judge (0x004de998, 0x004dea60), so the parties must stay in their usual order.
-- The final cleanup releases one sample bank twice and another one never (0x004df19a, cut_MainProzess:908). Native code and C agree.
+- The final cleanup releases one sample bank twice and another one never (0x004df19a, cut_MainProzess:915). Native code and C agree.
 
 ### [Cutscene queue scheduler](machines/cutscenes/cut-cutscene-scheduler.md)
 
@@ -3620,7 +3620,7 @@ instruction, and edition differences.
 - After all modes of an adapter are filtered the list is sorted with d3_CompareDisplayModes.
 - Adapter removal (0x0041a895): windowed play wanted and caps bit 0x80000 at +0x438 clear (D3DCAPS2_CANRENDERWINDOWED), or no modes left.
 - The function creates the Direct3D 8 object on first use and returns the adapter count, 0 when creation fails.
-- GOLDDETL 0x004180c0 (1360 bytes) was read: it has the same instruction sequence as GOLDTL 0x0041a380 apart from global and string addresses and one trailing alignment byte, so it shares the 0x50 branch modelled above (re-read at 0x0041a712 to 0x0041a75a; the C text, d3_EnumerateDisplayAdapters:67-81, has the same inverted logic, so there is no finding). Gold uses DirectDraw, see dd-select-device-dialog.
+- GOLDDETL 0x004180c0 (1360 bytes) was read: it has the same instruction sequence as GOLDTL 0x0041a380 apart from global and string addresses and one trailing alignment byte, so it shares the 0x50 branch modelled above (re-read at 0x0041a712 to 0x0041a75a; the C text, d3_EnumerateDisplayAdapters:71-85, has the same inverted logic, so there is no finding). Gold uses DirectDraw, see dd-select-device-dialog.
 
 ### [Display mode setup (GOLD)](machines/engine3d/dd-gold-display-mode-setup.md)
 
@@ -4343,7 +4343,7 @@ instruction, and edition differences.
 
 ### [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md)
 
-- The value is saved per context at slot +0x3d8 and restored by d3_SelectUniverse (d3_SelectUniverse:42,182).
+- The value is saved per context at slot +0x3d8 and restored by d3_SelectUniverse (d3_SelectUniverse:42,191).
 - Both calls format a debug line ('du ...' and 'iu ...') into a local buffer that is never printed.
 - d3_InflateObject (GOLD 0x0043dbc0) is only referenced as a callee. Its body was not used as evidence.
 
@@ -4446,7 +4446,7 @@ instruction, and edition differences.
 
 - The engine stores the 0x400-byte console allocation in evt_Console at GOLDTL 0x0042995f, then frees and clears the pointer in evt_Close at 0x00429886 to 0x00429898. The console buffer is shared by the engine.
 - Native check of evt_Open (GOLDTL 0x00429920): it allocates 0x64c00 bytes of slots and writes -1 at offset 0x100 of each 0xc98 byte slot (0x00429991 to 0x004299ac). The rest of the function has no branches; it copies the keyword and delimiter spellings into fixed tables.
-- evt_ExecuteScript only steps a script when its context id at +0x104 is -1 or equals evt_ActiveContextId, or +0xc8c is set, or the exit flag is set, or the text pointer is 0. Even then it returns without a step when the linked scene record at +0xc94 exists and neither its +0x30 nor its +0x2c equals the script context id (evt_ExecuteScript:15-22); this also holds for a script in the exiting state.
+- evt_ExecuteScript only steps a script when its context id at +0x104 is -1 or equals evt_ActiveContextId, or +0xc8c is set, or the exit flag is set, or the text pointer is 0. Even then it returns without a step when the linked scene record at +0xc94 exists and neither its +0x30 nor its +0x2c equals the script context id (evt_ExecuteScript:16-24); this also holds for a script in the exiting state.
 - StopScript is the script command that raises exit_request for a script handle. It exists as a separate function in GOLD (0x0040b6f0).
 - Load and free are single steps, read from the C bodies (all RELOC in GOLDTL): evt_OpenScript (0x00426fd0) prefixes the filename with evt_Path and calls evt_LoadScript (0x00426d50), which strips the prefix from the stored name. The 256-byte buffer starts as x:\engine\gfx\scripts\. Client startup can set it to scripts/. evt_LoadScript finds a slot by an empty name, not by id -1; when all 128 are used it formats a message but does not report it. evt_PreparseScript (0x00427f00) builds the variable and function tables and returns 0 on a failed top level variable declaration, a closing brace without an opening one, or an unequal brace count, freeing both tables; evt_RunScript then frees the slot. evt_FreeScript (0x00429d30) frees variable data, up to 8 child scripts at +0xc3c, the tables, the text, the buffers at +0xc30 and +0xc34, clears all 0xc98 bytes and sets the id at +0x100 back to -1.
 
@@ -4786,7 +4786,7 @@ instruction, and edition differences.
 - gm_ComputeCannonShot:33,34 reset both ids before any check.
 - ai_FireCannonVolley was read from GoldTL 0x004a6550 to 0x004a6bac. It returns 0 unless 0x00772848 equals the gunner id (0x004a6569) and 0x0077284c the building id (0x004a657e). It then branches on the ammunition kind 0x00772894 (1 at 0x004a65e4, 2 at 0x004a66cb, 3 at 0x004a68af, else exit at 0x004a6ba0), spawns that many particles, perturbs each with the spread, and calls gm_CalcArtilleryVolleyCost with the ball count and gm_SendCannonVolleys(cannon, gunner, up to three particles, cost, 0x007728b8, 0x007728b4), returning 1. It never writes the stored ids. The call order and arguments match ai_FireCannonVolley:15-195; the x87 offset arithmetic was not compared instruction by instruction.
 - The cannon type and the ammunition kind are rolled with gm_RandomMod within the limits from gm_GetArtilleryLimits (gm_ComputeCannonShot:43,49).
-- The shot power is the solved speed as a percentage of the allowed speed range (gm_ComputeCannonShot:78).
+- The shot power is the solved speed as a percentage of the allowed speed range (gm_ComputeCannonShot:74).
 - GoldDETL stores the results in separate globals, GoldTL and Gold in the struct gm_CannonShot (ai_FireCannonVolley:104-122).
 
 ### [Card deck slot owner](machines/game-rules/card-deck-slot.md)
@@ -4953,7 +4953,7 @@ instruction, and edition differences.
 - ch_PathHeuristicScale is summed from the cost table and then overwritten with 7.0 (pf_DoFindPath:55-61).
 - pf_DoFindPathForward:9-81 uses the same setup and only the forward state: it loops on pf_EvalFlds from the start side until the goal or a marked node is reached.
 - The Gold twins pf_DoFindPath (0x004250a0) and pf_DoFindPathForward (0x00425470) have the same length and the same instruction sequence as the GoldTL bodies 0x004214c0 (256 instructions) and 0x00421890 (206 instructions) once absolute addresses are masked, so the machine holds for Gold too.
-- pf_EvalFlds was read from GoldTL 0x00421ba0 to 0x00421f08 and follows pf_EvalFlds:1-102. It closes the node (flag 2, clears open flag 1), unlinks it from the open list, and visits the 8 neighbours. A neighbour already marked by the other front (reverse flag, test at 0x00421c4b) ends the step: both nodes get the other side's flag, ch_PathMeetNode is set and the expanded node is returned (0x00421ed7). Neighbours with a negative terrain cost are skipped (0x00421c7a). The neighbour index is the node plus the column step (0x678c10: -1, 0, 1, 0, -1, 1, 1, -1) plus the row step (0x678c20: 0, -64, 0, 64, -64, -64, 64, 64), so the row step assumes a grid 64 cells wide. The step cost is the terrain cost of the neighbour's type times the direction factor (0x678c30: 1.0 for the four straight steps, 1.41421 for the diagonals) plus the parent's g (0x00421c68..0x00421c75); the current C (pf_EvalFlds:24-33) computes the same. New or improved neighbours get g, the Manhattan distance to the goal times ch_PathHeuristicScale as h, and f = g + h, and are inserted into the open list, a doubly linked list sorted by f through +0x16 (next) and +0x18 (previous) (0x00421dd7..0x00421e9b). The return value is the head of the open list, 0xffff when it is empty; reaching the goal returns it at once (0x00421ea0). The caller turns these returns into the results 0 to 3 used here.
+- pf_EvalFlds was read from GoldTL 0x00421ba0 to 0x00421f08 and follows pf_EvalFlds:1-105. It closes the node (flag 2, clears open flag 1), unlinks it from the open list, and visits the 8 neighbours. A neighbour already marked by the other front (reverse flag, test at 0x00421c4b) ends the step: both nodes get the other side's flag, ch_PathMeetNode is set and the expanded node is returned (0x00421ed7). Neighbours with a negative terrain cost are skipped (0x00421c7a). The neighbour index is the node plus the column step (0x678c10: -1, 0, 1, 0, -1, 1, 1, -1) plus the row step (0x678c20: 0, -64, 0, 64, -64, -64, 64, 64), so the row step assumes a grid 64 cells wide. The step cost is the terrain cost of the neighbour's type times the direction factor (0x678c30: 1.0 for the four straight steps, 1.41421 for the diagonals) plus the parent's g (0x00421c68..0x00421c75); the current C (pf_EvalFlds:24-34) computes the same. New or improved neighbours get g, the Manhattan distance to the goal times ch_PathHeuristicScale as h, and f = g + h, and are inserted into the open list, a doubly linked list sorted by f through +0x16 (next) and +0x18 (previous) (0x00421dd7..0x00421e9b). The return value is the head of the open list, 0xffff when it is empty; reaching the goal returns it at once (0x00421ea0). The caller turns these returns into the results 0 to 3 used here.
 
 ### [Hausbau construction action](machines/game-rules/hausbau-action.md)
 
@@ -5881,7 +5881,7 @@ instruction, and edition differences.
 
 - txt_OpenText has 8.9 KB of native code. Verified there: the order of the steps, every message string with its address, the directive compares, the 0x80 include limit (0x0042c2fa), the 0x4800 entry limit (0x0042cc9b) and the success tail.
 - Unverified remainder: the label nesting and indent bookkeeping in the '_' handler (0x0042c615 to 0x0042c81c), the arithmetic that packs strings into the bank (0x0042cd0a to 0x0042cecb), the byte layout of each .res file and of the header lines (0x0042cecb to 0x0042d0d5), and whether the header step is skipped by the write_header argument alone or by further conditions.
-- The message boxes use MessageBoxA with style 0x30 and the caption "Error", "Error in textfile", "txt_OpenText" or "txt_openText". All eleven failure exits return 0 (xor eax, eax before each ret, the last at 0x0042d3b7) and the success tail returns 1 (0x0042d541). The three "String too long" exits (0x0042d247, 0x0042d293, 0x0042d2df) show no box. C (txt_OpenText:220,242,341,347,359,364) and native code agree that the define limit and several syntax boxes do not end the run.
+- The message boxes use MessageBoxA with style 0x30 and the caption "Error", "Error in textfile", "txt_OpenText" or "txt_openText". All eleven failure exits return 0 (xor eax, eax before each ret, the last at 0x0042d3b7) and the success tail returns 1 (0x0042d541). The three "String too long" exits (0x0042d247, 0x0042d293, 0x0042d2df) show no box. C (txt_OpenText:220,242,341,347,364,374) and native code agree that the define limit and several syntax boxes do not end the run.
 - The output directory strings are "%s\resources\textbin_%s\" and "\project\DieGilde\gfx\textbin\" (0x0042c130, 0x0042c15a).
 - GOLD txt_CompileTextResources (0x0042cbc0) and GOLDDETL txt_OpenText (0x00425eb0) were compared instruction by instruction with the GOLDTL function: same sequence with relocated addresses. GOLD only adds one rep stosd that zeroes the 0x4800 dword table at 0x0114fe60 (0x0042ccdf) right before the same table is filled with 0xff.
 - The parse, bank and .res steps run once per #include file: after each .res write the include index is incremented and compared with the include count, and control jumps back to open the next text file while it is lower (0x0042d052..0x0042d064, target 0x0042c33e). Each file gets its own m_alloc'd bank (0x0042cd0a..0x0042cd32, stored per bank index at 0x149d188) and its own <file>.res (name built at 0x0042ced5).
@@ -7172,7 +7172,7 @@ instruction, and edition differences.
 
 - References are for the GOLDTL and GOLDDETL body. GOLD differs only in the window stride 0x3c4 and a 16 bit width read. All three editions are RELOC.
 - The level slider (element f_b0) is clamped to f_e0 from gm_GetArtilleryLimits (d2_UpdateKanoneDialog:17-21).
-- The refresh also fills three gauges (weather strength, d2_CalcKanoneProgress, the mode's charge value at a2+8+4*mode, also tested against the shot cost for the fire button) and saves the slider level, percent, barrel mode and the three fields +0x10, +0x14, +0x18 to the globals g_9a9214, g_9a9218, g_9a921c, g_9a9208, g_9a920c, g_9a9210 (d2_UpdateKanoneDialog:95-100).
+- The refresh also fills three gauges (weather strength, d2_CalcKanoneProgress, the mode's charge value at a2+8+4*mode, also tested against the shot cost for the fire button) and saves the slider level, percent, barrel mode and the three fields +0x10, +0x14, +0x18 to the globals g_9a9214, g_9a9218, g_9a921c, g_9a9208, g_9a920c, g_9a9210 (d2_UpdateKanoneDialog:81-86).
 - The barrel switch itself (f_a0 writes) is in d2_SwitchKanoneMode and d2_RunKanoneUI and is not modelled here.
 - The radio buttons choose the cannon model, not ammunition: d2_SwitchKanoneMode (d2_SwitchKanoneMode:45-48, native 0x005888ce and 0x005888ea) hides the three scene objects at state+0x8c, +0x90 and +0x94, named KANONE_ROHR_Aa, KANONE_DOPPEL_ROHR_Aa and KANONE_DREIFACH_ROHR_Aa (created at d2_RunKanoneUI:163-180 from GOLDTL strings 0x006a945c, 0x006a9444, 0x006a942c), and shows the selected one, sliding the cannon out and back in around the swap.
 

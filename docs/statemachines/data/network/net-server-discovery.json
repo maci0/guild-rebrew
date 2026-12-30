@@ -239,7 +239,7 @@
       "event": "poll",
       "guard": "word2 != 1 && word2 != 4",
       "doc": "Only record types 1 and 4 describe a joinable session. Type 3 is the leaderboard broadcast, for example.",
-      "src": "bc_LookupServer:91"
+      "src": "bc_LookupServer:91-92"
     },
     {
       "from": "listening",
@@ -247,7 +247,7 @@
       "event": "poll",
       "guard": "word0 != 1",
       "doc": "The first word is not the expected marker 1.",
-      "src": "bc_LookupServer:94"
+      "src": "bc_LookupServer:95"
     },
     {
       "from": "listening",
@@ -255,7 +255,7 @@
       "event": "poll",
       "guard": "known_sender",
       "doc": "This server is already listed. Each address appears once.",
-      "src": "bc_LookupServer:97"
+      "src": "bc_LookupServer:98"
     },
     {
       "from": "listening",
@@ -267,7 +267,7 @@
         "entry_size = 0x3f"
       ],
       "doc": "A server with a short record is added: its address text and the first 0x2a bytes of the record.",
-      "src": "bc_LookupServer:103"
+      "src": "bc_LookupServer:104"
     },
     {
       "from": "listening",
@@ -278,7 +278,7 @@
         "entry_size = 0x7f"
       ],
       "doc": "A server with a long record is added: its address text and all 0x6a bytes of the record.",
-      "src": "bc_LookupServer:108"
+      "src": "bc_LookupServer:109"
     },
     {
       "from": "full",

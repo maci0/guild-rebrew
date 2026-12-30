@@ -1385,8 +1385,8 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 					if (txt_EntryCount == 0x71b) {
 						label_end = scan_index;
 					}
-					while ((unsigned int) label_end < strlen(line) && line[label_end] != 0xa && line[label_end] != 0x20 &&
-						   line[label_end] != 9) {
+					while ((unsigned int) label_end < strlen(line) && line[label_end] != 0xa &&
+						   line[label_end] != 0x20 && line[label_end] != 9) {
 						label_end++;
 					}
 					memset(text_RecordTables.txt_LabelNames[label_count], 0, 0x50);
@@ -1452,12 +1452,22 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 						while (cursor != 0) {
 							comment_end = strstr(msg, "*/");
 							if (comment_end < cursor) {
-								sprintf(msg, "Syntax error in file %s in line %i: Missing '/*'", source_name, line_number);
+								sprintf(
+									msg,
+									"Syntax error in file %s in line %i: Missing '/*'",
+									source_name,
+									line_number
+								);
 								MessageBoxA(0, msg, "Error in textfile", 0x30);
 								break;
 							}
 							if (comment_end == 0) {
-								sprintf(msg, "Syntax error in file %s in line %i: Missing '*/'", source_name, line_number);
+								sprintf(
+									msg,
+									"Syntax error in file %s in line %i: Missing '*/'",
+									source_name,
+									line_number
+								);
 								MessageBoxA(0, msg, "Error in textfile", 0x30);
 								break;
 							}
@@ -1747,25 +1757,18 @@ int txt_ReloadTextFile(const char* name)
 	text_offsets = m_alloc(entry_count * 4, "txt_txt:txt_ReloadTextFile:PointerTable");
 	vfs_fread((char*) text_offsets, entry_count * 4, 1, stream);
 	for (i = 0; i < entry_count; i++) {
-		vfs_fread(
-			text_RecordTables.txt_TextRecords[TEXT_BANK(bank_index).erster_eintrag + i],
-			0x50,
-			1,
-			stream
-		);
+		vfs_fread(text_RecordTables.txt_TextRecords[TEXT_BANK(bank_index).erster_eintrag + i], 0x50, 1, stream);
 	}
 	for (i = 0; i < entry_count; i++) {
 		vfs_fread(
-			(char*) &text_RecordTables
-				.txt_EntryVariantKinds[TEXT_BANK(bank_index).erster_eintrag + i],
+			(char*) &text_RecordTables.txt_EntryVariantKinds[TEXT_BANK(bank_index).erster_eintrag + i],
 			1,
 			1,
 			stream
 		);
 	}
 	vfs_fread((char*) &text_size, 4, 1, stream);
-	TEXT_BANK(bank_index).text =
-		(char*) m_alloc(text_size, "txt_txt:txt_ReloadTextFile:Pointer");
+	TEXT_BANK(bank_index).text = (char*) m_alloc(text_size, "txt_txt:txt_ReloadTextFile:Pointer");
 	vfs_fread(TEXT_BANK(bank_index).text, text_size, 1, stream);
 	i = 0;
 	if (entry_count > 0) {

@@ -2497,10 +2497,12 @@ void evt_ExecuteScript(char* s)
 		evt_GfxScriptStackDepth++;
 	}
 	evt_CurrentScript = s;
-	if (((EVT_SCRIPT*) s)->context == -1 || ((EVT_SCRIPT*) s)->context == evt_ActiveContextId || ((EVT_SCRIPT*) s)->f_c8c != 0 ||
-		(s[0x124] & evt_SCRIPT_EXIT_REQUESTED) || *(int*) &(((EVT_SCRIPT_RECORD*) (s))->skript_text_zeiger.p) == 0) {
+	if (((EVT_SCRIPT*) s)->context == -1 || ((EVT_SCRIPT*) s)->context == evt_ActiveContextId ||
+		((EVT_SCRIPT*) s)->f_c8c != 0 || (s[0x124] & evt_SCRIPT_EXIT_REQUESTED) ||
+		*(int*) &(((EVT_SCRIPT_RECORD*) (s))->skript_text_zeiger.p) == 0) {
 		c = *(char**) (s + 0xc94);
-		if (c != 0 && *(int*) (c + 0x30) != ((EVT_SCRIPT*) s)->context && *(int*) (c + 0x2c) != ((EVT_SCRIPT*) s)->context) {
+		if (c != 0 && *(int*) (c + 0x30) != ((EVT_SCRIPT*) s)->context &&
+			*(int*) (c + 0x2c) != ((EVT_SCRIPT*) s)->context) {
 			if (evt_GfxScriptStackDepth > 0) {
 				evt_CurrentScript = script_stack[--evt_GfxScriptStackDepth];
 				script_stack[evt_GfxScriptStackDepth] = 0;

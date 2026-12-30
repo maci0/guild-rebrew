@@ -101,7 +101,14 @@ void d3_CalcSpeedRangeFromMass(float x, float y, char* s, float* out)
 /* ADDRESS: GOLDTL 0x005e8e80 */
 /* ADDRESS: GOLDDETL 0x005ca130 */
 /* ADDRESS: GOLDDE 0x005dc240 */
-int d3_SpawnPhysicsParticle(Particle* particle, VECTOR3* position, VECTOR3* direction, float speed, float radius, float density)
+int d3_SpawnPhysicsParticle(
+	Particle* particle,
+	VECTOR3* position,
+	VECTOR3* direction,
+	float speed,
+	float radius,
+	float density
+)
 {
 	float info[5];
 	VECTOR4* wind;

@@ -105,10 +105,10 @@ typedef char check_cutscene_Workspace_cut_HiddenControlIndices_off
 typedef char check_cutscene_Workspace_cut_RandomSeed_off[offsetof(CUTSCENE_WORKSPACE, cut_RandomSeed) == 2112 ? 1 : -1];
 typedef char
 	check_cutscene_Workspace_he_EventCallbacks_off[offsetof(CUTSCENE_WORKSPACE, he_EventCallbacks) == 2144 ? 1 : -1];
-typedef char check_cutscene_Workspace_cut_PlayerBackup_off
-	[offsetof(CUTSCENE_WORKSPACE, cut_PlayerBackup) == 2400 ? 1 : -1];
-typedef char check_cutscene_Workspace_cut_CreatedPlayer_off
-	[offsetof(CUTSCENE_WORKSPACE, cut_CreatedPlayer) == 3552 ? 1 : -1];
+typedef char
+	check_cutscene_Workspace_cut_PlayerBackup_off[offsetof(CUTSCENE_WORKSPACE, cut_PlayerBackup) == 2400 ? 1 : -1];
+typedef char
+	check_cutscene_Workspace_cut_CreatedPlayer_off[offsetof(CUTSCENE_WORKSPACE, cut_CreatedPlayer) == 3552 ? 1 : -1];
 typedef char check_cutscene_Workspace_cut_SavedEventContextId_off
 	[offsetof(CUTSCENE_WORKSPACE, cut_SavedEventContextId) == 3616 ? 1 : -1];
 typedef char check_cutscene_Workspace_cut_ParticipantSlots_off
@@ -127,10 +127,10 @@ typedef char check_cutscene_Workspace_cut_HiddenControlIndices_off
 typedef char check_cutscene_Workspace_cut_RandomSeed_off[offsetof(CUTSCENE_WORKSPACE, cut_RandomSeed) == 2624 ? 1 : -1];
 typedef char
 	check_cutscene_Workspace_he_EventCallbacks_off[offsetof(CUTSCENE_WORKSPACE, he_EventCallbacks) == 2656 ? 1 : -1];
-typedef char check_cutscene_Workspace_cut_PlayerBackup_off
-	[offsetof(CUTSCENE_WORKSPACE, cut_PlayerBackup) == 2912 ? 1 : -1];
-typedef char check_cutscene_Workspace_cut_CreatedPlayer_off
-	[offsetof(CUTSCENE_WORKSPACE, cut_CreatedPlayer) == 4064 ? 1 : -1];
+typedef char
+	check_cutscene_Workspace_cut_PlayerBackup_off[offsetof(CUTSCENE_WORKSPACE, cut_PlayerBackup) == 2912 ? 1 : -1];
+typedef char
+	check_cutscene_Workspace_cut_CreatedPlayer_off[offsetof(CUTSCENE_WORKSPACE, cut_CreatedPlayer) == 4064 ? 1 : -1];
 typedef char check_cutscene_Workspace_cut_SavedEventContextId_off
 	[offsetof(CUTSCENE_WORKSPACE, cut_SavedEventContextId) == 4128 ? 1 : -1];
 typedef char check_cutscene_Workspace_cut_ParticipantSlots_off

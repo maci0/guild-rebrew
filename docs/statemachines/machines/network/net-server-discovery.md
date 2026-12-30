@@ -64,11 +64,11 @@ stateDiagram-v2
 | 3 | Open listen socket | automatic |  | Listening | The client now hears server broadcasts. |  | `WSAStartup` `socket` `bind` `ioctlsocket` | `bc_LookupServer:82` |
 | 4 | Listening | poll | `size >= 0 && size < 6` | Listening | A datagram too short to hold the three header words is ignored. |  |  | `bc_LookupServer:85` |
 | 5 | Listening | poll | `word4 != 0x6a` | Listening | The record does not have the session record size, so it is not a server announcement. |  |  | `bc_LookupServer:88` |
-| 6 | Listening | poll | `word2 != 1 && word2 != 4` | Listening | Only record types 1 and 4 describe a joinable session. Type 3 is the leaderboard broadcast, for example. |  |  | `bc_LookupServer:91` |
-| 7 | Listening | poll | `word0 != 1` | Listening | The first word is not the expected marker 1. |  |  | `bc_LookupServer:94` |
-| 8 | Listening | poll | `known_sender` | Listening | This server is already listed. Each address appears once. |  |  | `bc_LookupServer:97` |
-| 9 | Listening | poll | `word2 == 1` | List full? | A server with a short record is added: its address text and the first 0x2a bytes of the record. | `hosts++`<br>`entry_size = 0x3f` |  | `bc_LookupServer:103` |
-| 10 | Listening | poll |  | List full? | A server with a long record is added: its address text and all 0x6a bytes of the record. | `hosts++`<br>`entry_size = 0x7f` |  | `bc_LookupServer:108` |
+| 6 | Listening | poll | `word2 != 1 && word2 != 4` | Listening | Only record types 1 and 4 describe a joinable session. Type 3 is the leaderboard broadcast, for example. |  |  | `bc_LookupServer:91-92` |
+| 7 | Listening | poll | `word0 != 1` | Listening | The first word is not the expected marker 1. |  |  | `bc_LookupServer:95` |
+| 8 | Listening | poll | `known_sender` | Listening | This server is already listed. Each address appears once. |  |  | `bc_LookupServer:98` |
+| 9 | Listening | poll | `word2 == 1` | List full? | A server with a short record is added: its address text and the first 0x2a bytes of the record. | `hosts++`<br>`entry_size = 0x3f` |  | `bc_LookupServer:104` |
+| 10 | Listening | poll |  | List full? | A server with a long record is added: its address text and all 0x6a bytes of the record. | `hosts++`<br>`entry_size = 0x7f` |  | `bc_LookupServer:109` |
 | 11 | List full? | automatic | `hosts >= max` | Scan finished | The list is full, so the scan stops before the time is up. | `ret = hosts` | `closesocket` `WSACleanup` | `bc_LookupServer:83` |
 | 12 | List full? | automatic |  | Listening | There is room for more servers. |  |  | `bc_LookupServer:83` |
 | 13 | Listening | timeout |  | Scan finished | The scan time is over and the browser shows what was found. | `ret = hosts` | `closesocket` `WSACleanup` | `bc_LookupServer:83` |

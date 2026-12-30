@@ -241,7 +241,7 @@
         "gzread"
       ],
       "doc": "A file on disk is read and unpacked by the gzip layer.",
-      "src": "vfs_fread:116"
+      "src": "vfs_fread:115"
     },
     {
       "from": "select",
@@ -254,7 +254,7 @@
         "fread"
       ],
       "doc": "Plain C file. The result is the item count returned by fread.",
-      "src": "vfs_fread:119"
+      "src": "vfs_fread:118"
     }
   ],
   "notes": [

@@ -318,7 +318,6 @@ extern void sv_UpdateObjectSelection();
 extern void sv_HandleCursorAnis();
 extern unsigned char** tp_d2_ActiveHudSlot;
 
-
 extern int d2_HudTopBarXOffsets[3];
 extern int d2_StatusBannerStartTick;
 extern int d2_SelectionPanelDirty;
@@ -617,7 +616,6 @@ typedef struct H8_Ctl {
 
 /* SIZE 0x30 */
 
-
 void d2_CenterDialogWindows(int);
 int d2_CreateRadioGroup(int);
 void d2_AddToRadioGroup(int, int);
@@ -761,7 +759,6 @@ typedef struct {
 
 typedef D2_RADIO_GROUP_TAIL List8c;
 /* SIZE 0x8c */
-
 
 void d2_InitWindowBounds(int);
 int io_Text(char*, ...);
@@ -943,7 +940,6 @@ typedef struct H09_GuiEnt {
 	int target;
 	char pad1e4[0x2ec - 0x1e4];
 } H09_GuiEnt;
-
 
 int d2_LoadForm(short x, short y, char* name);
 int io_Text(char* format_selector, ...);
@@ -1211,7 +1207,6 @@ int sv_AlertBox(int a, char flags)
 }
 
 /* --- d2_EnterBuildingObjekt.c --- */
-
 
 /* SIZE 0x24d: building prototype row of lpGebaeudePROT */
 typedef struct {
@@ -1607,7 +1602,6 @@ typedef struct {
 	int bottom;
 } D2_RECT_HUD;
 
-
 void shp_SetClipping(int, int, int, int);
 D2_SURFACE_HUD* gfx_CreateSurface(D2_SURFACE_DESC_HUD*, int);
 void d2_DrawShapeToArgbSurface(int, int, char*, D2_SURFACE_HUD*);
@@ -1709,7 +1703,6 @@ void sv_OpenPanel(char* name)
 #endif
 
 /* --- d2_GetHudThemeResourceId.c --- */
-
 
 /* ADDRESS: GOLDDETL 0x005102b0 */
 /* ADDRESS: GOLDDE 0x00522040 */
@@ -2495,7 +2488,6 @@ typedef struct {
 	char pad0[0x18];
 	int* items;
 } D2_SPRITE_SET;
-
 
 int d2_FindResourceByName(const char* name);
 #if !defined(REBREW_GOLD)
@@ -3442,7 +3434,6 @@ void gm_CountBuildingWorkers(char* o)
 #define ch_UNIVERSE_STRIDE 0x3e0
 #endif
 
-
 /* SIZE 0x21c */
 typedef struct {
 	unsigned short entity_index; /* +0x00 */
@@ -4178,7 +4169,6 @@ typedef struct WORKER_SLOT {
 	char pad20[8];
 } WORKER_SLOT;
 
-
 int d2_GetWindowListItem(int form, int window, int item);
 void d2_SetFormVisibility(int form, int visible);
 
@@ -4381,7 +4371,6 @@ int* d3t_CreateSnow(int);
 void d3t_DeleteSnow(int);
 void d3t_SetSnow(int*, int, ...);
 void d3t_SetRain(int*, int, ...);
-
 
 #pragma pack(1)
 /* SIZE 0xa */
@@ -4663,7 +4652,6 @@ const int gm_DaylightScheduleTable[4][6] = {
 	{480, 600, 690, 960, 1020, 1140}
 };
 
-
 /* ADDRESS: GOLDDETL 0x00513aa0 */
 /* ADDRESS: GOLDDE 0x00525a00 */
 void gm_UpdateDaylightSchedule(int date)
@@ -4680,7 +4668,6 @@ void gm_UpdateDaylightSchedule(int date)
 }
 
 /* --- d3_ToggleSceneObjFlag.c --- */
-
 
 /* ADDRESS: GOLDDETL 0x00513b20 */
 /* ADDRESS: GOLDDE 0x00525a80 */
@@ -4919,7 +4906,6 @@ typedef struct {
 	char pad58[0x7c - 0x58];
 	float height;
 } H44_View;
-
 
 /* ADDRESS: GOLDDETL 0x00513f80 */
 /* ADDRESS: GOLDDE 0x00525ee0 */
@@ -5580,7 +5566,6 @@ typedef struct {
 	char pad0[0x21c];
 } Entity;
 
-
 void ctr_SetMouse(int, int);
 int vCmp(float*, float*, float);
 void sv_InitCityCam(float);
@@ -5947,7 +5932,6 @@ int sv_HandleScrolling(void)
 #define MAXV(a, b) ((a) > (b) ? (a) : (b))
 #define MINV(a, b) ((a) < (b) ? (a) : (b))
 
-
 typedef struct {
 	char pad0[0x8c];
 	float pos[3];
@@ -6101,7 +6085,6 @@ typedef struct H51_House {
 } H51_House;
 /* SIZE 0x21c */
 
-
 void d3_SetObjectPosition(void*, void*);
 void d3_SetObjectAngle(void*, void*);
 
@@ -6247,7 +6230,6 @@ void d3_EmitOrientedNodeEffect(char* effectNode)
 #endif
 
 /* --- d3_AnimateCameraToObject.c --- */
-
 
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
 void d3t_SetObject(char* cam, void* a, void* b, int d, int e);
@@ -6450,7 +6432,6 @@ struct SV_ENTITY_KIND_VIEW {
 	char kind;
 	char pad2[0x219];
 };
-
 
 /* Offsets of the link to the next object and of the list flags */
 #ifdef REBREW_GOLD
@@ -6781,7 +6762,6 @@ typedef struct {
 	char pad0[0x2f4];
 } DYNASTY_REC_VIEW;
 
-
 void io_SpielerNameMitUmbruch(int entityIndex, int name_variant, int format, char* out);
 int io_Text(char*, ...);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
@@ -6892,7 +6872,6 @@ typedef struct {
 	int f5c;
 	char pad60[0x2f4 - 0x60];
 } H67_Ent;
-
 
 int io_Text(char*, ...);
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
@@ -8619,7 +8598,6 @@ typedef struct JobProto {
 	unsigned char rest[0x24c];
 } JobProto;
 
-
 int gm_time_GetRealSeason(int*);
 EVT_SCRIPT_RECORD* evt_LoadScript(char*);
 typedef struct VFS_FILE VFS_FILE;
@@ -9091,7 +9069,6 @@ typedef struct {
 	char pad190[0x8c];
 } SELECTION_ENTITY_SLOT;
 
-
 char d3sm_Screen2SuperMap(int, int, int, int*, int*);
 void d2_AddDisplayCounter(int key, int amt);
 void ResetDisplayCounters(void);
@@ -9374,7 +9351,6 @@ struct s_7f4ca0_5 {
 	char pad3[0x67];
 };
 
-
 /* ADDRESS: GOLDDETL 0x0051a500 */
 /* ADDRESS: GOLDDE 0x0052c420 */
 void gm_UpdateGraveyardFlags(void)
@@ -9427,7 +9403,6 @@ struct D2_HOVER_TOOLTIP_ENTRY {
 	char* o;
 	char name[0x100];
 };
-
 
 /* ADDRESS: GOLDDETL 0x0051a5c0 */
 /* ADDRESS: GOLDDE 0x0052c4e0 */
@@ -9488,7 +9463,6 @@ typedef D3_OBJECT_VIEW_TL STATUS_TEXT_VIEW;
 #endif
 
 /* Selects the hovered object from the cursor selection and sends its action code as text to the tooltip channel. */
-
 
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 int ch_FindCharacterByObj(int a, ...);
@@ -10411,7 +10385,6 @@ typedef struct {
 	float rot[3];
 } H96_View;
 
-
 void d3_SetObjectPosition(void*, void*);
 void d3_SetObjectAngle(void*, void*);
 
@@ -10755,7 +10728,6 @@ done:
 /* --- d2_DrawMouseTooltip.c --- */
 #if !defined(REBREW_GOLD)
 
-
 /* ADDRESS: GOLDDETL 0x0051c090 */
 void d2_DrawMouseTooltip(void)
 {
@@ -10875,7 +10847,6 @@ typedef struct {
 	int arg;
 	char path[0x80];
 } Cache;
-
 
 /* ADDRESS: GOLDDETL 0x0051c1c0 */
 /* ADDRESS: GOLDDE 0x0052e1c0 */
@@ -10998,7 +10969,6 @@ void d2_CreateButtonRow(int windowId, int y, int* outIds, int labelCount, ...)
 }
 
 /* --- d2_LayoutCenteredButtonRow.c --- */
-
 
 int d2_MeasureTextWidth(char* s, int font);
 void d2_SetElementWidth(int element, int width);
@@ -11195,7 +11165,6 @@ void d2_MarkDialogFormControls(int mark)
 
 /* --- d2_DrawPanelFrame.c --- */
 
-
 /* ADDRESS: GOLDDETL 0x0051c6b0 */
 /* ADDRESS: GOLDDE 0x0052e6d0 */
 void d2_DrawPanelFrame(int wnd, int page, int icon)
@@ -11269,7 +11238,6 @@ void d2_DrawPanelFrame(int wnd, int page, int icon)
 #else
 #define WINDOW_SCROLL 0x258
 #endif
-
 
 /* ADDRESS: GOLDDETL 0x0051c830 */
 /* ADDRESS: GOLDDE 0x0052e860 */
@@ -12144,7 +12112,6 @@ void sv_CloseBook(char* book)
 }
 #else
 
-
 /* ADDRESS: GOLDTL 0x00534c40 */
 /* ADDRESS: GOLDDETL 0x0051d530 */
 int* sv_OpenBook(unsigned int sceneObjectName, int createModelInstance, char pageCount, ...)
@@ -12342,7 +12309,6 @@ typedef struct {
 	signed char first;
 	signed char count;
 } HudPanel;
-
 
 /* ADDRESS: GOLDDETL 0x0051d9c0 */
 /* ADDRESS: GOLDDE 0x0052f600 */
@@ -12695,7 +12661,6 @@ void main_ExitToFrameHandler(void* handler_fn)
 
 /* --- main_PumpWindowMessages.c --- */
 
-
 /* ADDRESS: GOLDTL 0x005356e0 */
 /* ADDRESS: GOLDDETL 0x0051df40 */
 /* ADDRESS: GOLD 0x0052fbb0 */
@@ -12819,7 +12784,6 @@ typedef struct {
 	int y;
 	int z;
 } D3_OFFSET_VEC3;
-
 
 /* ADDRESS: GOLDTL 0x00535970 */
 void d3_AnimateObjectRotationOffset(char* e)
@@ -13058,7 +13022,6 @@ void gm_DispatchDebugSubsystemKeys(void)
 }
 
 /* --- d2_DispatchDebugHotkey.c --- */
-
 
 void ch_PlayAnimation(char*, char*, int);
 char* ch_SitDown(char*, char*);
@@ -13512,7 +13475,6 @@ typedef struct Handler {
 } Handler;
 /* SIZE 8 */
 
-
 void d2_CenterForm(int, int);
 void d2_DestroyForm(int);
 int io_Text(char*, ...);
@@ -13552,7 +13514,6 @@ void d2_UpdateQuickChatOverlay(void)
 /* Sky/time-of-day blend body: seeds the active slot from g_7f4c04, drives the
  * two host objects 0x7e453c/0x7e4538, then selects a sky texture class by the
  * slot limit and pushes the blended positions to the scene object 0x6b89c0. */
-
 
 void d3sky_LayerSetFade(void*, void*, unsigned char, float);
 

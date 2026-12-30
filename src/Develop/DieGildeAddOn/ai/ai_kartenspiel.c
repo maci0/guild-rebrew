@@ -711,7 +711,8 @@ int gm_CountMatchingCardSuits(int* card_indices, int skip_first_two)
 		if (card_indices[card_index] < 0) {
 			break;
 		}
-		if (reference_suit == ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[card_indices[card_index]].suit) {
+		if (reference_suit ==
+			((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[card_indices[card_index]].suit) {
 			matching_count++;
 		}
 		card_index++;

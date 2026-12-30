@@ -84,6 +84,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The value is saved per context at slot +0x3d8 and restored by d3_SelectUniverse (d3_SelectUniverse:42,182).
+- The value is saved per context at slot +0x3d8 and restored by d3_SelectUniverse (d3_SelectUniverse:42,191).
 - Both calls format a debug line ('du ...' and 'iu ...') into a local buffer that is never printed.
 - d3_InflateObject (GOLD 0x0043dbc0) is only referenced as a callee. Its body was not used as evidence.

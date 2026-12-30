@@ -95,7 +95,6 @@ extern unsigned char d3_HardwareRendering;
 int ahm_ReloadProtoParam_2;
 #endif
 
-
 #pragma data_seg(".data")
 int cut_PendingCutscenesReady = 1;
 int gm_DebugSetupLogFlag = 1;
@@ -771,7 +770,12 @@ void main_TimerEvent(void)
 		elapsedSeconds = ((io_GameOptions.io_OptGameSpeed * 0.00625f + 0.5) * gm_BaseGameSpeedStep);
 		hours = elapsedSeconds / 3600;
 		minutes = (elapsedSeconds - hours * 3600) / 60;
-		gm_AddTime((char*) &app_RuntimeRecords.gm_SyncGameTime, hours, minutes, elapsedSeconds - (hours * 60 + minutes) * 60);
+		gm_AddTime(
+			(char*) &app_RuntimeRecords.gm_SyncGameTime,
+			hours,
+			minutes,
+			elapsedSeconds - (hours * 60 + minutes) * 60
+		);
 	}
 }
 

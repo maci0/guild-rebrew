@@ -113,7 +113,7 @@ char* vfs_ReadConfigLine(void* stream)
 	while (vfs_fgets(vfs_ConfigLineBuffer, sizeof(vfs_ConfigLineBuffer), stream)) {
 		last = strlen(vfs_ConfigLineBuffer) - 1;
 		while (last > -1 && (vfs_ConfigLineBuffer[last] == '\n' || vfs_ConfigLineBuffer[last] == '\r' ||
-						  vfs_ConfigLineBuffer[last] == '\t' || vfs_ConfigLineBuffer[last] == ' ')) {
+							 vfs_ConfigLineBuffer[last] == '\t' || vfs_ConfigLineBuffer[last] == ' ')) {
 			last--;
 		}
 		if (last < 0) {

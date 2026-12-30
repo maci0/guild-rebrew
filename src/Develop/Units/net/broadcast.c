@@ -281,7 +281,8 @@ int bc_LookupServer(unsigned short port, unsigned long timeout, struct LB_SELECT
 		if (((struct NT_SESSION_INFO*) announcementPacket)->record_size != 0x6a) {
 			continue;
 		}
-		if (((struct NT_SESSION_INFO*) announcementPacket)->b != 1 && ((struct NT_SESSION_INFO*) announcementPacket)->b != 4) {
+		if (((struct NT_SESSION_INFO*) announcementPacket)->b != 1 &&
+			((struct NT_SESSION_INFO*) announcementPacket)->b != 4) {
 			continue;
 		}
 		if (((struct NT_SESSION_INFO*) announcementPacket)->a != 1) {

@@ -153,8 +153,7 @@ void WaitForSample(int* sample)
 	int handle;
 
 	handle = *sample;
-	if (evt_WaitingScriptTask != 0 &&
-		*(int*) (evt_WaitingScriptTask + 0x44) == (int) WaitForSample) {
+	if (evt_WaitingScriptTask != 0 && *(int*) (evt_WaitingScriptTask + 0x44) == (int) WaitForSample) {
 		if (sb_IsSamplePlaying(handle) != 0) {
 			*(int*) (evt_CurrentScript + 0xc60) = (int) WaitForSample;
 		}

@@ -213,7 +213,7 @@
         "m_free_debug"
       ],
       "doc": "A reload of a bank that still has its buffer allocates a new buffer without freeing the old one.",
-      "src": "txt_ReloadTextFile:44"
+      "src": "txt_ReloadTextFile:38"
     },
     {
       "from": "loaded",

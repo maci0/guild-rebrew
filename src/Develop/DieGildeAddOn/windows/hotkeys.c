@@ -529,23 +529,9 @@ void htk_GrabScreen(void)
 	sprintf(buf, "gamedata/screenshots/gilde%04i.bmp", d2_ScreenshotIndex++);
 	p = m_alloc((d2_ViewportWidth) * (d2_BoundsBlock.d2_ScreenHeight) * 3, "f3_sv_t:d");
 	dd_StartDrawing();
-	gfx_Copy16To24(
-		0,
-		0,
-		d2_ViewportWidth,
-		d2_BoundsBlock.d2_ScreenHeight,
-		*(int*) &dd_LockedPixels,
-		0,
-		0,
-		p
-	);
+	gfx_Copy16To24(0, 0, d2_ViewportWidth, d2_BoundsBlock.d2_ScreenHeight, *(int*) &dd_LockedPixels, 0, 0, p);
 	dd_StopDrawing();
-	bmp_Save24Bit(
-		buf,
-		d2_ViewportWidth,
-		d2_BoundsBlock.d2_ScreenHeight,
-		(unsigned char*) p
-	);
+	bmp_Save24Bit(buf, d2_ViewportWidth, d2_BoundsBlock.d2_ScreenHeight, (unsigned char*) p);
 	m_free_debug(p);
 	d2_ShowStatusBanner(*(char**) ((char*) txt_TextTable.txt_TextEntries + 0x10bf4));
 #else

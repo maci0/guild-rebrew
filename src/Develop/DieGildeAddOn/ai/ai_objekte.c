@@ -2032,11 +2032,7 @@ int gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 	}
 	shot.value.level = gm_GetCannonPowerScale(building);
 	shot.ammo_index = gm_RandomMod(shot.ammo_index + 1) & 0xffff;
-	d3_CalcParticleSphereMass(
-		flt_7874_0,
-		gm_CannonShotParameters[shot.fx_index][2],
-		shot.entry.values
-	);
+	d3_CalcParticleSphereMass(flt_7874_0, gm_CannonShotParameters[shot.fx_index][2], shot.entry.values);
 	d3_CalcSpeedRangeFromMass(
 		gm_CannonShotParameters[shot.fx_index][0],
 		shot.value.level * gm_CannonShotParameters[shot.fx_index][1],
@@ -2065,7 +2061,14 @@ int gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 	if (spread > *(float*) (artillery_slot + 2 + shot.ammo_index)) {
 		return 0;
 	}
-	if (gm_CanFireCannonShot(actor, shot.fx_index, power_percent, shot.ammo_index + 1, &shot.res.amount, &shot.res.cost) == 0) {
+	if (gm_CanFireCannonShot(
+			actor,
+			shot.fx_index,
+			power_percent,
+			shot.ammo_index + 1,
+			&shot.res.amount,
+			&shot.res.cost
+		) == 0) {
 		return 0;
 	}
 	shot.value.cash = gm_SumQueryEntryValues(*(int*) (actor + 0x178), gm_ActiveTownIndex);

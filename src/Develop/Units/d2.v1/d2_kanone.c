@@ -1100,9 +1100,9 @@ typedef short CANNON_DIALOG_EXTENT_VALUE;
 typedef int CANNON_DIALOG_EXTENT_VALUE;
 #define CANNON_DIALOG_WINDOW_STRIDE 0x3cc
 #endif
-#define CANNON_DIALOG_EXTENT \
-	(*(CANNON_DIALOG_EXTENT_VALUE*) ((char*) d2_FramePool.d2_Windows + \
-		d2_CurrentWindowId * CANNON_DIALOG_WINDOW_STRIDE + 0x0c))
+#define CANNON_DIALOG_EXTENT                                                                                           \
+	(*(CANNON_DIALOG_EXTENT_VALUE*) ((char*) d2_FramePool.d2_Windows +                                                 \
+									 d2_CurrentWindowId * CANNON_DIALOG_WINDOW_STRIDE + 0x0c))
 
 /* Updates the artillery UI gauges, barrel-mode buttons, and cost/treasury text. */
 /* ADDRESS: GOLD 0x0057fb50 */
@@ -1163,24 +1163,16 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	io_Text((char*) ((int) &str_dollar_C));
 	rec = d2_ShowTxt(0, 0xf, txt_TextTable.txt_TextEntries[16488], *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
-		CANNON_DIALOG_EXTENT / 2;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width = CANNON_DIALOG_EXTENT / 2;
 	d2_SetElementFont(rec, 0x54);
 	io_sprintf(text, "%T %a", gold_cost, ap_cost);
 	rec = d2_ShowTxt(0, 0x23, text, *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
-		CANNON_DIALOG_EXTENT / 2;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width = CANNON_DIALOG_EXTENT / 2;
 	d2_SetElementFont(rec, 0x54);
-	rec = d2_ShowTxt(
-		CANNON_DIALOG_EXTENT / 2,
-		0xf,
-		txt_TextTable.txt_TextEntries[16489],
-		*&d2_CurrentWindowId
-	);
+	rec = d2_ShowTxt(CANNON_DIALOG_EXTENT / 2, 0xf, txt_TextTable.txt_TextEntries[16489], *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
-		CANNON_DIALOG_EXTENT / 2;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width = CANNON_DIALOG_EXTENT / 2;
 	d2_SetElementFont(rec, 0x54);
 	io_sprintf(
 		text,
@@ -1193,15 +1185,9 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 		*(int*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) +
 				 0x194)
 	);
-	rec = d2_ShowTxt(
-		CANNON_DIALOG_EXTENT / 2,
-		0x23,
-		text,
-		*&d2_CurrentWindowId
-	);
+	rec = d2_ShowTxt(CANNON_DIALOG_EXTENT / 2, 0x23, text, *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
-		CANNON_DIALOG_EXTENT / 2;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width = CANNON_DIALOG_EXTENT / 2;
 	d2_SetElementFont(rec, 0x54);
 	d2_ActiveCannonUiState[5] = level;
 	d2_ActiveCannonUiState[6] = percent;

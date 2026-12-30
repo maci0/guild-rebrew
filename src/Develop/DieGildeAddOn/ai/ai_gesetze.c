@@ -122,7 +122,8 @@ int aig_eval_Folter(char* entity, int unused, int* choice)
 		}
 		return 0;
 	}
-	if (m < 0.5f && info.value == 1 && (gemeinheit_score > rechtschaffenheit_score || *(unsigned char*) (entity + 0x166) == 0x11)) {
+	if (m < 0.5f && info.value == 1 &&
+		(gemeinheit_score > rechtschaffenheit_score || *(unsigned char*) (entity + 0x166) == 0x11)) {
 		*choice = 0;
 		return 1;
 	}
@@ -231,8 +232,7 @@ int aig_eval_Beleidigung(char* entity, int unused, int* out)
 
 	(void) unused;
 	gm_MapEntityStatRange((unsigned char) entity[0x164]);
-	score = (gm_GetEntitySkill(entity, 3) - ((sim_GetAverageTalent(3) & 0xff) + 1.0f) * 0.00396825420f) *
-			0.0238095243f;
+	score = (gm_GetEntitySkill(entity, 3) - ((sim_GetAverageTalent(3) & 0xff) + 1.0f) * 0.00396825420f) * 0.0238095243f;
 	rechtschaffenheit_score = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
 	gemeinheit_score = ((*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108));
 	sicherheit_score = ((*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114));

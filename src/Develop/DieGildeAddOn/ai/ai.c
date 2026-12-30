@@ -809,7 +809,8 @@ int ai_IsMeister(ENTITY_SLOT* e)
 		return 0;
 	}
 	if (nt_ClientSocket != -1 && ((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[idx].entity_state.c != 6 &&
-		((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[idx].entity_id.u32 % gm_PlayerCount != nt_LocalShardIndex) {
+		((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[idx].entity_id.u32 % gm_PlayerCount !=
+			nt_LocalShardIndex) {
 		return 0;
 	}
 	return 1;

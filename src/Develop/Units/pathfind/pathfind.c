@@ -318,7 +318,8 @@ unsigned short pf_EvalFlds(PF_GRID* grid, unsigned short node)
 	for (direction = 0; direction < 8; direction++) {
 		neighbor_index = start + pf_ChkMapOffX[direction & 7] + pf_ChkMapOffY[direction & 7];
 		neighbor = &grid->nodes[neighbor_index];
-		if (neighbor->search_generation == path_WalkState.ch_PathSearchMark && (neighbor->flags & path_WalkState.ch_PathReverseFlag) != 0) {
+		if (neighbor->search_generation == path_WalkState.ch_PathSearchMark &&
+			(neighbor->flags & path_WalkState.ch_PathReverseFlag) != 0) {
 			neighbor->flags |= path_WalkState.ch_PathForwardFlag;
 			current->flags |= path_WalkState.ch_PathReverseFlag;
 			ch_PathMeetNode = neighbor_index;
@@ -327,7 +328,8 @@ unsigned short pf_EvalFlds(PF_GRID* grid, unsigned short node)
 		terrain_cost = &path_WalkState.ch_PathCostTable[neighbor->terrain_type];
 		travel_cost = pf_DistCst[direction] * *terrain_cost + current->travel_cost;
 		if (*terrain_cost >= 0.0) {
-			if (neighbor->search_generation == path_WalkState.ch_PathSearchMark && !(travel_cost < neighbor->travel_cost)) {
+			if (neighbor->search_generation == path_WalkState.ch_PathSearchMark &&
+				!(travel_cost < neighbor->travel_cost)) {
 				continue;
 			}
 			if (neighbor->search_generation == path_WalkState.ch_PathSearchMark && (neighbor->flags & 1) != 0) {
@@ -344,7 +346,8 @@ unsigned short pf_EvalFlds(PF_GRID* grid, unsigned short node)
 			}
 			else {
 				shift = ch_PathGridShift & 0xffff;
-				heuristic_cost = (float) (abs((ch_PathGoalNode >> shift) - (neighbor_index >> shift)) +
+				heuristic_cost =
+					(float) (abs((ch_PathGoalNode >> shift) - (neighbor_index >> shift)) +
 							 abs((ch_PathGoalNode & ch_PathGridMask) - (neighbor_index & ch_PathGridMask))) *
 					ch_PathHeuristicScale;
 			}

@@ -2975,9 +2975,11 @@ int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 												(char*) last_sample + (token_cursor - token_buffer) + 5
 											);
 										}
-										((SBS_SAMPLE_ENTRY*) last_sample)->file_size_bytes = sbs_GetFileSize(token_buffer);
+										((SBS_SAMPLE_ENTRY*) last_sample)->file_size_bytes =
+											sbs_GetFileSize(token_buffer);
 										if (((SBS_SAMPLE_ENTRY*) last_sample)->file_size_bytes != 0) {
-											((SBS_SET_RECORD*) sbs_BankManager)->total_sample_file_bytes += ((SBS_SAMPLE_ENTRY*) last_sample)->file_size_bytes;
+											((SBS_SET_RECORD*) sbs_BankManager)->total_sample_file_bytes +=
+												((SBS_SAMPLE_ENTRY*) last_sample)->file_size_bytes;
 											*(int*) ((char*) sample_set + 0x34) +=
 												((SBS_SAMPLE_ENTRY*) last_sample)->file_size_bytes;
 										}

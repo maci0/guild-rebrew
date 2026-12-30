@@ -956,8 +956,7 @@ done:
 		}
 	}
 	if (d2_mouse_TailRegistry.d2_HoveredWindow != -1 &&
-		(w = &(((Win*) d2_FramePool.d2_Windows)[d2_mouse_TailRegistry.d2_HoveredWindow])) !=
-			0 &&
+		(w = &(((Win*) d2_FramePool.d2_Windows)[d2_mouse_TailRegistry.d2_HoveredWindow])) != 0 &&
 		(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10)) != 0 && ((w)->up_btn) != -1 &&
 		((w)->down_btn) != -1 && tp_d2_SelectedControl == 0) {
 		if (d2_CurrentElementId == ((w)->up_btn)) {
@@ -979,8 +978,7 @@ done:
 			}
 		}
 	}
-	if (d2_HoverWheelWindow != -1 &&
-		(w = &(((Win*) d2_FramePool.d2_Windows)[d2_HoverWheelWindow])) != 0 &&
+	if (d2_HoverWheelWindow != -1 && (w = &(((Win*) d2_FramePool.d2_Windows)[d2_HoverWheelWindow])) != 0 &&
 		(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x44)) -
 				(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x40)) !=
 			0 &&

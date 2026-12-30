@@ -309,20 +309,24 @@ int d3_EnumerateDisplayAdapters(unsigned int minWidth, unsigned int minHeight, u
 					}
 				}
 				if ((unsigned int) MODEAT(i2).width >= minWidth && (unsigned int) MODEAT(i2).height >= minHeight &&
-					(fmt = MODEAT(i2).format, ((CHECKTYPEFN) VTBL(0x24))((void*) d3_Direct3D8, i, 1, fmt, fmt, windowed)) >=
-						0 &&
+					(fmt = MODEAT(i2).format,
+					 ((CHECKTYPEFN) VTBL(0x24))((void*) d3_Direct3D8, i, 1, fmt, fmt, windowed)) >= 0 &&
 					(!windowed || MODEAT(i2).format == cur.format)) {
 					MODEAT(i2).depth_stencil_format = 0;
 					if (reliable) {
-						if (((CHECKFORMATFN) VTBL(0x28))((void*) d3_Direct3D8, i, 1, MODEAT(i2).format, 2, 1, 0x47) >= 0 &&
+						if (((CHECKFORMATFN) VTBL(0x28))((void*) d3_Direct3D8, i, 1, MODEAT(i2).format, 2, 1, 0x47) >=
+								0 &&
 							((CHECKDSMATCHFN)
-								 VTBL(0x30))((void*) d3_Direct3D8, i, 1, MODEAT(i2).format, MODEAT(i2).format, 0x47) >= 0) {
+								 VTBL(0x30))((void*) d3_Direct3D8, i, 1, MODEAT(i2).format, MODEAT(i2).format, 0x47) >=
+								0) {
 							MODEAT(i2).depth_stencil_format = 0x47;
 						}
 						else if (
-							((CHECKFORMATFN) VTBL(0x28))((void*) d3_Direct3D8, i, 1, MODEAT(i2).format, 2, 1, 0x4d) >= 0 &&
-							((CHECKDSMATCHFN)
-								 VTBL(0x30))((void*) d3_Direct3D8, i, 1, MODEAT(i2).format, MODEAT(i2).format, 0x4d) >= 0
+							((CHECKFORMATFN) VTBL(0x28))((void*) d3_Direct3D8, i, 1, MODEAT(i2).format, 2, 1, 0x4d) >=
+								0 &&
+							((
+								CHECKDSMATCHFN
+							) VTBL(0x30))((void*) d3_Direct3D8, i, 1, MODEAT(i2).format, MODEAT(i2).format, 0x4d) >= 0
 						) {
 							MODEAT(i2).depth_stencil_format = 0x4d;
 						}

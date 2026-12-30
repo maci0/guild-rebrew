@@ -128,7 +128,7 @@
         "write = 1",
         "count = 1"
       ],
-      "src": "lb_AppendChatLog:15",
+      "src": "lb_AppendChatLog:20",
       "doc": "The first line goes into record 0."
     },
     {
@@ -140,7 +140,7 @@
         "write++",
         "count++"
       ],
-      "src": "lb_AppendChatLog:15",
+      "src": "lb_AppendChatLog:20",
       "doc": "Another line is stored at the write index."
     },
     {
@@ -152,7 +152,7 @@
         "write = 0",
         "count = 15"
       ],
-      "src": "lb_AppendChatLog:16",
+      "src": "lb_AppendChatLog:21",
       "doc": "The 15th line fills record 14 and the write index wraps to 0."
     },
     {
@@ -162,7 +162,7 @@
       "actions": [
         "write = write == 14 ? 0 : write + 1"
       ],
-      "src": "lb_AppendChatLog:16",
+      "src": "lb_AppendChatLog:21",
       "doc": "The oldest line is overwritten and the count stays at 15."
     },
     {

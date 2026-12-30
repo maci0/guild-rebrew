@@ -1771,7 +1771,7 @@ typedef struct CMsg {
 	float f0c;             /* +0x0c */
 	unsigned char text[4]; /* +0x10 */
 	int id[6];             /* +0x14 */
-	int prozess_daten[8];   /* +0x2c */
+	int prozess_daten[8];  /* +0x2c */
 	float f4c;             /* +0x4c */
 } CMsg;
 
@@ -1926,7 +1926,8 @@ void cut_MainProzess(char* event_arg)
 		msx_StartMusicIfAllowed("cd2\\ImKerker.mp3");
 	}
 	prozess_bank = sb_LoadLocalizedSampleBankIfAllowed("ADDON\\PROZESS_NEU.sbf", 0);
-	msg.prozess_daten[CUT_PROZESS_GERICHTSGEBUEHR] = gm_CalcTrialCourtFee((unsigned short*) anklaeger, (unsigned short*) angeklagter);
+	msg.prozess_daten[CUT_PROZESS_GERICHTSGEBUEHR] =
+		gm_CalcTrialCourtFee((unsigned short*) anklaeger, (unsigned short*) angeklagter);
 	sprintf(namen_buf, "%s ", (char*) sim_GetCharacterInfo(richter->entity_index.u16) + 4);
 	ketten_ende = namen_buf + strlen(namen_buf);
 	sprintf(ketten_ende, "%s ", (char*) sim_GetCharacterInfo(anklaeger->entity_index.u16) + 4);
@@ -2118,7 +2119,12 @@ void cut_MainProzess(char* event_arg)
 		msg.prozess_daten[CUT_PROZESS_FOLTERGEBUEHR] = gm_CalcTrialTortureFee((int) anklaeger, (int) angeklagter);
 		d2_SetForm(cut_DuelHudFormId, 0);
 		io_Text((char*) (str_dollar_C));
-		io_Text((char*) (0x14ca), anklaeger->entity_index.u16, angeklagter->entity_index.u16, msg.prozess_daten[CUT_PROZESS_FOLTERGEBUEHR]);
+		io_Text(
+			(char*) (0x14ca),
+			anklaeger->entity_index.u16,
+			angeklagter->entity_index.u16,
+			msg.prozess_daten[CUT_PROZESS_FOLTERGEBUEHR]
+		);
 		cut_WaitTicks(4);
 		skript_hnd = evt_StartGfxScript("cutscenes\\prozess\\prozess-folter-1.esc", "");
 		d2_SetForm(cut_DuelHudFormId, 0);
@@ -2276,7 +2282,8 @@ void cut_MainProzess(char* event_arg)
 					} while (i < cnt2);
 				}
 			}
-			msg.prozess_daten[CUT_PROZESS_FOLTERENTSCHEIDUNG] = *(int*) (((char*) cutscene_Workspace.cut_ParticipantSlots + 0x94) + i * 0x35c);
+			msg.prozess_daten[CUT_PROZESS_FOLTERENTSCHEIDUNG] =
+				*(int*) (((char*) cutscene_Workspace.cut_ParticipantSlots + 0x94) + i * 0x35c);
 			ketten_ende = namen_buf + strlen(namen_buf);
 			name_zeiger = (char*) sim_GetCharacterInfo(((ENTITY_SLOT*) beisitzer_rec)->entity_index.u16);
 			if (name_zeiger != 0) {
@@ -6886,8 +6893,9 @@ void cut_DestroyAllCharacters(void);
 void gm_PauseGameSimulation(void);
 void gm_ResumeGameSimulation(void);
 #endif
-#define CUT_SCENE_CONTROL_COUNT \
-	((int) (sizeof(cutscene_Workspace.cut_HiddenControlIndices) / sizeof(cutscene_Workspace.cut_HiddenControlIndices[0])))
+#define CUT_SCENE_CONTROL_COUNT                                                                                        \
+	((int) (sizeof(cutscene_Workspace.cut_HiddenControlIndices) /                                                      \
+			sizeof(cutscene_Workspace.cut_HiddenControlIndices[0])))
 int cut_PreviousContextIndex;
 CUTSCENE_WORKSPACE cutscene_Workspace;
 

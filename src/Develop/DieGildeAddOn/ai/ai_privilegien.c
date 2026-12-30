@@ -372,8 +372,7 @@ int ai_PrivilegeAction33AlwaysAllowed(void);
 int ai_CheckUseTrankPredicate(int unused, char* entity)
 {
 	if (*(unsigned int*) (entity + 4) % 4 == (gm_ClockTimestampNow.a % 4) &&
-		*(unsigned int*) (entity + 4) % 8 ==
-			((unsigned short) gm_ClockTimestampNow.b % 8)) {
+		*(unsigned int*) (entity + 4) % 8 == ((unsigned short) gm_ClockTimestampNow.b % 8)) {
 		return gm_RandomMod(4) == 0;
 	}
 	return 0;
@@ -573,8 +572,7 @@ int ai_CheckAction02cPredicate(int unused1, char* e, int unused3, int unused4, c
 /* ADDRESS: GOLDDE 0x004a9150 */
 int ai_CheckAction02dPredicate(int unused, char* actor)
 {
-	if (*(int*) (actor + 0x194) >= 8 &&
-		*(unsigned int*) (actor + 4) % 4 == (gm_ClockTimestampNow.a % 4) &&
+	if (*(int*) (actor + 0x194) >= 8 && *(unsigned int*) (actor + 4) % 4 == (gm_ClockTimestampNow.a % 4) &&
 		gm_RandomMod(4) == 0) {
 		return 1;
 	}
@@ -592,8 +590,7 @@ int ai_PreparePrivWerbung(int unused1, char* actor, int ctx, int unused4, char* 
 	int n;
 	int kind;
 
-	if (gm_ClockTimestampNow.a % 4 == (*(int*) (actor + 4) & 3) &&
-		!gm_LookupEntityRecordById(*(int*) (actor + 0x5c))) {
+	if (gm_ClockTimestampNow.a % 4 == (*(int*) (actor + 4) & 3) && !gm_LookupEntityRecordById(*(int*) (actor + 0x5c))) {
 		for (p = he_ff_Handlung(1, 0, 0x41); p; p = he_fn_Handlung()) {
 			if (p->f_b0 == *(int*) (actor + 4) || p->f_ac.s32 == *(int*) (actor + 4)) {
 				return 0;
@@ -1450,15 +1447,7 @@ int ai_SelectAnschwaerzenTargets(short* entity, int unused, char* result)
 		return 0;
 	}
 	ids[0] = *entity;
-	if (amt_SelectPlayerFilteredCsh(
-			entity,
-			0xf00500,
-			4,
-			(char*) ids,
-			0.0f,
-			(gm_RandomMod(0x10) + 33.0),
-			&src
-		) == 0) {
+	if (amt_SelectPlayerFilteredCsh(entity, 0xf00500, 4, (char*) ids, 0.0f, (gm_RandomMod(0x10) + 33.0), &src) == 0) {
 		return 0;
 	}
 	ids[1] = src;

@@ -7427,7 +7427,8 @@ unsigned char d3fl_Project(
 	subdivision = (unsigned char*) floor[9];
 	step = 1;
 	if (coarse != 0) {
-		chunk_step = *(unsigned char*) ((char*) floor + ((sample_z / floor[1]) * 8 + sample_x / floor[1]) * FLOOR_COARSE_STRIDE +
+		chunk_step =
+			*(unsigned char*) ((char*) floor + ((sample_z / floor[1]) * 8 + sample_x / floor[1]) * FLOOR_COARSE_STRIDE +
 							   FLOOR_COARSE_OFF);
 		if (chunk_step == 2 || chunk_step == 4) {
 			step = chunk_step;
@@ -7440,35 +7441,46 @@ unsigned char d3fl_Project(
 	fraction_z = (grid_pos[2] - (float) corner_z) / (float) step;
 	if (subdivision != 0 && (*(subdivision + ((corner_z / step) * floor[0]) / step + corner_x / step) & 0x80) != 0) {
 		if (fraction_z + fraction_x > 1.0f) {
-			corner_height = (float) ((unsigned char*) floor[4])[((corner_x + step) & floor[3]) + ((corner_z + step) & floor[3]) * floor[0]];
-			height_delta_x = (float) ((unsigned char*) floor[4])[((corner_z + step) & floor[3]) * floor[0] + corner_x] - corner_height;
-			height_delta_z = (float) ((unsigned char*) floor[4])[corner_z * floor[0] + ((corner_x + step) & floor[3])] - corner_height;
+			corner_height = (float) ((
+				unsigned char*
+			) floor[4])[((corner_x + step) & floor[3]) + ((corner_z + step) & floor[3]) * floor[0]];
+			height_delta_x = (float) ((unsigned char*) floor[4])[((corner_z + step) & floor[3]) * floor[0] + corner_x] -
+							 corner_height;
+			height_delta_z = (float) ((unsigned char*) floor[4])[corner_z * floor[0] + ((corner_x + step) & floor[3])] -
+							 corner_height;
 			fraction_x = 1.0f - fraction_x;
 			fraction_z = 1.0f - fraction_z;
 		}
 		else {
 			corner_height = (float) ((unsigned char*) floor[4])[corner_z * floor[0] + corner_x];
-			height_delta_x = (float) ((unsigned char*) floor[4])[corner_z * floor[0] + ((corner_x + step) & floor[3])] - corner_height;
-			height_delta_z = (float) ((unsigned char*) floor[4])[((corner_z + step) & floor[3]) * floor[0] + corner_x] - corner_height;
+			height_delta_x = (float) ((unsigned char*) floor[4])[corner_z * floor[0] + ((corner_x + step) & floor[3])] -
+							 corner_height;
+			height_delta_z = (float) ((unsigned char*) floor[4])[((corner_z + step) & floor[3]) * floor[0] + corner_x] -
+							 corner_height;
 		}
 	}
 	else {
 		if (1.0f - fraction_z + fraction_x > 1.0f) {
 			corner_height = (float) ((unsigned char*) floor[4])[((corner_x + step) & floor[3]) + corner_z * floor[0]];
 			height_delta_x = (float) ((unsigned char*) floor[4])[corner_z * floor[0] + corner_x] - corner_height;
-			height_delta_z =
-				(float) ((unsigned char*) floor[4])[((corner_z + step) & floor[3]) * floor[0] + ((corner_x + step) & floor[3])] - corner_height;
+			height_delta_z = (float) ((
+								 unsigned char*
+							 ) floor[4])[((corner_z + step) & floor[3]) * floor[0] + ((corner_x + step) & floor[3])] -
+							 corner_height;
 			fraction_x = 1.0f - fraction_x;
 		}
 		else {
 			corner_height = (float) ((unsigned char*) floor[4])[((corner_z + step) & floor[3]) * floor[0] + corner_x];
-			height_delta_x =
-				(float) ((unsigned char*) floor[4])[((corner_z + step) & floor[3]) * floor[0] + ((corner_x + step) & floor[3])] - corner_height;
+			height_delta_x = (float) ((
+								 unsigned char*
+							 ) floor[4])[((corner_z + step) & floor[3]) * floor[0] + ((corner_x + step) & floor[3])] -
+							 corner_height;
 			height_delta_z = (float) ((unsigned char*) floor[4])[corner_z * floor[0] + corner_x] - corner_height;
 			fraction_z = 1.0f - fraction_z;
 		}
 	}
-	*heightOut = (height_delta_x * fraction_x + height_delta_z * fraction_z + corner_height) * *(float*) ((char*) floor + FLOOR_AXIS_Y_OFF) +
+	*heightOut = (height_delta_x * fraction_x + height_delta_z * fraction_z + corner_height) *
+					 *(float*) ((char*) floor + FLOOR_AXIS_Y_OFF) +
 				 *(float*) ((char*) floor + FLOOR_ORIGIN_Y_OFF);
 	goto success;
 success:
@@ -7675,11 +7687,9 @@ int d3fl_GetWaterRegionIndex(int* floor, int x, int y)
 
 	if (x > 0 && y > 0 && x < floor[0] && y < floor[0]) {
 #if defined(REBREW_GOLD)
-		water_run = ((D3_FLOOR_CHUNK*) ((D3_FLOOR_GOLD*) floor)->chunks)
-			[(y / floor[1]) * 8 + x / floor[1]].water_rows;
+		water_run = ((D3_FLOOR_CHUNK*) ((D3_FLOOR_GOLD*) floor)->chunks)[(y / floor[1]) * 8 + x / floor[1]].water_rows;
 #else
-		water_run = ((D3_FLOOR_CELL*) ((D3_FLOOR_TL*) floor)->cells)
-			[(y / floor[1]) * 8 + x / floor[1]].waterSpanMap;
+		water_run = ((D3_FLOOR_CELL*) ((D3_FLOOR_TL*) floor)->cells)[(y / floor[1]) * 8 + x / floor[1]].waterSpanMap;
 #endif
 		if (water_run != 0) {
 			for (; water_run != 0 && water_run->row >= 0; water_run++) {

@@ -119,7 +119,8 @@ char d3_SetObjectEvent(char* o, int idx, int id, char* name)
 	if (idx != 0) {
 		if (id != 0) {
 			if (*(D3_EVENT_SLOT**) &((D3_EVENT_OBJECT*) o)->eventTable == 0) {
-				*(D3_EVENT_SLOT**) &((D3_EVENT_OBJECT*) o)->eventTable = m_alloc(7 * sizeof(D3_EVENT_SLOT), "d3e:RegisterEvent(eventtable)");
+				*(D3_EVENT_SLOT**) &((D3_EVENT_OBJECT*) o)->eventTable =
+					m_alloc(7 * sizeof(D3_EVENT_SLOT), "d3e:RegisterEvent(eventtable)");
 			}
 			(*(D3_EVENT_SLOT**) &((D3_EVENT_OBJECT*) o)->eventTable)[idx].name[0x7f] = 0;
 			strncpy((*(D3_EVENT_SLOT**) &((D3_EVENT_OBJECT*) o)->eventTable)[idx].name, name, 0x7f);
@@ -160,7 +161,8 @@ char d3e_RegisterSceneEvent(char* scene, int idx, int id, char* name)
 	if (idx != 0) {
 		if (id != 0) {
 			if (*(D3_EVENT_SLOT**) (scene + 0x3c8) == 0) {
-				*(D3_EVENT_SLOT**) (scene + 0x3c8) = m_alloc(7 * sizeof(D3_EVENT_SLOT), "d3e:RegisterSceneEvent(eventtable)");
+				*(D3_EVENT_SLOT**) (scene + 0x3c8) =
+					m_alloc(7 * sizeof(D3_EVENT_SLOT), "d3e:RegisterSceneEvent(eventtable)");
 			}
 			(*(D3_EVENT_SLOT**) (scene + 0x3c8))[idx].name[0x7f] = 0;
 			strncpy((*(D3_EVENT_SLOT**) (scene + 0x3c8))[idx].name, name, 0x7f);

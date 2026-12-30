@@ -28,7 +28,12 @@ void io_SaveMessageFilterMask(void)
 	char mask_text[12];
 
 	sprintf(mask_text, "%d", main_MessageFilterMask);
-	WritePrivateProfileStringA("Game", "message_filter_mask", mask_text, message_filter_Storage.main_MessageFilterIniPath);
+	WritePrivateProfileStringA(
+		"Game",
+		"message_filter_mask",
+		mask_text,
+		message_filter_Storage.main_MessageFilterIniPath
+	);
 }
 
 #if !defined(REBREW_GOLD)

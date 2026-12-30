@@ -100,14 +100,14 @@
         "d3_EnumObjectsUniverseNoUserData"
       ],
       "doc": "d3sm_Create(0, -d3_ShadowSupermapDepth, 1), then every object matching mask 0xc0 gets d3s_Invalidate.",
-      "src": "d3_SelectUniverse:296"
+      "src": "d3_SelectUniverse:305"
     },
     {
       "from": "absent",
       "to": "absent",
       "event": "context-switch",
       "doc": "The new scene has terrain and there was no interior shadow map, so nothing is needed.",
-      "src": "d3_SelectUniverse:300"
+      "src": "d3_SelectUniverse:309"
     },
     {
       "from": "present",
@@ -118,7 +118,7 @@
         "d3sm_Update"
       ],
       "doc": "Another indoor scene became visible; the existing shadow map is rebuilt for its objects.",
-      "src": "d3_SelectUniverse:293"
+      "src": "d3_SelectUniverse:302"
     },
     {
       "from": "present",
@@ -128,7 +128,7 @@
         "d3sm_Destroy"
       ],
       "doc": "The new scene has terrain, which carries its own shadow data, so the interior shadow map is freed.",
-      "src": "d3_SelectUniverse:301"
+      "src": "d3_SelectUniverse:310"
     },
     {
       "from": "present",

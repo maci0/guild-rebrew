@@ -62,7 +62,7 @@ stateDiagram-v2
 | #include | `5` | final | The #include directive pulls another script file in. evt_ProcessInclude was not read. |  |
 | #singlestep | `6` | final | The #singlestep directive. From now on commands such as PlayCharacterAni make the script wait until the action is finished. |  |
 | #normalstep | `7` | final | The #normalstep directive. Commands start their action and the script continues with one statement per step. |  |
-| #multistep | `8` | final | The #multistep directive. The script runs statement after statement inside a single step until it changes mode or stops; a command that sets the wait field does not end the step (evt_ExecuteScript:30-33). |  |
+| #multistep | `8` | final | The #multistep directive. The script runs statement after statement inside a single step until it changes mode or stops; a command that sets the wait field does not end the step (evt_ExecuteScript:32-35). |  |
 | Unsupported keyword |  | final | The keyword has no handler. The log gets Keyword is not surported (spelling as in the game) and the script is asked to end. |  |
 
 ## Transitions

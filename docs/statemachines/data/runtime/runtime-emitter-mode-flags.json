@@ -179,7 +179,7 @@
         "evt_ScriptError"
       ],
       "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
-      "src": "SetEmitterFlags:15"
+      "src": "SetEmitterFlags:17"
     },
     {
       "from": "emitter",
@@ -240,7 +240,7 @@
         "script_error = 0"
       ],
       "doc": "The script sets the emitter scale (percent times 0.01) and all mode bits in one call. The emitter is a trigger afterwards.",
-      "src": "SetEmitterFlags:22"
+      "src": "SetEmitterFlags:26"
     },
     {
       "from": "emitter",
@@ -255,7 +255,7 @@
         "script_error = 0"
       ],
       "doc": "The script sets the emitter scale and all mode bits in one call. The emitter is not a trigger afterwards.",
-      "src": "SetEmitterFlags:22"
+      "src": "SetEmitterFlags:26"
     },
     {
       "from": "emitter",
@@ -313,7 +313,7 @@
         "evt_ScriptError"
       ],
       "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
-      "src": "SetEmitterFlags:15"
+      "src": "SetEmitterFlags:17"
     },
     {
       "from": "trigger",
@@ -374,7 +374,7 @@
         "script_error = 0"
       ],
       "doc": "The script sets the emitter scale (percent times 0.01) and all mode bits in one call. The emitter is a trigger afterwards.",
-      "src": "SetEmitterFlags:22"
+      "src": "SetEmitterFlags:26"
     },
     {
       "from": "trigger",
@@ -389,7 +389,7 @@
         "script_error = 0"
       ],
       "doc": "The script sets the emitter scale and all mode bits in one call. The emitter is not a trigger afterwards.",
-      "src": "SetEmitterFlags:22"
+      "src": "SetEmitterFlags:26"
     },
     {
       "from": "trigger",

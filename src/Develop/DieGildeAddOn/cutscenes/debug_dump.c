@@ -1,8 +1,8 @@
 /* Checks of the character allocations and the statistic dump of one round. The file name is inferred.
  * /OPT:REF removes the checks, the begin and the end line everywhere but in the T&L client. */
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/ch_action_record.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOnServer/server_stats.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
