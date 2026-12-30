@@ -926,6 +926,49 @@ static u32 premultiply(u32 color)
 	return a << 24 | rb | gg;
 }
 
+/* An integer-aligned rectangle has whole coverage on every pixel inside it. */
+static int fill_pixel_rect(Gfx* g, u32 color)
+{
+	const Point* p = g->pt;
+	Box b;
+	int x;
+	int y;
+	int solid = color >> 24 == 255;
+
+	if (g->contours != 1 || g->points != 4 || p[0].y != p[1].y || p[1].x != p[2].x || p[2].y != p[3].y ||
+		p[3].x != p[0].x ||
+		!(p[0].x >= -1e6f && p[0].y >= -1e6f && p[2].x <= 1e6f && p[2].y <= 1e6f && p[0].x < p[2].x &&
+		  p[0].y < p[2].y)) {
+		return 0;
+	}
+	b = box_make((int) p[0].x, (int) p[0].y, (int) p[2].x, (int) p[2].y);
+	if (b.x0 != p[0].x || b.y0 != p[0].y || b.x1 != p[2].x || b.y1 != p[2].y) {
+		return 0;
+	}
+	b = box_cut(b, g->clip);
+	for (y = b.y0; y < b.y1; y++) {
+		u32* row = g->im->px + y * g->im->w;
+		int end = b.x1;
+
+		if (solid) {
+			__m128i pixels = _mm_set1_epi32((int) color);
+
+			for (x = b.x0; x + 4 <= end; x += 4) {
+				_mm_storeu_si128((__m128i*) (row + x), pixels);
+			}
+			for (; x < end; x++) {
+				row[x] = color;
+			}
+		}
+		else {
+			for (x = b.x0; x < end; x++) {
+				row[x] = over(row[x], color, 256);
+			}
+		}
+	}
+	return 1;
+}
+
 void gfx_fill(Gfx* g, u32 color)
 {
 	Box b = g->clip;
@@ -934,6 +977,10 @@ void gfx_fill(Gfx* g, u32 color)
 	int x;
 	int y;
 
+	if (s == 0 || fill_pixel_rect(g, s)) {
+		path_drop(g);
+		return;
+	}
 	if (cover(g, &b)) {
 		int w = b.x1 - b.x0;
 
