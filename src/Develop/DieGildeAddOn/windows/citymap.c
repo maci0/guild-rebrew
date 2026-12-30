@@ -136,12 +136,10 @@ int d2_UpdateWindowDrag(char*);
 void d2_RunPersonDialog(char*);
 
 #if defined(REBREW_GOLD)
-extern short io_PolledCursorX;
 void ShowPersonTooltip(char*);
 int d2_CreateElement(short x, short y, int type);
 #else
 void io_sprintf(int, int, int);
-extern int io_MouseLeftBound;
 #endif
 
 int d2_CityScrollMapDragEnabled = 1;

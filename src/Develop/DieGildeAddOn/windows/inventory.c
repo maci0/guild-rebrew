@@ -10948,7 +10948,7 @@ void ob_PlayerInventory(void)
 	d2_DispatchTutorialInput(0x14, 0, 0, 0);
 	dlg = d2_LoadForm(
 		d2_ViewportWidth - 0x158,
-		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) - 0x108,
+		d2_BoundsBlock.d2_ScreenHeight - 0x108,
 		"panel\\inventory_2"
 	);
 	d2_SetForm(dlg, 0);
@@ -11201,11 +11201,7 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 		d2_DrawSegmentedBar(0x50, 0x25, *(unsigned char*) (inventory_Context.d2_TrainingRows[i].entity + 0x82), 0x4f1);
 		item = (OBJECT_INSTANCE*) gm_ff_Objekt(*(int*) (inventory_Context.d2_TrainingRows[i].entity + 0x178), 1, 5);
 		while (item) {
-#if defined(REBREW_GOLD)
 			if ((char) ((OBJECT_PROTOTYPE*) lpObjektePROT)[item->type.u16].kind != '\t') {
-#else
-			if ((char) ((OBJECT_PROTOTYPE*) lpObjektePROT)[item->type.u16].kind != '\t') {
-#endif
 				for (j = 0; j < 6; j++) {
 					if (inventory_Context.d2_TrainingRows[i].item[j].objekt_id == item->type.u16) {
 						goto present;

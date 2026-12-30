@@ -34,8 +34,8 @@ MAIN_CAMERA_BOOKMARK main_CameraBookmarks[11];
 /* ADDRESS: GOLDDE 0x00589400 */
 void d2_ClearBookmarkSlot(char* bookmark)
 {
-	*(int*) (bookmark + 4) = -1;
-	*(int*) (bookmark + 8) = -1;
+	((MAIN_CAMERA_BOOKMARK*) bookmark)->b = -1;
+	((MAIN_CAMERA_BOOKMARK*) bookmark)->c = -1;
 }
 
 typedef struct {
@@ -527,13 +527,13 @@ void htk_GrabScreen(void)
 	d2_ShowStatusBanner("");
 	MASTER(0, hud_State.main_LoopFlags);
 	sprintf(buf, "gamedata/screenshots/gilde%04i.bmp", d2_ScreenshotIndex++);
-	p = m_alloc((d2_ViewportWidth) * ((*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight))) * 3, "f3_sv_t:d");
+	p = m_alloc((d2_ViewportWidth) * (d2_BoundsBlock.d2_ScreenHeight) * 3, "f3_sv_t:d");
 	dd_StartDrawing();
 	gfx_Copy16To24(
 		0,
 		0,
 		d2_ViewportWidth,
-		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)),
+		d2_BoundsBlock.d2_ScreenHeight,
 		*(int*) &dd_LockedPixels,
 		0,
 		0,
@@ -543,7 +543,7 @@ void htk_GrabScreen(void)
 	bmp_Save24Bit(
 		buf,
 		d2_ViewportWidth,
-		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)),
+		d2_BoundsBlock.d2_ScreenHeight,
 		(unsigned char*) p
 	);
 	m_free_debug(p);
@@ -652,12 +652,12 @@ void htk_CreateGebKey(int idx, char* e)
 			r = gm_SetupEntityQuery(e);
 		}
 	}
-	*(int*) (((char*) main_CameraBookmarks) + 4 + idx * 12) = *(int*) (e + 1);
+	main_CameraBookmarks[idx].b = *(int*) (e + 1);
 	if (r != 0) {
-		*(int*) (((char*) main_CameraBookmarks) + 8 + idx * 12) = *(int*) (r + 2);
+		main_CameraBookmarks[idx].c = *(int*) (r + 2);
 		return;
 	}
-	*(int*) (((char*) main_CameraBookmarks) + 8 + idx * 12) = -1;
+	main_CameraBookmarks[idx].c = -1;
 }
 
 /* --- htk_SetPreSettings.c --- */
