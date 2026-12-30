@@ -58,8 +58,8 @@ int art_open(const u8* data, u32 size);
 /* Unpacks one picture for this size and season. Returns 0 if it is damaged or missing. */
 int art_fit(int picture, float zoom, int season);
 const ArtFrame* art_frame(int picture);
-/* Prepares a set of lights. Call it while no `art_rows` runs. */
-void art_light(int set, const ArtLight* light);
+/* Prepares a set of lights and returns whether it changed. Call it between draws. */
+int art_light(int set, const ArtLight* light);
 /* How much of the sun arrives at each cell of the window, ART_CELLS_X in a row. 0 for a clear sky. */
 void art_shade(const u8* cells);
 /* Lights some rows. Different rows may be lit at the same time. `to` must have the size of the frame. */

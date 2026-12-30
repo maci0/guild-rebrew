@@ -4,7 +4,7 @@
  *   probe blend              the fast mixing of rows against its formula
  *   probe jpeg FILE half     the size of the picture and its samples, or "damaged"
  *   probe sound              level of each sound, of silence and of all together
- *   probe frames COUNT       CPU time to step and draw COUNT animated frames at 1200 by 720
+ *   probe frames COUNT HOUR  CPU time to step and draw COUNT animated frames at 1200 by 720
  *
  * The linker sends the calls of the text functions through __wrap_ versions, which note where text stands. */
 #include "../src/art.h"
@@ -337,7 +337,7 @@ static void sound(void)
 	free(data);
 }
 
-static int frames(int count)
+static int frames(int count, float hour)
 {
 	Image frame = {0, 0, 0};
 	u32 size;
@@ -357,7 +357,7 @@ static int frames(int count)
 		return 2;
 	}
 	ui.motion = 1;
-	ui.hour = 14;
+	ui.hour = hour;
 	set_games(1);
 	settle(&frame);
 	start = clock();
@@ -395,11 +395,11 @@ int main(int argc, char** argv)
 	else if (!strcmp(what, "sound")) {
 		sound();
 	}
-	else if (!strcmp(what, "frames") && argc == 3) {
-		return frames(atoi(argv[2]));
+	else if (!strcmp(what, "frames") && argc == 4) {
+		return frames(atoi(argv[2]), (float) atof(argv[3]));
 	}
 	else {
-		fprintf(stderr, "usage: probe layout | blend | jpeg FILE 0|1 | sound | frames COUNT\n");
+		fprintf(stderr, "usage: probe layout | blend | jpeg FILE 0|1 | sound | frames COUNT HOUR\n");
 		return 2;
 	}
 	return 0;

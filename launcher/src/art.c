@@ -34,6 +34,8 @@ typedef struct {
 } Planes;
 
 typedef struct {
+	ArtLight light;
+	int ready;
 	int table[ART_LIGHTS][3][256];
 	int active[ART_LIGHTS]; /* -1 for a light that is off */
 	int lamp[256];
@@ -314,13 +316,18 @@ int art_fit(int picture, float zoom, int season)
 	return ok;
 }
 
-void art_light(int set, const ArtLight* light)
+int art_light(int set, const ArtLight* light)
 {
 	static const float full[2] = {1.2f, 1.7f}; /* what the packer stored as 255 */
 	LightSet* s = art.set + set;
 	int i;
 	int k;
 
+	if (s->ready && memcmp(&s->light, light, sizeof(*light)) == 0) {
+		return 0;
+	}
+	s->light = *light;
+	s->ready = 1;
 	for (i = 0; i < ART_LIGHTS; i++) {
 		const float* c = light->light[i];
 
@@ -344,6 +351,7 @@ void art_light(int set, const ArtLight* light)
 	}
 	s->grey = (int) (light->grey * 256);
 	s->flat = light->flat;
+	return 1;
 }
 
 void art_shade(const u8* cells)

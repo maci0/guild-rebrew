@@ -361,7 +361,7 @@ static void air_at(Air* out, float hour)
 typedef struct {
 	short picture; /* -1 for the sky */
 	short y;
-	int dirty_sky;
+	int dirty;
 } Slice;
 
 static Slice slice[SLICES];
@@ -378,7 +378,7 @@ static void add_slices(int picture, int tall)
 	for (y = 0; y < tall && slices < SLICES; y += SLICE) {
 		slice[slices].picture = (short) picture;
 		slice[slices].y = (short) y;
-		slice[slices++].dirty_sky = picture < 0;
+		slice[slices++].dirty = 1;
 	}
 }
 
@@ -387,11 +387,12 @@ static void paint_slice(void* data, int i)
 	Slice* s = slice + (turn + i) % slices;
 
 	(void) data;
+	if (!s->dirty) {
+		return;
+	}
+	s->dirty = 0;
 	if (s->picture < 0) {
-		if (s->dirty_sky) {
-			sky_rows(&sc.sky, s->y, s->y + SLICE);
-			s->dirty_sky = 0;
-		}
+		sky_rows(&sc.sky, s->y, s->y + SLICE);
 	}
 	else {
 		int set = s->picture >= ART_SUN     ? SET_DISC
@@ -436,6 +437,7 @@ static void set_lights(void)
 	float storm = sc.rain;
 	int i;
 	int k;
+	int changed;
 
 	light_at(&sc.now, h);
 	/* People, flags and boats darken with the town and flare up with a burst. */
@@ -463,12 +465,12 @@ static void set_lights(void)
 	light.lamps += (1 - light.lamps) * (sc.dim > storm * 0.4f ? sc.dim : storm * 0.4f);
 	light.mist += 1.4f * storm;
 	light.grey = 0.62f * (sc.dim > sc.now.night ? sc.dim : sc.now.night);
-	art_light(SET_TOWN, &light);
+	changed = art_light(SET_TOWN, &light);
 	memset(&disc, 0, sizeof(disc));
 	for (k = 0; k < 3; k++) {
 		disc.light[ART_SKY][k] = air.disc[k] / 1.2f * (1 - 0.6f * sc.dim) * (1 - 0.7f * storm);
 	}
-	art_light(SET_DISC, &disc);
+	changed |= art_light(SET_DISC, &disc);
 	/* Clouds are whiter than anything below them, and light passes through them. */
 	for (k = 0; k < 3; k++) {
 		float day = (1 - sc.now.night) * (1 - 0.7f * storm);
@@ -478,7 +480,7 @@ static void set_lights(void)
 		}
 		light.light[ART_SKY][k] += light.haze[k] * 0.40f * day + light.light[ART_BEHIND][k] * 0.12f;
 	}
-	art_light(SET_CLOUD, &light);
+	changed |= art_light(SET_CLOUD, &light);
 	/* Thunderclouds keep the light out: lead gray below, a pale rim above, and white inside at a flash. */
 	for (k = 0; k < 3; k++) {
 		static const float lead[3] = {0.34f, 0.40f, 0.52f};
@@ -487,7 +489,7 @@ static void set_lights(void)
 			light.light[ART_SKY][k] * (1 - (1 - lead[k]) * storm * (1 - sc.now.night)) + 0.7f * sc.flash[k];
 		light.light[ART_BEHIND][k] += 1.2f * sc.flash[k];
 	}
-	art_light(SET_STORM, &light);
+	changed |= art_light(SET_STORM, &light);
 	for (i = 0; i < 4; i++) {
 		sky.stops[i] = color_mix(sc.now.sky[i], HEX(0x3d4757), storm * 0.62f * (1 - sc.now.night));
 		/* For the fireworks night falls early. */
@@ -507,7 +509,7 @@ static void set_lights(void)
 	sky.dim = 0;
 	if (sky_light(&sky, sc.zoom)) {
 		for (i = 0; i < slices && slice[i].picture < 0; i++) {
-			slice[i].dirty_sky = 1;
+			slice[i].dirty = 1;
 		}
 	}
 	{
@@ -516,13 +518,22 @@ static void set_lights(void)
 		if (sun > 0.05f && sc.moving) {
 			if (sc.seconds < shaded_at || sc.seconds > shaded_at + 0.2f || !art_shading) {
 				cast_shade(0.74f * sun);
+				changed = 1;
 			}
 			art_shading = 1;
 		}
 		else {
+			changed |= art_shading;
 			art_shading = 0;
 		}
 		art_shade(art_shading ? shade : 0);
+	}
+	if (changed) {
+		for (i = 0; i < slices; i++) {
+			if (slice[i].picture >= 0) {
+				slice[i].dirty = 1;
+			}
+		}
 	}
 }
 
