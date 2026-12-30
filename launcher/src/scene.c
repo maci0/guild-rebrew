@@ -179,8 +179,9 @@ typedef struct {
 	int band; /* rows */
 	const Box* side;
 	Box rows[2];
-	int split; /* bands in the main clip before tiling */
-	int pairs; /* river bands shared by two jobs */
+	int split;    /* bands in the main clip before tiling */
+	int pairs;    /* river bands shared by the town and bank */
+	int quarters; /* busiest pairs split again across the middle */
 	int bank;
 	int ship;
 	int save_top;
@@ -317,6 +318,7 @@ static void draw_band(void* data, int i)
 	Box rows;
 	int index;
 	int band;
+	int above = 0;
 
 	if (p->prior) {
 		if (!i) {
@@ -334,7 +336,14 @@ static void draw_band(void* data, int i)
 	}
 	/* The busiest bands start first. Paired jobs paint opposite sides of
 	 * the river, each with its own path and coverage buffers. */
-	band = i < 2 * p->pairs ? i / 2 : i - p->pairs;
+	if (i < 4 * p->quarters) {
+		band = i / 4;
+	}
+	else {
+		int tile = i - 2 * p->quarters;
+
+		band = tile < 2 * p->pairs ? tile / 2 : tile - p->pairs;
+	}
 	rows = p->rows[band >= p->split];
 	index = band >= p->split ? band - p->split : band;
 	if (band < p->split && (p->draw == draw_river || p->draw == draw_reflection || p->draw == draw_land)) {
@@ -352,6 +361,17 @@ static void draw_band(void* data, int i)
 	if (rows.y1 > rows.y0 + p->band) {
 		rows.y1 = rows.y0 + p->band;
 	}
+	if (band < p->quarters) {
+		int middle = (rows.y0 + rows.y1) / 2;
+
+		if (i & 2) {
+			above = middle - rows.y0;
+			rows.y0 = middle;
+		}
+		else {
+			rows.y1 = middle;
+		}
+	}
 	if (p->draw) {
 		if (i < CACHED_BANDS) {
 			g = band_gfx + i;
@@ -365,6 +385,7 @@ static void draw_band(void* data, int i)
 			gfx_begin(g, p->g->im, sc.zoom);
 		}
 		g->clip = rows;
+		g->rows_above = above;
 		if (p->draw == draw_land && p->g->covered && heavens_pull() <= 0) {
 			g->covered = p->g->covered;
 		}
@@ -424,7 +445,13 @@ static void pass(Pass* p, int top, int low, int units, int ship, void (*draw)(Gf
 	if (!jobs && !ship && draw == draw_land) {
 		return;
 	}
-	jobs += p->pairs + (ship != 0) + (p->prior != 0);
+	/* Swans, ferry and reeds crowd the bottom two bands. Larger windows
+	 * spent more time repeating the paths than they saved by sharing them. */
+	p->quarters = 0;
+	if (gfx_pool && p->pairs >= 2 && !p->rows[0].y0 && p->rows[0].y1 == p->g->im->h && p->g->im->w <= SCENE_W) {
+		p->quarters = 2;
+	}
+	jobs += p->pairs + 2 * p->quarters + (ship != 0) + (p->prior != 0);
 	if (ship) {
 		scene_first_pass(draw_band, p, jobs);
 	}

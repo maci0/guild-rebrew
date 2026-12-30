@@ -60,7 +60,8 @@ typedef struct {
 	float zoom; /* pixels in a unit before any transform */
 	float* cells;
 	int cell_cap;
-	int prefix; /* pixels to the left in the same band, for paths crossing a tile boundary */
+	int prefix;     /* pixels to the left in the same band, for paths crossing a tile boundary */
+	int rows_above; /* preceding rows of this band, for edge stepping */
 	RadialBand radial;
 	const Box* covered; /* optional area hidden by an opaque layer in the final image */
 } Gfx;

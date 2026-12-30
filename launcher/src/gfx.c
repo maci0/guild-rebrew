@@ -556,6 +556,7 @@ void gfx_reuse(Gfx* g, Image* im, float zoom)
 	g->at.y = 0;
 	g->zoom = zoom;
 	g->prefix = 0;
+	g->rows_above = 0;
 	g->covered = 0;
 	g->alpha = 1;
 }
@@ -995,6 +996,7 @@ static int cover(Gfx* g, Box* b)
 	int c;
 	int w;
 	int h;
+	int top = b->y0;
 
 	if (g->points < 3) {
 		return 0;
@@ -1031,6 +1033,10 @@ static int cover(Gfx* g, Box* b)
 	if (g->prefix && b->x0 == g->clip.x0) {
 		b->x0 -= g->prefix;
 	}
+	/* Restart a sloped edge at the original row to preserve rounding. */
+	if (g->rows_above && top == g->clip.y0) {
+		b->y0 -= g->rows_above;
+	}
 	*b = box_cut(*b, box_make(below(x0), below(y0), below(x1) + 1, below(y1) + 1));
 	if (box_empty(b)) {
 		return 0;
@@ -1061,6 +1067,13 @@ static int cover(Gfx* g, Box* b)
 				q->y - (float) b->y0
 			);
 		}
+	}
+	if (b->y0 < top) {
+		if (b->y1 <= top) {
+			return 0;
+		}
+		memmove(g->cells, g->cells + (top - b->y0) * w, (size_t) (b->y1 - top) * w * sizeof(float));
+		b->y0 = top;
 	}
 	return 1;
 }

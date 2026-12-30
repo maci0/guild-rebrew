@@ -932,7 +932,7 @@ static int tiled_pictures(void)
 	return 1;
 }
 
-/* A stroke or gradient spanning two jobs must match a single drawing. */
+/* A stroke or gradient spanning two or four jobs must match a single drawing. */
 static int tiled_paths(void)
 {
 	Image whole = {0, 0, 0};
@@ -945,19 +945,29 @@ static int tiled_paths(void)
 	image_new(&tiles, 256, 72);
 	gfx_begin(&g, &whole, 1);
 	ok = edge_coverage(&g);
-	for (i = 0; i < 256 && ok; i++) {
-		float r = 36 + (float) (i / 2) * 0.079f;
+	for (i = 0; i < 512 && ok; i++) {
+		int tiles_per_band = i < 256 ? 2 : 4;
+		float r = 36 + (float) (i % 256 / 2) * 0.079f;
 
 		image_clear(&whole, HEX(0x456789));
 		image_clear(&tiles, HEX(0x456789));
-		for (j = 0; j < 3; j++) {
+		for (j = 0; j <= tiles_per_band; j++) {
 			gfx_reuse(&g, j ? &tiles : &whole, 1);
-			if (j == 1) {
+			if (j & 1) {
 				g.clip.x1 = 130;
 			}
-			if (j == 2) {
+			else if (j) {
 				g.clip.x0 = 130;
 				g.prefix = 130;
+			}
+			if (j && tiles_per_band == 4) {
+				if (j <= 2) {
+					g.clip.y1 = 36;
+				}
+				else {
+					g.clip.y0 = 36;
+					g.rows_above = 36;
+				}
 			}
 			if (i & 1) {
 				/* Only the left tile is narrow enough to reuse the dither pattern. */
@@ -968,6 +978,10 @@ static int tiled_paths(void)
 				gfx_ellipse(&g, 127.7f, 36.5f, r, r * 0.26f);
 				gfx_stroke(&g, 1.1f, HEX(0xfff5d4));
 			}
+			/* A single sloping edge crosses both cuts without a vertex. */
+			gfx_move(&g, 115.4f, 2.3f);
+			gfx_line(&g, 100 + r, 66.7f);
+			gfx_pen(&g, 0.2f, 0.7f, 1.3f, HEX(0xaaccff));
 		}
 		ok = !memcmp(whole.px, tiles.px, whole.w * whole.h * sizeof(u32));
 	}
