@@ -8,6 +8,14 @@
 
 #define PI 3.14159265f
 #define ROOM (SEAL_R + 8)
+#define SHADOW_CACHE 3
+
+typedef struct {
+	Box clip;
+	float x;
+	float y;
+	Image layer[2];
+} SealShadow;
 
 static struct {
 	float zoom;
@@ -22,14 +30,22 @@ static struct {
 	float glow;
 	int fresh;
 	int pouring;
+	SealShadow shadow[SHADOW_CACHE];
+	int shadow_next;
 } se;
 
 void seal_free(void)
 {
+	int i;
+
 	free(se.from);
 	free(se.to);
 	free(se.mix);
 	image_free(&se.lit);
+	for (i = 0; i < SHADOW_CACHE; i++) {
+		image_free(&se.shadow[i].layer[0]);
+		image_free(&se.shadow[i].layer[1]);
+	}
 	memset(&se, 0, sizeof(se));
 }
 
@@ -270,6 +286,84 @@ static void light_wax(Point light, float glow)
 	}
 }
 
+static void shadow_layer(Gfx* g, float x, float y, float radius)
+{
+	gfx_ellipse(g, x, y, radius, radius);
+	gfx_fill_radial(g, x, y, radius, color_alpha(HEX(0x2b1206), 0.95f), color_alpha(HEX(0x2b1206), 0));
+}
+
+static void seal_shadow(Gfx* g, float cx, float cy, float press)
+{
+	float x = cx + 2 - press;
+	float y = cy + 5 - press * 3;
+	float outer = SEAL_R * (1.16f - 0.06f * press);
+	float inner = SEAL_R * 1.05f;
+	float z = se.zoom;
+	Box clip;
+	SealShadow* shadow = 0;
+	int i;
+
+	if (press || g->m.a != z || g->m.d != z || g->m.b || g->m.c || g->m.e || g->m.f) {
+		shadow_layer(g, x, y, outer);
+		shadow_layer(g, x, y, inner);
+		return;
+	}
+	clip = box_cut(
+		g->clip,
+		box_make(
+			below((x - outer) * z) - 1,
+			below((y - outer) * z) - 1,
+			above((x + outer) * z) + 2,
+			above((y + outer) * z) + 2
+		)
+	);
+	if (box_empty(&clip)) {
+		return;
+	}
+	for (i = 0; i < SHADOW_CACHE; i++) {
+		SealShadow* entry = se.shadow + i;
+
+		if (entry->layer[0].px && entry->x == x && entry->y == y && !memcmp(&entry->clip, &clip, sizeof(clip))) {
+			shadow = entry;
+			break;
+		}
+	}
+	if (!shadow) {
+		Image canvas = {0, 0, 0};
+		Gfx paint;
+
+		shadow = se.shadow + se.shadow_next;
+		se.shadow_next = (se.shadow_next + 1) % SHADOW_CACHE;
+		shadow->clip = clip;
+		shadow->x = x;
+		shadow->y = y;
+		/* Render at the original coordinates so sampling and dithering stay aligned. */
+		image_new(&canvas, clip.x1, clip.y1);
+		gfx_begin(&paint, &canvas, z);
+		paint.clip = clip;
+		for (i = 0; i < 2; i++) {
+			Image* layer = shadow->layer + i;
+			int row;
+
+			image_new(layer, clip.x1 - clip.x0, clip.y1 - clip.y0);
+			image_clear(&canvas, 0);
+			shadow_layer(&paint, x, y, i ? inner : outer);
+			for (row = 0; row < layer->h; row++) {
+				memcpy(
+					layer->px + row * layer->w,
+					canvas.px + (clip.y0 + row) * canvas.w + clip.x0,
+					(size_t) layer->w * sizeof(u32)
+				);
+			}
+		}
+		gfx_end(&paint);
+		image_free(&canvas);
+	}
+	for (i = 0; i < 2; i++) {
+		image_blend(g->im, shadow->layer + i, clip.x0, clip.y0, &clip, 1);
+	}
+}
+
 void seal_draw(Gfx* g, float cx, float cy, Point light, float melt, float press, float glow)
 {
 	int i;
@@ -296,15 +390,7 @@ void seal_draw(Gfx* g, float cx, float cy, Point light, float melt, float press,
 		se.light = light;
 		se.glow = glow;
 	}
-	/* Its shadow shrinks when a finger presses it down. */
-	for (i = 0; i < 2; i++) {
-		float r = SEAL_R * (i ? 1.05f : 1.16f - 0.06f * press);
-		float x = cx + 2 - press;
-		float y = cy + 5 - press * 3;
-
-		gfx_ellipse(g, x, y, r, r);
-		gfx_fill_radial(g, x, y, r, color_alpha(HEX(0x2b1206), 0.95f), color_alpha(HEX(0x2b1206), 0));
-	}
+	seal_shadow(g, cx, cy, press);
 	left = below((cx - ROOM) * se.zoom + 0.5f);
 	top = below((cy - ROOM + press * 2) * se.zoom + 0.5f);
 	image_blend(g->im, &se.lit, left, top, &g->clip, 1);
