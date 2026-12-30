@@ -5,8 +5,8 @@
 
 /* Paints the stars for the fall. Close them once the town is reached. */
 int heavens_open(void);
-/* The view `down` units above its place. */
-void heavens_fall(Image* frame, const Image* stage, float down);
+/* Place the town `dy` pixels down and move the clouds by the unrounded distance in scene units. */
+void heavens_fall(Image* frame, const Image* stage, float down, int dy);
 void heavens_close(void);
 /* Prepares what does not change. Call it before threads draw. */
 void heavens_ready(void);

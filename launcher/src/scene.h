@@ -82,9 +82,9 @@ void scene_bells(void);
 /* How little daylight falls on the charter, and how much light the sky throws on it, 0 to 1. */
 float scene_gloom(void);
 float scene_flash(void);
-/* The view during the fall from the stars, `down` units above the town. Paint the town into `stage` first. */
+/* Draw the visible town into `stage` and the descent from `down` units above it into `frame`. */
 int scene_fall_open(void);
-void scene_fall(Image* frame, const Image* stage, float down);
+void scene_fall(Image* frame, Image* stage, const Arms* arms, float down);
 void scene_fall_close(void);
 #define FALL_H 520.0f
 /* Opens the black hole in place of the moon. */

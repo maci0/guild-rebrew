@@ -162,6 +162,7 @@ static void layer(Gfx* g, int i)
 
 /* Each band owns its path and coverage buffers until the pass joins. */
 #define CACHED_BANDS 48
+#define BAND_HEIGHT 24
 static Gfx band_gfx[CACHED_BANDS];
 
 typedef struct {
@@ -345,12 +346,12 @@ void scene_live(
 	p.finish = 0;
 	p.data = data;
 	/* The ship has its own buffer. Paint it alongside the land before drawing its reflection. */
-	pass(&p, 0, shore, 24, first, draw_land);
+	pass(&p, 0, shore, BAND_HEIGHT, first, draw_land);
 	/* The water mirrors the finished land, and what floats covers both. */
-	pass(&p, shore, g->im->h, 24, 0, draw_water);
+	pass(&p, shore, g->im->h, BAND_HEIGHT, 0, draw_water);
 	/* Finish each band as soon as its weather is drawn, unless the lens still needs the whole picture. */
 	p.finish = lens ? 0 : finish;
-	pass(&p, 0, g->im->h, 48, 0, draw_river);
+	pass(&p, 0, g->im->h, 2 * BAND_HEIGHT, 0, draw_river);
 	if (lens) {
 		heavens_lens(g);
 		if (side) {
@@ -362,7 +363,7 @@ void scene_live(
 		}
 		if (finish) {
 			p.finish = finish;
-			pass(&p, 0, g->im->h, 48, 0, 0);
+			pass(&p, 0, g->im->h, 2 * BAND_HEIGHT, 0, 0);
 		}
 	}
 }
@@ -460,9 +461,22 @@ int scene_fall_open(void)
 	return heavens_open();
 }
 
-void scene_fall(Image* frame, const Image* stage, float down)
+void scene_fall(Image* frame, Image* stage, const Arms* arms, float down)
 {
-	heavens_fall(frame, stage, down);
+	int dy = (int) (down * sc.zoom);
+	int band = (int) (2 * BAND_HEIGHT * sc.zoom);
+	int end = (frame->h - dy + band - 1) / band * band;
+	Gfx g;
+
+	/* Finish the last visible band so lights just below the window still reach it.
+	 * The lens can sample even farther down. */
+	gfx_begin(&g, stage, sc.zoom);
+	if (heavens_pull() <= 0 && end < g.clip.y1) {
+		g.clip.y1 = end;
+	}
+	scene_live(&g, 0, arms, 1, 0, 0, 0);
+	gfx_end(&g);
+	heavens_fall(frame, stage, down, dy);
 }
 
 void scene_fall_close(void)

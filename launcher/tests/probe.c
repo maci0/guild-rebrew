@@ -838,6 +838,40 @@ static int northern_lights(Image* whole, Image* strips)
 	return ok && !memcmp(whole->px, strips->px, whole->w * whole->h * sizeof(u32));
 }
 
+/* Compare the visible town with an unclipped draw, including both sides of the waterline. */
+static int descent(Gfx* g, Image* cropped, const Arms* arms)
+{
+	static const int down[] = {520, 329, 195, 155, 154, 153, 31, 0};
+	Image frame = {0, 0, 0};
+	float night = sc.now.night;
+	int ok = 1;
+	int i;
+
+	if (!image_new(&frame, g->im->w, g->im->h) || !scene_fall_open()) {
+		return 0;
+	}
+	image_clear(&frame, 0);
+	image_clear(g->im, 0);
+	/* At 195 rows down the watchman's lantern reaches the last three visible rows. */
+	sc.now.night = 1;
+	scene_live(g, 0, arms, 1, 0, 0, 0);
+	for (i = 0; i < (int) (sizeof(down) / sizeof(down[0])); i++) {
+		int end = (frame.h - down[i]) * frame.w;
+
+		image_clear(cropped, 0);
+		scene_fall(&frame, cropped, arms, (float) down[i]);
+		if (memcmp(cropped->px, g->im->px, end * sizeof(u32)) != 0 ||
+			(down[i] >= 48 && cropped->px[(frame.h - 1) * frame.w])) {
+			ok = 0;
+			break;
+		}
+	}
+	sc.now.night = night;
+	scene_fall_close();
+	image_free(&frame);
+	return ok;
+}
+
 static int bands(void)
 {
 	static Bands b;
@@ -853,6 +887,10 @@ static int bands(void)
 	scene_paint(1, 14, WINTER);
 	scene_step(0, 0);
 	gfx_begin(&g, &b.stage, 1);
+	if (!descent(&g, &b.copy, &arms)) {
+		return 1;
+	}
+	image_copy(&b.copy, &b.stage, 0);
 	for (i = 0; i < 5; i++) {
 		int k;
 		int first = i < 2 || i == 4;

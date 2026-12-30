@@ -1369,7 +1369,6 @@ Retained ui_paint(Image* frame)
 	}
 	if (u.fall >= 0) {
 		float t = clampf(u.fall / fall_time(), 0, 1);
-		Gfx s;
 
 		if (!u.falling) {
 			/* The stars take over the color of the sky, which this step paints. */
@@ -1377,12 +1376,9 @@ Retained ui_paint(Image* frame)
 			u.falling = 1;
 			scene_fall_open();
 		}
-		gfx_begin(&s, &u.stage, z);
-		scene_live(&s, 0, &u.arms, 1, 0, 0, 0);
-		gfx_end(&s);
 		/* It starts at rest, rushes and settles. */
 		t = t * t * t * (t * (6 * t - 15) + 10);
-		scene_fall(frame, &u.stage, FALL_H * (1 - t));
+		scene_fall(frame, &u.stage, &u.arms, FALL_H * (1 - t));
 		u.all_old = 1;
 		return keep;
 	}

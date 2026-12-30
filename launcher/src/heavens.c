@@ -175,29 +175,59 @@ int heavens_open(void)
 	return 1;
 }
 
-void heavens_fall(Image* frame, const Image* stage, float down)
+typedef struct {
+	Image* frame;
+	const Image* stage;
+	int dy;
+	int x[FALL_CLOUDS];
+	int y[FALL_CLOUDS];
+	float opacity[FALL_CLOUDS];
+} Fall;
+
+#define FALL_ROWS 32
+
+static void fall_band(void* data, int band)
 {
-	int dy = (int) (down * sc.zoom);
-	Box clip;
+	const Fall* f = (const Fall*) data;
+	int top = band * FALL_ROWS;
+	Box clip = box_make(0, top, f->frame->w, top + FALL_ROWS);
 	int i;
 
-	image_blend(frame, stage, 0, dy, 0, 1);
-	if (hv.space.px) {
-		image_blend(frame, &hv.space, 0, dy - hv.space.h, 0, 1);
+	if (clip.y1 > f->dy) {
+		image_blend(f->frame, f->stage, 0, f->dy, &clip, 1);
 	}
+	if (top < f->dy && hv.space.px) {
+		image_blend(f->frame, &hv.space, 0, f->dy - hv.space.h, &clip, 1);
+	}
+	for (i = 0; i < FALL_CLOUDS; i++) {
+		const Image* im = hv.cloud + i;
+
+		if (im->px && f->y[i] < clip.y1 && f->y[i] + im->h > top) {
+			image_blend(f->frame, im, f->x[i], f->y[i], &clip, f->opacity[i]);
+		}
+	}
+}
+
+void heavens_fall(Image* frame, const Image* stage, float down, int dy)
+{
+	Fall f;
+	int i;
+
+	f.frame = frame;
+	f.stage = stage;
+	f.dy = dy;
 	/* Clouds rush past the eye. The near ones are larger and faster. */
-	clip = box_make(0, 0, frame->w, frame->h);
 	for (i = 0; i < FALL_CLOUDS; i++) {
 		static const Point at[FALL_CLOUDS] =
 			{{-90, 150}, {250, 20}, {560, 196}, {905, 78}, {700, -52}, {60, -30}, {1010, 214}};
-		const Image* im = hv.cloud + i;
 		float y = (down - 330 + at[i].y) * (1.9f + 0.09f * (float) (i * 3 % 7)) + 300;
 		float a = clampf((down - 14) / 90, 0, 1);
 
-		if (im->px) {
-			image_blend(frame, im, (int) (at[i].x * sc.zoom), (int) (y * sc.zoom), &clip, a * (i < 5 ? 0.92f : 0.55f));
-		}
+		f.x[i] = (int) (at[i].x * sc.zoom);
+		f.y[i] = (int) (y * sc.zoom);
+		f.opacity[i] = a * (i < 5 ? 0.92f : 0.55f);
 	}
+	gfx_each(fall_band, &f, (frame->h + FALL_ROWS - 1) / FALL_ROWS);
 }
 
 void heavens_close(void)
