@@ -90,6 +90,10 @@ def test_weather_tracks_season_parallax_time_and_rain(probe: Path) -> None:
     assert summer == clear
 
 
+def test_moving_cloud_shadows_match_full_relighting(probe: Path) -> None:
+    run(probe, "shadows")
+
+
 def test_sail_tracks_the_seal_and_furls_reversibly(probe: Path) -> None:
     original, changed, restored, rising, raised, falling, down = run(probe, "sail").splitlines()
     assert len({original, rising, raised}) == 3

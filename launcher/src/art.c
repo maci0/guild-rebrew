@@ -43,7 +43,8 @@ typedef struct {
 	u8* lamps[3];
 	u8* depth;
 	u8* color[3];
-	int* from; /* first and last visible column of each row */
+	int* from;     /* first and last visible column of each row */
+	u32* sunlight; /* previous pair of shade samples for each span */
 	AlphaRun* runs;
 	u8* lit_rows;
 	int runs_per_row;
@@ -237,6 +238,7 @@ static void free_planes(Planes* p)
 	free(p->alpha);
 	free(p->depth);
 	free(p->from);
+	free(p->sunlight);
 	free(p->runs);
 	free(p->lit_rows);
 	for (i = 0; i < 3; i++) {
@@ -270,6 +272,7 @@ static void find_edges(Planes* p)
 	int y;
 
 	p->from = (int*) gfx_alloc((unsigned int) p->frame.h * 2 * sizeof(int));
+	p->sunlight = (u32*) gfx_alloc((unsigned int) p->frame.h * ((w + SPAN - 1) / SPAN) * sizeof(u32));
 	for (y = 0; y < p->frame.h; y++) {
 		u8* a = p->alpha + y * w;
 		int x0 = 0;
@@ -525,7 +528,7 @@ static void light_span(const Planes* p, const LightSet* s, u32* o, int at, int n
 	}
 }
 
-void art_rows(Image* to, int picture, int set, int y0, int y1)
+void art_rows(Image* to, int picture, int set, int y0, int y1, int shade_only)
 {
 	const Planes* p = art.picture + picture;
 	int w = p->frame.w;
@@ -539,6 +542,7 @@ void art_rows(Image* to, int picture, int set, int y0, int y1)
 		int x = p->from[2 * y];
 		int end = p->from[2 * y + 1];
 		u32* o = to->px + y * w;
+		u32* saved = p->sunlight + y * ((w + SPAN - 1) / SPAN);
 		const AlphaRun* run = p->runs ? p->runs + y * p->runs_per_row : 0;
 		int sun = 256;
 		const u8* shade_row = 0;
@@ -552,22 +556,29 @@ void art_rows(Image* to, int picture, int set, int y0, int y1)
 			shade_row = art.shade + iy * ART_CELLS_X;
 			sun = shade_at(p, shade_row, fy, x);
 		}
-		memset(o, 0, (size_t) x * 4);
-		memset(o + end, 0, (size_t) (w - end) * 4);
+		if (!shade_only) {
+			memset(o, 0, (size_t) x * 4);
+			memset(o + end, 0, (size_t) (w - end) * 4);
+		}
 		while (x < end) {
 			int n = end - x < SPAN ? end - x : SPAN;
 			int next = shade_row ? shade_at(p, shade_row, fy, x + n) : 256;
+			u32 ramp = (u32) sun << 16 | (u32) next;
 
-			while (run && run->end <= x) {
-				run++;
+			/* These two integer endpoints determine every shadow value in the span. */
+			if (!shade_only || *saved != ramp) {
+				while (run && run->end <= x) {
+					run++;
+				}
+				if (run && run->kind == CLEAR_RUN && run->end >= x + n) {
+					memset(o + x, 0, (size_t) n * sizeof(u32));
+				}
+				else {
+					light_span(p, art.set + set, o + x, y * w + x, n, sun, next);
+				}
+				*saved = ramp;
 			}
-			/* Keep the original span endpoints for the cloud shadow ramp. */
-			if (run && run->kind == CLEAR_RUN && run->end >= x + n) {
-				memset(o + x, 0, (size_t) n * sizeof(u32));
-			}
-			else {
-				light_span(p, art.set + set, o + x, y * w + x, n, sun, next);
-			}
+			saved++;
 			sun = next;
 			x += n;
 		}

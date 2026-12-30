@@ -7,6 +7,7 @@
  *   probe town 0|1          compare idle scenery with town clicks
  *   probe clock              advances the town clock with 10-microsecond steps
  *   probe weather            weather checksums as individual scene inputs change
+ *   probe shadows            incremental cloud shadows against full relighting
  *   probe sail               ship checksums as the coat of arms changes at a fixed time
  *   probe present            previous image stays intact during the first land pass
  *   probe bands              tile coverage, ripples, ferry light and the black hole
@@ -809,6 +810,58 @@ static void weather(void)
 	image_free(&frame);
 }
 
+static int shadows(void)
+{
+	u8 shade[ART_CELLS_X * ART_CELLS_Y];
+	u32 size;
+	u8* town = load("res/town.bin", &size);
+	ArtLight light;
+	const ArtFrame* f;
+	Image kept = {0, 0, 0};
+	Image full = {0, 0, 0};
+	int i;
+	int changed = 0;
+
+	if (!art_open(town, size) || !art_fit(ART_FRONT, 0.875f, WINTER)) {
+		return 2;
+	}
+	f = art_frame(ART_FRONT);
+	image_new(&kept, f->w, f->h);
+	image_new(&full, f->w, f->h);
+	memset(&light, 0, sizeof(light));
+	for (i = 0; i < ART_LIGHTS; i++) {
+		light.light[i][0] = light.light[i][1] = light.light[i][2] = 0.5f;
+	}
+	art_light(0, &light);
+	art_shade(shade);
+	for (i = 0; i < 8; i++) {
+		int y;
+		size_t bytes = (size_t) f->w * f->h * sizeof(u32);
+
+		/* Move a shadow across the roofs, then restore the original light. */
+		memset(shade, 255, sizeof(shade));
+		if (i > 0 && i < 7) {
+			for (y = 0; y < ART_CELLS_Y; y++) {
+				memset(shade + y * ART_CELLS_X + i * 10, 45, 9);
+			}
+		}
+		art_rows(&kept, ART_FRONT, 0, 0, f->h, i != 0);
+		if (i && memcmp(kept.px, full.px, bytes) != 0) {
+			changed++;
+		}
+		art_rows(&full, ART_FRONT, 0, 0, f->h, 0);
+		if (memcmp(kept.px, full.px, bytes) != 0) {
+			return 1;
+		}
+	}
+	art_shade(0);
+	image_free(&kept);
+	image_free(&full);
+	art_free();
+	free(town);
+	return !changed;
+}
+
 static int sail(void)
 {
 	Image frame = {0, 0, 0};
@@ -873,6 +926,9 @@ int main(int argc, char** argv)
 	else if (!strcmp(what, "weather")) {
 		weather();
 	}
+	else if (!strcmp(what, "shadows")) {
+		return shadows();
+	}
 	else if (!strcmp(what, "sail")) {
 		return sail();
 	}
@@ -888,9 +944,8 @@ int main(int argc, char** argv)
 	else {
 		fprintf(
 			stderr,
-			"usage: probe layout | blend | jpeg FILE 0|1 | sound | town 0|1 | clock | weather | sail | present | bands "
-			"| frames "
-			"COUNT HOUR [SEASON]\n"
+			"usage: probe layout | blend | jpeg FILE 0|1 | sound | town 0|1 | clock | weather | shadows | sail "
+			"| present | bands | frames COUNT HOUR [SEASON]\n"
 		);
 		return 2;
 	}

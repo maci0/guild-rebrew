@@ -361,7 +361,7 @@ static void air_at(Air* out, float hour)
 typedef struct {
 	short picture; /* -1 for the sky */
 	short y;
-	int dirty;
+	int dirty; /* needs a full repaint even if the cloud shadows match */
 	Box shade_cells;
 	u32 shade_checked;
 } Slice;
@@ -428,7 +428,6 @@ static void paint_slice(void* data, int i)
 {
 	Slice* s = ((Slice**) data)[i];
 
-	s->dirty = 0;
 	if (s->picture < 0) {
 		sky_rows(&sc.sky, s->y, s->y + SLICE);
 	}
@@ -439,8 +438,9 @@ static void paint_slice(void* data, int i)
 				  : s->picture >= ART_CLOUD ? SET_CLOUD
 											: SET_TOWN;
 
-		art_rows(sc.picture + s->picture, s->picture, set, s->y, s->y + SLICE);
+		art_rows(sc.picture + s->picture, s->picture, set, s->y, s->y + SLICE, !s->dirty);
 	}
+	s->dirty = 0;
 }
 
 /* Shadows of clouds drift over the town. */
@@ -681,12 +681,13 @@ void town_light(int most)
 	}
 	for (i = 0; i < n; i++) {
 		Slice* s = slice + (turn + i) % slices;
+		int update = s->dirty;
 
 		if (art_shading && s->picture >= 0 && s->shade_checked != shade_revision) {
-			s->dirty = s->dirty || shade_stale(s);
+			update = update || shade_stale(s);
 			s->shade_checked = shade_revision;
 		}
-		if (s->dirty) {
+		if (update) {
 			pending[count++] = s;
 		}
 	}
