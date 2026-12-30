@@ -1898,7 +1898,7 @@ int amt_SelectBuilding(
 /* ADDRESS: GOLDDE 0x004a6570 */
 int ai_CollectMatchingBuildings(
 	unsigned short* actor,
-	int arg1,
+	int ownerFilter,
 	CATEGORY_MASK categories,
 	float minFavor,
 	float maxFavor,
@@ -1921,7 +1921,7 @@ int ai_CollectMatchingBuildings(
 	buf[5] = 0;
 	buf[2] = categories.low;
 	buf[3] = categories.high | 0x80000000;
-	buf[4] = arg1;
+	buf[4] = ownerFilter;
 	if ((minFavor > 0.0 || maxFavor < 100.0) && minFavor < maxFavor) {
 		flag = 1;
 	}

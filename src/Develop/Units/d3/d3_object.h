@@ -193,7 +193,7 @@ void d3_ReleaseTerrainSurfaces(char* o);
 void init_CreateSoundEmitter(char* p);
 void wr_floor(void* stream, char* model);
 void d3t_HighlightObjectTreeColored(char* e, unsigned char r, unsigned char g, unsigned char b);
-int d3t_DropObject(char* self, int arg1, int arg2);
+int d3t_DropObject(char* self, int skip_floor, int use_top);
 char d3a_UpdateDummyIndices(char* obj);
 char d3_GetObjLODName(char* baseName, int altName, int mode, char* key, char* val);
 void d3_ResetRenderStates(unsigned char* flags);

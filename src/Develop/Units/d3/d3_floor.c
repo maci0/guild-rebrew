@@ -1585,7 +1585,14 @@ char* fltx_CacheFind(
 
 /* ADDRESS: GOLD 0x0043fc10 */
 /* ADDRESS: GOLDDE 0x0043fc10 */
-int fltx_CacheGet(unsigned char* grid, unsigned int dim, unsigned int x, unsigned int y, unsigned int extent, int arg6)
+int fltx_CacheGet(
+	unsigned char* grid,
+	unsigned int dim,
+	unsigned int x,
+	unsigned int y,
+	unsigned int extent,
+	int floor_data
+)
 {
 	unsigned int checksum;
 	char* p;
@@ -1619,7 +1626,7 @@ int fltx_CacheGet(unsigned char* grid, unsigned int dim, unsigned int x, unsigne
 		slot[8] = extent;
 		slot[5] = x;
 		slot[6] = y;
-		slot[4] = arg6;
+		slot[4] = floor_data;
 		if (slot[0] == 0) {
 			size = (0x40 >> d3_FloorTileShift) * extent;
 			lim = ((unsigned int) d3_FloorTileTexResolution) << d3_FloorTextureMipLevel;

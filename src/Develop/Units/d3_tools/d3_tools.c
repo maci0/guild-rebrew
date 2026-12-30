@@ -1793,7 +1793,7 @@ int d3t_IntersectObjects(D3_MESH_HEIGHT_BOUNDS* bounds, D3_MESH_HIERARCHY_NODE* 
 /* ADDRESS: GOLDDETL 0x00412960 */
 /* ADDRESS: GOLD 0x00412a70 */
 /* ADDRESS: GOLDDE 0x00412a70 */
-int d3t_DropObject(char* self, int arg1, int arg2)
+int d3t_DropObject(char* self, int skip_floor, int use_top)
 {
 	S143b0Box box;
 	char* node;
@@ -1891,8 +1891,8 @@ int d3t_DropObject(char* self, int arg1, int arg2)
 			}
 			return 1;
 		}
-		if (arg1 != 0) {
-			if (arg2 != 0) {
+		if (skip_floor != 0) {
+			if (use_top != 0) {
 				value = box.hiAligned;
 			}
 			else {
@@ -1911,7 +1911,7 @@ int d3t_DropObject(char* self, int arg1, int arg2)
 		}
 	}
 	else {
-		if (arg1 != 0) {
+		if (skip_floor != 0) {
 			if (link != 0) {
 				d3_MoveObject2Object((struct Ent*) self, (struct Ent*) link);
 			}
@@ -1991,7 +1991,7 @@ int d3t_DropObject(char* self, int arg1, int arg2)
 		}
 		return 1;
 	}
-	if (arg2 != 0) {
+	if (use_top != 0) {
 		value = box.hiAligned;
 	}
 	else {
