@@ -1617,6 +1617,146 @@ binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 [types."audio.sound_voice".GOLDDETL.offsets]
 
 
+[types."pf.search_node".GOLDTL]
+file = "src/Develop/Units/pathfind/pathfind.c"
+symbol = "PF_NODE"
+size = 28
+native_size = 28
+extent = "stride"
+evidence = "d3sm_Create allocates grid_size squared times 0x1c for d3_sm:CreateEntries. Path search uses the same stride and link offsets."
+cflags = "/O2 /Gd"
+source_hash = "c726df7b4810bd86f50a4cded948806dd566c45a61249f2f5fafbe12f21d411d"
+headers_hash = "0ee78960c0bb1f5351f2dfeb1ddbdc017d69463ba1712dddf09019eb75460206"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types."pf.search_node".GOLDTL.offsets]
+terrain_type = 0
+search_generation = 4
+total_cost = 8
+travel_cost = 12
+heuristic_cost = 16
+flags = 20
+frontier_next = 22
+frontier_prev = 24
+path_parent = 26
+
+[types."pf.search_node".GOLD]
+file = "src/Develop/Units/pathfind/pathfind.c"
+symbol = "PF_NODE"
+size = 28
+native_size = 28
+extent = "stride"
+evidence = "d3sm_Create allocates grid_size squared times 0x1c for d3_sm:CreateEntries. Path search uses the same stride and link offsets."
+cflags = "/O2 /Gd"
+source_hash = "c726df7b4810bd86f50a4cded948806dd566c45a61249f2f5fafbe12f21d411d"
+headers_hash = "0ee78960c0bb1f5351f2dfeb1ddbdc017d69463ba1712dddf09019eb75460206"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types."pf.search_node".GOLD.offsets]
+terrain_type = 0
+search_generation = 4
+total_cost = 8
+travel_cost = 12
+heuristic_cost = 16
+flags = 20
+frontier_next = 22
+frontier_prev = 24
+path_parent = 26
+
+[types."pf.search_node".GOLDDE]
+file = "src/Develop/Units/pathfind/pathfind.c"
+symbol = "PF_NODE"
+size = 28
+native_size = 28
+extent = "stride"
+evidence = "d3sm_Create allocates grid_size squared times 0x1c for d3_sm:CreateEntries. Path search uses the same stride and link offsets."
+cflags = "/O2 /Gd"
+source_hash = "c726df7b4810bd86f50a4cded948806dd566c45a61249f2f5fafbe12f21d411d"
+headers_hash = "0ee78960c0bb1f5351f2dfeb1ddbdc017d69463ba1712dddf09019eb75460206"
+context_hash = "e0d310fe796f00e27ec299ada7c0b5267822c71cb59c91e3ff2d8ba3dac5a4a2"
+binary_hash = "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074"
+
+[types."pf.search_node".GOLDDE.offsets]
+terrain_type = 0
+search_generation = 4
+total_cost = 8
+travel_cost = 12
+heuristic_cost = 16
+flags = 20
+frontier_next = 22
+frontier_prev = 24
+path_parent = 26
+
+[types."ch.path_point".GOLDTL]
+file = "src/Develop/Units/character/character.c"
+symbol = "CH_PATH_POINT"
+size = 2
+native_size = 2
+extent = "stride"
+evidence = "pf_FindPath writes two coordinate bytes per cell. ch_TrackEnemy allocates path.n times two bytes and ch_GetWaypoints copies them by waypoint."
+cflags = "/O2 /Gd"
+source_hash = "4b1058948dded5c7360c15b4bc81f9346acee3aceb09988c04629e652df302c0"
+headers_hash = "a0b4f0be43e262476035a824105f0ace8eb3c99db8ecad914cb3394df813f454"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types."ch.path_point".GOLDTL.offsets]
+x = 0
+y = 1
+
+[types."ch.path_point".GOLD]
+file = "src/Develop/Units/character/character.c"
+symbol = "CH_PATH_POINT"
+size = 2
+native_size = 2
+extent = "stride"
+evidence = "pf_FindPath writes two coordinate bytes per cell. ch_TrackEnemy allocates path.n times two bytes and ch_GetWaypoints copies them by waypoint."
+cflags = "/O2 /Gd"
+source_hash = "4b1058948dded5c7360c15b4bc81f9346acee3aceb09988c04629e652df302c0"
+headers_hash = "a0b4f0be43e262476035a824105f0ace8eb3c99db8ecad914cb3394df813f454"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types."ch.path_point".GOLD.offsets]
+x = 0
+y = 1
+
+[types."pf.grid_view".GOLDTL]
+file = "src/Develop/Units/pathfind/pathfind.c"
+symbol = "PF_GRID"
+size = 40
+native_size = 52
+extent = "allocation"
+evidence = "d3sm_Create allocates a 0x34-byte supermap. The pathfinder uses its width at +0x20 and entries pointer at +0x24."
+cflags = "/O2 /Gd"
+source_hash = "c726df7b4810bd86f50a4cded948806dd566c45a61249f2f5fafbe12f21d411d"
+headers_hash = "0ee78960c0bb1f5351f2dfeb1ddbdc017d69463ba1712dddf09019eb75460206"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types."pf.grid_view".GOLDTL.offsets]
+width = 32
+nodes = 36
+
+[types."pf.grid_view".GOLD]
+file = "src/Develop/Units/pathfind/pathfind.c"
+symbol = "PF_GRID"
+size = 40
+native_size = 52
+extent = "allocation"
+evidence = "d3sm_Create allocates a 0x34-byte supermap. The pathfinder uses its width at +0x20 and entries pointer at +0x24."
+cflags = "/O2 /Gd"
+source_hash = "c726df7b4810bd86f50a4cded948806dd566c45a61249f2f5fafbe12f21d411d"
+headers_hash = "0ee78960c0bb1f5351f2dfeb1ddbdc017d69463ba1712dddf09019eb75460206"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types."pf.grid_view".GOLD.offsets]
+width = 32
+nodes = 36
+
 [types."lb.player-record".GOLDTL]
 file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 symbol = "LB_PLAYER_RECORD"

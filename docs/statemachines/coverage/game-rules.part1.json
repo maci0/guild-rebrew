@@ -16,7 +16,7 @@
     "machine": "grid-path-search"
   },
   {
-    "functions": ["RunForwardPathSearch"],
+    "functions": ["pf_DoFindPathForward"],
     "verdict": "part-of",
     "machine": "grid-path-search",
     "reason": "Forward only variant of the same search; described in the notes."

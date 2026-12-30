@@ -1477,8 +1477,6 @@ struct CH_TRANSPORT_LINK {
 	int next;
 };
 
-typedef struct D3_OBJECT D3_OBJECT;
-
 /* Attaches a transport node to an object at the object's anchor point. */
 /* ADDRESS: GOLD 0x004034e0 */
 /* ADDRESS: GOLDTL 0x00403ce0 */
@@ -2330,61 +2328,37 @@ int ch_DeleteActionQueue(void* character)
 /* ADDRESS: GOLDDE 0x00404860 */
 void ch_CheckActionDependencies(void* owner, void* action)
 {
-	void* action_cursor;
-	void* neighbor_action;
+	CH_ACTION_RECORD* action_cursor;
+	CH_ACTION_RECORD* neighbor_action;
 
-	if (action != *(void**) ((char*) owner + 0x128)) {
-		if (*(int*) ((char*) action + 0x24) == 0) {
-#ifdef NOASM
-			{
-				__declspec(dllimport) void __stdcall DebugBreak(void);
-
-				DebugBreak();
-			}
-#else
+	if (action != ((CH_CHARACTER_RECORD*) owner)->active_action.p) {
+		if (((CH_ACTION_RECORD*) action)->vorherige == 0) {
 			/* Debugger breakpoint on a failed pointer check; no registers used. Asm
 			 * because MSVC 6 has no breakpoint intrinsic. */
 			__asm {
 				int 3 ; breakpoint trap
 			}
-#endif
 		}
-		neighbor_action = *(void**) ((char*) action + 0x28);
-		if (neighbor_action != 0 && *(void**) ((char*) neighbor_action + 0x24) != action) {
-#ifdef NOASM
-			{
-				__declspec(dllimport) void __stdcall DebugBreak(void);
-
-				DebugBreak();
-			}
-#else
+		neighbor_action = (CH_ACTION_RECORD*) ((CH_ACTION_RECORD*) action)->naechste;
+		if (neighbor_action != 0 && neighbor_action->vorherige != action) {
 			/* Debugger breakpoint on a failed pointer check; no registers used. Asm
 			 * because MSVC 6 has no breakpoint intrinsic. */
 			__asm {
 				int 3 ; breakpoint trap
 			}
-#endif
 		}
 	}
-	action_cursor = *(void**) ((char*) owner + 0x128);
+	action_cursor = (CH_ACTION_RECORD*) ((CH_CHARACTER_RECORD*) owner)->active_action.p;
 	while (action_cursor != 0) {
-		neighbor_action = *(void**) ((char*) action_cursor + 0x28);
-		if (neighbor_action != 0 && *(void**) ((char*) neighbor_action + 0x14) != owner) {
-#ifdef NOASM
-			{
-				__declspec(dllimport) void __stdcall DebugBreak(void);
-
-				DebugBreak();
-			}
-#else
+		neighbor_action = (CH_ACTION_RECORD*) action_cursor->naechste;
+		if (neighbor_action != 0 && neighbor_action->besitzer != owner) {
 			/* Debugger breakpoint on a failed pointer check; no registers used. Asm
 			 * because MSVC 6 has no breakpoint intrinsic. */
 			__asm {
 				int 3 ; breakpoint trap
 			}
-#endif
 		}
-		action_cursor = *(void**) ((char*) action_cursor + 0x28);
+		action_cursor = (CH_ACTION_RECORD*) action_cursor->naechste;
 	}
 }
 
@@ -4100,29 +4074,23 @@ int ch_SetCharacterHeight(char* ev)
 	return cell;
 }
 
-/* Pair list walked by ch_GetWaypoints. count at +0, bytes at +8. */
-/* SIZE 0xc */
-typedef struct PathPt {
+/* Consecutive column and row bytes in a walk path. */
+/* SIZE 0x2 */
+typedef struct CH_PATH_POINT {
 	unsigned char x;
 	unsigned char y;
-} PathPt;
-
-typedef struct PairRun {
-	int count;
-	int pad4;
-	PathPt* pts;
-} PairRun;
+} CH_PATH_POINT;
 
 /* ADDRESS: GOLD 0x00406bc0 */
 /* ADDRESS: GOLDTL 0x00407760 */
 /* ADDRESS: GOLDDETL 0x00406900 */
 /* ADDRESS: GOLDDE 0x00406bc0 */
-int ch_GetWaypoints(char* flags, PairRun* src, PathPt* dst, char* scale)
+int ch_GetWaypoints(char* flags, struct PF_PATH* src, CH_PATH_POINT* dst, char* scale)
 {
 	int n;
 	int i;
 	int step;
-	PathPt* p;
+	CH_PATH_POINT* p;
 	int y;
 
 	n = 0;
@@ -4136,18 +4104,18 @@ int ch_GetWaypoints(char* flags, PairRun* src, PathPt* dst, char* scale)
 			step = i;
 		}
 	}
-	while (i < src->count) {
-		p = &src->pts[i];
+	while (i < src->n) {
+		p = &((CH_PATH_POINT*) src->cells)[i];
 		y = p->y;
 		dst[n].x = p->x;
 		dst[n].y = y;
 		n++;
 		i += step;
 	}
-	if (i != src->count - 1) {
+	if (i != src->n - 1) {
 		n++;
-		dst[n - 1].x = src->pts[src->count - 1].x;
-		dst[n - 1].y = src->pts[src->count - 1].y;
+		dst[n - 1].x = ((CH_PATH_POINT*) src->cells)[src->n - 1].x;
+		dst[n - 1].y = ((CH_PATH_POINT*) src->cells)[src->n - 1].y;
 	}
 	return n;
 }
@@ -4187,13 +4155,13 @@ void ch_AttachObject(char* e, int mode, char* name)
 			return;
 		}
 #ifdef REBREW_GOLD
-		(*slot)[0x212] |= 0xc;
-		(*slot)[0x211] &= ~2;
-		(*slot)[0x213] &= ~4;
+		((D3_OBJECT*) *slot)->flags2 |= 0xc;
+		((D3_OBJECT*) *slot)->rest &= ~2;
+		((D3_OBJECT*) *slot)->flags3 &= ~4;
 #else
-		(*slot)[0x216] |= 3;
-		(*slot)[0x214] &= ~0x80;
-		(*slot)[0x217] &= ~1;
+		((D3_OBJECT*) *slot)->flags2 |= 3;
+		((D3_OBJECT*) *slot)->flags0 &= ~0x80;
+		((D3_OBJECT*) *slot)->flags3 &= ~1;
 #endif
 		((D3_OBJECT*) *slot)->scene_kind = 5;
 #ifdef REBREW_GOLD
@@ -4608,11 +4576,6 @@ void ch_CopyMapBounds(Vec3i* dst, Vec3i* src)
 
 /* --- ch_GetNewPath.c --- */
 
-typedef struct {
-	unsigned char x;
-	unsigned char y;
-} PATH_POINT;
-
 /* Square grid; ch_PathGridMap uses the same head with a cell size of its own. */
 typedef struct {
 	char pad0[0x10];
@@ -4640,7 +4603,7 @@ typedef struct {
 	WALKER* owner;
 	char pad18[0xd8];
 	int count;
-	PATH_POINT* points;
+	CH_PATH_POINT* points;
 	int position;
 	int segment;
 	char pad100[0x24];
@@ -4681,8 +4644,6 @@ typedef struct {
 	int y;
 	int flags;
 } OCCUPIED_CELL;
-
-unsigned short pf_FindPath();
 
 #define IS_WALKING(walk) ((walk) && (walk)->kind == '-' && (walk)->state == -1)
 
@@ -4883,7 +4844,7 @@ int ch_GetNewPath(int character, int blocker_count, int* blockers)
 	WALKER* other;
 	GRID* map;
 	void* grid;
-	PATH_POINT* point;
+	CH_PATH_POINT* point;
 	int scene;
 	int radius;
 	int position;
@@ -4895,7 +4856,7 @@ int ch_GetNewPath(int character, int blocker_count, int* blockers)
 	int tail_count;
 	int count;
 	OCCUPIED_CELL cells[32];
-	PATH_POINT tail[1024];
+	CH_PATH_POINT tail[1024];
 
 	walk = self->walk;
 	scene = d3t_GetUniverseByPtr(self->universe);
@@ -5147,9 +5108,9 @@ int ch_GetNewPath(int character, int blocker_count, int* blockers)
 					m_free_debug(walk->points);
 					walk->points = 0;
 				}
-				walk->points = m_alloc((k + tail_count) * sizeof(PATH_POINT), "ch:GetNewPath");
+				walk->points = m_alloc((k + tail_count) * sizeof(CH_PATH_POINT), "ch:GetNewPath");
 				count =
-					ch_GetWaypoints((char*) self, (PairRun*) &ch_Storage.ch_Path, (PathPt*) walk->points, (char*) map);
+					ch_GetWaypoints((char*) self, &ch_Storage.ch_Path, walk->points, (char*) map);
 				for (j = 0; j < tail_count; j++) {
 					walk->points[count + j].x = tail[j].x;
 					walk->points[count + j].y = tail[j].y;
@@ -5220,10 +5181,6 @@ int ch_IsNextPathSegmentClear(char* walk_object)
 
 /* --- ch_TrackEnemy.c --- */
 /* Project a walk order to screen cells and build the path buffer. */
-
-typedef struct PairRun PairRun;
-typedef struct PathPt PathPt;
-int ch_GetWaypoints(char* flags, PairRun* src, PathPt* dst, char* scale);
 
 /* ADDRESS: GOLDTL 0x004090d0 */
 /* ADDRESS: GOLDDETL 0x004081c0 */
@@ -5300,22 +5257,14 @@ unsigned int ch_TrackEnemy(int walk_action)
 		*(int*) (walk_action + 0xf4) = 0;
 	}
 	if ((*(int*) (walk_action + 0xf4) = (int) m_alloc(ch_Storage.ch_Path.n * 2, "ch_t:waypoints")) == 0) {
-#ifdef NOASM
-		{
-			__declspec(dllimport) void __stdcall DebugBreak(void);
-
-			DebugBreak();
-		}
-#else
 		/* Debugger breakpoint on a failed pointer check; no registers used. Asm
 		 * because MSVC 6 has no breakpoint intrinsic. */
 		__asm {
 			int 3 ; breakpoint trap
 		}
-#endif
 	}
 	*(int*) (walk_action + 0xf0) =
-		ch_GetWaypoints(obj, (PairRun*) &ch_Storage.ch_Path, (PathPt*) *(int*) (walk_action + 0xf4), tex);
+		ch_GetWaypoints(obj, &ch_Storage.ch_Path, (CH_PATH_POINT*) *(int*) (walk_action + 0xf4), tex);
 	*(int*) (walk_action + 0xf8) = 0;
 	*(int*) (walk_action + 0xfc) = -1;
 	*(int*) (walk_action + 0x134) = *(int*) (*(int*) (*(int*) (walk_action + 0x110) + 0x34) + 0x4c);
@@ -5521,7 +5470,7 @@ unsigned int ch_WalkOnPathInit(int rec, int gridContext)
 				*(unsigned int*) (rec + 0x160)
 			);
 		}
-		ch_Storage.ch_Path.cells = (unsigned char*) &ch_PE;
+		ch_Storage.ch_Path.cells = (unsigned char*) ch_PE;
 		ch_Storage.ch_Path.max = 0x200;
 		if ((short) pf_FindPath(
 				(void*) &ch_Storage.ch_Path,
@@ -6372,19 +6321,11 @@ void ch_WalkOnPathRC(char* obj)
 		r = (int) m_alloc(0x200, "ch_t:waypoints");
 		*(int*) (obj + 0xf4) = r;
 		if (r == 0) {
-#ifdef NOASM
-			{
-				__declspec(dllimport) void __stdcall DebugBreak(void);
-
-				DebugBreak();
-			}
-#else
 			/* Debugger breakpoint on a failed pointer check; no registers used. Asm
 			 * because MSVC 6 has no breakpoint intrinsic. */
 			__asm {
 				int 3 ; breakpoint trap
 			}
-#endif
 		}
 		*(int*) (obj + 0xf0) = 0x100;
 		*(int*) (obj + 0xf8) = 0;
@@ -6850,11 +6791,10 @@ void ch_WalkToRandomDummy(char* ev)
 }
 
 /* --- ch_WalkToDummyAndRotate.c --- */
-#ifdef REBREW_GOLD
 #include "Develop/Units/d3/d3_object_view.h"
+#ifdef REBREW_GOLD
 #define SCENE_CONTEXT(object) (((D3_OBJECT_VIEW_GOLD*) (object))->universe)
 #else
-#include "Develop/Units/d3/d3_object_view.h"
 #define SCENE_CONTEXT(object) (((D3_OBJECT_VIEW_TL*) (object))->universe.p)
 #endif
 
@@ -7077,8 +7017,8 @@ void ch_Init(void)
 {
 	*(int*) ((int) &ch_RenderSceneId) = -1;
 	*(int*) ((int) &ch_RenderSectorId) = -1;
-	*(int*) ((int) &ch_PathGridSceneCache) = 0;
-	*(int*) ((int) &ch_RenderContextSceneCache) = 0;
+	ch_PathGridSceneCache = 0;
+	ch_RenderContextSceneCache = 0;
 }
 
 /* --- ch_Open.c --- */
@@ -7117,7 +7057,7 @@ int ch_Open(void)
 	ch_DeclareFunction(59, ch_Pause, 1, "", 1);
 	ch_DeclareFunction(52, ch_UsingGate, 1, "", 5);
 	memset(ch_Storage.ch_FadeInfo, 0, sizeof(ch_Storage.ch_FadeInfo));
-	(*(int*) &ch_PathGridMap) = ch_CreateMap(60.0f);
+	ch_PathGridMap = (void*) ch_CreateMap(60.0f);
 	return 1;
 }
 
@@ -7263,19 +7203,11 @@ char* ch_Action(char* e, int kind, ...)
 	if (kind == 0x33) {
 		i = -1;
 		if (t->unbekannt_034 != i && t->unbekannt_038 == i) {
-#ifdef NOASM
-			{
-				__declspec(dllimport) void __stdcall DebugBreak(void);
-
-				DebugBreak();
-			}
-#else
 			/* Debugger breakpoint on a failed pointer check; no registers used. Asm
 			 * because MSVC 6 has no breakpoint intrinsic. */
 			__asm {
 				int 3 ; breakpoint trap
 			}
-#endif
 		}
 		if (t->parameter == 0 && t->unbekannt_034 != i) {
 			goto drop;

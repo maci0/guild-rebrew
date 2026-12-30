@@ -1,78 +1,37 @@
 /* clang-format off */
 #include <stdlib.h>
 #include "Units/units_storage.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/ch_walk_path.h"
 /* clang-format on */
 
+/* Search fields in a 0x1c-byte supermap entry. */
 /* SIZE 0x1c */
-struct PATH_CELL_REF {
-	char pad0[0x1a];
-	unsigned short prev;
-};
-
-/* Bidirectional path search: seeds the start and goal nodes, then alternates
-   expansion steps (0x421ba0) until one side reaches the other's node. */
-/* SIZE 0x1c */
-typedef struct PathNode {
+typedef struct PF_NODE {
 	int terrain_type;
 	short search_generation;
-	short pad06;
+	short unbekannt_06;
 	float total_cost;
 	float travel_cost;
 	float heuristic_cost;
 	unsigned char flags;
-	unsigned char pad15;
+	unsigned char unbekannt_15;
 	unsigned short frontier_next;
 	unsigned short frontier_prev;
 	unsigned short path_parent;
-} PathNode;
+} PF_NODE;
 
-typedef struct PathGrid {
-	char pad00[0x20];
+typedef struct PF_GRID {
+	char unbekannt_00[0x20];
 	int width;
-	PathNode* nodes;
-} PathGrid;
+	PF_NODE* nodes;
+} PF_GRID;
 
-typedef struct PathNode_ExpandPathNode {
-	int type;
-	short mark;
-	short pad06;
-	float f;
-	float g;
-	float h;
-	unsigned char flags;
-	unsigned char pad15;
-	unsigned short f16;
-	unsigned short f18;
-	unsigned short parent;
-} PathNode_ExpandPathNode;
-
-typedef struct PathGrid_ExpandPathNode {
-	char pad00[0x24];
-	PathNode_ExpandPathNode* nodes;
-} PathGrid_ExpandPathNode;
-
-typedef struct {
-	char pad16[0x16];
-	unsigned short prev;
-	unsigned short pad18;
-	unsigned short next;
-} PATH_LINK_NODE;
-
-typedef struct {
-	char pad24[0x24];
-	PATH_LINK_NODE* table;
-} PATH_LINK_GRID;
-
-extern int ch_PathUseForwardSearch;
-
-extern unsigned short ch_PathGoalNode;
-extern unsigned short ch_PathMeetNode;
-extern float ch_PathHeuristicScale;
-unsigned short pf_EvalFlds(PathGrid_ExpandPathNode* grid, unsigned short node);
-unsigned short pf_DoFindPath(PathGrid* grid, int x, int y, int goal_x, int goal_y, int terrain_kind);
-unsigned short RunForwardPathSearch(PathGrid* grid, int x, int y, int goal_x, int goal_y, int terrain_kind);
-void pf_InvertPath(PATH_LINK_GRID* grid, unsigned int startIndex);
+unsigned short pf_EvalFlds(PF_GRID* grid, unsigned short node);
+unsigned short pf_DoFindPath(PF_GRID* grid, int x, int y, int goal_x, int goal_y, int terrain_kind);
+unsigned short pf_DoFindPathForward(PF_GRID* grid, int x, int y, int goal_x, int goal_y, int terrain_kind);
+/* Search callers pass a 16-bit index. The reversal body masks its stack slot. */
+void pf_InvertPath(PF_GRID* grid, unsigned int start_index);
 
 int ch_PathGridMask = 63;
 int ch_PathGridShift = 6;
@@ -104,41 +63,43 @@ float ch_PathHeuristicScale;
 /* ADDRESS: GOLDDE 0x00424f30 */
 unsigned short pf_FindPath(struct PF_PATH* path, char* map, int x0, int y0, int x1, int y1, int flags)
 {
-	unsigned short r;
-	unsigned short c;
+	PF_GRID* grid = (PF_GRID*) map;
+	unsigned short first_cell;
+	unsigned short cell;
 
-	if (map == 0 || x1 > *(int*) (map + 0x20) || y1 > *(int*) (map + 0x20) || x1 < 0 || y1 < 0) {
+	if (map == 0 || x1 > grid->width || y1 > grid->width || x1 < 0 || y1 < 0) {
 		return 0xffff;
 	}
 	path->n = 0;
 	if (ch_PathUseForwardSearch != 0) {
-		r = RunForwardPathSearch((PathGrid*) map, x0, y0, x1, y1, flags);
-		if (r != 0xffff) {
-			for (c = r; path->n < path->max && c != 0xffff; c = (*(struct PATH_CELL_REF**) (map + 0x24))[c].prev) {
-				path->cells[path->n * 2] = *(unsigned char*) &ch_PathGridMask & (unsigned char) c;
-				path->cells[path->n * 2 + 1] = (c >> *(unsigned short*) &ch_PathGridShift);
+		first_cell = pf_DoFindPathForward(grid, x0, y0, x1, y1, flags);
+		if (first_cell != 0xffff) {
+			for (cell = first_cell; path->n < path->max && cell != 0xffff; cell = grid->nodes[cell].path_parent) {
+				path->cells[path->n * 2] = *(unsigned char*) &ch_PathGridMask & (unsigned char) cell;
+				path->cells[path->n * 2 + 1] = (cell >> *(unsigned short*) &ch_PathGridShift);
 				path->n++;
 			}
 		}
 	}
 	else {
-		r = pf_DoFindPath((PathGrid*) map, x0, y0, x1, y1, flags);
-		if (r != 0xffff) {
-			for (c = r; path->n < path->max && c != 0xffff; c = (*(struct PATH_CELL_REF**) (map + 0x24))[c].prev) {
-				path->cells[path->n * 2] = *(unsigned char*) &ch_PathGridMask & (unsigned char) c;
-				path->cells[path->n * 2 + 1] = (c >> *(unsigned short*) &ch_PathGridShift);
+		first_cell = pf_DoFindPath(grid, x0, y0, x1, y1, flags);
+		if (first_cell != 0xffff) {
+			for (cell = first_cell; path->n < path->max && cell != 0xffff; cell = grid->nodes[cell].path_parent) {
+				path->cells[path->n * 2] = *(unsigned char*) &ch_PathGridMask & (unsigned char) cell;
+				path->cells[path->n * 2 + 1] = (cell >> *(unsigned short*) &ch_PathGridShift);
 				path->n++;
 			}
 		}
 	}
-	return r;
+	return first_cell;
 }
 
+/* Expand alternately from the start and goal until the frontiers meet. */
 /* ADDRESS: GOLDTL 0x004214c0 */
 /* ADDRESS: GOLDDETL 0x0041e390 */
 /* ADDRESS: GOLD 0x004250a0 */
 /* ADDRESS: GOLDDE 0x004250a0 */
-unsigned short pf_DoFindPath(PathGrid* grid, int x, int y, int goal_x, int goal_y, int terrain_kind)
+unsigned short pf_DoFindPath(PF_GRID* grid, int x, int y, int goal_x, int goal_y, int terrain_kind)
 {
 	int terrain_type_index;
 	int t;
@@ -202,24 +163,24 @@ unsigned short pf_DoFindPath(PathGrid* grid, int x, int y, int goal_x, int goal_
 	ch_PathGoalNode = ch_PathGoalCell;
 	path_WalkState.ch_PathForwardFlag = 4;
 	path_WalkState.ch_PathReverseFlag = 8;
-	node = pf_EvalFlds((PathGrid_ExpandPathNode*) grid, node);
+	node = pf_EvalFlds(grid, node);
 	if (node == 0xffff) {
 		return 0xffff;
 	}
 	while (1) {
 		if (node == ch_PathGoalCell) {
-			((void (*)(PathGrid*, unsigned short)) pf_InvertPath)(grid, node);
+			((void (*)(PF_GRID*, unsigned short)) pf_InvertPath)(grid, node);
 			return path_OriginNode;
 		}
 		if ((grid->nodes[node].flags & 0xc) == 0xc) {
-			((void (*)(PathGrid*, unsigned short)) pf_InvertPath)(grid, node);
+			((void (*)(PF_GRID*, unsigned short)) pf_InvertPath)(grid, node);
 			grid->nodes[node].path_parent = ch_PathMeetNode;
 			return path_OriginNode;
 		}
 		ch_PathGoalNode = path_OriginNode;
 		path_WalkState.ch_PathForwardFlag = 8;
 		path_WalkState.ch_PathReverseFlag = 4;
-		goal_node = pf_EvalFlds((PathGrid_ExpandPathNode*) grid, goal_node);
+		goal_node = pf_EvalFlds(grid, goal_node);
 		if (goal_node == 0xffff) {
 			return 0xffff;
 		}
@@ -227,7 +188,7 @@ unsigned short pf_DoFindPath(PathGrid* grid, int x, int y, int goal_x, int goal_
 			return path_OriginNode;
 		}
 		if ((grid->nodes[goal_node].flags & 0xc) == 0xc) {
-			((void (*)(PathGrid*, unsigned short)) pf_InvertPath)(grid, ch_PathMeetNode);
+			((void (*)(PF_GRID*, unsigned short)) pf_InvertPath)(grid, ch_PathMeetNode);
 			grid->nodes[ch_PathMeetNode].path_parent = goal_node;
 			return path_OriginNode;
 		}
@@ -235,7 +196,7 @@ unsigned short pf_DoFindPath(PathGrid* grid, int x, int y, int goal_x, int goal_
 		ch_PathGoalNode = ch_PathGoalCell;
 		path_WalkState.ch_PathForwardFlag = 4;
 		path_WalkState.ch_PathReverseFlag = 8;
-		node = pf_EvalFlds((PathGrid_ExpandPathNode*) grid, node);
+		node = pf_EvalFlds(grid, node);
 		if (node == 0xffff) {
 			return 0xffff;
 		}
@@ -246,7 +207,7 @@ unsigned short pf_DoFindPath(PathGrid* grid, int x, int y, int goal_x, int goal_
 /* ADDRESS: GOLDDETL 0x0041e760 */
 /* ADDRESS: GOLD 0x00425470 */
 /* ADDRESS: GOLDDE 0x00425470 */
-unsigned short RunForwardPathSearch(PathGrid* grid, int x, int y, int goal_x, int goal_y, int terrain_kind)
+unsigned short pf_DoFindPathForward(PF_GRID* grid, int x, int y, int goal_x, int goal_y, int terrain_kind)
 {
 	int grid_half_width;
 	int terrain_type_index;
@@ -309,14 +270,14 @@ unsigned short RunForwardPathSearch(PathGrid* grid, int x, int y, int goal_x, in
 	ch_PathGoalNode = ch_PathGoalCell;
 	path_WalkState.ch_PathForwardFlag = 4;
 	path_WalkState.ch_PathReverseFlag = 8;
-	node = pf_EvalFlds((PathGrid_ExpandPathNode*) grid, node);
+	node = pf_EvalFlds(grid, node);
 	while (node != 0xffff) {
 		if (node == ch_PathGoalCell) {
-			((void (*)(PathGrid*, unsigned short)) pf_InvertPath)(grid, node);
+			((void (*)(PF_GRID*, unsigned short)) pf_InvertPath)(grid, node);
 			return path_OriginNode;
 		}
 		if ((grid->nodes[node].flags & 0xc) == 0xc) {
-			((void (*)(PathGrid*, unsigned short)) pf_InvertPath)(grid, node);
+			((void (*)(PF_GRID*, unsigned short)) pf_InvertPath)(grid, node);
 			grid->nodes[node].path_parent = ch_PathMeetNode;
 			return path_OriginNode;
 		}
@@ -324,7 +285,7 @@ unsigned short RunForwardPathSearch(PathGrid* grid, int x, int y, int goal_x, in
 		ch_PathGoalNode = ch_PathGoalCell;
 		path_WalkState.ch_PathForwardFlag = 4;
 		path_WalkState.ch_PathReverseFlag = 8;
-		node = pf_EvalFlds((PathGrid_ExpandPathNode*) grid, node);
+		node = pf_EvalFlds(grid, node);
 	}
 	return 0xffff;
 }
@@ -332,104 +293,102 @@ unsigned short RunForwardPathSearch(PathGrid* grid, int x, int y, int goal_x, in
 /* ADDRESS: GOLDTL 0x00421ba0 */
 /* ADDRESS: GOLDDETL 0x0041ea70 */
 /* ADDRESS: GOLDDE 0x00425780 */
-unsigned short pf_EvalFlds(PathGrid_ExpandPathNode* grid, unsigned short node)
+unsigned short pf_EvalFlds(PF_GRID* grid, unsigned short node)
 {
-	PathNode_ExpandPathNode* p;
-	PathNode_ExpandPathNode* q;
-	PathNode_ExpandPathNode* r;
-	unsigned short idx;
+	PF_NODE* current;
+	PF_NODE* neighbor;
+	PF_NODE* frontier;
+	unsigned short neighbor_index;
 	unsigned short start;
 	unsigned short cursor;
-	float score;
-	float x;
-	float ng;
-	float* cost;
-	int i;
+	float total_cost;
+	float heuristic_cost;
+	float travel_cost;
+	float* terrain_cost;
+	int direction;
 	int shift;
 
 	start = node;
-	p = &grid->nodes[node];
-	node = p->f16;
-	p->flags = (p->flags & 0xfe) | 2;
+	current = &grid->nodes[node];
+	node = current->frontier_next;
+	current->flags = (current->flags & 0xfe) | 2;
 	if (node != 0xffff) {
-		grid->nodes[node].f18 = p->f18;
+		grid->nodes[node].frontier_prev = current->frontier_prev;
 	}
-	for (i = 0; i < 8; i++) {
-		idx = start + pf_ChkMapOffX[i & 7] + pf_ChkMapOffY[i & 7];
-		q = &grid->nodes[idx];
-		if (q->mark == path_WalkState.ch_PathSearchMark && (q->flags & path_WalkState.ch_PathReverseFlag) != 0) {
-			q->flags |= path_WalkState.ch_PathForwardFlag;
-			p->flags |= path_WalkState.ch_PathReverseFlag;
-			ch_PathMeetNode = idx;
+	for (direction = 0; direction < 8; direction++) {
+		neighbor_index = start + pf_ChkMapOffX[direction & 7] + pf_ChkMapOffY[direction & 7];
+		neighbor = &grid->nodes[neighbor_index];
+		if (neighbor->search_generation == path_WalkState.ch_PathSearchMark && (neighbor->flags & path_WalkState.ch_PathReverseFlag) != 0) {
+			neighbor->flags |= path_WalkState.ch_PathForwardFlag;
+			current->flags |= path_WalkState.ch_PathReverseFlag;
+			ch_PathMeetNode = neighbor_index;
 			return start;
 		}
-		cost = &path_WalkState.ch_PathCostTable[q->type];
-		ng = pf_DistCst[i] * *cost + p->g;
-		if (*cost >= 0.0) {
-			if (q->mark == path_WalkState.ch_PathSearchMark && !(ng < q->g)) {
+		terrain_cost = &path_WalkState.ch_PathCostTable[neighbor->terrain_type];
+		travel_cost = pf_DistCst[direction] * *terrain_cost + current->travel_cost;
+		if (*terrain_cost >= 0.0) {
+			if (neighbor->search_generation == path_WalkState.ch_PathSearchMark && !(travel_cost < neighbor->travel_cost)) {
 				continue;
 			}
-			if (q->mark == path_WalkState.ch_PathSearchMark && (q->flags & 1) != 0) {
-				x = q->h;
-				if (q->f18 != 0xffff) {
-					grid->nodes[q->f18].f16 = q->f16;
+			if (neighbor->search_generation == path_WalkState.ch_PathSearchMark && (neighbor->flags & 1) != 0) {
+				heuristic_cost = neighbor->heuristic_cost;
+				if (neighbor->frontier_prev != 0xffff) {
+					grid->nodes[neighbor->frontier_prev].frontier_next = neighbor->frontier_next;
 				}
 				else {
-					node = q->f16;
+					node = neighbor->frontier_next;
 				}
-				if (q->f16 != 0xffff) {
-					grid->nodes[q->f16].f18 = q->f18;
+				if (neighbor->frontier_next != 0xffff) {
+					grid->nodes[neighbor->frontier_next].frontier_prev = neighbor->frontier_prev;
 				}
 			}
 			else {
 				shift = ch_PathGridShift & 0xffff;
-				x = (float) (abs((ch_PathGoalNode >> shift) - (idx >> shift)) +
-							 abs((ch_PathGoalNode & ch_PathGridMask) - (idx & ch_PathGridMask))) *
+				heuristic_cost = (float) (abs((ch_PathGoalNode >> shift) - (neighbor_index >> shift)) +
+							 abs((ch_PathGoalNode & ch_PathGridMask) - (neighbor_index & ch_PathGridMask))) *
 					ch_PathHeuristicScale;
 			}
-			score = x + ng;
-			q->f = score;
-			q->g = ng;
-			q->h = x;
-			q->parent = start;
-			if (q->mark != path_WalkState.ch_PathSearchMark || (q->flags & 2) == 0) {
-				q->mark = path_WalkState.ch_PathSearchMark;
-				q->flags = (q->flags & 0xfd);
-				q->flags = ((q->flags & ~path_WalkState.ch_PathReverseFlag) | 1);
-				q->flags = (q->flags | path_WalkState.ch_PathForwardFlag);
+			total_cost = heuristic_cost + travel_cost;
+			neighbor->total_cost = total_cost;
+			neighbor->travel_cost = travel_cost;
+			neighbor->heuristic_cost = heuristic_cost;
+			neighbor->path_parent = start;
+			if (neighbor->search_generation != path_WalkState.ch_PathSearchMark || (neighbor->flags & 2) == 0) {
+				neighbor->search_generation = path_WalkState.ch_PathSearchMark;
+				neighbor->flags = (neighbor->flags & 0xfd);
+				neighbor->flags = ((neighbor->flags & ~path_WalkState.ch_PathReverseFlag) | 1);
+				neighbor->flags = (neighbor->flags | path_WalkState.ch_PathForwardFlag);
 				if (node == 0xffff) {
-					q->f18 = 0xffff;
-					q->f16 = 0xffff;
-					node = idx;
+					neighbor->frontier_prev = 0xffff;
+					neighbor->frontier_next = 0xffff;
+					node = neighbor_index;
 				}
 				else {
 					cursor = node;
-					while (grid->nodes[cursor].f16 != 0xffff) {
-						r = &grid->nodes[cursor];
-						if (score < r->f) {
-							q->f18 = r->f18;
-							q->f16 = cursor;
-							if (r->f18 != 0xffff) {
-								grid->nodes[r->f18].f16 = idx;
+					while (grid->nodes[cursor].frontier_next != 0xffff) {
+						frontier = &grid->nodes[cursor];
+						if (total_cost < frontier->total_cost) {
+							neighbor->frontier_prev = frontier->frontier_prev;
+							neighbor->frontier_next = cursor;
+							if (frontier->frontier_prev != 0xffff) {
+								grid->nodes[frontier->frontier_prev].frontier_next = neighbor_index;
 							}
 							else {
-								node = idx;
+								node = neighbor_index;
 							}
-							r->f18 = idx;
+							frontier->frontier_prev = neighbor_index;
 							break;
 						}
-						cursor = grid->nodes[cursor].f16;
+						cursor = grid->nodes[cursor].frontier_next;
 					}
-					if (((PathNode_ExpandPathNode*) (cursor * sizeof(PathNode_ExpandPathNode) + (int) grid->nodes))
-							->f16 == 0xffff) {
-						q->f18 = cursor;
-						q->f16 = 0xffff;
-						((PathNode_ExpandPathNode*) (cursor * sizeof(PathNode_ExpandPathNode) + (int) grid->nodes))
-							->f16 = idx;
+					if (((PF_NODE*) (cursor * sizeof(PF_NODE) + (int) grid->nodes))->frontier_next == 0xffff) {
+						neighbor->frontier_prev = cursor;
+						neighbor->frontier_next = 0xffff;
+						((PF_NODE*) (cursor * sizeof(PF_NODE) + (int) grid->nodes))->frontier_next = neighbor_index;
 					}
 				}
 			}
-			if (idx == ch_PathGoalNode) {
+			if (neighbor_index == ch_PathGoalNode) {
 				return node;
 			}
 		}
@@ -441,27 +400,27 @@ unsigned short pf_EvalFlds(PathGrid_ExpandPathNode* grid, unsigned short node)
 /* ADDRESS: GOLDDETL 0x0041ede0 */
 /* ADDRESS: GOLDDE 0x00425af0 */
 /* ADDRESS: GOLD 0x00425af0 */
-void pf_InvertPath(PATH_LINK_GRID* grid, unsigned int startIndex)
+void pf_InvertPath(PF_GRID* grid, unsigned int start_index)
 {
 	int v;
 	int tail;
 	int i;
 
-	if (grid->table[startIndex & 0xffff].next == 0xffff) {
+	if (grid->nodes[start_index & 0xffff].path_parent == 0xffff) {
 		return;
 	}
-	v = startIndex & 0xffff;
-	grid->table[startIndex & 0xffff].prev = 0xffff;
+	v = start_index & 0xffff;
+	grid->nodes[start_index & 0xffff].frontier_next = 0xffff;
 	if (v != 0xffff) {
 		do {
-			if (grid->table[v].next != 0xffff) {
-				grid->table[grid->table[v].next].prev = v;
-				tail = grid->table[v].next;
+			if (grid->nodes[v].path_parent != 0xffff) {
+				grid->nodes[grid->nodes[v].path_parent].frontier_next = v;
+				tail = grid->nodes[v].path_parent;
 			}
-			v = grid->table[v].next;
+			v = grid->nodes[v].path_parent;
 		} while (v != 0xffff);
 	}
-	for (i = tail; i != 0xffff; i = grid->table[i].prev) {
-		grid->table[i].next = grid->table[i].prev;
+	for (i = tail; i != 0xffff; i = grid->nodes[i].frontier_next) {
+		grid->nodes[i].path_parent = grid->nodes[i].frontier_next;
 	}
 }

@@ -38460,11 +38460,11 @@ updated_by = "verify"
 ["GOLD.0x00425470"]
 size = 779
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-29T11:53:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-30T04:57:21+00:00"
 file = "src/Develop/Units/pathfind/pathfind.c"
-name = "RunForwardPathSearch"
-symbol = "_RunForwardPathSearch"
+name = "pf_DoFindPathForward"
+symbol = "_pf_DoFindPathForward"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/path/path.c"
 similarity = 100.0
@@ -391620,12 +391620,12 @@ updated_by = "verify"
 ["GOLDDE.0x00425470"]
 size = 779
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-29T11:23:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-30T04:57:21+00:00"
 file = "src/Develop/Units/pathfind/pathfind.c"
-name = "RunForwardPathSearch"
+name = "pf_DoFindPathForward"
 kind = "FUNCTION"
-symbol = "_RunForwardPathSearch"
+symbol = "_pf_DoFindPathForward"
 moved_from = "src/Develop/Units/path/path.c"
 similarity = 100.0
 
@@ -563837,12 +563837,12 @@ updated_by = "verify"
 ["GOLDDETL.0x0041e760"]
 size = 779
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-29T09:30:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-30T04:57:21+00:00"
 file = "src/Develop/Units/pathfind/pathfind.c"
-name = "RunForwardPathSearch"
+name = "pf_DoFindPathForward"
 kind = "FUNCTION"
-symbol = "_RunForwardPathSearch"
+symbol = "_pf_DoFindPathForward"
 moved_from = "src/Develop/Units/path/path.c"
 similarity = 100.0
 
@@ -768208,12 +768208,12 @@ updated_by = "verify"
 ["GOLDTL.0x00421890"]
 size = 779
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-28T04:16:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-30T04:57:21+00:00"
 file = "src/Develop/Units/pathfind/pathfind.c"
-symbol = "_RunForwardPathSearch"
+symbol = "_pf_DoFindPathForward"
 kind = "FUNCTION"
-name = "RunForwardPathSearch"
+name = "pf_DoFindPathForward"
 moved_from = "src/Develop/Units/path/path.c"
 similarity = 100.0
 
@@ -1411746,20 +1411746,20 @@ source_hash = "f7569e74c70992fa90e5d3dab72ef431bd4e54f1a672e092cf177f821c661c0b"
 evidence = "The German GildeGold.exe body at 0x00425bc0 equals Gold 0x00425bc0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x425c58. The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change. Reviewed 2026-12-28 after the sample-bank move and rename. Fixed registers, alignment and all REP passes checked against the native sites and intact in the moved definition."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_CheckActionDependencies.GOLD]
-source_hash = "cc788f75983d097033555a330fc38000f39af44c7aa409226224fb07a0e67964"
-evidence = "Reviewed original GOLD 0x404860: three conditional bare INT3 debug traps at 0x404877, 0x404884, 0x40489b; existing C has the same three assertion branches. Bare INT3 is explicitly present in the native instruction stream and VC6 requires __asm { int 3 } for this debug instruction. No byte dump or added assembly; the native body and source are preserved. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00404877, 0x00404884, 0x0040489b remain in their assertion branches and the source assembly blocks are unchanged."
+source_hash = "1738eb00d50ba1b495f7419f0654fa106ed3823592258eca4d48749d6a5edfdb"
+evidence = "Native Europa1400Gold.exe executes bare INT3 (0xcc) at 0x00404877, 0x00404884 and 0x0040489b on the three action-link validation failures. Removing the unused DebugBreak fallback preserves the native in-body breakpoint; the pinned MSVC 6 compiler emits an external transfer for DebugBreak."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_CheckActionDependencies.GOLDTL]
-source_hash = "cc788f75983d097033555a330fc38000f39af44c7aa409226224fb07a0e67964"
-evidence = "Reviewed native GOLDTL 0x405180: three conditional bare INT3 debug traps at 0x405197, 0x4051a4 and 0x4051bb, inside the 68-byte body ending at RET 0x4051c3. The existing shared C definition has the same three assertion branches and exactly three __asm { int 3 } statements. Bare INT3 is present in the native instruction stream; on this VC6 target it supplies positive evidence of the original assembly debug instruction. No dump, padding, new source assembly, full-body byte verdict or layout/provider claim is introduced. Evidence: .scratch/goal108-assembly-provenance/tl-int3.asm.json; the existing GOLD receipt remains independent. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00405197, 0x004051a4, 0x004051bb remain in their assertion branches and the source assembly blocks are unchanged."
+source_hash = "1738eb00d50ba1b495f7419f0654fa106ed3823592258eca4d48749d6a5edfdb"
+evidence = "Native Europa1400Gold_TL.exe executes bare INT3 (0xcc) at 0x00405197, 0x004051a4 and 0x004051bb on the three action-link validation failures. Removing the unused DebugBreak fallback preserves the native in-body breakpoint; the pinned MSVC 6 compiler emits an external transfer for DebugBreak."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_CheckActionDependencies.GOLDDETL]
-source_hash = "cc788f75983d097033555a330fc38000f39af44c7aa409226224fb07a0e67964"
-evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: Reviewed native GOLDTL 0x405180: three conditional bare INT3 debug traps at 0x405197, 0x4051a4 and 0x4051bb, inside the 68-byte body ending at RET 0x4051c3. The existing shared C definition has the same three assertion branches and exactly three __asm { int 3 } statements. Bare INT3 is present in the native instruction stream; on this VC6 target it supplies positive evidence of the original assembly debug instruction. No dump, padding, new source assembly, full-body byte verdict or layout/provider claim is introduced. Evidence: .scratch/goal108-assembly-provenance/tl-int3.asm.json; the existing GOLD receipt remains independent. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x004045a7, 0x004045b4, 0x004045cb remain in their assertion branches and the source assembly blocks are unchanged."
+source_hash = "1738eb00d50ba1b495f7419f0654fa106ed3823592258eca4d48749d6a5edfdb"
+evidence = "Native GildeGold_TL.exe executes bare INT3 (0xcc) at 0x004045a7, 0x004045b4 and 0x004045cb on the three action-link validation failures. Removing the unused DebugBreak fallback preserves the native in-body breakpoint; the pinned MSVC 6 compiler emits an external transfer for DebugBreak."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_CheckActionDependencies.GOLDDE]
-source_hash = "cc788f75983d097033555a330fc38000f39af44c7aa409226224fb07a0e67964"
-evidence = "The German GildeGold.exe body at 0x00404860 equals Gold 0x00404860 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00404877, 0x00404884, 0x0040489b remain in their assertion branches and the source assembly blocks are unchanged."
+source_hash = "1738eb00d50ba1b495f7419f0654fa106ed3823592258eca4d48749d6a5edfdb"
+evidence = "Native GildeGold.exe executes bare INT3 (0xcc) at 0x00404877, 0x00404884 and 0x0040489b on the three action-link validation failures. Removing the unused DebugBreak fallback preserves the native in-body breakpoint; the pinned MSVC 6 compiler emits an external transfer for DebugBreak."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_WalkOnPathRC.GOLD]
 source_hash = "65e1bd0f4617316124d3ce89bee0220696fa02696559287d14bf5f56c7219359"
@@ -1411770,20 +1411770,20 @@ source_hash = "65e1bd0f4617316124d3ce89bee0220696fa02696559287d14bf5f56c7219359"
 evidence = "The German GildeGold.exe body at 0x00409bd0 equals Gold 0x00409bd0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00409d09 remain in their assertion branches and the source assembly blocks are unchanged."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_TrackEnemy.GOLD]
-source_hash = "58330633447c957bae465ce9900ab1e9f2c2f58918915ecde7bc3fda0793b69e"
-evidence = "The native Gold body has int3 after failed waypoint allocation. Kept the reviewed original instruction while integrating the surrounding C changes. Rechecked 2026-12-17 after the GOLDDETL rename, formatting and the Gold duplicate merges: no __asm instruction changed. Rehashed 2026-12-21 after a formatting-only change. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00408628 remain in their assertion branches and the source assembly blocks are unchanged."
+source_hash = "5e5f544e313d84d81cb37de452ca423f14a0c0373025c90f21762bf7981daec0"
+evidence = "Native Europa1400Gold.exe executes bare INT3 (0xcc) at 0x00408628 when waypoint allocation fails. Removing the unused DebugBreak fallback preserves the native in-body breakpoint; the pinned MSVC 6 compiler emits an external transfer for DebugBreak."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_TrackEnemy.GOLDDE]
-source_hash = "58330633447c957bae465ce9900ab1e9f2c2f58918915ecde7bc3fda0793b69e"
-evidence = "The German GildeGold.exe body at 0x00408490 equals Gold 0x00408490 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00408628 remain in their assertion branches and the source assembly blocks are unchanged."
+source_hash = "5e5f544e313d84d81cb37de452ca423f14a0c0373025c90f21762bf7981daec0"
+evidence = "Native GildeGold.exe executes bare INT3 (0xcc) at 0x00408628 when waypoint allocation fails. Removing the unused DebugBreak fallback preserves the native in-body breakpoint; the pinned MSVC 6 compiler emits an external transfer for DebugBreak."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_TrackEnemy.GOLDDETL]
 source_hash = "58330633447c957bae465ce9900ab1e9f2c2f58918915ecde7bc3fda0793b69e"
 evidence = "The native GOLDDETL body contains the breakpoint instruction int 3 (0xcc) at 0x408358, inside the function. No C statement of MSVC 6 emits it. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00408358 remain in their assertion branches and the source assembly blocks are unchanged."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_TrackEnemy.GOLDTL]
-source_hash = "58330633447c957bae465ce9900ab1e9f2c2f58918915ecde7bc3fda0793b69e"
-evidence = "The native GOLDTL body contains the breakpoint instruction int 3 (0xcc) at 0x409268, inside the function. No C statement of MSVC 6 emits it. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00409268 remain in their assertion branches and the source assembly blocks are unchanged."
+source_hash = "5e5f544e313d84d81cb37de452ca423f14a0c0373025c90f21762bf7981daec0"
+evidence = "Native Europa1400Gold_TL.exe executes bare INT3 (0xcc) at 0x00409268 when waypoint allocation fails. Removing the unused DebugBreak fallback preserves the native in-body breakpoint; the pinned MSVC 6 compiler emits an external transfer for DebugBreak."
 
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."
