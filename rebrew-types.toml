@@ -538,10 +538,10 @@ symbol = "D3_UNIVERSE_VIEW"
 size = 988
 native_size = 988
 extent = "allocation"
-evidence = "Native scene slot stride is 988 bytes with the occupied byte at 0x3d5. Scene cleanup uses the existing view without changing its layout."
+evidence = "Rechecked the existing native universe extent and unchanged D3_UNIVERSE_VIEW after removing duplicate declarations from client_lighting.h. The scene.c object comparison is unchanged."
 cflags = "/O2 /Gd"
 source_hash = "fc4fcb46d11971b1e0f0f04c31415703bad5dd444d7f52c085415675c01a29a0"
-headers_hash = "884515f931ade61613a6a850ac6708ffd2c817043dde44d7211c6e4bae1d4930"
+headers_hash = "92f1babe800bdc56f93009eceecff7a9c7de8cd14f7a08ae82e0bd8f0c987b65"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -1616,6 +1616,86 @@ binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
 [types."audio.sound_voice".GOLDDETL.offsets]
 
+
+[types."d3.shadow.texture_cache_slot".GOLDTL]
+file = "src/Develop/Units/d3/d3_shadow.c"
+symbol = "D3_SHADOW_TEX_CACHE_SLOT"
+size = 20
+native_size = 20
+extent = "stride"
+evidence = "Cache allocation at 0x00456530 reserves 20 bytes per slot. Lookup at 0x00456630 walks that stride. Assignment at 0x00456590 writes the texture, owner, tick, size and format."
+cflags = "/O2 /Gd"
+source_hash = "59fddc9673d479ec012341093e28e7063f8a9eb57095825549a84faf762f78d2"
+headers_hash = "f63b9b36c476ce2d155b6eb0cb16b5b0f08b46ab00b3239997de926f05007e55"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types."d3.shadow.texture_cache_slot".GOLDTL.offsets]
+textur = 0
+besitzer = 4
+zeitstempel = 8
+texturgroesse = 12
+format = 16
+
+[types."d3.shadow.texture_cache_slot".GOLD]
+file = "src/Develop/Units/d3/d3_shadow.c"
+symbol = "D3_SHADOW_TEX_CACHE_SLOT"
+size = 20
+native_size = 20
+extent = "stride"
+evidence = "Cache allocation at 0x0045ab50 reserves 20 bytes per slot. Lookup at 0x0045ac50 walks that stride. Assignment at 0x0045abb0 writes the texture, owner, tick, size and format."
+cflags = "/O2 /Gd"
+source_hash = "59fddc9673d479ec012341093e28e7063f8a9eb57095825549a84faf762f78d2"
+headers_hash = "f63b9b36c476ce2d155b6eb0cb16b5b0f08b46ab00b3239997de926f05007e55"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types."d3.shadow.texture_cache_slot".GOLD.offsets]
+textur = 0
+besitzer = 4
+zeitstempel = 8
+texturgroesse = 12
+format = 16
+
+[types."d3.shadow.texture_cache_slot".GOLDDE]
+file = "src/Develop/Units/d3/d3_shadow.c"
+symbol = "D3_SHADOW_TEX_CACHE_SLOT"
+size = 20
+native_size = 20
+extent = "stride"
+evidence = "Cache allocation at 0x0045ab60 reserves 20 bytes per slot. Lookup at 0x0045ac60 walks that stride. Assignment at 0x0045abc0 writes the texture, owner, tick, size and format."
+cflags = "/O2 /Gd"
+source_hash = "59fddc9673d479ec012341093e28e7063f8a9eb57095825549a84faf762f78d2"
+headers_hash = "f63b9b36c476ce2d155b6eb0cb16b5b0f08b46ab00b3239997de926f05007e55"
+context_hash = "e0d310fe796f00e27ec299ada7c0b5267822c71cb59c91e3ff2d8ba3dac5a4a2"
+binary_hash = "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074"
+
+[types."d3.shadow.texture_cache_slot".GOLDDE.offsets]
+textur = 0
+besitzer = 4
+zeitstempel = 8
+texturgroesse = 12
+format = 16
+
+[types."d3.shadow.texture_cache_slot".GOLDDETL]
+file = "src/Develop/Units/d3/d3_shadow.c"
+symbol = "D3_SHADOW_TEX_CACHE_SLOT"
+size = 20
+native_size = 20
+extent = "stride"
+evidence = "Cache allocation at 0x0044bcf0 reserves 20 bytes per slot. Lookup at 0x0044bdf0 walks that stride. Assignment at 0x0044bd50 writes the texture, owner, tick, size and format."
+cflags = "/O2 /Gd"
+source_hash = "59fddc9673d479ec012341093e28e7063f8a9eb57095825549a84faf762f78d2"
+headers_hash = "f63b9b36c476ce2d155b6eb0cb16b5b0f08b46ab00b3239997de926f05007e55"
+context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types."d3.shadow.texture_cache_slot".GOLDDETL.offsets]
+textur = 0
+besitzer = 4
+zeitstempel = 8
+texturgroesse = 12
+format = 16
 
 [types."d3.agi-material".GOLDTL]
 file = "src/Develop/Units/d3/d3_io_a.c"

@@ -18,52 +18,52 @@
 /* clang-format on */
 
 #if defined(REBREW_GOLD)
-typedef struct Item {
+typedef struct D3_FLICKER_COLOR {
 	char pad[0x40];
 	union {
 		unsigned int word;
 		unsigned char bytes[4];
 	} current, saved;
-} Item;
+} D3_FLICKER_COLOR;
 
-typedef struct Entry {
-	Item* item;
+typedef struct D3_FLICKER_CACHE_ENTRY {
+	D3_FLICKER_COLOR* item;
 	int reserved;
-} Entry;
+} D3_FLICKER_CACHE_ENTRY;
 
-typedef struct State {
+typedef struct D3_FLICKER_RENDER_STATE {
 	char pad[0x96d];
 	unsigned char flags;
-} State;
+} D3_FLICKER_RENDER_STATE;
 
-typedef struct Limit {
+typedef struct D3_FLICKER_VERTEX_LIMIT {
 	char pad[8];
 	int count;
-} Limit;
+} D3_FLICKER_VERTEX_LIMIT;
 
-typedef struct Owner {
+typedef struct D3_FLICKER_CACHE_OWNER {
 	char pad1[0x1cc];
-	Limit* limit;
+	D3_FLICKER_VERTEX_LIMIT* limit;
 	char pad2[0x1c];
-	State* state;
-} Owner;
+	D3_FLICKER_RENDER_STATE* state;
+} D3_FLICKER_CACHE_OWNER;
 
-typedef struct Node {
+typedef struct D3_FLICKER_CACHE_NODE {
 	int count;
-	Owner* owner;
-	struct Node* next;
-	Entry entries[1];
-} Node;
+	D3_FLICKER_CACHE_OWNER* owner;
+	struct D3_FLICKER_CACHE_NODE* next;
+	D3_FLICKER_CACHE_ENTRY entries[1];
+} D3_FLICKER_CACHE_NODE;
 
-typedef struct List {
+typedef struct D3_FLICKER_CACHE_LIST {
 	char pad[0x198];
-	Node* head;
-} List;
+	D3_FLICKER_CACHE_NODE* head;
+} D3_FLICKER_CACHE_LIST;
 
-typedef struct Context {
+typedef struct D3_FLICKER_CACHE_CONTEXT {
 	char pad[0x1e8];
-	List* list;
-} Context;
+	D3_FLICKER_CACHE_LIST* list;
+} D3_FLICKER_CACHE_CONTEXT;
 
 typedef struct D3_FLICKER_VERTEX {
 	char pad00[0x40];
@@ -192,7 +192,7 @@ extern unsigned char d3_HardwareRendering;
 void d3r_MakeMatrix(char* source, char* view, int flags, float* out);
 void d3r_Cam(char*, char*, float*, float*);
 int d3_EnumObjectsUniverseNoUserData(int, int, int, int);
-void ResetRandomLight(struct Context* context);
+void ResetRandomLight(D3_FLICKER_CACHE_CONTEXT* context);
 void AdvanceRandomLight();
 char* d3_GetActiveLOD(char* object);
 void d3r_CamNormal(char* o, char* ref, D3_LIGHT_VEC3* v, D3_LIGHT_VEC3* out);
@@ -362,14 +362,14 @@ void* d3_LightSortList;
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00451e70 */
 /* ADDRESS: GOLDDE 0x00451e80 */
-void ResetRandomLight(Context* context)
+void ResetRandomLight(D3_FLICKER_CACHE_CONTEXT* context)
 {
-	Node* node;
-	Owner* owner;
-	State* state;
-	Limit* limit;
-	Entry* entry;
-	Item* item;
+	D3_FLICKER_CACHE_NODE* node;
+	D3_FLICKER_CACHE_OWNER* owner;
+	D3_FLICKER_RENDER_STATE* state;
+	D3_FLICKER_VERTEX_LIMIT* limit;
+	D3_FLICKER_CACHE_ENTRY* entry;
+	D3_FLICKER_COLOR* item;
 	int count;
 	int left;
 
@@ -1390,7 +1390,7 @@ void d3l_Calc(unsigned char flag)
 
 /* ADDRESS: GOLDTL 0x00450a30 */
 /* ADDRESS: GOLDDETL 0x00446650 */
-void d3_InitLightBuffers(int nlist, int nactive)
+void d3_InitLightBuffers(int listCapacity, int activeCapacity)
 {
 	int i;
 
@@ -1398,12 +1398,12 @@ void d3_InitLightBuffers(int nlist, int nactive)
 	for (i = 0; i < 0x400; i++) {
 		d3l_ACosTable[i] = 1.0f - (float) acos(i * 0.0009765625f) * 0.63661975f;
 	}
-	d3_MaxActiveLights = nactive;
+	d3_MaxActiveLights = activeCapacity;
 	d3_LightBufferResetSlot = 0;
-	d3_ActiveLights = m_alloc(nactive * 12, "d3l:ActiveLights");
-	d3_MaxLightListCount = nlist;
+	d3_ActiveLights = m_alloc(activeCapacity * 12, "d3l:ActiveLights");
+	d3_MaxLightListCount = listCapacity;
 	d3_LightSortCount = 0;
-	d3_LightSortList = m_alloc(nlist * 12, "d3l:LightList");
+	d3_LightSortList = m_alloc(listCapacity * 12, "d3l:LightList");
 }
 
 /* ADDRESS: GOLDDETL 0x004466f0 */
@@ -1412,11 +1412,11 @@ void d3_ResetLightBuffers(void)
 	d3_LightSortCount = 0;
 	d3_MaxLightListCount = 0;
 	m_free_debug(d3_LightSortList);
-	(*(int*) &d3_LightSortList) = 0;
+	d3_LightSortList = 0;
 	d3_LightBufferResetSlot = 0;
 	d3_MaxActiveLights = 0;
 	m_free_debug(d3_ActiveLights);
-	(*(int*) &d3_ActiveLights) = 0;
+	d3_ActiveLights = 0;
 	d3_SceneRenderLock = 0;
 }
 
@@ -1490,7 +1490,9 @@ void d3_CollectSceneRenderLists(int ctx, unsigned char mask)
 /* ADDRESS: GOLDDETL 0x00446920 */
 char d3_ClassifySceneRenderNode(char* node, char* cam)
 {
-	if (*(int*) (node + 0x218) == 4) {
+	D3_OBJECT_VIEW_TL* object = (D3_OBJECT_VIEW_TL*) node;
+
+	if (object->flags2.s32 == 4) {
 		if (!(d3_UpdateSceneObjectLodAndBounds(node) & 0x40)) {
 			*(char**) (node + 0x1f0) = d3_VisibleObjectListHead;
 			d3_VisibleObjectListHead = node;
@@ -1500,25 +1502,25 @@ char d3_ClassifySceneRenderNode(char* node, char* cam)
 		d3_CulledObjectListHead = node;
 		return 1;
 	}
-	if (*(int*) (node + 0x218) == 8) {
-		if ((node[0x215] & 1) && *(float*) (node + 0x94) > 0.0f && d3_ShadowLightCount < 4) {
+	if (object->flags2.s32 == 8) {
+		if ((object->zusatz_flag.c & 1) && object->lightIntensity.f32 > 0.0f && d3_ShadowLightCount < 4) {
 			*(char**) (node + 0x1f0) = d3_ShadowLightListHead;
 			d3_ShadowLightListHead = node;
 			d3_ShadowLightCount++;
 		}
 		return 1;
 	}
-	if (*(int*) (node + 0x218) == 7) {
-		if (*(float*) (node + 0x94) > 0.0f && !(node[0x215] & 4)) {
-			d3_TransformDirectionToRef(node, cam, d3_UnitAxisVectors, node + 0x1d8);
+	if (object->flags2.s32 == 7) {
+		if (object->lightIntensity.f32 > 0.0f && !(object->zusatz_flag.c & 4)) {
+			d3_TransformDirectionToRef(node, cam, d3_UnitAxisVectors, (char*) &object->lightVectorX);
 			*(char**) (node + 0x1f0) = d3_DirectionalLightList;
 			d3_DirectionalLightList = node;
 			d3_DirLightCount++;
 		}
 		return 1;
 	}
-	if (*(float*) (node + 0x94) > 0.0f) {
-		d3r_Cam(node, cam, node + 0x4c, node + 0x1d8);
+	if (object->lightIntensity.f32 > 0.0f) {
+		d3r_Cam(node, cam, node + 0x4c, (char*) &object->lightVectorX);
 		*(char**) (node + 0x1f0) = d3_SceneLightListHead;
 		d3_SceneLightListHead = node;
 		d3_PointLightCount++;
