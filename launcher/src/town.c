@@ -362,6 +362,8 @@ typedef struct {
 	short picture; /* -1 for the sky */
 	short y;
 	int dirty;
+	Box shade_cells;
+	u32 shade_checked;
 } Slice;
 
 static Slice slice[SLICES];
@@ -369,7 +371,42 @@ static int slices;
 static int turn;  /* the next slice to refresh */
 static int fresh; /* slices that have the present light */
 static u8 shade[ART_CELLS_X * ART_CELLS_Y];
+static u32 shade_changed[ART_CELLS_X * ART_CELLS_Y];
+static u32 shade_revision;
 static float shaded_at;
+
+/* Include the neighboring samples read by the bilinear lookup. */
+static Box shade_region(int picture, int y, int tall)
+{
+	const ArtFrame* f = art_frame(picture);
+	int last = y + SLICE < tall ? y + SLICE - 1 : tall - 1;
+	float next = f->x + 16 + (float) f->w / sc.zoom;
+	float top = f->y + (float) y / sc.zoom;
+	float bottom = f->y + (float) last / sc.zoom;
+
+	return box_make(
+		(int) clampf((f->x + 16) / ART_CELL - 1, 0, ART_CELLS_X - 2),
+		(int) clampf(top / ART_CELL - 1, 0, ART_CELLS_Y - 2),
+		(int) clampf(next / ART_CELL + 3, 2, ART_CELLS_X),
+		(int) clampf(bottom / ART_CELL + 3, 2, ART_CELLS_Y)
+	);
+}
+
+static int shade_stale(const Slice* s)
+{
+	const Box* b = &s->shade_cells;
+	int x;
+	int y;
+
+	for (y = b->y0; y < b->y1; y++) {
+		for (x = b->x0; x < b->x1; x++) {
+			if (shade_changed[y * ART_CELLS_X + x] > s->shade_checked) {
+				return 1;
+			}
+		}
+	}
+	return 0;
+}
 
 static void add_slices(int picture, int tall)
 {
@@ -378,7 +415,12 @@ static void add_slices(int picture, int tall)
 	for (y = 0; y < tall && slices < SLICES; y += SLICE) {
 		slice[slices].picture = (short) picture;
 		slice[slices].y = (short) y;
-		slice[slices++].dirty = 1;
+		slice[slices].dirty = 1;
+		slice[slices].shade_checked = 0;
+		if (picture >= 0) {
+			slice[slices].shade_cells = shade_region(picture, y, tall);
+		}
+		slices++;
 	}
 }
 
@@ -407,15 +449,28 @@ static void cast_shade(float power)
 	int x;
 	int y;
 
+	if (++shade_revision == 0) {
+		memset(shade_changed, 0, sizeof(shade_changed));
+		shade_revision = 1;
+		for (x = 0; x < slices; x++) {
+			slice[x].dirty = 1;
+		}
+	}
 	for (y = 0; y < ART_CELLS_Y; y++) {
 		for (x = 0; x < ART_CELLS_X; x++) {
 			/* The pattern lies on the ground, so it is flatter near the horizon. */
 			float ux = (float) x * ART_CELL - sc.seconds * 15;
 			float uy = (float) y * ART_CELL + sc.seconds * 1.5f;
 			float v = noise2(ux / 300, uy / 150, 91) * 0.72f + noise2(ux / 115, uy / 62, 92) * 0.28f;
+			int at = y * ART_CELLS_X + x;
+			u8 next;
 
 			v = smooth(clampf((v - 0.44f) * 5.0f, 0, 1));
-			shade[y * ART_CELLS_X + x] = (u8) (255 * (1 - power * v));
+			next = (u8) (255 * (1 - power * v));
+			if (next != shade[at]) {
+				shade[at] = next;
+				shade_changed[at] = shade_revision;
+			}
 		}
 	}
 	shaded_at = sc.seconds;
@@ -514,7 +569,7 @@ static void set_lights(void)
 		if (sun > 0.05f && sc.moving) {
 			if (sc.seconds < shaded_at || sc.seconds > shaded_at + 0.2f || !art_shading) {
 				cast_shade(0.74f * sun);
-				changed = 1;
+				changed |= !art_shading;
 			}
 			art_shading = 1;
 		}
@@ -627,6 +682,10 @@ void town_light(int most)
 	for (i = 0; i < n; i++) {
 		Slice* s = slice + (turn + i) % slices;
 
+		if (art_shading && s->picture >= 0 && s->shade_checked != shade_revision) {
+			s->dirty = s->dirty || shade_stale(s);
+			s->shade_checked = shade_revision;
+		}
 		if (s->dirty) {
 			pending[count++] = s;
 		}
