@@ -871,20 +871,25 @@ static const u8 bayer[8][8] = {
 	{63, 31, 55, 23, 61, 29, 53, 21}
 };
 
-static u32 mix_dither(u32 a, u32 b, float t, int x, int y)
+static __m128i dither_colors(u32 a, u32 b)
+{
+	const __m128i zero = _mm_setzero_si128();
+	__m128i first = _mm_unpacklo_epi8(_mm_cvtsi32_si128((int) a), zero);
+	__m128i last = _mm_unpacklo_epi8(_mm_cvtsi32_si128((int) b), zero);
+
+	return _mm_unpacklo_epi16(first, last);
+}
+
+static u32 mix_dither(__m128i colors, float t, int x, int y)
 {
 	int k = (int) (t * 4096);
 	int noise = bayer[y & 7][x & 7] * 64;
-	int i;
-	u32 out = 0;
+	__m128i weights = _mm_set1_epi32((k << 16) | (4096 - k));
+	__m128i channels = _mm_madd_epi16(colors, weights);
 
-	for (i = 0; i < 32; i += 8) {
-		int p = (int) (a >> i & 255);
-		int q = (int) (b >> i & 255);
-
-		out |= (u32) ((p * 4096 + (q - p) * k + noise) >> 12) << i;
-	}
-	return out;
+	channels = _mm_srli_epi32(_mm_add_epi32(channels, _mm_set1_epi32(noise)), 12);
+	channels = _mm_packs_epi32(channels, channels);
+	return (u32) _mm_cvtsi128_si32(_mm_packus_epi16(channels, channels));
 }
 
 /* t of a pixel is linear in x and y, or the distance from the center. */
@@ -896,6 +901,7 @@ static void fill_gradient(Gfx* g, int radial, float ox, float oy, float ux, floa
 
 	if (cover(g, &b)) {
 		int w = b.x1 - b.x0;
+		__m128i colors = dither_colors(c0, c1);
 
 		for (y = b.y0; y < b.y1; y++) {
 			const float* row = g->cells + (y - b.y0) * w;
@@ -911,12 +917,14 @@ static void fill_gradient(Gfx* g, int radial, float ox, float oy, float ux, floa
 				if (v > 0.002f) {
 					float dx = (float) (b.x0 + x) + 0.5f - ox;
 					float t = radial ? (float) sqrt(dx * dx + dy * dy) * ux : dx * ux + dy * uy;
-					u32 s = mix_dither(c0, c1, clampf(t, 0, 1), b.x0 + x, y);
+					u32 s = mix_dither(colors, clampf(t, 0, 1), b.x0 + x, y);
 
 					if (g->alpha < 1) {
 						s = color_alpha(s, g->alpha);
 					}
-					d[x] = over(d[x], premultiply(s), v >= 0.998f ? 256 : (u32) (v * 256 + 0.5f));
+					d[x] = v >= 0.998f && s >> 24 == 255
+							   ? s
+							   : over(d[x], premultiply(s), v >= 0.998f ? 256 : (u32) (v * 256 + 0.5f));
 				}
 			}
 		}
@@ -1091,13 +1099,15 @@ void gfx_sky(Gfx* g, const float* y, const u32* color, int count, const Box* are
 		float at = ((float) j + 0.5f - g->m.f) / g->m.d;
 		int k = 0;
 		u32* d = g->im->px + j * g->im->w;
+		__m128i colors;
 
 		while (k + 2 < count && at > y[k + 1]) {
 			k++;
 		}
+		colors = dither_colors(color[k], color[k + 1]);
 		at = clampf((at - y[k]) / (y[k + 1] - y[k]), 0, 1);
 		for (i = b.x0; i < b.x1; i++) {
-			d[i] = mix_dither(color[k], color[k + 1], at, i, j);
+			d[i] = mix_dither(colors, at, i, j);
 		}
 	}
 }
