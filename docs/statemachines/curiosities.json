@@ -827,8 +827,8 @@
     "evidence": [
       "GOLDTL 0x0059c000",
       "lc_InitSlotInfo:33",
-      "d2_RunMetalProduktionDialog:117",
-      "d2_RunMetalProduktionDialog:146"
+      "d2_RunMetalProduktionDialog:113",
+      "d2_RunMetalProduktionDialog:142"
     ],
     "basis": "source"
   },

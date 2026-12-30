@@ -6687,7 +6687,7 @@ instruction, and edition differences.
 - A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - d2_RunDiebesgildeTrainierenDialog (GoldTL only, 0x005c7170) has the same loop without the owner check and also centers the form (d2_RunDiebesgildeTrainierenDialog:6-37).
 - d2_UpdateTrainingRows, not covered by this machine, maintains the rows and counters. Loop flags 0x677c7.
-- The clear loops reset only row_element values, not the item fields. d2_UpdateTrainingRows runs again at the top of the next pass and re-adds a counter for every item field that still holds a value (d2_UpdateTrainingRows:144-155), so the machine's return to clean lasts only while no item field is set.
+- The clear loops reset only row_element values, not the item fields. d2_UpdateTrainingRows runs again at the top of the next pass and re-adds a counter for every item field that still holds a value (d2_UpdateTrainingRows:140-151), so the machine's return to clean lasts only while no item field is set.
 
 ### [Divorce action](machines/ui/ui-d2-divorce-action.md)
 
@@ -8401,15 +8401,15 @@ instruction, and edition differences.
 ### [Training dialog unit row](machines/ui/ui-d2-training-row.md)
 
 - The removal path at d2_UpdateTrainingRows:29-42 does not destroy the row's item buttons and leaves their ids and Objekt ids in place. d2_ResetTrainingRows clears all fields without destroying elements.
-- A listed entity gets no row when all 32 rows are taken (d2_UpdateTrainingRows:116).
+- A listed entity gets no row when all 32 rows are taken (d2_UpdateTrainingRows:112).
 - The function returns 1 when any item button of any row has a nonzero value (see ui-d2-training-row-item-button).
 - d2_ResetTrainingRows: GOLD 0x005baf60, GOLDDE 0x005bae10, GOLDTL 0x005c69d0 and GOLDDETL 0x005a8c50. d2_UpdateTrainingRows: GOLD 0x005bafa0, GOLDDE 0x005bae50, GOLDTL 0x005c6a10 and GOLDDETL 0x005a8c90. The GOLD body of d2_UpdateTrainingRows (0x005bafa0) has the same control flow with the entity list at 0x7603a0, the health format at 0x62d034 and a window element stride of 0x3c4.
 
 ### [Training row item button](machines/ui/ui-d2-training-row-item-button.md)
 
 - The range update is d2_SetElementValue(button, 0, quantity, current value). The button is a d2_AddWindowField field (kind 0x41) with flags 10; d2_SetElementValue (GOLDTL 0x00472380, RELOC) takes the numeric branch (flag 2), stores min 0 at +0x1c, max quantity at +0x18 and the old value at +0x12c, and does not clamp: only flag 0x80 fields get the step and minimum adjustment. So the value stays as chosen even when quantity has dropped below it.
-- When a held type has no button and all six are taken, d2_UpdateTrainingRows:86 jumps to the value update with j == 6, which reads the button field one entry past the row's item array. This is what the RELOC body does.
-- Item types whose Objekt prototype kind byte is 9 never get a button (d2_UpdateTrainingRows:73).
+- When a held type has no button and all six are taken, d2_UpdateTrainingRows:82 jumps to the value update with j == 6, which reads the button field one entry past the row's item array. This is what the RELOC body does.
+- Item types whose Objekt prototype kind byte is 9 never get a button (d2_UpdateTrainingRows:?).
 
 ### [Tutorial chapter 1 focus lesson filter](machines/ui/ui-d2-tutorial-ch1-focus-filter.md)
 

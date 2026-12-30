@@ -248,7 +248,7 @@ Machine: [Method selection for one entity](machines/ai/ai-method-selection.md) �
 
 When assigning workers, product order lookup compares against a zero-initialized slot field, missing nonzero active orders and allowing duplicates.
 
-Machine: [Holzfaeller interior HUD](machines/ui/ui-d2-holzfaeller-interior-hud.md) · Evidence: `GOLDTL 0x0059c000`, `lc_InitSlotInfo:33`, `d2_RunMetalProduktionDialog:117`, `d2_RunMetalProduktionDialog:146` · Basis: byte-verified C source
+Machine: [Holzfaeller interior HUD](machines/ui/ui-d2-holzfaeller-interior-hud.md) · Evidence: `GOLDTL 0x0059c000`, `lc_InitSlotInfo:33`, `d2_RunMetalProduktionDialog:113`, `d2_RunMetalProduktionDialog:142` · Basis: byte-verified C source
 
 ### Last rumor reads past array
 

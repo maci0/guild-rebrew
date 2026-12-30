@@ -39,7 +39,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Free | refresh | `listed` | Row shown | Created in the second loop, after the row count for this call was taken. | `rows = 0` | `d2_SetForm` `d2_AddElementToWindow` `d2_CreateChildWindow` `d2_SetElementFont` `io_Text` `gm_MapEntityToCategorySlot` | `d2_UpdateTrainingRows:119` |
+| 0 | 0 Free | refresh | `listed` | Row shown | Created in the second loop, after the row count for this call was taken. | `rows = 0` | `d2_SetForm` `d2_AddElementToWindow` `d2_CreateChildWindow` `d2_SetElementFont` `io_Text` `gm_MapEntityToCategorySlot` | `d2_UpdateTrainingRows:115` |
 | 1 | Row shown | refresh | `!listed` | 0 Free | Portrait, row element and window are destroyed. The row was already counted for this call. | `rows = 1` | `d2_DestroyElement` | `d2_UpdateTrainingRows:29` |
 | 2 | Row shown | refresh |  | Row shown | Refresh the name, health and bars and sync the item buttons. | `rows = 1` | `io_Text` `d2_DrawSegmentedBar` `gm_ff_Objekt` `sim_GetPlayerHealthRatio` `d2_DestroyElement` `d2_SetForm` `d2_AddWindowField` `d2_GetControlValue` `d2_SetElementValue` `gm_fn_Objekt` `d2_AddDisplayCounter` | `d2_UpdateTrainingRows:59` |
 | 3 | Row shown | reset |  | 0 Free | All rows are cleared without destroying elements. | `rows = 0` |  | `d2_ResetTrainingRows:9` |
@@ -73,6 +73,6 @@ stateDiagram-v2
 ## Notes
 
 - The removal path at d2_UpdateTrainingRows:29-42 does not destroy the row's item buttons and leaves their ids and Objekt ids in place. d2_ResetTrainingRows clears all fields without destroying elements.
-- A listed entity gets no row when all 32 rows are taken (d2_UpdateTrainingRows:116).
+- A listed entity gets no row when all 32 rows are taken (d2_UpdateTrainingRows:112).
 - The function returns 1 when any item button of any row has a nonzero value (see ui-d2-training-row-item-button).
 - d2_ResetTrainingRows: GOLD 0x005baf60, GOLDDE 0x005bae10, GOLDTL 0x005c69d0 and GOLDDETL 0x005a8c50. d2_UpdateTrainingRows: GOLD 0x005bafa0, GOLDDE 0x005bae50, GOLDTL 0x005c6a10 and GOLDDETL 0x005a8c90. The GOLD body of d2_UpdateTrainingRows (0x005bafa0) has the same control flow with the entity list at 0x7603a0, the health format at 0x62d034 and a window element stride of 0x3c4.

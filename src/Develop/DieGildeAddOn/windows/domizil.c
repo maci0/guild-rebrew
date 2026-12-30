@@ -72,8 +72,8 @@ typedef struct {
 } MSG_d2_ShowCabinetSpyDialog;
 
 typedef struct {
-	int mask;
-	int b;
+	int maske_unten;
+	int maske_oben;
 } FAVOR_MASK_FILTER;
 
 #if defined(REBREW_GOLD)
@@ -135,11 +135,6 @@ typedef struct FORGE_BUILDING {
 } FORGE_BUILDING;
 
 #pragma pack(pop)
-typedef struct F8 {
-	int mask;
-	int b;
-} F8;
-
 struct msg {
 	char pad0[4];
 	unsigned char kind;
@@ -325,8 +320,8 @@ void d2_ShowCabinetSpyDialog(char* building)
 					m.when_c = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 					m.target = target;
 					m.target_copy = target;
-					filter.mask = 0x7b4c4a0;
-					filter.b = 0;
+					filter.maske_unten = 0x7b4c4a0;
+					filter.maske_oben = 0;
 					((int (*)(unsigned short*, int, FAVOR_MASK_FILTER, int, float, int*)) amt_SelectBuilding)(
 						(unsigned short*) &(
 							(ENTITY_RECORD_d2_ShowCabinetSpyDialog*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
@@ -375,7 +370,7 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 	int sel;
 	int pick;
 	int id;
-	FAVOR_MASK_FILTER f;
+	FAVOR_MASK_FILTER building_filter;
 
 	total = gm_CalcPersonWealth(gm_LocalPlayerSlot);
 	memset(&q, 0, sizeof(q));
@@ -492,14 +487,14 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 							}
 							else {
 								n = -1;
-								f.mask = 0x7b4c4a0;
-								f.b = 0;
+								building_filter.maske_unten = 0x7b4c4a0;
+								building_filter.maske_oben = 0;
 								((int (*)(unsigned short*, int, FAVOR_MASK_FILTER, int, float, int*))
 									 amt_SelectBuilding)(
 									(unsigned short*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) +
 													   (unsigned int) gm_LocalPlayerSlot * 0x21c),
 									0,
-									f,
+									building_filter,
 									0,
 									100.0f,
 									&n
@@ -552,7 +547,7 @@ void d2_RunSpyCabinetDialog(int building)
 	int i;
 	int n;
 	int cost;
-	F8 f;
+	FAVOR_MASK_FILTER building_filter;
 	char* linkedObject;
 
 	for (i = 0; i < 20; i++) {
@@ -649,13 +644,13 @@ void d2_RunSpyCabinetDialog(int building)
 						}
 						else {
 							tmp = -1;
-							f.mask = 0x7b4c4a0;
-							f.b = 0;
-							((int (*)(unsigned short*, int, F8, int, float, int*)) amt_SelectBuilding)(
+							building_filter.maske_unten = 0x7b4c4a0;
+							building_filter.maske_oben = 0;
+							((int (*)(unsigned short*, int, FAVOR_MASK_FILTER, int, float, int*)) amt_SelectBuilding)(
 								(unsigned short*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) +
 												   gm_LocalPlayerSlot * 0x21c),
 								0,
-								f,
+								building_filter,
 								0,
 								100.0f,
 								&tmp
@@ -700,7 +695,7 @@ void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 	int price;
 	char* sel;
 	ENTITY_TABLE_ENTRY* rec;
-	F8 f;
+	FAVOR_MASK_FILTER building_filter;
 	char* gebaeude;
 
 	gebaeude = (char*) gebaeudeArg;
@@ -802,15 +797,15 @@ void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 						}
 						else {
 							int tmp = -1;
-							f.mask = 0x7b4c4a0;
-							f.b = 0;
-							((int (*)(KABINETT_ENTITY_SLOT* p, int kind, F8 f, int c, float r, int* out))
+							building_filter.maske_unten = 0x7b4c4a0;
+							building_filter.maske_oben = 0;
+							((int (*)(KABINETT_ENTITY_SLOT* p, int kind, FAVOR_MASK_FILTER f, int c, float r, int* out))
 								 amt_SelectBuilding)(
 								&(
 									(KABINETT_ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 								)[gm_LocalPlayerSlot],
 								0,
-								f,
+								building_filter,
 								0,
 								100.0f,
 								&tmp
