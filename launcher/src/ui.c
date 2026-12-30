@@ -1105,9 +1105,14 @@ static void buttons(Gfx* g, u32 c, int shadow)
 
 static void draw_top(Gfx* g)
 {
-	Matrix keep = g->m;
-	u32 other = color_mix(HEX(0xfff3da), HEX(0x0a0f24), scene_ink());
+	Matrix keep;
+	u32 other;
 
+	if ((float) g->clip.x1 <= 1000 * g->zoom || (float) g->clip.y0 >= 56 * g->zoom) {
+		return;
+	}
+	keep = g->m;
+	other = color_mix(HEX(0xfff3da), HEX(0x0a0f24), scene_ink());
 	/* A thin edge in the opposite tone keeps the letters apart from clouds. */
 	gfx_translate(g, 0.5f, 0.8f);
 	buttons(g, color_alpha(other, 0.5f), 1);
@@ -1291,6 +1296,10 @@ void ui_paint(Image* frame)
 		Gfx g;
 		Gfx s;
 		Compose c;
+		/* The steady seal, shadows and ribbons fit within these bounds. */
+		int seal_visible =
+			u.intro >= 0 || u.shake > 0 ||
+			((float) part[i].x0 < 712 * z && (float) part[i].x1 > 496 * z && (float) part[i].y1 > 496 * z);
 
 		gfx_begin(&s, &u.stage, z);
 		s.clip = box_cut(part[i], box_make(0, 0, u.stage.w, u.stage.h));
@@ -1307,7 +1316,7 @@ void ui_paint(Image* frame)
 		if (open > 0) {
 			charter_roll(&g, edge_y, 5 + 15 * open);
 		}
-		if (u.intro < 0 || u.intro > POUR) {
+		if (seal_visible && (u.intro < 0 || u.intro > POUR)) {
 			Matrix keep = g.m;
 
 			gfx_translate(&g, (float) ox / z, (float) oy / z);
