@@ -7,6 +7,7 @@
  *   probe clock              advances the town clock with 10-microsecond steps
  *   probe weather            weather checksums as individual scene inputs change
  *   probe sail               ship checksums as the coat of arms changes at a fixed time
+ *   probe present            previous image stays intact during the first land pass
  *   probe frames COUNT HOUR [SEASON]  CPU time for animated 1200 by 720 frames
  *
  * The linker sends the calls of the text functions through __wrap_ versions, which note where text stands. */
@@ -354,28 +355,79 @@ static u32 checksum(const Image* frame)
 	return pixels;
 }
 
-static int frames(int count, float hour, int season)
+static int open_frame(Image* frame, float hour, int season)
 {
-	Image frame = {0, 0, 0};
 	u32 size;
 	u8* fonts = load("res/fonts.bin", &size);
 	u8* town;
-	clock_t start;
-	double seconds;
-	int i;
 
 	ui_init();
-	if (count < 1 || season < SPRING || season > WINTER || !text_load(fonts, size) || !image_new(&frame, 1200, 720)) {
-		return 2;
+	if (!text_load(fonts, size) || !image_new(frame, 1200, 720)) {
+		return 0;
 	}
 	town = load("res/town.bin", &size);
 	if (!art_open(town, size) || !ui_zoom(1)) {
-		return 2;
+		return 0;
 	}
 	ui.motion = 1;
 	ui.hour = hour;
 	ui.season = season;
 	set_games(1);
+	return 1;
+}
+
+static Image previous;
+static u32 expected;
+static int copies;
+
+static void check_first_pass(Job job, void* data, int count)
+{
+	if (checksum(&previous) != expected) {
+		exit(1);
+	}
+	gfx_each(job, data, count);
+	if (checksum(&previous) != expected) {
+		exit(1);
+	}
+	copies++;
+}
+
+static int present(void)
+{
+	static const int steps[5] = {1, 54, 120, 1, 1};
+	int i;
+
+	if (!open_frame(&previous, 14, WINTER)) {
+		return 2;
+	}
+	ui_paint(&previous);
+	scene_first_pass = check_first_pass;
+	/* Falling sky, opening charter, then partial redraws. */
+	for (i = 0; i < 5; i++) {
+		int ticks = steps[i];
+
+		expected = checksum(&previous);
+		while (ticks--) {
+			ui_tick(0.1f);
+		}
+		ui_paint(&previous);
+		if (copies != i + 1 || checksum(&previous) == expected) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
+static int frames(int count, float hour, int season)
+{
+	Image frame = {0, 0, 0};
+	clock_t start;
+	double seconds;
+	int i;
+
+	if (count < 1 || season < SPRING || season > WINTER || !open_frame(&frame, hour, season)) {
+		return 2;
+	}
 	settle(&frame);
 	start = clock();
 	for (i = 0; i < count; i++) {
@@ -505,14 +557,17 @@ int main(int argc, char** argv)
 	else if (!strcmp(what, "sail")) {
 		return sail();
 	}
+	else if (!strcmp(what, "present")) {
+		return present();
+	}
 	else if (!strcmp(what, "frames") && (argc == 4 || argc == 5)) {
 		return frames(atoi(argv[2]), (float) atof(argv[3]), argc == 5 ? atoi(argv[4]) : SUMMER);
 	}
 	else {
 		fprintf(
 			stderr,
-			"usage: probe layout | blend | jpeg FILE 0|1 | sound | clock | weather | sail | frames COUNT HOUR "
-			"[SEASON]\n"
+			"usage: probe layout | blend | jpeg FILE 0|1 | sound | clock | weather | sail | present | frames COUNT "
+			"HOUR [SEASON]\n"
 		);
 		return 2;
 	}

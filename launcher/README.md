@@ -30,9 +30,9 @@ uv run --no-project --with pytest --with pillow pytest launcher/tests/test_porta
 GUILD_ORIGINALS=original uv run --no-project --with unicorn --with capstone --with pytest pytest launcher/tests/test_fixes.py
 ```
 
-Run `"Guild Launcher.exe" --benchmark 4 > timing.txt` from a terminal to measure 300 animated 1200×720 frames in the winter town, using up to four render threads. The benchmark ignores mouse and keyboard input. It reports draw time, GDI blit and flush time, and the final frame checksum. Throughput excludes message handling and display refresh.
+Run `"Guild Launcher.exe" --benchmark 4 > timing.txt` from a terminal to measure 300 animated 1200×720 frames in the winter town, using up to four render threads. The benchmark ignores mouse and keyboard input. It reports total frame time, the time within it spent on GDI blits and flushes, and the final frame checksum. Throughput excludes message handling and display refresh.
 
-Use `"Guild Launcher.exe" --uncapped` to run the animated foreground window without the normal frame delay. Background windows and reduced-motion mode still use normal pacing.
+Use `"Guild Launcher.exe" --uncapped` to run the animated foreground window without the normal frame delay. With multiple render threads, this mode and the benchmark copy the last picture to the window while workers start the next one. Background windows and reduced-motion mode still use normal pacing.
 
 ## Files and credits
 

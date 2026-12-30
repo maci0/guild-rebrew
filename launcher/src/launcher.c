@@ -39,6 +39,9 @@ static struct {
 	DWORD touched; /* the last time the player did something */
 	DWORD took;    /* milliseconds for a picture, on average */
 	int measuring;
+	int pending;
+	int submitted;
+	double blit;
 } app;
 
 /* Threads that share the drawing. */
@@ -78,11 +81,14 @@ static DWORD WINAPI worker(void* unused)
 	}
 }
 
-static void share(Job job, void* data, int count)
-{
-	int n = count - 1 < pool.workers ? count - 1 : pool.workers;
+static void present(void);
 
-	if (count < 2) {
+static void dispatch(Job job, void* data, int count, int first)
+{
+	int jobs = first ? count : count - 1;
+	int n = jobs < pool.workers ? jobs : pool.workers;
+
+	if (n < 1) {
 		if (count == 1) {
 			job(data, 0);
 		}
@@ -94,8 +100,21 @@ static void share(Job job, void* data, int count)
 	pool.next = 0;
 	pool.busy = n;
 	ReleaseSemaphore(pool.go, n, 0);
+	if (first) {
+		present();
+	}
 	work();
 	WaitForSingleObject(pool.done, INFINITE);
+}
+
+static void share(Job job, void* data, int count)
+{
+	dispatch(job, data, count, 0);
+}
+
+static void share_first(Job job, void* data, int count)
+{
+	dispatch(job, data, count, 1);
 }
 
 static void pool_open(int limit)
@@ -121,6 +140,7 @@ static void pool_open(int limit)
 	}
 	if (pool.workers) {
 		gfx_pool = share;
+		scene_first_pass = share_first;
 	}
 }
 
@@ -265,6 +285,34 @@ static BOOL show(void)
 	ok = BitBlt(dc, 0, 0, app.frame.w, app.frame.h, app.memory, 0, 0, SRCCOPY);
 	ReleaseDC(app.window, dc);
 	return ok;
+}
+
+/* The window thread blits the last picture as workers start the next. Finish all GDI reads
+ * before the next frame reuses the bitmap. */
+static void present(void)
+{
+	LARGE_INTEGER start;
+	LARGE_INTEGER end;
+	BOOL ok;
+
+	if (!app.pending) {
+		return;
+	}
+	app.pending = 0;
+	if (app.measuring) {
+		QueryPerformanceCounter(&start);
+	}
+	ok = show();
+	if (!GdiFlush()) {
+		ok = FALSE;
+	}
+	if (app.measuring) {
+		QueryPerformanceCounter(&end);
+		app.blit += (double) (end.QuadPart - start.QuadPart);
+		if (ok) {
+			app.submitted++;
+		}
+	}
 }
 
 /* What the calendar and the clock say. */
@@ -636,6 +684,10 @@ static LRESULT CALLBACK handle(HWND window, UINT message, WPARAM w, LPARAM l)
 						  (message >= WM_KEYFIRST && message <= WM_KEYLAST) || message == WM_MOUSELEAVE)) {
 		return 0;
 	}
+	/* A message may replace the bitmap, open a dialog or close the window. */
+	if (!app.measuring) {
+		present();
+	}
 	switch (message) {
 	case WM_PAINT:
 		BeginPaint(window, &paint);
@@ -779,11 +831,16 @@ static int make_window(void)
 	return app.window != 0;
 }
 
-static void draw_frame(float seconds, DWORD now)
+static void draw_frame(float seconds, DWORD now, int fast)
 {
 	if (ui_tick(seconds) || ui.motion || ui_stale()) {
 		ui_paint(&app.frame);
-		show();
+		if (fast && pool.workers) {
+			app.pending = 1;
+		}
+		else {
+			show();
+		}
 		app.took = (app.took * 7 + timeGetTime() - now + 4) / 8;
 	}
 }
@@ -858,11 +915,12 @@ static int run(int uncapped)
 				frame_at = now;
 				was_fast = 1;
 				last = tick;
-				draw_frame(seconds, tick);
+				draw_frame(seconds, tick, 1);
 				continue;
 			}
 		}
 		was_fast = 0;
+		present();
 		if (!hidden) {
 			/* Input arrives more often than pictures are due. */
 			DWORD due = last + pace();
@@ -872,7 +930,7 @@ static int run(int uncapped)
 				float seconds = (float) (now - last) / 1000;
 
 				last = now;
-				draw_frame(seconds, now);
+				draw_frame(seconds, now, 0);
 				due = last + pace();
 				now = timeGetTime();
 			}
@@ -901,10 +959,8 @@ static int benchmark(void)
 	};
 	LARGE_INTEGER frequency;
 	LARGE_INTEGER start;
-	LARGE_INTEGER drawn;
-	LARGE_INTEGER blitted;
-	double draw = 0;
-	double present = 0;
+	LARGE_INTEGER end;
+	double elapsed = 0;
 	u32 pixels = 2166136261u;
 	int i;
 
@@ -920,31 +976,41 @@ static int benchmark(void)
 			}
 			DispatchMessageA(&message);
 		}
+		if (i == 0) {
+			if (app.submitted != WARMUP) {
+				return 2;
+			}
+			app.blit = 0;
+			app.submitted = 0;
+		}
 		QueryPerformanceCounter(&start);
 		ui_tick(1.0f / 60);
 		ui_paint(&app.frame);
-		QueryPerformanceCounter(&drawn);
-		if (!show() || !GdiFlush()) {
-			return 2;
+		app.pending = 1;
+		/* Drain both batches so every timed frame includes its presentation. */
+		if (!pool.workers || i == -1 || i == FRAMES - 1) {
+			present();
 		}
-		QueryPerformanceCounter(&blitted);
+		QueryPerformanceCounter(&end);
 		if (i >= 0) {
-			draw += (double) (drawn.QuadPart - start.QuadPart);
-			present += (double) (blitted.QuadPart - drawn.QuadPart);
+			elapsed += (double) (end.QuadPart - start.QuadPart);
 		}
+	}
+	if (app.submitted != FRAMES) {
+		return 2;
 	}
 	for (i = 0; i < app.frame.w * app.frame.h; i++) {
 		pixels = (pixels ^ app.frame.px[i]) * 16777619u;
 	}
 	printf(
-		"%d x %d, %d render thread(s), %d frames: %.2f us draw, %.2f us blit, %.2f frames/s, pixels %08lx\n",
+		"%d x %d, %d render thread(s), %d frames: %.2f us total (includes %.2f us blit), %.2f frames/s, pixels %08lx\n",
 		app.frame.w,
 		app.frame.h,
 		pool.workers + 1,
 		FRAMES,
-		draw * 1e6 / ((double) frequency.QuadPart * FRAMES),
-		present * 1e6 / ((double) frequency.QuadPart * FRAMES),
-		(double) frequency.QuadPart * FRAMES / (draw + present),
+		elapsed * 1e6 / ((double) frequency.QuadPart * FRAMES),
+		app.blit * 1e6 / ((double) frequency.QuadPart * FRAMES),
+		(double) frequency.QuadPart * FRAMES / elapsed,
 		(unsigned long) pixels
 	);
 	return 0;

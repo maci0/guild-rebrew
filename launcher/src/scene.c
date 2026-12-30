@@ -217,6 +217,8 @@ static void draw_band(void* data, int i)
 	}
 }
 
+void (*scene_first_pass)(Job job, void* data, int count) = gfx_each;
+
 static void pass(
 	const Gfx* g,
 	const Arms* arms,
@@ -240,7 +242,10 @@ static void pass(
 	if (p.low > p.top && g->clip.x1 > g->clip.x0) {
 		jobs += (p.low - p.top + p.band - 1) / p.band;
 	}
-	if (jobs) {
+	if (ship) {
+		scene_first_pass(draw_band, &p, jobs);
+	}
+	else if (jobs) {
 		gfx_each(draw_band, &p, jobs);
 	}
 }

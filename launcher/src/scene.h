@@ -37,6 +37,8 @@ const Image* scene_card(int flat, float hour);
 #define SCENE_MARGIN 14
 /* Moves the town on. The layers shift against each other as `mouse` moves. */
 void scene_step(float step, const Point* mouse);
+/* The first land jobs draw into the stage while the previous window image is still intact. */
+extern void (*scene_first_pass)(Job job, void* data, int count);
 /* Draw the town inside the clip. Set first for the first clip of each frame. Keep the image between frames. */
 void scene_live(Gfx* g, const Arms* arms, int first);
 /* What lies under a point of the window. */

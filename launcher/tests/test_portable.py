@@ -64,6 +64,10 @@ def test_subframe_steps_advance_the_town_clock(probe: Path) -> None:
     run(probe, "clock")
 
 
+def test_previous_frame_survives_the_first_land_pass(probe: Path) -> None:
+    run(probe, "present")
+
+
 def test_winter_night_aurora_stays_in_bounds(probe: Path) -> None:
     run(probe, "frames", "2", "23", "3")
 
