@@ -59,6 +59,9 @@ static struct {
 	int front;
 	float wave_due; /* seconds the waves have to catch up */
 	unsigned char stirred[POOL_H];
+	int water_bounds_dirty;
+	int water_left[POOL_H];
+	int water_right[POOL_H];
 	/* Fireworks. */
 	float show;
 	float show_age;
@@ -612,21 +615,82 @@ int fx_over_alive(void)
 static u8 curtain[256];
 static u16 cell[4096]; /* column of the pool for each pixel */
 
+static int pixel_at_cell(int width, int value)
+{
+	int left = 0;
+	int right = width;
+
+	while (left < right) {
+		int middle = left + (right - left) / 2;
+
+		if (cell[middle < 4096 ? middle : 4095] < value) {
+			left = middle + 1;
+		}
+		else {
+			right = middle;
+		}
+	}
+	return left;
+}
+
+/* Any nonzero input to the slope calculation can disturb these four cells. */
+static int water_disturbed(const float* row, int x)
+{
+	__m128i left = _mm_loadu_si128((const __m128i*) (row + x - 1));
+	__m128i right = _mm_loadu_si128((const __m128i*) (row + x + 1));
+	__m128i above = _mm_loadu_si128((const __m128i*) (row + x - POOL_W));
+	__m128i below = _mm_loadu_si128((const __m128i*) (row + x + POOL_W));
+	__m128i bits = _mm_or_si128(_mm_or_si128(left, right), _mm_or_si128(above, below));
+
+	return _mm_movemask_epi8(_mm_cmpeq_epi32(_mm_and_si128(bits, _mm_set1_epi32(0x7fffffff)), _mm_setzero_si128())) !=
+		   0xffff;
+}
+
+static void water_bounds(int width)
+{
+	int y;
+
+	for (y = 1; y < POOL_H - 1; y++) {
+		int first = 1;
+		int last = POOL_W - 1;
+
+		if (fx.stirred[y]) {
+			const float* row = fx.pool[fx.front][y];
+
+			while (first < last && !water_disturbed(row, first)) {
+				first += 4;
+			}
+			while (last > first && !water_disturbed(row, last - 4)) {
+				last -= 4;
+			}
+			fx.water_left[y] = pixel_at_cell(width, first);
+			fx.water_right[y] = pixel_at_cell(width, last);
+		}
+	}
+	fx.water_bounds_dirty = 0;
+}
+
 void fx_ready(int width)
 {
 	static float zoom;
+	static int last_width;
 	int i;
 
 	sparks_ready();
-	if (zoom == sc.zoom) {
+	if (zoom == sc.zoom && width == last_width) {
+		if (fx.water_bounds_dirty) {
+			water_bounds(width);
+		}
 		return;
 	}
 	zoom = sc.zoom;
+	last_width = width;
 	for (i = 0; i < width && i < 4096; i++) {
 		int c = (int) ((float) i / zoom / 3) + 1;
 
 		cell[i] = (u16) (c > POOL_W - 2 ? POOL_W - 2 : c);
 	}
+	water_bounds(width);
 	for (i = 0; i < 256; i++) {
 		float t = (float) i / 255;
 
@@ -660,6 +724,7 @@ void fx_touch(float x, float y, float force)
 		}
 		fx.stirred[cy + j] = 1;
 	}
+	fx.water_bounds_dirty = 1;
 }
 
 void fx_splash(float x, float y)
@@ -729,6 +794,7 @@ static void move_water(void)
 	}
 	memcpy(fx.stirred, next, sizeof(next));
 	fx.front = !fx.front;
+	fx.water_bounds_dirty = 1;
 }
 
 static u32 mean(u32 a, u32 b)
@@ -857,6 +923,33 @@ static void calm_water(u32* out, const u32* const* rows, int count, u32 deep, in
 	}
 }
 
+static int calm_span(
+	u32* out,
+	const u32* const* source,
+	int first,
+	int last,
+	int shift,
+	u32 deep,
+	int tint,
+	u32 shine,
+	int crest
+)
+{
+	int count = last > first ? (last - first) & ~3 : 0;
+
+	if (count) {
+		const u32* rows[4];
+		int sx = first + shift;
+
+		rows[0] = source[0] + sx;
+		rows[1] = source[1] + sx + 1;
+		rows[2] = source[2] + sx - 1;
+		rows[3] = source[3] + sx;
+		calm_water(out + first, rows, count, deep, tint, shine, crest);
+	}
+	return first + count;
+}
+
 void fx_water(Gfx* g)
 {
 	const Image* im = g->im;
@@ -897,8 +990,14 @@ void fx_water(Gfx* g)
 		u32 tgg;
 		u32 keep = 256 - (u32) tint;
 		int lowest = top - 1;
-		int calm_start = g->clip.x1;
-		int calm_end = g->clip.x1;
+		int first = 1 - shift > g->clip.x0 ? 1 - shift : g->clip.x0;
+		int last = w - 1 - shift < g->clip.x1 ? w - 1 - shift : g->clip.x1;
+		int left_end;
+		int right_start = g->clip.x1;
+		int right_end = right_start;
+		int skip_start;
+		int skip_end;
+		const u32* source[4];
 
 		cy = cy > POOL_H - 2 ? POOL_H - 2 : cy;
 		live = fx.stirred[cy];
@@ -910,23 +1009,25 @@ void fx_water(Gfx* g)
 		a1 = (from + apart < 0 ? 0 : from + apart > lowest ? lowest : from + apart) * w;
 		a2 = (from + 2 * apart < 0 ? 0 : from + 2 * apart > lowest ? lowest : from + 2 * apart) * w;
 		a3 = (from + 3 * apart < 0 ? 0 : from + 3 * apart > lowest ? lowest : from + 3 * apart) * w;
-		if (!live) {
-			int first = 1 - shift > g->clip.x0 ? 1 - shift : g->clip.x0;
-			int last = w - 1 - shift < g->clip.x1 ? w - 1 - shift : g->clip.x1;
+		source[0] = im->px + a0;
+		source[1] = im->px + a1;
+		source[2] = im->px + a2;
+		source[3] = im->px + a3;
+		if (live) {
+			int left = fx.water_left[cy] < last ? fx.water_left[cy] : last;
 
-			if (last - first >= 4) {
-				int sx = first + shift;
-				const u32* rows[4];
-
-				calm_start = first;
-				calm_end = first + ((last - first) & ~3);
-				rows[0] = im->px + a0 + sx;
-				rows[1] = im->px + a1 + sx + 1;
-				rows[2] = im->px + a2 + sx - 1;
-				rows[3] = im->px + a3 + sx;
-				calm_water(o + first, rows, calm_end - first, deep, tint, shine, band);
-			}
+			left_end = calm_span(o, source, first, left, shift, deep, tint, shine, band);
+			right_start = fx.water_right[cy] > first ? fx.water_right[cy] : first;
+			right_end = calm_span(o, source, right_start, last, shift, deep, tint, shine, band);
 		}
+		else {
+			left_end = calm_span(o, source, first, last, shift, deep, tint, shine, band);
+		}
+		if (right_end == right_start) {
+			right_start = g->clip.x1;
+		}
+		skip_start = left_end > first ? first : right_start;
+		skip_end = left_end > first ? left_end : right_end;
 		for (x = g->clip.x0; x < g->clip.x1; x++) {
 			int sx;
 			int light = band;
@@ -934,8 +1035,10 @@ void fx_water(Gfx* g)
 			u32 rb;
 			u32 gg;
 
-			if (x == calm_start) {
-				x = calm_end - 1;
+			if (x == skip_start) {
+				x = skip_end - 1;
+				skip_start = right_start;
+				skip_end = right_end;
 				continue;
 			}
 			sx = x + shift;
