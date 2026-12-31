@@ -207,6 +207,18 @@ def status_figures(targets: dict[str, Any], date: str) -> dict[str, str]:
             ],
         )
     return {
+        "code-accounting-badge.svg": figures.progress_badge(
+            "Code accounted",
+            sum(target["accounted_text_bytes"] for target in targets.values()),
+            sum(target["total_text_bytes"] for target in targets.values()),
+            102,
+        ),
+        "c-function-matches-badge.svg": figures.progress_badge(
+            "C functions matched",
+            sum(matched.values()),
+            sum(target["functions"]["total"] for target in targets.values()),
+            132,
+        ),
         "reconstruction-status.svg": figures.metrics(
             EDITIONS,
             {

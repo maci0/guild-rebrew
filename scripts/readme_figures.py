@@ -245,6 +245,22 @@ def table(
     return body, end
 
 
+def progress_badge(label: str, count: int, total: int, label_width: int) -> str:
+    value = f"{100 * count / total:.2f}%" if total else "n/a"
+    width = label_width + 62
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="20" '
+        f'role="img" aria-label="{escape(label)} {value}">\n'
+        f'  <rect width="{width}" height="20" rx="3" fill="{GROUND}"/>\n'
+        f'  <path d="M{label_width} 0h59q3 0 3 3v14q0 3-3 3h-59z" fill="{GOLD}"/>\n'
+        '  <g font-family="Verdana, sans-serif" font-size="11" text-anchor="middle">\n'
+        f'    <text x="{label_width / 2:g}" y="14" fill="{INK}">{escape(label)}</text>\n'
+        f'    <text x="{label_width + 31}" y="14" fill="{GROUND}">{value}</text>\n'
+        "  </g>\n"
+        "</svg>\n"
+    )
+
+
 def metrics(
     editions: Mapping[str, Edition],
     cells: Mapping[str, tuple[tuple[int, int], tuple[int, int], tuple[int, int]]],

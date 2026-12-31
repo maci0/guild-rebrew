@@ -15,7 +15,7 @@ Code/file figures: [README](../README.md#status). Next: [TODO.md](TODO.md).
 
 ## Refresh & dashboard
 
-[scripts/refresh_readme_status.py](../scripts/refresh_readme_status.py) + [scripts/readme_figures.py](../scripts/readme_figures.py) update figures (need refs + raw builds); [scripts/gen_decompilati_report.py](../scripts/gen_decompilati_report.py) turns the committed reconstruction-status figure into a six-binary `report.json`, uploaded from `main` by [decompilati-report.yml](../.github/workflows/decompilati-report.yml). Pre-push hook auto-runs and blocks stale figures:
+[scripts/refresh_readme_status.py](../scripts/refresh_readme_status.py) refreshes the README badges and figures using the reference and raw build files. The pre-push hook checks for stale figures. [decompilati-report.yml](../.github/workflows/decompilati-report.yml) uploads a separate six-binary report for the [external project page](https://decompilati.onl/projects/europa-1400-the-guild).
 
 ```sh
 uv run --frozen python scripts/refresh_readme_status.py

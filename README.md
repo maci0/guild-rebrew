@@ -2,8 +2,8 @@
 
 # guild-rebrew
 
-[![Decompiled](https://decompilati.onl/badge/europa-1400-the-guild.svg)](https://decompilati.onl/projects/europa-1400-the-guild)
-[![Matching](https://decompilati.onl/badge/europa-1400-the-guild/matching.svg)](https://decompilati.onl/projects/europa-1400-the-guild)
+[![Code accounted](docs/assets/code-accounting-badge.svg)](docs/status.md)
+[![C functions matched](docs/assets/c-function-matches-badge.svg)](docs/status.md)
 
 C89 source reconstruction of **Europa 1400: The Guild** (2002) Gold Edition 2.06, rebuilt with MSVC 6.0: learn a trade, run workshops, marry well, and bribe, sue and scheme into town offices. All six programs build from [one C89 tree](src/README.md) and stock SDK/CRT libs, without postlink patches or copied bytes ([goal.md](goal.md), [German targets](docs/de/README.md)).
 
