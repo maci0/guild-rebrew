@@ -7255,21 +7255,23 @@ int cm_ExAllocClientSpieler(CM_ALLOC_CLIENT_SPIELER_CMD* cmd, char* result)
 		return 1;
 	}
 	off = entity * 0x21c;
-	cm_LastEntityId = *(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + off + 4);
+	cm_LastEntityId = ((ENTITY_SLOT*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + off))->entity_id.s32;
 	strncpy(((char*) spiel_ActorSlots.gm_EntitySlotTable) + off + 0x30, cmd->name, sizeof(cmd->name));
 	entry = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((((char*) spiel_ActorSlots.gm_EntitySlotTable) + off));
 	if (entry != 0) {
-		entry->family_id = *(unsigned short*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + off + 0x50);
+		entry->family_id = ((ENTITY_SLOT*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + off))->max_hp.u16;
 		strncpy(entry->family_name, cmd->family_name, sizeof(entry->family_name));
 		strncpy(((char*) spiel_ActorSlots.gm_EntitySlotTable) + off + 0x40, cmd->family_name, sizeof(cmd->family_name));
-		r2 = (char*) gm_LookupEntityRecordById(*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + off + 0x60));
+		r2 = (char*) gm_LookupEntityRecordById(
+			((ENTITY_SLOT*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + off))->mother_entity_id
+		);
 		if (r2 != 0) {
 			strncpy(r2 + 0x40, cmd->family_name, sizeof(cmd->family_name));
 		}
 		entry->camera_pitch_fraction.f32 = -1.0f;
 	}
-	*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + off + 0x54) = cmd->random_seed;
-	*(unsigned char*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + off + 0xc) = cmd->body.u8;
+	((ENTITY_SLOT*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + off))->f_54 = cmd->random_seed;
+	((ENTITY_SLOT*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + off))->side.u8 = cmd->body.u8;
 	if (result != (char*) 0) {
 		result[0] = 1;
 		result[1] = 1;
