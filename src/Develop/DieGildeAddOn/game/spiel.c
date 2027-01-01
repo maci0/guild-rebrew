@@ -11088,6 +11088,7 @@ int gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
 
 #pragma intrinsic(memcpy, memset, strlen, strcpy)
 #if defined(REBREW_SERVER)
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern const float gm_InitialTraitRanges[];
 /* ADDRESS: SERVERDE 0x10016f60 */
 unsigned short gm_AllocSpieler(
@@ -11625,12 +11626,12 @@ unsigned short gm_AllocSpieler(
 	if (father[2] == 6 || father[2] == 7 || father[2] == 5) {
 		*(unsigned short*) (slot + 0x50) = *(unsigned short*) (father + 0x50);
 		slot[0x58] = (char) (father[0x58] + 1);
-		*(int*) (slot + 0x54) = *(int*) (father + 0x54);
+		((ENTITY_SLOT*) slot)->wappen = ((ENTITY_SLOT*) father)->wappen;
 	}
 	else {
 		*(unsigned short*) (slot + 0x50) = *(unsigned short*) (mother + 0x50);
 		slot[0x58] = (char) (mother[0x58] + 1);
-		*(int*) (slot + 0x54) = *(int*) (mother + 0x54);
+		((ENTITY_SLOT*) slot)->wappen = ((ENTITY_SLOT*) mother)->wappen;
 	}
 	*(int*) (slot + 0x1c) = 0x447a0000; /* 1000.0f */
 	*(float*) (slot + 0x14) = (float) ((gm_RandomQuadratic() * 7.0f + 30.0f) * gm_ChildBaselineDecayWeight +
