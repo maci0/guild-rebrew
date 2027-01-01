@@ -7689,7 +7689,7 @@ void cmb_ActConquerField(int* orderRecord)
 	char* info;
 	ENTITY_SLOT* ent = 0;
 	char* obj;
-	BUILDING_RECORD* mode;
+	ENTITY_SLOT* mode;
 	unsigned char lod;
 
 	ent = 0;
@@ -7717,7 +7717,7 @@ void cmb_ActConquerField(int* orderRecord)
 			cut_combat_Globals.d3_CombatFlagObjects[cut_CombatUnitCount] =
 				(char*) d3_CreateObject(0, position, rotation, "");
 			d3t_StartAnimation(obj, "sonstiges/anim_FLUCHTFLAGGE.baf", 1);
-			mode = (BUILDING_RECORD*) ent->home_building.ip;
+			mode = (ENTITY_SLOT*) ent->home_building.ip;
 			if (mode != 0 && ((ENTITY_SLOT*) mode)->wappen != 0 &&
 				(*((char*) mode + 2) == 5 || *((char*) mode + 2) == 6 || *((char*) mode + 2) == 7)) {
 				lod = *(unsigned char*) &((ENTITY_SLOT*) mode)->wappen + 0x67;
