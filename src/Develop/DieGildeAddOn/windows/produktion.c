@@ -10365,7 +10365,7 @@ void d2_ShowWirtshausDialog(void)
 	d2_SetForm(windowId, 1);
 	d2_SetOverlayAnimation(0, 0);
 	io_Text((char*) (0x1874));
-	if ((gm_RandomFloat01() < *(float*) (player_profile_or_second_offer_item + 0x5c)) &&
+	if ((gm_RandomFloat01() < ((ENTITY_TABLE_ENTRY*) player_profile_or_second_offer_item)->dice_partner_chance) &&
 		((*&(*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4))) > 0xb) &&
 		(wealth_offer_item_or_dice_option >= 10000)) {
 		d2_SetForm(windowId, 2);
@@ -10374,16 +10374,16 @@ void d2_ShowWirtshausDialog(void)
 		rules_item_id = d2_GetWindowListItem(windowId, 3, io_Text((char*) (0x1877)));
 		accept_offer_item_id = d2_GetWindowListItem(windowId, 3, io_Text((char*) (0x1878)));
 		decline_offer_item_id = d2_GetWindowListItem(windowId, 3, io_Text((char*) (0x1879)));
-		*(float*) (player_profile_or_second_offer_item + 0x5c) =
-			*(float*) (player_profile_or_second_offer_item + 0x5c) * 0.66f - 0.1f;
+		((ENTITY_TABLE_ENTRY*) player_profile_or_second_offer_item)->dice_partner_chance =
+			((ENTITY_TABLE_ENTRY*) player_profile_or_second_offer_item)->dice_partner_chance * 0.66f - 0.1f;
 	}
 	else {
 		d2_SetForm(windowId, 2);
 		io_Text((char*) (0x1875));
 		offer_declined_or_refresh_needed = 1;
 		if ((*&(*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4))) > 0xb) {
-			*(float*) (player_profile_or_second_offer_item + 0x5c) =
-				*(float*) (player_profile_or_second_offer_item + 0x5c) * 0.66f - 0.02f;
+			((ENTITY_TABLE_ENTRY*) player_profile_or_second_offer_item)->dice_partner_chance =
+				((ENTITY_TABLE_ENTRY*) player_profile_or_second_offer_item)->dice_partner_chance * 0.66f - 0.02f;
 		}
 	}
 	(*&d2_MouseInputTables.d2_DialogButtonAction) = -1;
@@ -10820,7 +10820,7 @@ void d2_ShowWirtshausDialog(void)
 	d2_SetForm(windowId, 1);
 	d2_SetOverlayAnimation(0, 0);
 	io_Text((char*) (0x1874));
-	if ((gm_RandomFloat01() < *(float*) (player_profile_or_second_offer_item + 0x5c)) &&
+	if ((gm_RandomFloat01() < ((ENTITY_TABLE_ENTRY*) player_profile_or_second_offer_item)->dice_partner_chance) &&
 		((*&(*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4))) > 0xb) &&
 		(wealth_offer_item_or_dice_option >= 10000)) {
 		d2_SetForm(windowId, 2);
@@ -10829,16 +10829,16 @@ void d2_ShowWirtshausDialog(void)
 		rules_item_id = d2_GetWindowListItem(windowId, 3, io_Text((char*) (0x1877)));
 		accept_offer_item_id = d2_GetWindowListItem(windowId, 3, io_Text((char*) (0x1878)));
 		decline_offer_item_id = d2_GetWindowListItem(windowId, 3, io_Text((char*) (0x1879)));
-		*(float*) (player_profile_or_second_offer_item + 0x5c) =
-			*(float*) (player_profile_or_second_offer_item + 0x5c) * 0.66f - 0.1f;
+		((ENTITY_TABLE_ENTRY*) player_profile_or_second_offer_item)->dice_partner_chance =
+			((ENTITY_TABLE_ENTRY*) player_profile_or_second_offer_item)->dice_partner_chance * 0.66f - 0.1f;
 	}
 	else {
 		d2_SetForm(windowId, 2);
 		io_Text((char*) (0x1875));
 		offer_declined = 1;
 		if ((*&(*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4))) > 0xb) {
-			*(float*) (player_profile_or_second_offer_item + 0x5c) =
-				*(float*) (player_profile_or_second_offer_item + 0x5c) * 0.66f - 0.02f;
+			((ENTITY_TABLE_ENTRY*) player_profile_or_second_offer_item)->dice_partner_chance =
+				((ENTITY_TABLE_ENTRY*) player_profile_or_second_offer_item)->dice_partner_chance * 0.66f - 0.02f;
 		}
 	}
 	(*&d2_MouseInputTables.d2_DialogButtonAction) = -1;
