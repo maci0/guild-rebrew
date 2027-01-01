@@ -115,7 +115,7 @@
     "d2_DispatchTutorialInput"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunCompareDialog:83"
+   "src": "d2_RunCompareDialog:85"
   }
  ],
  "notes": [

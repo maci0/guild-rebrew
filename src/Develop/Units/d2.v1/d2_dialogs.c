@@ -8568,7 +8568,7 @@ typedef struct {
 /* SIZE 0x21c */
 typedef struct {
 	char pad0[0x54];
-	int f54;
+	int wappen;
 	char pad58[0x1c4];
 } DLG_68_House;
 
@@ -8630,7 +8630,7 @@ void d2_RunPlayerRankingDialog(void)
 		h = d2_AddElementToWindow(
 			0x28,
 			(count <= 4 ? 0x50 : 0x3a) * i + (count <= 4 ? 0x14 : 2),
-			((DLG_68_House*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[list[i].id].f54,
+			((DLG_68_House*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[list[i].id].wappen,
 			d2_CurrentWindowId
 		);
 		(*&((D2_CONTROL_TL*) d2_GuiElementTable)[h].value_05c) = 1;
@@ -8645,7 +8645,7 @@ void d2_RunPlayerRankingDialog(void)
 			0x12c,
 			0x56
 		);
-		v = MIN(MAX(((DLG_68_House*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[list[i].id].f54 - 0x59a, 0), 7);
+		v = MIN(MAX(((DLG_68_House*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[list[i].id].wappen - 0x59a, 0), 7);
 		h = d2_AddWindowValueGauge(
 			0x5a,
 			(count <= 4 ? 0x50 : 0x3a) * i + (count <= 4 ? 0x14 : 2) + 7,
@@ -8716,7 +8716,7 @@ typedef struct {
 /* SIZE 0x21c */
 typedef struct {
 	char pad0[0x54];
-	int f54;
+	int wappen;
 	char pad58[0x1c4];
 } D2_COMPARE_HOUSE;
 
@@ -8779,7 +8779,7 @@ void d2_RunCompareDialog(void)
 		h = d2_AddElementToWindow(
 			0x28,
 			(count <= 4 ? 0x50 : 0x3a) * i + (count <= 4 ? 0x14 : 2),
-			((D2_COMPARE_HOUSE*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[list[i].id].f54,
+			((D2_COMPARE_HOUSE*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[list[i].id].wappen,
 			d2_CurrentWindowId
 		);
 		((D2_COMPARE_SLOT*) d2_GuiElementTable)[h].shown = 1;
@@ -8794,11 +8794,13 @@ void d2_RunCompareDialog(void)
 			0x12c,
 			0x56
 		);
-		v = ((((((D2_COMPARE_HOUSE*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[list[i].id].f54 - 0x59a) > 0)
-				  ? (((D2_COMPARE_HOUSE*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[list[i].id].f54 - 0x59a)
+		v = ((((((D2_COMPARE_HOUSE*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[list[i].id].wappen - 0x59a) > 0)
+				  ? (((D2_COMPARE_HOUSE*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[list[i].id].wappen - 0x59a)
 				  : 0) < 7)
-				? (((((D2_COMPARE_HOUSE*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[list[i].id].f54 - 0x59a) > 0)
-					   ? (((D2_COMPARE_HOUSE*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[list[i].id].f54 - 0x59a)
+				? (((((D2_COMPARE_HOUSE*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[list[i].id].wappen - 0x59a) >
+					0)
+					   ? (((D2_COMPARE_HOUSE*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[list[i].id].wappen -
+						  0x59a)
 					   : 0)
 				: 7;
 		h = d2_AddWindowValueGauge(
