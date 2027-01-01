@@ -7720,7 +7720,7 @@ void cmb_ActConquerField(int* orderRecord)
 			mode = (BUILDING_RECORD*) ent->home_building.ip;
 			if (mode != 0 && ((ENTITY_SLOT*) mode)->wappen != 0 &&
 				(*((char*) mode + 2) == 5 || *((char*) mode + 2) == 6 || *((char*) mode + 2) == 7)) {
-				lod = mode->f_54 + 0x67;
+				lod = *(unsigned char*) &((ENTITY_SLOT*) mode)->wappen + 0x67;
 			}
 			else {
 				lod = 0;
