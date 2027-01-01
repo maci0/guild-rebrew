@@ -7186,7 +7186,8 @@ int cm_ExAllocClientSpieler(int cmd, char* result)
 	strncpy(spiel_ActorSlots.gm_EntitySlotTable + off + 0x30, (char*) cmd + 0x25, 0x10);
 	entry = gm_GetEntityTableEntry(spiel_ActorSlots.gm_EntitySlotTable + off);
 	if (entry != 0) {
-		*(unsigned short*) entry = *(unsigned short*) (spiel_ActorSlots.gm_EntitySlotTable + off + 0x50);
+		((ENTITY_TABLE_ENTRY*) entry)->family_id =
+			*(unsigned short*) (spiel_ActorSlots.gm_EntitySlotTable + off + 0x50);
 		strncpy(((ENTITY_TABLE_ENTRY*) entry)->family_name, (char*) cmd + 0x35, 0x10);
 		strncpy(spiel_ActorSlots.gm_EntitySlotTable + off + 0x40, (char*) cmd + 0x35, 0x10);
 		r2 = (char*) gm_LookupEntityRecordById(*(int*) (spiel_ActorSlots.gm_EntitySlotTable + off + 0x60));
