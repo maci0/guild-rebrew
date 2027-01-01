@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-conquer-flag.json`](../../data/engine3d/d3-con
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Scene objects](map-engine3d-objects.md)
 
-In battles a flag point is a scene object named in an order record. cmb_ActConquerField keeps its flag model in step with the unit holding the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the holder's home building colours; a point without holder loses its flag.
+In battles a flag point is a scene object named in an order record. cmb_ActConquerField keeps its flag model in step with the unit holding the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the holding party's crest colours; a point without holder loses its flag.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-conquer-flag)
 
@@ -42,7 +42,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | update | `!active` | same state | An unused order record is ignored. |  |  | `0x004d87f0` |
 | 1 | Flag standing | update | `has_unit && same_owner` | Flag standing | The same unit still holds the point. The status banner text 0x11b8 with the unit's name is shown again, but the flag model is kept. |  | `d3_FindObject` `gm_LookupEntityRecordIn32SlotTable` `io_sprintf` `d2_ShowStatusBanner` | `0x004d885e` |
-| 2 | any state | update | `has_unit` | Flag standing | A new unit took the point. The old flag is destroyed and a new one is raised at the point, textured by the holder's home building when that is of type 5, 6 or 7. The player sees a banner naming the unit. | `flags_made++` | `d3_FindObject` `gm_LookupEntityRecordIn32SlotTable` `io_sprintf` `d2_ShowStatusBanner` `d3_KillObject` `d3r_World` `d3_CreateObject` `d3t_StartAnimation` `d3_SelectTextureSet` | `0x004d88c7` |
+| 2 | any state | update | `has_unit` | Flag standing | A new unit took the point. The old flag is destroyed and a new one is raised at the point, textured from the holding party's wappen when that actor slot is kind 5, 6 or 7. The player sees a banner naming the unit. | `flags_made++` | `d3_FindObject` `gm_LookupEntityRecordIn32SlotTable` `io_sprintf` `d2_ShowStatusBanner` `d3_KillObject` `d3r_World` `d3_CreateObject` `d3t_StartAnimation` `d3_SelectTextureSet` | `0x004d88c7` |
 | 3 | Flag standing | update |  | No flag | The point is no longer held by anyone, so its flag is removed. |  | `d3_KillObject` | `0x004d899c` |
 | 4 | No flag | update |  | No flag | Nobody holds the point, so it still shows no flag. |  |  | `0x004d89a6` |
 

@@ -5,7 +5,7 @@
   "parent": "map-engine3d-objects",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "In battles a flag point is a scene object named in an order record. cmb_ActConquerField keeps its flag model in step with the unit holding the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the holder's home building colours; a point without holder loses its flag.",
+  "summary": "In battles a flag point is a scene object named in an order record. cmb_ActConquerField keeps its flag model in step with the unit holding the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the holding party's crest colours; a point without holder loses its flag.",
   "sources": [
     {
       "function": "cmb_ActConquerField",
@@ -108,7 +108,7 @@
         "d3t_StartAnimation",
         "d3_SelectTextureSet"
       ],
-      "doc": "A new unit took the point. The old flag is destroyed and a new one is raised at the point, textured by the holder's home building when that is of type 5, 6 or 7. The player sees a banner naming the unit.",
+      "doc": "A new unit took the point. The old flag is destroyed and a new one is raised at the point, textured from the holding party's wappen when that actor slot is kind 5, 6 or 7. The player sees a banner naming the unit.",
       "src": "0x004d88c7"
     },
     {
