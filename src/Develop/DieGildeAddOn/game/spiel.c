@@ -4035,7 +4035,7 @@ char* gm_AllocObjekt(int parent_id, int type, int amount)
 			}
 			if (owner_entity != NULL && ((ENTITY_SLOT*) owner_entity)->wappen != 0 &&
 				(owner_entity[2] == 5 || owner_entity[2] == 6 || owner_entity[2] == 7)) {
-				lod = (unsigned char) (owner_entity[0x54] + 0x67);
+				lod = (unsigned char) (*(char*) &((ENTITY_SLOT*) owner_entity)->wappen + 0x67);
 			}
 			else {
 				lod = 0;
