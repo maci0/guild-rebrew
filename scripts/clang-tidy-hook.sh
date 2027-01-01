@@ -46,7 +46,7 @@ filters = [
 ]
 
 flags_by_source = defaultdict(set)
-for build in ("build/consolidation-baseline-pp", "build/golddetl", "build/goldde", "build", "build-serverde", "build/launcher"):
+for build in ("build/consolidation-baseline-pp", "build/golddetl", "build/goldde", "build", "build/serverde", "build/launcher"):
     database = Path(build) / "compile_commands.json"
     if not database.is_file():
         continue

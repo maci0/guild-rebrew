@@ -72,7 +72,7 @@ Targets compile with their VC6 image ([runtimes, facts](general-knowledge.md#con
 
 ## Build trees
 
-`raw_link` dirs (read by `rebrew status`): `build/` (`server.dll`, [EN server](#build-the-server), `gate.sh`); `build-serverde/` (DE `server.dll`, [DE server](#build-the-german-server)); `build/consolidation-baseline-pp/` (EN clients, [clients](../stubs/README.md#build), `gate.sh`); `build/golddetl/` ([DE T&L](#link-the-german-client)); `build/goldde/` ([DE Gold](#link-the-german-gold-client)).
+`raw_link` dirs (read by `rebrew status`): `build/` (`server.dll`, [EN server](#build-the-server), `gate.sh`); `build/serverde/` (DE `server.dll`, [DE server](#build-the-german-server)); `build/consolidation-baseline-pp/` (EN clients, [clients](../stubs/README.md#build), `gate.sh`); `build/golddetl/` ([DE T&L](#link-the-german-client)); `build/goldde/` ([DE Gold](#link-the-german-gold-client)).
 
 ## Link the German client
 
@@ -102,14 +102,14 @@ uv run --frozen bash scripts/gate.sh
 
 ## Build the German server
 
-Needs `original/de/server.dll`, PSDK ([hashes](platform-sdk-inputs.md#local-files)), PP & linker -> `build-serverde/server.{dll,map}` ([hash](#reference-inputs), [analysis](de/decisions.md#german-server-file-identity)):
+Needs `original/de/server.dll`, PSDK ([hashes](platform-sdk-inputs.md#local-files)), PP & linker -> `build/serverde/server.{dll,map}` ([hash](#reference-inputs), [analysis](de/decisions.md#german-server-file-identity)):
 ```sh
-uv run --frozen cmake -G "Unix Makefiles" -S . -B build-serverde -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-msvc-6.0-sp5-pp-docker.cmake" -DCMAKE_BUILD_TYPE=Release -DREBREW_BUILD_SERVER=OFF -DREBREW_BUILD_SERVERDE=ON -DREBREW_BUILD_GOLD=OFF -DREBREW_BUILD_GOLDTL=OFF -DREBREW_DEBUG_INFO=OFF
-uv run --frozen cmake --build build-serverde --config Release --target server_de_dll --parallel "$(nproc)"
-cmp original/de/server.dll build-serverde/server.dll
+uv run --frozen cmake -G "Unix Makefiles" -S . -B build/serverde -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-msvc-6.0-sp5-pp-docker.cmake" -DCMAKE_BUILD_TYPE=Release -DREBREW_BUILD_SERVER=OFF -DREBREW_BUILD_SERVERDE=ON -DREBREW_BUILD_GOLD=OFF -DREBREW_BUILD_GOLDTL=OFF -DREBREW_DEBUG_INFO=OFF
+uv run --frozen cmake --build build/serverde --config Release --target server_de_dll --parallel "$(nproc)"
+cmp original/de/server.dll build/serverde/server.dll
 ```
 
-Run `verify` [as above](#build-the-server) with `--target server_de.dll --built build-serverde/server.dll`.
+Run `verify` [as above](#build-the-server) with `--target server_de.dll --built build/serverde/server.dll`.
 
 ## Remove unused locals
 
