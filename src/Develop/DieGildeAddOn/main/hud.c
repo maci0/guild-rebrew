@@ -6385,8 +6385,7 @@ char sv_CreateFlag(char* e, char* o)
 		d3_SelectTextureSet(
 			obj,
 			*(int*) ((char*) obj + 0x1cc),
-			(*(char*) (*(unsigned short*) (o + 0x27) * 0x21c +
-					   (int) ((char (*)[])((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x54))) +
+			(*(char*) &((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[*(unsigned short*) (o + 0x27)].wappen +
 			 0x66),
 			1
 		);
