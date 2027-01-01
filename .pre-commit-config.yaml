@@ -26,7 +26,7 @@ repos:
         # Exclude headers, vendored sources, and unbuilt/custom-step files lacking compile_commands.json entries.
         exclude: |
           (?x)(\.h$|^references/
-          |^src/crt_region/(data_globals|data_restore|rdata_restore)\.c$)
+          |^src/crt_region/data_globals\.c$)
 
     # Explicit shell dialects matching `make lint` and gate.sh; missing shellcheck fails closed.
     -   id: shellcheck-bash
