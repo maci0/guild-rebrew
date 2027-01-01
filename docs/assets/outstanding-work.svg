@@ -3,7 +3,7 @@
 <desc id="description">server.dll. Without source: 0, Stubs: 0, Near matches: 0, Size mismatches: 0, Proven only: 0, Matched assembly: 0, Compile errors: 0, Unchecked data: 2, Displaced data: 0, Other data drift: 0. Europa1400Gold_TL.exe. Without source: 0, Stubs: 0, Near matches: 0, Size mismatches: 0, Proven only: 0, Matched assembly: 0, Compile errors: 0, Unchecked data: 740, Displaced data: 0, Other data drift: 0. Europa1400Gold.exe. Without source: 0, Stubs: 0, Near matches: 0, Size mismatches: 0, Proven only: 0, Matched assembly: 0, Compile errors: 0, Unchecked data: 1,944, Displaced data: 1,342, Other data drift: 240. server_de.dll. Without source: 0, Stubs: 0, Near matches: 0, Size mismatches: 0, Proven only: 0, Matched assembly: 0, Compile errors: 0, Unchecked data: 0, Displaced data: 0, Other data drift: 0. GildeGold_TL.exe. Without source: 0, Stubs: 0, Near matches: 0, Size mismatches: 0, Proven only: 0, Matched assembly: 0, Compile errors: 0, Unchecked data: 3,869, Displaced data: 0, Other data drift: 0. GildeGold.exe. Without source: 0, Stubs: 0, Near matches: 0, Size mismatches: 0, Proven only: 0, Matched assembly: 0, Compile errors: 0, Unchecked data: 3,613, Displaced data: 1, Other data drift: 0. Extern declarations in src. Declaration sites: 2,376, Distinct names: 1,927, No definition in src: 310.</desc>
 <rect x=".5" y=".5" width="719" height="673" rx="10" fill="#0a1130" stroke="#222e62"/>
 <text x="28" y="48" class="t">Outstanding work</text>
-<text x="692" y="48" class="e">2027-01-01</text>
+<text x="692" y="48" class="e">2027-01-02</text>
 <text x="28" y="74">Functions and data records left to finish in each original file</text>
 <path d="M34 92H686" stroke="#e3b44b"/>
 <circle cx="31" cy="92" r="3" fill="#e3b44b"/>
