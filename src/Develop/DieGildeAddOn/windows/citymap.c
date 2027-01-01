@@ -952,7 +952,7 @@ void d2_UpdateCityScrollMap(int* state)
 				if (w == 0xffff) {
 					goto check;
 				}
-				kind = *(unsigned char*) (w * 0x21c + ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x2));
+				kind = ((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + w * 0x21c))->entity_state.u8;
 				if (kind == 6 || kind == 7 || kind == 5) {
 					n = ((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + w * 0x21c))->wappen - 0x53;
 					tmp = d2_CreateElement(MAP_WIN_X + sx, MAP_WIN_Y + sy, n);
@@ -976,7 +976,7 @@ void d2_UpdateCityScrollMap(int* state)
 				if (p == 0) {
 					goto check;
 				}
-				kind = p[2];
+				kind = ((ENTITY_SLOT*) p)->entity_state.u8;
 				if (kind != 6 && kind != 7 && kind != 5) {
 					goto check;
 				}
