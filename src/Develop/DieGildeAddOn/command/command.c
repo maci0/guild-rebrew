@@ -52,7 +52,9 @@ typedef struct player_slot {
 #include "Develop/DieGildeAddOn/game/cutscene.h"
 #include "Develop/DieGildeAddOn/game/cutscene_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#endif
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
+#if !defined(REBREW_SERVER)
 #include "Develop/DieGildeAddOn/game/evidence_link.h"
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -7185,7 +7187,7 @@ int cm_ExAllocClientSpieler(int cmd, char* result)
 	entry = gm_GetEntityTableEntry(spiel_ActorSlots.gm_EntitySlotTable + off);
 	if (entry != 0) {
 		*(unsigned short*) entry = *(unsigned short*) (spiel_ActorSlots.gm_EntitySlotTable + off + 0x50);
-		strncpy((char*) entry + 2, (char*) cmd + 0x35, 0x10);
+		strncpy(((ENTITY_TABLE_ENTRY*) entry)->family_name, (char*) cmd + 0x35, 0x10);
 		strncpy(spiel_ActorSlots.gm_EntitySlotTable + off + 0x40, (char*) cmd + 0x35, 0x10);
 		r2 = (char*) gm_LookupEntityRecordById(*(int*) (spiel_ActorSlots.gm_EntitySlotTable + off + 0x60));
 		if (r2 != 0) {
