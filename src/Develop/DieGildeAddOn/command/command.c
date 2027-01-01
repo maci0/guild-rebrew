@@ -7155,11 +7155,11 @@ int cm_ExAllocClientSpieler(int cmd, char* result)
 	int off;
 
 	{
-		char* c = (char*) cmd;
+		CM_ALLOC_CLIENT_SPIELER_CMD* c = (CM_ALLOC_CLIENT_SPIELER_CMD*) cmd;
 		unsigned int kind;
-		*(int*) (c + 0x10) = gm_NextEntityId;
-		*(int*) (c + 0x45) = rand();
-		srv_SeedRandom(*(int*) (c + 0x22));
+		c->entity_id = gm_NextEntityId;
+		c->f_45 = rand();
+		srv_SeedRandom(*(int*) (((char*) c) + 0x22));
 		if (result) {
 			kind = 6;
 		}
@@ -7168,13 +7168,13 @@ int cm_ExAllocClientSpieler(int cmd, char* result)
 		}
 		entity = gm_AllocSpieler(
 			kind,
-			*(int*) (c + 0x14),
-			*(int*) (c + 0x18),
-			*(unsigned short*) (c + 0x1c),
+			c->mother_id,
+			c->father_id,
+			c->look.u16,
 			0,
-			(unsigned char) *(char*) (c + 0x1e),
+			(unsigned char) c->face,
 			0,
-			(unsigned char) *(char*) (c + 0x23)
+			(unsigned char) c->hair
 		);
 	}
 	entity = entity & 0xffff;
@@ -7187,22 +7187,27 @@ int cm_ExAllocClientSpieler(int cmd, char* result)
 	hash_index = 0x99099 * (unsigned char) *(char*) (cmd + 3);
 	*(int*) ((int) srv_ConnectionSlots + 0x264200 + hash_index * 4) =
 		((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + off))->entity_id.s32;
-	strncpy(spiel_ActorSlots.gm_EntitySlotTable + off + 0x30, (char*) cmd + 0x25, 0x10);
+	strncpy(spiel_ActorSlots.gm_EntitySlotTable + off + 0x30, ((CM_ALLOC_CLIENT_SPIELER_CMD*) cmd)->name, 0x10);
 	entry = gm_GetEntityTableEntry(spiel_ActorSlots.gm_EntitySlotTable + off);
 	if (entry != 0) {
 		((ENTITY_TABLE_ENTRY*) entry)->family_id =
 			((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + off))->max_hp.u16;
-		strncpy(((ENTITY_TABLE_ENTRY*) entry)->family_name, (char*) cmd + 0x35, 0x10);
-		strncpy(spiel_ActorSlots.gm_EntitySlotTable + off + 0x40, (char*) cmd + 0x35, 0x10);
+		strncpy(((ENTITY_TABLE_ENTRY*) entry)->family_name, ((CM_ALLOC_CLIENT_SPIELER_CMD*) cmd)->family_name, 0x10);
+		strncpy(
+			spiel_ActorSlots.gm_EntitySlotTable + off + 0x40,
+			((CM_ALLOC_CLIENT_SPIELER_CMD*) cmd)->family_name,
+			0x10
+		);
 		r2 = (char*) gm_LookupEntityRecordById(
 			((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + off))->mother_entity_id
 		);
 		if (r2 != 0) {
-			strncpy(r2 + 0x40, (char*) cmd + 0x35, 0x10);
+			strncpy(r2 + 0x40, ((CM_ALLOC_CLIENT_SPIELER_CMD*) cmd)->family_name, 0x10);
 		}
 	}
 	((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + off))->wappen = ((CM_ALLOC_CLIENT_SPIELER_CMD*) cmd)->wappen;
-	((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + off))->side.u8 = *(unsigned char*) (cmd + 0x24);
+	((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + off))->side.u8 =
+		((CM_ALLOC_CLIENT_SPIELER_CMD*) cmd)->body.u8;
 	if (result != (char*) 0) {
 		result[0] = 1;
 		result[1] = 1;
