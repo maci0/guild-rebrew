@@ -7,6 +7,7 @@
 #include "DieGildeAddOn/game/game_storage.h"
 #include "Develop/DieGildeAddOn/game/client_table_names.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -403,7 +404,7 @@ void d2_BuildCityScrollMap(char* town)
 			if (CITY_SLOT_KIND(i) != 0xffff) {
 				ent = (unsigned char*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + CITY_SLOT_KIND(i) * 0x21c);
 				if (ent[2] == 5 || ent[2] == 6 || ent[2] == 7) {
-					d2_AddElementToWindow(bld_x - 8, bld_y - 8, *(int*) (ent + 0x54), d2_CurrentWindowId);
+					d2_AddElementToWindow(bld_x - 8, bld_y - 8, ((ENTITY_SLOT*) ent)->wappen, d2_CurrentWindowId);
 				}
 			}
 		}
@@ -471,7 +472,7 @@ void d2_BuildCityScrollMap(char* town)
 					d2_AddElementToWindow(
 						CITY_SLOTS[i].x - 8,
 						CITY_SLOTS[i].y - 8,
-						*(int*) (ent + 0x54),
+						((ENTITY_SLOT*) ent)->wappen,
 						d2_CurrentWindowId
 					);
 				}
@@ -951,7 +952,7 @@ void d2_UpdateCityScrollMap(int* state)
 				}
 				kind = *(unsigned char*) (w * 0x21c + ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x2));
 				if (kind == 6 || kind == 7 || kind == 5) {
-					n = *(int*) (w * 0x21c + ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x54)) - 0x53;
+					n = ((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + w * 0x21c))->wappen - 0x53;
 					tmp = d2_CreateElement(MAP_WIN_X + sx, MAP_WIN_Y + sy, n);
 					n = tmp;
 					*slot = n;
@@ -977,7 +978,7 @@ void d2_UpdateCityScrollMap(int* state)
 				if (kind != 6 && kind != 7 && kind != 5) {
 					goto check;
 				}
-				n = *(int*) (p + 0x54) - 0x53;
+				n = ((ENTITY_SLOT*) p)->wappen - 0x53;
 				n = d2_CreateElement(MAP_WIN_X + sx, MAP_WIN_Y + sy, n);
 				*slot = n;
 				if (n == -1) {
