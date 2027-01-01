@@ -1048,6 +1048,8 @@ int ls_SaveDynamicEntities(void* f)
  * (0x774970) first, which the server reads into a local because it has no such variable; and the
  * client writes the fields at slot + 0x54 and + 0x18c less 0x59a and 0x639, which its loader adds
  * back and the server's does not. */
+#include "../game/entity_slot.h"
+
 /* ADDRESS: GOLD 0x0051a4e0 */
 /* ADDRESS: GOLDTL 0x0051f480 */
 /* ADDRESS: GOLDDETL 0x00508750 */
@@ -1210,11 +1212,11 @@ int ls_SaveEntities(void* s)
 			return 0;
 		}
 #if defined(REBREW_SERVER)
-		if (vfs_fwrite(slot + 0x54, 4, 1, s) <= 0) {
+		if (vfs_fwrite(&((ENTITY_SLOT*) slot)->wappen, 4, 1, s) <= 0) {
 			return 0;
 		}
 #else
-		count = *(int*) (slot + 0x54) - 0x59a;
+		count = ((ENTITY_SLOT*) slot)->wappen - 0x59a;
 		if (vfs_fwrite(&count, 4, 1, s) <= 0) {
 			return 0;
 		}
@@ -3984,11 +3986,11 @@ int ls_LoadEntities(void* stream_ctx)
 		if (ls_memread(entity_slot + 0x50, 2, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_memread(entity_slot + 0x54, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(&((ENTITY_SLOT*) entity_slot)->wappen, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
 #if !defined(REBREW_SERVER)
-		*(int*) (entity_slot + 0x54) += 0x59a;
+		((ENTITY_SLOT*) entity_slot)->wappen += 0x59a;
 #endif
 		if (ls_memread(entity_slot + 0x58, 1, 1, stream_ctx) == 0) {
 			return 0;
