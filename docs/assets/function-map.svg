@@ -3,7 +3,7 @@
 <desc id="description">1 cell per cataloged function, ordered by address. server.dll (English 2.06, Server): 561 functions, libraries included, 251 EXACT, 310 LIBRARY. Europa1400Gold_TL.exe (English 2.06, T&amp;L client, Direct3D 8): 7,704 functions, libraries included, 5,166 EXACT, 2,538 LIBRARY. Europa1400Gold.exe (English 2.06, DirectDraw client): 4,993 functions, libraries included, 1,478 EXACT, 3,100 RELOC, 415 LIBRARY. server_de.dll (German 2.06, Server): 564 functions, libraries included, 249 EXACT, 315 LIBRARY. GildeGold_TL.exe (German 2.06, T&amp;L client, Direct3D 8): 6,000 functions, libraries included, 4,508 EXACT, 1 RELOC, 1,491 LIBRARY. GildeGold.exe (German 2.06, DirectDraw client): 4,988 functions, libraries included, 2,121 EXACT, 2,457 RELOC, 410 LIBRARY. RELOC and SIZE_MISMATCH cells are hollow, PROVEN cells are two bars. Cell area is a function count, not byte coverage.</desc>
 <rect x=".5" y=".5" width="719" height="1023" rx="10" fill="#0a1130" stroke="#222e62"/>
 <text x="28" y="48" class="t">Function map</text>
-<text x="692" y="48" class="e">2026-12-30</text>
+<text x="692" y="48" class="e">2027-01-01</text>
 <text x="28" y="74">One block per function, left to right in address order</text>
 <path d="M34 92H686" stroke="#e3b44b"/>
 <circle cx="31" cy="92" r="3" fill="#e3b44b"/>
