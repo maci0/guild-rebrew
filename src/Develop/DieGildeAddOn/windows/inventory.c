@@ -12294,7 +12294,7 @@ void ob_ChooseWappenInGame(void)
 			district = ((D2_RADIO_GROUP*) ((char*) d2_FramePool.d2_RadioGroups + 0x4))[grp].sel + 0x59a;
 			found = 0;
 			cm_BeginPacketFieldDelta((char*) me_h, me_h->handle);
-			cm_AppendCommandSyncField(4, 1, (char*) me_h - cm_AttrDeltaBase + 0x54, (char*) &district);
+			cm_AppendCommandSyncField(4, 1, (char*) &me_h->wappen - cm_AttrDeltaBase, (char*) &district);
 			r = ((int (*)(void)) cm_SendSetAttribute)();
 			while (cm_GetCommandStatus(r) == 0) {
 				cm_StepCommandQueue();
