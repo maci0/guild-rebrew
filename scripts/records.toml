@@ -853,6 +853,9 @@ skip_files = [
 
 [records.entity_table_entry.field_records]
 
+[records.entity_table_entry.byte_span_names]
+"0x2" = "family_name"
+
 [records.entity_table_entry.field_names]
 "0x0" = "family_id"
 "0x14" = "round_robbery_income"

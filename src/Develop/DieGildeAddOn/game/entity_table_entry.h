@@ -6,8 +6,8 @@
 /* SIZE 0xac */
 typedef struct ENTITY_TABLE_ENTRY {
 	unsigned short family_id;      /* +0x000 */
-	int f_2;                       /* +0x002 */
-	unsigned char pad_6[0xe];      /* +0x006 */
+	char family_name[16];          /* +0x002 */
+	unsigned char pad_12[0x2];     /* +0x012 */
 	int round_robbery_income;      /* +0x014 */
 	int round_pickpocket_income;   /* +0x018 */
 	int round_raid_income;         /* +0x01c */
