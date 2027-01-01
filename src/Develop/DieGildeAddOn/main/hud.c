@@ -2907,7 +2907,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 		d2_HudFamilyTreeButtonId = d2_AddElementToWindow(
 			0x10,
 			8,
-			*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x54 + gm_LocalPlayerSlot * 0x21c),
+			((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c))->wappen,
 			d2_HudTopBarWindowId
 		);
 		HUD_CONTROL(d2_HudFamilyTreeButtonId).HUD_FLAGS = 0x43;
@@ -3194,13 +3194,13 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 
 	if (d2_HudFamilyTreeButtonId != -1) {
 		if (HUD_CONTROL(d2_HudFamilyTreeButtonId).resource_id !=
-			*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x54 + gm_LocalPlayerSlot * 0x21c)) {
+			((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c))->wappen) {
 			d2_DestroyElement(d2_HudFamilyTreeButtonId);
 			d2_HudFamilyTreeButtonId = -1;
 			d2_HudFamilyTreeButtonId = d2_AddElementToWindow(
 				0x10,
 				8,
-				*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x54 + gm_LocalPlayerSlot * 0x21c),
+				((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c))->wappen,
 				d2_HudTopBarWindowId
 			);
 			HUD_CONTROL(d2_HudFamilyTreeButtonId).HUD_FLAGS = 3;
@@ -7169,7 +7169,7 @@ void sv_InfopanelPersonen(char* e)
 		d2_CurrentValueBar = d2_AddWindowValueGauge(0x18, 0x6c, 0x30, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);
 		d2_SetElementValue(d2_CurrentValueBar, -0x7f, 0x7f, rel);
 		if (e[2] == 5 || e[2] == 6 || e[2] == 7) {
-			d2_AddElementToWindow(x - 8, 0x30, *(int*) (e + 0x54), d2_CurrentWindowId);
+			d2_AddElementToWindow(x - 8, 0x30, ((ENTITY_SLOT*) e)->wappen, d2_CurrentWindowId);
 		}
 		if (kind == 0xb || kind == 0xc || kind == 0xa) {
 			v = *(unsigned char*) (e + 0x82);
@@ -7213,7 +7213,7 @@ void sv_InfopanelPersonen(char* e)
 		d2_CurrentValueBar = d2_AddWindowValueGauge(0x18, 0x6c, 0x30, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);
 		d2_SetElementValue(d2_CurrentValueBar, -0x7f, 0x7f, rel);
 		if (e[2] == 5 || e[2] == 6 || e[2] == 7) {
-			d2_AddElementToWindow(x - 8, 0x30, *(int*) (e + 0x54), d2_CurrentWindowId);
+			d2_AddElementToWindow(x - 8, 0x30, ((ENTITY_SLOT*) e)->wappen, d2_CurrentWindowId);
 		}
 		if (kind == 0xb || kind == 0xc || kind == 0xa) {
 			v = *(unsigned char*) (e + 0x82);

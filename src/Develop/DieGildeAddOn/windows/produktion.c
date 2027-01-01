@@ -5751,11 +5751,10 @@ void d2_RunWorldHudLoop(void)
 		for (i = 0; i < 768; i++) {
 			ENTITY_RECORD* rec = &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i];
 			if (rec->entity_index != 0xffff &&
-				((ENTITY_SLOT*) rec)->wappen ==
-					*(int*) (((char*) &(
-								 (ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
-							 )[gm_LocalPlayerSlot]) +
-							 0x54) &&
+				((ENTITY_SLOT*) rec)->wappen == ((ENTITY_SLOT*) &(
+													 (ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
+												 )[gm_LocalPlayerSlot])
+													->wappen &&
 				rec->entity_index != gm_LocalPlayerSlot && (c = rec->entity_state, c == 6 || c == 7 || c == 5) &&
 				(unsigned int) rec->entity_id >
 					*(unsigned int*) (((char*) &(

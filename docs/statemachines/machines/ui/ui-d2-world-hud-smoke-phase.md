@@ -41,9 +41,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Initial | frame | `!open` | 1 Smoke stopped, waiting for opening | The hour is outside opening hours, so every building smoke script is ended and its id cleared to -1. | `smoke = 0` | `gm_StartFilteredEntitySearch` `evt_FindById` `evt_ExitScript` | `d2_RunWorldHudLoop:76` |
-| 1 | 1 Smoke stopped, waiting for opening | frame | `open` | 2 Smoke running, waiting for closing | Opening time has come, so gm_UpdateBuildingSmokeEffect runs for every building without a smoke script. | `smoke = 1` | `gm_StartFilteredEntitySearch` `gm_UpdateBuildingSmokeEffect` | `d2_RunWorldHudLoop:95` |
-| 2 | 2 Smoke running, waiting for closing | frame | `!open` | 3 Smoke stopped, final | Closing time has come again and the smoke is switched off for good in this visit. | `smoke = 0` | `gm_StartFilteredEntitySearch` `evt_FindById` `evt_ExitScript` | `d2_RunWorldHudLoop:110` |
+| 0 | 0 Initial | frame | `!open` | 1 Smoke stopped, waiting for opening | The hour is outside opening hours, so every building smoke script is ended and its id cleared to -1. | `smoke = 0` | `gm_StartFilteredEntitySearch` `evt_FindById` `evt_ExitScript` | `d2_RunWorldHudLoop:75` |
+| 1 | 1 Smoke stopped, waiting for opening | frame | `open` | 2 Smoke running, waiting for closing | Opening time has come, so gm_UpdateBuildingSmokeEffect runs for every building without a smoke script. | `smoke = 1` | `gm_StartFilteredEntitySearch` `gm_UpdateBuildingSmokeEffect` | `d2_RunWorldHudLoop:94` |
+| 2 | 2 Smoke running, waiting for closing | frame | `!open` | 3 Smoke stopped, final | Closing time has come again and the smoke is switched off for good in this visit. | `smoke = 0` | `gm_StartFilteredEntitySearch` `evt_FindById` `evt_ExitScript` | `d2_RunWorldHudLoop:109` |
 
 ## Events
 

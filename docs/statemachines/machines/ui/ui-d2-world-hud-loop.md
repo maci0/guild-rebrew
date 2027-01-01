@@ -59,20 +59,20 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Setup | call |  | Town view frame loop | The player arrives in the town view. Ambient sound starts and the game clock runs. | `inHud = 1` | `gm_time_GetRealSeason` `init_PrepareCity` `d3fl_CalcDivision` `ob_ChooseWappenInGame` `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `d3_SnapCameraToEntity` `snd_InitMarket` `tb_PauseFunction` | `d2_RunWorldHudLoop:16` |
-| 1 | Town view frame loop | build-btn |  | In d2_ShowBuildingMenu | The player presses the build button in the info panel. |  | `d2_ShowBuildingMenu` | `d2_RunWorldHudLoop:135` |
-| 2 | In d2_ShowBuildingMenu | returned |  | Town view frame loop | The player has closed the build menu and is back in the town view. |  |  | `d2_RunWorldHudLoop:136` |
-| 3 | Town view frame loop | enter-click | `uiFlag1 && !locked && hasInterior && tutorialOk` | In d2_EnterGebaeudeInterior | The player clicks the selected building to go inside, and it has an interior the player may enter. |  | `d2_DispatchTutorialEvent` `d2_EnterGebaeudeInterior` | `d2_RunWorldHudLoop:148` |
-| 4 | Town view frame loop | enter-click | `uiFlag1 && !locked && !warehouse && tutorialOk` | In gm_RunGebaeudeVisit | Also taken when the building has an interior but tutorial event 0x1b was refused. |  | `d2_DispatchTutorialEvent` `gm_RunGebaeudeVisit` | `d2_RunWorldHudLoop:151` |
-| 5 | Town view frame loop | request-entry |  | Town view frame loop | Another part of the game asks the town view to walk into a building. | `insidePending = 1` |  | `d2_RunWorldHudLoop:162` |
-| 6 | Town view frame loop | frame | `insidePending && !haveObjekt` | Town view frame loop | The requested building has no entry object, so the camera only centres on it. | `insidePending = 0` | `d3_FocusCameraOnEntity` | `d2_RunWorldHudLoop:186` |
-| 7 | Town view frame loop | frame | `insidePending && locked` | Town view frame loop | The requested building is locked, so the request is dropped. | `insidePending = 0` |  | `d2_RunWorldHudLoop:166` |
-| 8 | Town view frame loop | frame | `insidePending && hasInterior` | In d2_EnterGebaeudeInterior | The flag is not cleared on this path. |  | `d3_SnapCameraToEntity` `d2_EnterGebaeudeInterior` | `d2_RunWorldHudLoop:170` |
-| 9 | Town view frame loop | frame | `insidePending && !warehouse` | In gm_RunGebaeudeVisit | The flag is not cleared on this path. |  | `d3_SnapCameraToEntity` `gm_RunGebaeudeVisit` | `d2_RunWorldHudLoop:174` |
-| 10 | Town view frame loop | frame | `insidePending && warehouse` | Town view frame loop | The requested building is a warehouse, which has no visit screen, so the camera only centres on it. | `insidePending = 0` | `d3_FocusCameraOnEntity` | `d2_RunWorldHudLoop:178` |
-| 11 | Town view frame loop | dbl-click |  | Town view frame loop | Needs the right button up and no active camera animation. |  | `d3_FocusCameraOnEntity` | `d2_RunWorldHudLoop:130` |
-| 12 | In d2_EnterGebaeudeInterior | returned |  | Town view frame loop | The player has left the building interior. |  |  | `d2_RunWorldHudLoop:192` |
-| 13 | In gm_RunGebaeudeVisit | returned |  | Town view frame loop | The building visit has ended. |  |  | `d2_RunWorldHudLoop:192` |
-| 14 | Town view frame loop | exit |  | Teardown | The town view frame loop reports that it is finished; this function does not show why. | `inHud = 0` | `snd_DestroyMarket` `d2_SetMouseTooltip` `d2_ShowStatusBanner` `sv_DeselectAllObjects` `ctr_SetMouse` `MASTER` | `d2_RunWorldHudLoop:194` |
+| 1 | Town view frame loop | build-btn |  | In d2_ShowBuildingMenu | The player presses the build button in the info panel. |  | `d2_ShowBuildingMenu` | `d2_RunWorldHudLoop:134` |
+| 2 | In d2_ShowBuildingMenu | returned |  | Town view frame loop | The player has closed the build menu and is back in the town view. |  |  | `d2_RunWorldHudLoop:135` |
+| 3 | Town view frame loop | enter-click | `uiFlag1 && !locked && hasInterior && tutorialOk` | In d2_EnterGebaeudeInterior | The player clicks the selected building to go inside, and it has an interior the player may enter. |  | `d2_DispatchTutorialEvent` `d2_EnterGebaeudeInterior` | `d2_RunWorldHudLoop:147` |
+| 4 | Town view frame loop | enter-click | `uiFlag1 && !locked && !warehouse && tutorialOk` | In gm_RunGebaeudeVisit | Also taken when the building has an interior but tutorial event 0x1b was refused. |  | `d2_DispatchTutorialEvent` `gm_RunGebaeudeVisit` | `d2_RunWorldHudLoop:150` |
+| 5 | Town view frame loop | request-entry |  | Town view frame loop | Another part of the game asks the town view to walk into a building. | `insidePending = 1` |  | `d2_RunWorldHudLoop:161` |
+| 6 | Town view frame loop | frame | `insidePending && !haveObjekt` | Town view frame loop | The requested building has no entry object, so the camera only centres on it. | `insidePending = 0` | `d3_FocusCameraOnEntity` | `d2_RunWorldHudLoop:185` |
+| 7 | Town view frame loop | frame | `insidePending && locked` | Town view frame loop | The requested building is locked, so the request is dropped. | `insidePending = 0` |  | `d2_RunWorldHudLoop:165` |
+| 8 | Town view frame loop | frame | `insidePending && hasInterior` | In d2_EnterGebaeudeInterior | The flag is not cleared on this path. |  | `d3_SnapCameraToEntity` `d2_EnterGebaeudeInterior` | `d2_RunWorldHudLoop:169` |
+| 9 | Town view frame loop | frame | `insidePending && !warehouse` | In gm_RunGebaeudeVisit | The flag is not cleared on this path. |  | `d3_SnapCameraToEntity` `gm_RunGebaeudeVisit` | `d2_RunWorldHudLoop:173` |
+| 10 | Town view frame loop | frame | `insidePending && warehouse` | Town view frame loop | The requested building is a warehouse, which has no visit screen, so the camera only centres on it. | `insidePending = 0` | `d3_FocusCameraOnEntity` | `d2_RunWorldHudLoop:177` |
+| 11 | Town view frame loop | dbl-click |  | Town view frame loop | Needs the right button up and no active camera animation. |  | `d3_FocusCameraOnEntity` | `d2_RunWorldHudLoop:129` |
+| 12 | In d2_EnterGebaeudeInterior | returned |  | Town view frame loop | The player has left the building interior. |  |  | `d2_RunWorldHudLoop:191` |
+| 13 | In gm_RunGebaeudeVisit | returned |  | Town view frame loop | The building visit has ended. |  |  | `d2_RunWorldHudLoop:191` |
+| 14 | Town view frame loop | exit |  | Teardown | The town view frame loop reports that it is finished; this function does not show why. | `inHud = 0` | `snd_DestroyMarket` `d2_SetMouseTooltip` `d2_ShowStatusBanner` `sv_DeselectAllObjects` `ctr_SetMouse` `MASTER` | `d2_RunWorldHudLoop:193` |
 
 ## Events
 
