@@ -53,6 +53,7 @@ typedef struct player_slot {
 #include "Develop/DieGildeAddOn/game/cutscene_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #endif
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #if !defined(REBREW_SERVER)
 #include "Develop/DieGildeAddOn/game/evidence_link.h"
@@ -7182,21 +7183,23 @@ int cm_ExAllocClientSpieler(int cmd, char* result)
 	off = entity * 0x21c;
 	hash_index = 0x99099 * (unsigned char) *(char*) (cmd + 3);
 	*(int*) ((int) srv_ConnectionSlots + 0x264200 + hash_index * 4) =
-		*(int*) (spiel_ActorSlots.gm_EntitySlotTable + off + 4);
+		((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + off))->entity_id.s32;
 	strncpy(spiel_ActorSlots.gm_EntitySlotTable + off + 0x30, (char*) cmd + 0x25, 0x10);
 	entry = gm_GetEntityTableEntry(spiel_ActorSlots.gm_EntitySlotTable + off);
 	if (entry != 0) {
 		((ENTITY_TABLE_ENTRY*) entry)->family_id =
-			*(unsigned short*) (spiel_ActorSlots.gm_EntitySlotTable + off + 0x50);
+			((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + off))->max_hp.u16;
 		strncpy(((ENTITY_TABLE_ENTRY*) entry)->family_name, (char*) cmd + 0x35, 0x10);
 		strncpy(spiel_ActorSlots.gm_EntitySlotTable + off + 0x40, (char*) cmd + 0x35, 0x10);
-		r2 = (char*) gm_LookupEntityRecordById(*(int*) (spiel_ActorSlots.gm_EntitySlotTable + off + 0x60));
+		r2 = (char*) gm_LookupEntityRecordById(
+			((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + off))->mother_entity_id
+		);
 		if (r2 != 0) {
 			strncpy(r2 + 0x40, (char*) cmd + 0x35, 0x10);
 		}
 	}
-	*(int*) (spiel_ActorSlots.gm_EntitySlotTable + off + 0x54) = *(int*) (cmd + 0x1f);
-	*(unsigned char*) (spiel_ActorSlots.gm_EntitySlotTable + off + 0xc) = *(unsigned char*) (cmd + 0x24);
+	((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + off))->f_54 = *(int*) (cmd + 0x1f);
+	((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + off))->side.u8 = *(unsigned char*) (cmd + 0x24);
 	if (result != (char*) 0) {
 		result[0] = 1;
 		result[1] = 1;
