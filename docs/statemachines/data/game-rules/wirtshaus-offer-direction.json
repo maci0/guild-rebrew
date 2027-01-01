@@ -5,8 +5,8 @@
   "parent": "map-game-rules-economy",
   "subsystem": "game-rules",
   "kind": "fsm",
-  "summary": "When the player asks a tavern guest for a deal (d2_ShowWirtshausDialog), ain_InitWuerfelspiel prices it from the player's wealth and decides whether the player is the seller or the buyer. A per-player float at entity table +0x58 biases the choice: after the player sells it rises by 0.2 to 0.31, after the player buys it falls by the same amount, so deals tend to alternate.",
-  "stateVar": "ENTITY_TABLE_ENTRY.f_58",
+  "summary": "When the player asks a tavern guest for a deal (d2_ShowWirtshausDialog), ain_InitWuerfelspiel prices it from the player's wealth and decides whether the player is the seller or the buyer. ENTITY_TABLE_ENTRY.tavern_deal_bias, the per-player float at +0x58, biases the choice: after the player sells it rises by 0.2 to 0.31, after the player buys it falls by the same amount, so deals tend to alternate.",
+  "stateVar": "ENTITY_TABLE_ENTRY.tavern_deal_bias",
   "sources": [
     {
       "function": "ain_InitWuerfelspiel",
@@ -39,7 +39,7 @@
       "init": 0,
       "min": -1000,
       "max": 1000,
-      "doc": "Entity table +0x58 times 100. The player sells when roll is above it; the simulator uses the 0.2 base step (20) without the random 0 to 0.11 extra."
+      "doc": "ENTITY_TABLE_ENTRY.tavern_deal_bias times 100. The player sells when roll is above it; the simulator uses the 0.2 base step (20) without the random 0 to 0.11 extra."
     },
     {
       "name": "player_sells",

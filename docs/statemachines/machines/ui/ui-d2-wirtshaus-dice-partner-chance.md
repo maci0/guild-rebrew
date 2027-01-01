@@ -4,13 +4,13 @@ Generated from [`data/ui/ui-d2-wirtshaus-dice-partner-chance.json`](../../data/u
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Public places and guild houses](map-ui-places.md) / [Wirtshaus (tavern) contact menu](ui-d2-wirtshaus-contact-menu.md)
 
-When the player opens the dice table in the Wirtshaus (tavern), d2_ShowWirtshausDialog decides whether a guest offers a game of 17. The chance is a float at +0x5c of the player's dynasty record (gm_GetEntityTableEntry, 16 records of 0xac bytes at 0x0085a0a0). main_RundenBeginnSpieler resets it to 1.0 at the start of every round, so the first visit from 12:00 on with a wealth of at least 10000 always gets an offer. Each visit from 12:00 on then lowers it to x * 0.66 - 0.1 after an offer or x * 0.66 - 0.02 without one.
+When the player opens the dice table in the Wirtshaus (tavern), d2_ShowWirtshausDialog decides whether a guest offers a game of 17. The chance is ENTITY_TABLE_ENTRY.dice_partner_chance, the float at +0x5c of the player's dynasty record (gm_GetEntityTableEntry, 16 records of 0xac bytes at 0x0085a0a0). main_RundenBeginnSpieler resets it to 1.0 at the start of every round, so the first visit from 12:00 on with a wealth of at least 10000 always gets an offer. Each visit from 12:00 on then lowers it to x * 0.66 - 0.1 after an offer or x * 0.66 - 0.02 without one.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-wirtshaus-dice-partner-chance)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 4 (Micro) | 3 | 12 | `*(float*)(gm_GetEntityTableEntry(player) + 0x5c)` |
+| fsm | 4 (Micro) | 3 | 12 | `ENTITY_TABLE_ENTRY.dice_partner_chance` |
 
 Reviewed: a second reader compared every transition with the code.
 
@@ -67,7 +67,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `open` | d2_ShowWirtshausDialog() | The player clicks contact_WUERFELSPIEL in the tavern and the dice dialog opens. |
-| `round-start` | main_RundenBeginnSpieler | A new round starts; the local player's dynasty record gets +0x58 = 0.5, +0x5c = 1.0 and +0x60 = 1.0. |
+| `round-start` | main_RundenBeginnSpieler | A new round starts; the local player's dynasty record gets tavern_deal_bias = 0.5, dice_partner_chance = 1.0 and cardgame_trigger_chance = 1.0. |
 | `new-game` | gm_KillAllSpieler | All characters and dynasty records are cleared before a game is set up. |
 | `load` | ls_LoadDynamicEntities | A savegame of version 0x10014 or later is loaded; the float is read back with the record. |
 
@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `chance` | internal | int | 0 |  | The float at dynasty record +0x5c times 1000 (0.001 steps). It is the probability that a guest sits at the dice table. main_RundenBeginnSpieler sets it to 1.0 for the local player's record at every round start (with +0x58 = 0.5 and +0x60 = 1.0). gm_KillAllSpieler clears every record to 0, which only matters until the first round starts. |
+| `chance` | internal | int | 0 |  | ENTITY_TABLE_ENTRY.dice_partner_chance times 1000 (0.001 steps). It is the probability that a guest sits at the dice table. main_RundenBeginnSpieler sets it to 1.0 for the local player's record at every round start (with tavern_deal_bias = 0.5 and cardgame_trigger_chance = 1.0). gm_KillAllSpieler clears every record to 0, which only matters until the first round starts. |
 | `roll` | input | int | 500 | 0..999 | gm_RandomFloat01() times 1000, drawn once when the dialog opens. |
 | `hour` | input | int | 12 | 0..23 | Game clock hour (word at 0x007f4c04). The offer and both decays need an hour above 11. |
 | `wealth` | input | int | 20000 |  | gm_CalcPersonWealth of the local player converted with gm_AmountToUnits for the active town. The offer needs at least 10000. |

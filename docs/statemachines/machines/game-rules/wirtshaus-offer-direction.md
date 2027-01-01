@@ -4,13 +4,13 @@ Generated from [`data/game-rules/wirtshaus-offer-direction.json`](../../data/gam
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Buildings, goods and the market](map-game-rules-economy.md)
 
-When the player asks a tavern guest for a deal (d2_ShowWirtshausDialog), ain_InitWuerfelspiel prices it from the player's wealth and decides whether the player is the seller or the buyer. A per-player float at entity table +0x58 biases the choice: after the player sells it rises by 0.2 to 0.31, after the player buys it falls by the same amount, so deals tend to alternate.
+When the player asks a tavern guest for a deal (d2_ShowWirtshausDialog), ain_InitWuerfelspiel prices it from the player's wealth and decides whether the player is the seller or the buyer. ENTITY_TABLE_ENTRY.tavern_deal_bias, the per-player float at +0x58, biases the choice: after the player sells it rises by 0.2 to 0.31, after the player buys it falls by the same amount, so deals tend to alternate.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/wirtshaus-offer-direction)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 4 (Micro) | 2 | 4 | `ENTITY_TABLE_ENTRY.f_58` |
+| fsm | 4 (Micro) | 2 | 4 | `ENTITY_TABLE_ENTRY.tavern_deal_bias` |
 
 Reviewed: a second reader compared every transition with the code.
 
@@ -55,7 +55,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `valid` | input | bool | 1 |  | The entity is a player (kind 6), the deal buffer exists and the deal kind is 1, 2 or 4 (the three offer menu entries). |
 | `roll` | input | int | 50 | 0..100 | gm_RandomFloat01 times 100. |
-| `bias` | internal | int | 0 | -1000..1000 | Entity table +0x58 times 100. The player sells when roll is above it; the simulator uses the 0.2 base step (20) without the random 0 to 0.11 extra. |
+| `bias` | internal | int | 0 | -1000..1000 | ENTITY_TABLE_ENTRY.tavern_deal_bias times 100. The player sells when roll is above it; the simulator uses the 0.2 base step (20) without the random 0 to 0.11 extra. |
 | `player_sells` | output | bool | 0 |  | 1 when the player is the seller of the deal, 0 when the player buys from the guest. |
 
 ## Sources

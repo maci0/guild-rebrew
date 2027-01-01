@@ -368,19 +368,19 @@ int ain_InitWuerfelspiel(unsigned char* e, Deal* o, int kind)
 	o->x2c = 0;
 	o->x4c = 0;
 	o->x50 = 0;
-	if ((float) gm_RandomFloat01() > d->f_58) {
+	if ((float) gm_RandomFloat01() > d->tavern_deal_bias) {
 		o->seller = e;
 		o->seller_id = 0xffff;
 		o->buyer = gm_WirtshausGuestScratch;
 		o->buyer_id = k;
-		d->f_58 = (float) gm_RandomFloat01() * 0.11f + d->f_58 + 0.2f;
+		d->tavern_deal_bias = (float) gm_RandomFloat01() * 0.11f + d->tavern_deal_bias + 0.2f;
 	}
 	else {
 		o->buyer = e;
 		o->buyer_id = 0xffff;
 		o->seller = gm_WirtshausGuestScratch;
 		o->seller_id = k;
-		d->f_58 = d->f_58 - 0.2f - (float) gm_RandomFloat01() * 0.11f;
+		d->tavern_deal_bias = d->tavern_deal_bias - 0.2f - (float) gm_RandomFloat01() * 0.11f;
 	}
 	o->active = 1;
 	return 1;

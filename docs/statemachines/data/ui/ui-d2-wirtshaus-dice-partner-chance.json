@@ -5,8 +5,8 @@
   "parent": "ui-d2-wirtshaus-contact-menu",
   "subsystem": "ui",
   "kind": "fsm",
-  "summary": "When the player opens the dice table in the Wirtshaus (tavern), d2_ShowWirtshausDialog decides whether a guest offers a game of 17. The chance is a float at +0x5c of the player's dynasty record (gm_GetEntityTableEntry, 16 records of 0xac bytes at 0x0085a0a0). main_RundenBeginnSpieler resets it to 1.0 at the start of every round, so the first visit from 12:00 on with a wealth of at least 10000 always gets an offer. Each visit from 12:00 on then lowers it to x * 0.66 - 0.1 after an offer or x * 0.66 - 0.02 without one.",
-  "stateVar": "*(float*)(gm_GetEntityTableEntry(player) + 0x5c)",
+  "summary": "When the player opens the dice table in the Wirtshaus (tavern), d2_ShowWirtshausDialog decides whether a guest offers a game of 17. The chance is ENTITY_TABLE_ENTRY.dice_partner_chance, the float at +0x5c of the player's dynasty record (gm_GetEntityTableEntry, 16 records of 0xac bytes at 0x0085a0a0). main_RundenBeginnSpieler resets it to 1.0 at the start of every round, so the first visit from 12:00 on with a wealth of at least 10000 always gets an offer. Each visit from 12:00 on then lowers it to x * 0.66 - 0.1 after an offer or x * 0.66 - 0.02 without one.",
+  "stateVar": "ENTITY_TABLE_ENTRY.dice_partner_chance",
   "sources": [
     {
       "function": "d2_ShowWirtshausDialog",
@@ -45,7 +45,7 @@
       "role": "internal",
       "type": "int",
       "init": 0,
-      "doc": "The float at dynasty record +0x5c times 1000 (0.001 steps). It is the probability that a guest sits at the dice table. main_RundenBeginnSpieler sets it to 1.0 for the local player's record at every round start (with +0x58 = 0.5 and +0x60 = 1.0). gm_KillAllSpieler clears every record to 0, which only matters until the first round starts."
+      "doc": "ENTITY_TABLE_ENTRY.dice_partner_chance times 1000 (0.001 steps). It is the probability that a guest sits at the dice table. main_RundenBeginnSpieler sets it to 1.0 for the local player's record at every round start (with tavern_deal_bias = 0.5 and cardgame_trigger_chance = 1.0). gm_KillAllSpieler clears every record to 0, which only matters until the first round starts."
     },
     {
       "name": "roll",
@@ -89,7 +89,7 @@
     {
       "id": "round-start",
       "label": "main_RundenBeginnSpieler",
-      "doc": "A new round starts; the local player's dynasty record gets +0x58 = 0.5, +0x5c = 1.0 and +0x60 = 1.0."
+      "doc": "A new round starts; the local player's dynasty record gets tavern_deal_bias = 0.5, dice_partner_chance = 1.0 and cardgame_trigger_chance = 1.0."
     },
     {
       "id": "new-game",

@@ -93,7 +93,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Wirtshaus dice partner chance](ui-d2-wirtshaus-dice-partner-chance.md): When the player opens the dice table in the Wirtshaus (tavern), d2_ShowWirtshausDialog decides whether a guest offers a game of 17. The chance is a float at +0x5c of the player's dynasty record (gm_GetEntityTableEntry, 16 records of 0xac bytes at 0x0085a0a0). main_RundenBeginnSpieler resets it to 1.0 at the start of every round, so the first visit from 12:00 on with a wealth of at least 10000 always gets an offer. Each visit from 12:00 on then lowers it to x * 0.66 - 0.1 after an offer or x * 0.66 - 0.02 without one.
+- [Wirtshaus dice partner chance](ui-d2-wirtshaus-dice-partner-chance.md): When the player opens the dice table in the Wirtshaus (tavern), d2_ShowWirtshausDialog decides whether a guest offers a game of 17. The chance is ENTITY_TABLE_ENTRY.dice_partner_chance, the float at +0x5c of the player's dynasty record (gm_GetEntityTableEntry, 16 records of 0xac bytes at 0x0085a0a0). main_RundenBeginnSpieler resets it to 1.0 at the start of every round, so the first visit from 12:00 on with a wealth of at least 10000 always gets an offer. Each visit from 12:00 on then lowers it to x * 0.66 - 0.1 after an offer or x * 0.66 - 0.02 without one.
 
 ## Notes
 

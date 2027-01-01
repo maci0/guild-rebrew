@@ -6764,8 +6764,8 @@ void main_RundenBeginnSpieler(void)
 	}
 	saison = gm_QuerySeason((int*) &uhr_pos);
 	ahm_DealPlayerPrototypes();
-	lokaler_spieler->f_58 = 0.5f;
-	lokaler_spieler->f_5c = 1.0f;
+	lokaler_spieler->tavern_deal_bias = 0.5f;
+	lokaler_spieler->dice_partner_chance = 1.0f;
 	lokaler_spieler->cardgame_trigger_chance = 1.0f;
 
 	if (cut_PendingCutscenesReady != 0) {

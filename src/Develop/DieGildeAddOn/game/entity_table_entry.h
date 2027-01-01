@@ -25,8 +25,8 @@ typedef struct ENTITY_TABLE_ENTRY {
 	int round_hiring_cost;         /* +0x04c */
 	int round_cart_purchase_cost;  /* +0x050 */
 	int round_construction_cost;   /* +0x054 */
-	float f_58;                    /* +0x058 */
-	float f_5c;                    /* +0x05c */
+	float tavern_deal_bias;        /* +0x058 */
+	float dice_partner_chance;     /* +0x05c */
 	float cardgame_trigger_chance; /* +0x060 */
 	int f_64;                      /* +0x064 */
 	unsigned char pad_68[0x20];    /* +0x068 */
