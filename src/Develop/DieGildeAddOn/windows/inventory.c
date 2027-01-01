@@ -12209,7 +12209,7 @@ typedef struct {
 	char pad3;
 	int handle;
 	char pad8[0x4c];
-	int district;
+	int wappen;
 	char pad58[0x1c4];
 } INV_PREVIEW_HOUSE_VIEW;
 
@@ -12253,7 +12253,7 @@ void ob_ChooseWappenInGame(void)
 	for (i = 0; i < 8; i++) {
 		for (j = 0; j < 768; j++) {
 			if (((INV_PREVIEW_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].id != 0xffff &&
-				((INV_PREVIEW_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].district == 0x59a - i &&
+				((INV_PREVIEW_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].wappen == 0x59a - i &&
 				((INV_PREVIEW_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].id != gm_LocalPlayerSlot &&
 				(((INV_PREVIEW_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].type == 6 ||
 				 ((INV_PREVIEW_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].type == 7 ||
@@ -12272,8 +12272,7 @@ void ob_ChooseWappenInGame(void)
 			d2_SetElementEnabled(b, 1);
 			for (j = 0; j < 768; j++) {
 				if (((INV_PREVIEW_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].id != 0xffff &&
-					((INV_PREVIEW_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].district ==
-						i + 0x59a &&
+					((INV_PREVIEW_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].wappen == i + 0x59a &&
 					((INV_PREVIEW_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].id !=
 						gm_LocalPlayerSlot &&
 					(((INV_PREVIEW_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].type == 6 ||
@@ -12303,7 +12302,7 @@ void ob_ChooseWappenInGame(void)
 			for (i = 8; i != 0; i--) {
 				for (j = 0; j < 768; j++) {
 					if (((INV_PREVIEW_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].id != 0xffff &&
-						((INV_PREVIEW_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].district ==
+						((INV_PREVIEW_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].wappen ==
 							((D2_RADIO_GROUP*) ((char*) d2_FramePool.d2_RadioGroups + 0x4))[grp].sel + 0x59a &&
 						((INV_PREVIEW_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].id !=
 							gm_LocalPlayerSlot &&
