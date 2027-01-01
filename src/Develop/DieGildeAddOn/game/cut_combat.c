@@ -7719,7 +7719,7 @@ void cmb_ActConquerField(int* orderRecord)
 			d3t_StartAnimation(obj, "sonstiges/anim_FLUCHTFLAGGE.baf", 1);
 			mode = (ENTITY_SLOT*) ent->home_building.ip;
 			if (mode != 0 && mode->wappen != 0 &&
-				(*((char*) mode + 2) == 5 || *((char*) mode + 2) == 6 || *((char*) mode + 2) == 7)) {
+				(mode->entity_state.c == 5 || mode->entity_state.c == 6 || mode->entity_state.c == 7)) {
 				lod = *(unsigned char*) &mode->wappen + 0x67;
 			}
 			else {
