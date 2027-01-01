@@ -6482,7 +6482,7 @@ struct s_7f4ca0_2 {
 	char pad[2];
 	char kind;
 	char pad2[0x51];
-	int res;
+	int wappen;
 	char pad3[0x1c4];
 };
 
@@ -6519,8 +6519,8 @@ void sv_ChangeWappen(int idx)
 		d = *(char**) (e + 0x3b);
 		if (d != 0) {
 			d3_SelectUniverse(d3t_GetUniverseByPtr(*(int*) (d + 0x88)), 1);
-			if (r != 0 && r->res != 0 && (r->kind == 5 || r->kind == 6 || r->kind == 7)) {
-				n = r->res - 0x599;
+			if (r != 0 && r->wappen != 0 && (r->kind == 5 || r->kind == 6 || r->kind == 7)) {
+				n = r->wappen - 0x599;
 				if (n != 0) {
 					d3_SelectTextureSet(**(char***) (d + 0x124), *(int*) (**(char***) (d + 0x124) + 0x1cc), n, 1);
 				}
