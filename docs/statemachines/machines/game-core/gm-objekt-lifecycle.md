@@ -59,7 +59,7 @@ stateDiagram-v2
 | 2 | Free | alloc |  | Type specific init | List head is building +0x5d, object +0x14 or character slot +0x178. The id comes from gm_NextEntityId, which is then incremented. | `amount = req`<br>`count++`<br>`ret = 1` | `gm_FindById` `gm_AllocateObjectSlot` | `gm_AllocObjekt:104` |
 | 3 | Free | add | `parent_found && slot_free` | Linked | No entry of this type in the parent list: gm_AddObjekt falls through to gm_AllocObjekt. Type 0 is rejected. | `amount = req`<br>`count++`<br>`ret = 1` | `gm_AllocObjekt` | `SERVER.gm_AddObjekt:32` |
 | 4 | Free | sub-no-kill | `parent_found && slot_free && req != 0` | Linked | A missing entry is created with amount 0 and then lowered, so the amount goes negative. | `amount = 0 - req`<br>`count++`<br>`ret = 1` | `gm_AllocObjekt` | `gm_SubObjectNoKill:28` |
-| 5 | Type specific init | automatic |  | Linked | The object is fully set up and usable. |  |  | `gm_AllocObjekt:312` |
+| 5 | Type specific init | automatic |  | Linked | The object is fully set up and usable. |  |  | `gm_AllocObjekt:314` |
 | 6 | Linked | add |  | Linked | The stock of an existing entry grows by the given amount. | `amount += req`<br>`ret = 1` |  | `SERVER.gm_AddObjekt:34` |
 | 7 | Linked | sub | `amount < req` | Linked | Not enough stock: nothing is taken and the caller is told so. | `ret = 0` |  | `SERVER.gm_SubObjekt:28` |
 | 8 | Linked | sub | `amount - req > 0` | Linked | The stock shrinks and some is left. | `amount -= req`<br>`ret = 1` |  | `SERVER.gm_SubObjekt:31` |

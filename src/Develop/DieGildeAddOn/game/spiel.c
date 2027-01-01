@@ -4034,7 +4034,9 @@ char* gm_AllocObjekt(int parent_id, int type, int amount)
 					spiel_ActorSlots.gm_EntitySlotTable + *(unsigned short*) ((char*) dynamic + 0x27) * 0x21c;
 			}
 			if (owner_entity != NULL && ((ENTITY_SLOT*) owner_entity)->wappen != 0 &&
-				(owner_entity[2] == 5 || owner_entity[2] == 6 || owner_entity[2] == 7)) {
+				(((ENTITY_SLOT*) owner_entity)->entity_state.c == 5 ||
+				 ((ENTITY_SLOT*) owner_entity)->entity_state.c == 6 ||
+				 ((ENTITY_SLOT*) owner_entity)->entity_state.c == 7)) {
 				lod = (unsigned char) (*(char*) &((ENTITY_SLOT*) owner_entity)->wappen + 0x67);
 			}
 			else {

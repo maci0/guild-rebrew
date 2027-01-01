@@ -252,7 +252,7 @@
       "from": "initializing",
       "to": "live",
       "doc": "The object is fully set up and usable.",
-      "src": "gm_AllocObjekt:312"
+      "src": "gm_AllocObjekt:314"
     },
     {
       "from": "live",
