@@ -276,14 +276,14 @@
         "gm_FindSlotById",
         "gm_GetEntityTableEntry"
       ],
-      "src": "SERVER.cm_ExProdObjekt:152",
+      "src": "SERVER.cm_ExProdObjekt:153",
       "doc": "The product is added and valued for the statistics."
     },
     {
       "from": "done",
       "to": "idle",
       "event": "return",
-      "src": "SERVER.cm_ExProdObjekt:156",
+      "src": "SERVER.cm_ExProdObjekt:157",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {

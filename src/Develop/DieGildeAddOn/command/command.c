@@ -8529,7 +8529,8 @@ int cm_ExProdObjekt(int msg, char* result)
 	}
 	player_entry = gm_GetEntityTableEntry((char*) owner);
 	if (player_entry != (short*) 0) {
-		*(int*) (player_entry + 0x12) = *(int*) (player_entry + 0x12) + (int) production_value;
+		((ENTITY_TABLE_ENTRY*) player_entry)->round_production_value =
+			((ENTITY_TABLE_ENTRY*) player_entry)->round_production_value + (int) production_value;
 	}
 	if ((result != (char*) 0) && ((*result = '\x01', *(int*) (msg + 0x10) != -1))) {
 		result[1] = '\x03';
