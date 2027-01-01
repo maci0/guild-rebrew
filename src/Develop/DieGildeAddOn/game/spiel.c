@@ -11865,7 +11865,7 @@ unsigned short gm_AllocClientSpieler(
 		S(slot)->kind = 3;
 		if (ent != 0) {
 			rnd = gm_RandomMod(8) & 0xffff;
-			D(slot, 0x54) = 0x59a;
+			((ENTITY_SLOT*) slot)->wappen = 0x59a;
 			D(slot, 0x1f0) = ((PRESET_CHARACTER_VIEW*) ent)->key;
 			B(slot, 0x164) = ((PRESET_CHARACTER_VIEW*) ent)->occupation_code;
 			B(slot, 9) = ((PRESET_CHARACTER_VIEW*) ent)->gender;
@@ -11951,7 +11951,7 @@ unsigned short gm_AllocClientSpieler(
 			}
 		}
 	}
-	D(slot, 0x54) = 0x59a;
+	((ENTITY_SLOT*) slot)->wappen = 0x59a;
 	if (gm_AllEntitiesControllable) {
 		D(slot, 0x194) = 0xa;
 		D(slot, 0x190) = 0xa;
@@ -12050,12 +12050,12 @@ unsigned short gm_AllocClientSpieler(
 		if (B(father, 2) != 6 && B(father, 2) != 7 && B(father, 2) != 5) {
 			W(slot, 0x50) = W(mother, 0x50);
 			B(slot, 0x58) = (char) (B(mother, 0x58) + 1);
-			D(slot, 0x54) = D(mother, 0x54);
+			((ENTITY_SLOT*) slot)->wappen = ((ENTITY_SLOT*) mother)->wappen;
 		}
 		else {
 			W(slot, 0x50) = W(father, 0x50);
 			B(slot, 0x58) = (char) (B(father, 0x58) + 1);
-			D(slot, 0x54) = D(father, 0x54);
+			((ENTITY_SLOT*) slot)->wappen = ((ENTITY_SLOT*) father)->wappen;
 		}
 		D(slot, 0x1c) = 0x447a0000;
 		F(slot, 0x14) = ((gm_RandomQuadratic() * 7.0f + 30.0f) * 0.6f + (F(father, 0x14) + F(mother, 0x14)) * 0.2);
@@ -12193,13 +12193,14 @@ unsigned short gm_AllocClientSpieler(
 
 					used = 0;
 					for (n = 0; n < 0x300; n++) {
-						if (D(((char*) spiel_ActorSlots.gm_EntitySlotTable) + n * 0x21c, 0x54) == id) {
+						if (((ENTITY_SLOT*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + n * 0x21c))->wappen ==
+							id) {
 							used = 1;
 							break;
 						}
 					}
 					if (!used) {
-						D(slot, 0x54) = id;
+						((ENTITY_SLOT*) slot)->wappen = id;
 						break;
 					}
 				}
