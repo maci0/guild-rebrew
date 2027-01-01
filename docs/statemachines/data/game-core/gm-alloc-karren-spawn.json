@@ -111,7 +111,7 @@
     {
       "id": "cart-model",
       "label": "Create cart model",
-      "doc": "Client. ob_KARREN_klein, ob_KARREN_mittel or ob_KARREN_GROSS, attached with ch_AttachTransport. For an owner slot in state 5, 6 or 7 with a colour index at +0x54 the texture set index is that byte + 0x67."
+      "doc": "Client. ob_KARREN_klein, ob_KARREN_mittel or ob_KARREN_GROSS, attached with ch_AttachTransport. For an owner slot in state 5, 6 or 7 with a nonzero wappen the texture set index is that crest byte + 0x67."
     },
     {
       "id": "placement",

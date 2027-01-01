@@ -4033,7 +4033,7 @@ char* gm_AllocObjekt(int parent_id, int type, int amount)
 				owner_entity =
 					spiel_ActorSlots.gm_EntitySlotTable + *(unsigned short*) ((char*) dynamic + 0x27) * 0x21c;
 			}
-			if (owner_entity != NULL && *(int*) (owner_entity + 0x54) != 0 &&
+			if (owner_entity != NULL && ((ENTITY_SLOT*) owner_entity)->wappen != 0 &&
 				(owner_entity[2] == 5 || owner_entity[2] == 6 || owner_entity[2] == 7)) {
 				lod = (unsigned char) (owner_entity[0x54] + 0x67);
 			}
