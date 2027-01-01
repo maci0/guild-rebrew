@@ -13365,7 +13365,7 @@ typedef struct H140_House {
 	char pad3;
 	int f4;
 	char pad8[0x4c];
-	int f54;
+	int wappen;
 	char pad58[0x1c4];
 } H140_House;
 
@@ -13416,7 +13416,7 @@ void d2_RunChatConsole(void)
 			ids[n] = d2_AddElementToWindow(
 				n * 0x30 + 0x64,
 				4,
-				((H140_House*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].f54,
+				((H140_House*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].wappen,
 				d2_CurrentWindowId
 			);
 			((D2_GUI_CONTROL*) d2_GuiElementTable)[ids[n]].value_058 = 1;
@@ -13450,7 +13450,7 @@ void d2_RunChatConsole(void)
 			sprintf(
 				chat.text,
 				"$%iFF ",
-				((H140_House*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].f54 - 0x59a
+				((H140_House*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].wappen - 0x59a
 			);
 			strcat(chat.text, (const char*) d2_GetControlValue(edit));
 			strcat(chat.text, "$A");
