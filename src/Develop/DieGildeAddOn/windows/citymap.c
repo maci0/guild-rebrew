@@ -403,7 +403,8 @@ void d2_BuildCityScrollMap(char* town)
 			kind = CITY_SLOT_KIND(i);
 			if (CITY_SLOT_KIND(i) != 0xffff) {
 				ent = (unsigned char*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + CITY_SLOT_KIND(i) * 0x21c);
-				if (ent[2] == 5 || ent[2] == 6 || ent[2] == 7) {
+				if (((ENTITY_SLOT*) ent)->entity_state.u8 == 5 || ((ENTITY_SLOT*) ent)->entity_state.u8 == 6 ||
+					((ENTITY_SLOT*) ent)->entity_state.u8 == 7) {
 					d2_AddElementToWindow(bld_x - 8, bld_y - 8, ((ENTITY_SLOT*) ent)->wappen, d2_CurrentWindowId);
 				}
 			}
@@ -468,7 +469,8 @@ void d2_BuildCityScrollMap(char* town)
 			kind = *(unsigned short*) (CITY_SLOTS[i].ent + 0x27);
 			if (kind != 0xffff) {
 				ent = (unsigned char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + kind * 0x21c);
-				if (ent[2] == 5 || ent[2] == 6 || ent[2] == 7) {
+				if (((ENTITY_SLOT*) ent)->entity_state.u8 == 5 || ((ENTITY_SLOT*) ent)->entity_state.u8 == 6 ||
+					((ENTITY_SLOT*) ent)->entity_state.u8 == 7) {
 					d2_AddElementToWindow(
 						CITY_SLOTS[i].x - 8,
 						CITY_SLOTS[i].y - 8,
