@@ -4241,7 +4241,7 @@ int cm_SendAllocClientSpieler(
 	int fatherId,
 	short look,
 	char face,
-	int seed,
+	int wappen,
 	char hair,
 	char body,
 	char* name,
@@ -4256,7 +4256,7 @@ int cm_SendAllocClientSpieler(
 	buf_record->father_id = fatherId;
 	buf_record->look.s16 = look;
 	buf_record->face = face;
-	buf_record->random_seed = seed;
+	buf_record->wappen = wappen;
 	buf_record->hair = hair;
 	buf_record->body.c = body;
 	strncpy(buf_record->name, name, sizeof(buf_record->name));
@@ -7273,7 +7273,7 @@ int cm_ExAllocClientSpieler(CM_ALLOC_CLIENT_SPIELER_CMD* cmd, char* result)
 		}
 		entry->camera_pitch_fraction.f32 = -1.0f;
 	}
-	((ENTITY_SLOT*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + off))->wappen = cmd->random_seed;
+	((ENTITY_SLOT*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + off))->wappen = cmd->wappen;
 	((ENTITY_SLOT*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + off))->side.u8 = cmd->body.u8;
 	if (result != (char*) 0) {
 		result[0] = 1;
