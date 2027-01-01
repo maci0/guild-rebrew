@@ -5751,7 +5751,7 @@ void d2_RunWorldHudLoop(void)
 		for (i = 0; i < 768; i++) {
 			ENTITY_RECORD* rec = &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i];
 			if (rec->entity_index != 0xffff &&
-				((ENTITY_SLOT*) rec)->f_54 ==
+				((ENTITY_SLOT*) rec)->wappen ==
 					*(int*) (((char*) &(
 								 (ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 							 )[gm_LocalPlayerSlot]) +

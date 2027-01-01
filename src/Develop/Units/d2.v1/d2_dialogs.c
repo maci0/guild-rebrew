@@ -6733,7 +6733,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 						d2_AddElementToWindow(
 							gen_mitte[i].x - bild_breite / 2 - 0xa,
 							gen_mitte[i].y - 0xa,
-							wurzel->f_54,
+							wurzel->wappen,
 							d2_CurrentWindowId
 						);
 					}
@@ -6755,7 +6755,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 						d2_AddElementToWindow(
 							gen_eltern[i].x - bild_breite / 2 - 0xa,
 							gen_eltern[i].y - 0xa,
-							wurzel->f_54,
+							wurzel->wappen,
 							d2_CurrentWindowId
 						);
 					}
@@ -6782,7 +6782,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 						d2_AddElementToWindow(
 							gen_kinder[i].x - bild_breite / 2 - 0xa,
 							gen_kinder[i].y - 0xa,
-							wurzel->f_54,
+							wurzel->wappen,
 							d2_CurrentWindowId
 						);
 					}

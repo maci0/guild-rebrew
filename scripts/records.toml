@@ -410,6 +410,7 @@ struct = "ENTITY_RECORD_VIEW"
 
 [records.entity_slot.field_names]
 "0x2c" = "affliction_flags"
+"0x54" = "wappen"
 "0x58" = "generation"
 "0x5c" = "spouse_entity_id"
 "0x60" = "mother_entity_id"

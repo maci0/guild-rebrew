@@ -7198,7 +7198,7 @@ int cm_ExAllocClientSpieler(int cmd, char* result)
 			strncpy(r2 + 0x40, (char*) cmd + 0x35, 0x10);
 		}
 	}
-	((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + off))->f_54 = *(int*) (cmd + 0x1f);
+	((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + off))->wappen = *(int*) (cmd + 0x1f);
 	((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + off))->side.u8 = *(unsigned char*) (cmd + 0x24);
 	if (result != (char*) 0) {
 		result[0] = 1;
@@ -7273,7 +7273,7 @@ int cm_ExAllocClientSpieler(CM_ALLOC_CLIENT_SPIELER_CMD* cmd, char* result)
 		}
 		entry->camera_pitch_fraction.f32 = -1.0f;
 	}
-	((ENTITY_SLOT*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + off))->f_54 = cmd->random_seed;
+	((ENTITY_SLOT*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + off))->wappen = cmd->random_seed;
 	((ENTITY_SLOT*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + off))->side.u8 = cmd->body.u8;
 	if (result != (char*) 0) {
 		result[0] = 1;

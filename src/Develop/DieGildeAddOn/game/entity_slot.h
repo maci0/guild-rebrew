@@ -70,7 +70,7 @@ typedef struct ENTITY_SLOT {
 		unsigned short u16;
 	} max_hp;
 	unsigned char pad_52[0x2];  /* +0x052 */
-	int f_54;                   /* +0x054 */
+	int wappen;                 /* +0x054 */
 	unsigned char generation;   /* +0x058 */
 	unsigned char pad_59[0x3];  /* +0x059 */
 	int spouse_entity_id;       /* +0x05c */
