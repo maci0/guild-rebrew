@@ -4404,7 +4404,7 @@ int ls_LoadCharacter(void* stream)
 					}
 					if (found != 0) {
 						e = (char*) gm_ResolveEntityOwnerBuilding((short*) u);
-						if (e != 0 && *(int*) (e + 0x54) != 0 &&
+						if (e != 0 && ((ENTITY_SLOT*) e)->wappen != 0 &&
 							(*(unsigned char*) (e + 2) == 5 || *(unsigned char*) (e + 2) == 6 ||
 							 *(unsigned char*) (e + 2) == 7)) {
 							*(unsigned char*) &tex = *(unsigned char*) (e + 0x54) + 0x67;
