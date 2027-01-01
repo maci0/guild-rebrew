@@ -73,6 +73,9 @@ typedef struct player_slot {
 #include <stdio.h>
 #endif
 
+#if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
+#include "Develop/DieGildeAddOn/command/command_packets.h"
+#endif
 #if !defined(REBREW_LEGACY_SERVER_LAYOUT)
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
@@ -7198,7 +7201,7 @@ int cm_ExAllocClientSpieler(int cmd, char* result)
 			strncpy(r2 + 0x40, (char*) cmd + 0x35, 0x10);
 		}
 	}
-	((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + off))->wappen = *(int*) (cmd + 0x1f);
+	((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + off))->wappen = ((CM_ALLOC_CLIENT_SPIELER_CMD*) cmd)->wappen;
 	((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + off))->side.u8 = *(unsigned char*) (cmd + 0x24);
 	if (result != (char*) 0) {
 		result[0] = 1;
