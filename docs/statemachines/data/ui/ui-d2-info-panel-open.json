@@ -165,7 +165,7 @@
         "d2_AddElementToWindow"
       ],
       "doc": "The player selected one or more persons. For a single person the panel shows name, health in percent, a relation gauge and the portrait. For several it shows only the count.",
-      "src": "sv_InfopanelPersonen:58"
+      "src": "sv_InfopanelPersonen:59"
     },
     {
       "from": "none",
@@ -200,7 +200,7 @@
       "to": "standard",
       "event": "open-person",
       "doc": "A panel is already on screen (the outdoor build panel), so the request is ignored.",
-      "src": "sv_InfopanelPersonen:55"
+      "src": "sv_InfopanelPersonen:56"
     },
     {
       "from": "standard",
@@ -232,7 +232,7 @@
       "to": "building",
       "event": "open-person",
       "doc": "A panel is already on screen (the building panel), so the request is ignored.",
-      "src": "sv_InfopanelPersonen:55"
+      "src": "sv_InfopanelPersonen:56"
     },
     {
       "from": "building",
@@ -264,7 +264,7 @@
       "to": "person",
       "event": "open-person",
       "doc": "A panel is already on screen (the person panel), so the request is ignored.",
-      "src": "sv_InfopanelPersonen:55"
+      "src": "sv_InfopanelPersonen:56"
     },
     {
       "from": "person",
@@ -296,7 +296,7 @@
       "to": "transporter",
       "event": "open-person",
       "doc": "A panel is already on screen (the transporter panel), so the request is ignored.",
-      "src": "sv_InfopanelPersonen:55"
+      "src": "sv_InfopanelPersonen:56"
     },
     {
       "from": "transporter",

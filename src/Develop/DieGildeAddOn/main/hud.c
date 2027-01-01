@@ -7167,7 +7167,8 @@ void sv_InfopanelPersonen(char* e)
 		x = (((D2_INFOPANEL_WIN_GOLD*) (d2_FramePool.d2_Windows + 8))[d2_CurrentWindowId].width - 0x30) >> 1;
 		d2_CurrentValueBar = d2_AddWindowValueGauge(0x18, 0x6c, 0x30, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);
 		d2_SetElementValue(d2_CurrentValueBar, -0x7f, 0x7f, rel);
-		if (e[2] == 5 || e[2] == 6 || e[2] == 7) {
+		if (((ENTITY_SLOT*) e)->entity_state.c == 5 || ((ENTITY_SLOT*) e)->entity_state.c == 6 ||
+			((ENTITY_SLOT*) e)->entity_state.c == 7) {
 			d2_AddElementToWindow(x - 8, 0x30, ((ENTITY_SLOT*) e)->wappen, d2_CurrentWindowId);
 		}
 		if (kind == 0xb || kind == 0xc || kind == 0xa) {
@@ -7211,7 +7212,8 @@ void sv_InfopanelPersonen(char* e)
 		x = (((H70_D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >> 1;
 		d2_CurrentValueBar = d2_AddWindowValueGauge(0x18, 0x6c, 0x30, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);
 		d2_SetElementValue(d2_CurrentValueBar, -0x7f, 0x7f, rel);
-		if (e[2] == 5 || e[2] == 6 || e[2] == 7) {
+		if (((ENTITY_SLOT*) e)->entity_state.c == 5 || ((ENTITY_SLOT*) e)->entity_state.c == 6 ||
+			((ENTITY_SLOT*) e)->entity_state.c == 7) {
 			d2_AddElementToWindow(x - 8, 0x30, ((ENTITY_SLOT*) e)->wappen, d2_CurrentWindowId);
 		}
 		if (kind == 0xb || kind == 0xc || kind == 0xa) {
