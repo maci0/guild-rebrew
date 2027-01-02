@@ -8209,7 +8209,7 @@ int am_PssblStudium(
 	if (parent_method != 0) {
 		return 0;
 	}
-	if (actor[2] != 5) {
+	if (((ENTITY_SLOT*) actor)->entity_state.c != 5) {
 		p = gm_LookupEntityRecordById(*(int*) (actor + 0x5c));
 		if (p != 0) {
 			if (p->entity_state.u8 == 5 || p->entity_state.u8 == 6 || p->entity_state.u8 == 7) {
