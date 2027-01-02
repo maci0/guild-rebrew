@@ -5519,7 +5519,7 @@ int am_PssblAnschwaerzen(int unused_method, char* ent, int selection_mode, Blk24
 	if (selection_mode != 0 || ((*(int*) (ent + 0x1e8) & 0x200) && gm_RandomMod(8) != 0)) {
 		return 0;
 	}
-	if (*(char**) (ent + 0x170) == 0 && *(unsigned char*) (ent + 2) != 3) {
+	if (*(char**) (ent + 0x170) == 0 && ((ENTITY_SLOT*) ent)->entity_state.u8 != 3) {
 		b1.kind = 5;
 		b1.a = 4;
 		b1.b = 1;
@@ -5533,7 +5533,7 @@ int am_PssblAnschwaerzen(int unused_method, char* ent, int selection_mode, Blk24
 		}
 		return r;
 	}
-	if (*(unsigned char*) (ent + 2) == 3) {
+	if (((ENTITY_SLOT*) ent)->entity_state.u8 == 3) {
 		if ((*(int*) (ent + 0x1e8) & 4) == 0) {
 			return 0;
 		}
