@@ -14840,8 +14840,10 @@ char* gm_FindEntityByOwner(int owner)
 	record_cursor = (int) spiel_ActorSlots.gm_EntitySlotTable + 2;
 	while (record_cursor < (int) spiel_ActorSlots.gm_EntitySlotTable + 0x65402) {
 		if (*(char*) (record_cursor + 0x162) != 0 && *(int*) (record_cursor + 0x16a) == owner) {
-			if (*(char*) record_cursor == 6 || *(char*) record_cursor == 7 || *(char*) record_cursor == 1 ||
-				*(char*) record_cursor == 2) {
+			if (((ENTITY_SLOT*) (record_cursor - 2))->entity_state.c == 6 ||
+				((ENTITY_SLOT*) (record_cursor - 2))->entity_state.c == 7 ||
+				((ENTITY_SLOT*) (record_cursor - 2))->entity_state.c == 1 ||
+				((ENTITY_SLOT*) (record_cursor - 2))->entity_state.c == 2) {
 				record = (char*) ((int) spiel_ActorSlots.gm_EntitySlotTable + i * 0x21c);
 				break;
 			}
