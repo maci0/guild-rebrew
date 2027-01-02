@@ -7767,7 +7767,8 @@ void ob_Fest(int venue_record, int invitation_record)
 									*(unsigned int*) (venue_record + 1);
 								*(GM_CLOCK_TIMESTAMP*) (message + 0x58) = timer;
 								*(unsigned int*) (message + 0x68) = 0;
-								if (*(unsigned char*) (guest + 2) == 6 || *(unsigned char*) (guest + 2) == 7) {
+								if (((ENTITY_SLOT*) guest)->entity_state.u8 == 6 ||
+									((ENTITY_SLOT*) guest)->entity_state.u8 == 7) {
 									((HE_MESSAGE_HEADER*) message)->flags.u8 = 9;
 								}
 								else {
