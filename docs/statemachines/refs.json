@@ -4498,7 +4498,7 @@
 "gm_RandomSeed": {"at":"GOLDTL 0x007e1f60"},
 "gm_RandomStatModifier": {"at":"GOLDTL 0x00508df0"},
 "gm_RandomizeIntArray": {"at":"GOLDTL 0x00508d80"},
-"gm_RankPlayers": {"at":"GOLDTL 0x005091d0","body":"7S5C4a8EVEdRFPXt4K9NlGq17ZzDahUvfsPKu-IzfFVqQNn29RevCf8_ZVi0Na9VBkxE4qoEvFUbW0XQ-wib2gk5duDNwzNSwibyCLdy1jESSYjNgEODdwibQQ4s_jgPgbGnRg6O4b6GtwibCzzpy4wxqz7ABQorTsCc7yzFz7Ah-mrTsCc7f4Q8Ja2SHetCUy6yasO7vD3aX2IwibNjNX2Iwib5ddpVteiYwibwib-RzLulRv9LulwibrbUNMzwibUrmFWR8n7wibwibIRtQQ4s_jYbMiE_9R11XHuB6oVwEfsrM2W2uc0jDCJJJCTqkfhuelFYvA92dtd8pU2Cc7wibwib","lines":{"93":"for (i = 0; i < *pn; i++) {","102":"r->points = (fpts * r->comb);"}},
+"gm_RankPlayers": {"at":"GOLDTL 0x005091d0","body":"7S5C4a8EVEdRFPXt4K9NlGq17ZzDahUvfsPKu-IzfFVqQNn29RevCf8_ZVi0Na9VBkxE4qoEvFUbW0XQ-wibAc01XT5duDNwzNSwibyCLdy1jESSYjNgEODdwibQQ4s_jgPgbGnRg6O4b6GtwibCzzpy4wxqz7ABQorTsCc7yzFz7Ah-mrTsCc7f4Q8Ja2SHetCUy6yasO7vD3aX2IwibNjNX2Iwib5ddpVteiYwibwib-RzLulRv9LulwibrbUNMzwibUrmFWR8n7wibwibIRtQQ4s_jYbMiE_9R11XHuB6oVwEfsrM2W2uc0jDCJJJCTqkfhuelFYvA92dtd8pU2Cc7wibwib","lines":{"94":"for (i = 0; i < *pn; i++) {","103":"r->points = (fpts * r->comb);"}},
 "gm_RebuildCrimeGrid": {"at":"GOLDTL 0x004fad10"},
 "gm_RebuildLoadedReferences": {"at":"GOLDTL 0x00525670"},
 "gm_RecordAssassinEvidence": {"at":"GOLDTL 0x00577890"},

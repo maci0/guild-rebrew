@@ -9976,7 +9976,8 @@ void gm_RankPlayers(int* pn, PLAYER_RANK_ROW* rows)
 		if (n >= 8) {
 			break;
 		}
-		if (*p == 6 || *p == 7 || *p == 5) {
+		if (((ENTITY_SLOT*) (p - 2))->entity_state.u8 == 6 || ((ENTITY_SLOT*) (p - 2))->entity_state.u8 == 7 ||
+			((ENTITY_SLOT*) (p - 2))->entity_state.u8 == 5) {
 			q->id = i;
 			n++;
 			q++;
