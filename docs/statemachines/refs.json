@@ -2306,7 +2306,7 @@
 "d2_RenderAndPresentFrame": {"at":"GOLDTL 0x0046ac30"},
 "d2_RenderCandidateStatCards": {"at":"GOLDTL 0x0058bfd0"},
 "d2_RenderDialogIconsAndText": {"at":"GOLDTL 0x005a0a40"},
-"d2_RenderDiceRollIcons": {"at":"GOLDTL 0x005a0ad0","body":"_RvC4aHKV8_Zj99uPP8_ZbbJNa9X6mEHRT8TqqAdy1VvV77VwibrbUDgowibW3SwibxviwibrbUNa9X6mEHRT8TFRedy1VvV77VwibrbUDgowibW3Swibxviwibwib","lines":{"23":"d2_AddElementToWindow(x, y, ((unsigned short (*)(unsigned short)) gm_RandomMod)(6) + 0x75b, d2_CurrentWindowId);","28":"y = 0x1d;"}},
+"d2_RenderDiceRollIcons": {"at":"GOLDTL 0x005a0ad0","body":"_RvC4aHKV8_Zj99uPP8_ZemENa9X6mEHRT8TqqAdy1VvV77VwibrbUDgowibW3SwibxviwibrbUNa9X6mEHRT8TFRedy1VvV77VwibrbUDgowibW3Swibxviwibwib","lines":{"23":"d2_AddElementToWindow(x, y, ((unsigned short (*)(unsigned short)) gm_RandomMod)(6) + 0x75b, d2_CurrentWindowId);","28":"y = 0x1d;"}},
 "d2_RenderFloatingMessages": {"at":"GOLD 0x0052cf20"},
 "d2_RenderFormRecord": {"at":"GOLD 0x004713b0"},
 "d2_RenderFormToTextures": {"at":"GOLDTL 0x00471490"},

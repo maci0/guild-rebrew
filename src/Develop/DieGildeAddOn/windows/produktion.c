@@ -10019,7 +10019,7 @@ void d2_RenderDiceRollIcons(int a, unsigned char* p)
 	d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 	io_Text("$C$Z%s", a);
 
-	if (*(char*) (*(int*) p + 2) == 6) {
+	if (((ENTITY_SLOT*) *(int*) p)->entity_state.c == 6) {
 		i = 0;
 		x = 0x1c;
 		y = 0x1d;
