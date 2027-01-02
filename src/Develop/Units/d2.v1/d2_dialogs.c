@@ -1410,7 +1410,7 @@ int d2_DrawPersonCard(int x, int y, int unusedFlags, int textFlags, int* cardRow
 			*(int*) ((int) ((char*) &((D2_GUI_CONTROL*) d2_GuiElementTable)[cardRow[1]].associated_object)) =
 				cardRow[0];
 		}
-		kind = *(unsigned char*) (cardRow[0] + 2);
+		kind = ((ENTITY_SLOT*) cardRow[0])->entity_state.u8;
 		if (kind != 5 && kind != 6 && kind != 7) {
 			return 0;
 		}
