@@ -5876,7 +5876,8 @@ unsigned int gm_CanBuildBuildingType(int buildingType, int playerIndex)
 		return 0;
 	}
 	rb = (unsigned char*) ((char*) &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[playerIndex]);
-	if (gm_AllEntitiesControllable != 0 && (rb[2] == 6 || rb[2] == 7)) {
+	if (gm_AllEntitiesControllable != 0 &&
+		(((ENTITY_SLOT*) rb)->entity_state.u8 == 6 || ((ENTITY_SLOT*) rb)->entity_state.u8 == 7)) {
 		return 1;
 	}
 	if (type == 1) {
