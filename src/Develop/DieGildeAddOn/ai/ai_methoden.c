@@ -1154,7 +1154,7 @@ int am_PssblBildungBeruf(int unused, char* obj, int busy, int* action_request, i
 	}
 
 	skills.stats = gm_GetStatRecord((unsigned char) obj[0x164]);
-	if (*(int*) (obj + 0x170) == 0 && obj[2] != 3) {
+	if (*(int*) (obj + 0x170) == 0 && ((ENTITY_SLOT*) obj)->entity_state.c != 3) {
 		u.msg.action.mode = 0;
 		u.msg.action.f1 = 0;
 		u.msg.action.f2 = 0;
@@ -1262,7 +1262,7 @@ int am_PssblBildungBeruf(int unused, char* obj, int busy, int* action_request, i
 				sel = indices.second;
 			}
 		}
-		if (obj[2] == 3) {
+		if (((ENTITY_SLOT*) obj)->entity_state.c == 3) {
 			if (sel == 4 && (obj[0x1e8] & 4) == 0) { /* NOLINT(bugprone-branch-clone) */
 				return 0;
 			}
