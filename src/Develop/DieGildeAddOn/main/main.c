@@ -7070,7 +7070,7 @@ void main_RundenBeginnSpieler(void)
 		if (*(unsigned short*) SLOTPTR(i) == 0xffff) {
 			continue;
 		}
-		if (*(unsigned char*) (SLOTPTR(i) + 2) == 6 || *(unsigned char*) (SLOTPTR(i) + 2) == 7) {
+		if (((ENTITY_SLOT*) SLOTPTR(i))->entity_state.u8 == 6 || ((ENTITY_SLOT*) SLOTPTR(i))->entity_state.u8 == 7) {
 			continue;
 		}
 		rest_breite = gm_AccumulateTyped2(SLOTPTR(i)) * 75;
@@ -7093,7 +7093,7 @@ void main_RundenBeginnSpieler(void)
 						anzahl += 8;
 					}
 				}
-				if (ai_IsNPC(SLOTPTR(i)) != 0 || *(unsigned char*) (SLOTPTR(i) + 2) == 1) {
+				if (ai_IsNPC(SLOTPTR(i)) != 0 || ((ENTITY_SLOT*) SLOTPTR(i))->entity_state.u8 == 1) {
 					if (gm_GetEntityMood(objekt) < (gm_RandomMod(0x5a) & 0x1ffff)) {
 						ENTITY_TABLE_ENTRY* entity_id_feld;
 						float kosten;
@@ -7223,7 +7223,7 @@ void main_RundenBeginnSpieler(void)
 			}
 		}
 		if ((gm_ClientModeFlags & 8) && *(char**) (SLOTPTR(i) + 0x184) != 0 &&
-			*(unsigned char*) (SLOTPTR(i) + 2) == 0x0d && *(int*) (SLOTPTR(i) + 0x17c) == 0) {
+			((ENTITY_SLOT*) SLOTPTR(i))->entity_state.u8 == 0x0d && *(int*) (SLOTPTR(i) + 0x17c) == 0) {
 			cm_RequestKillSpieler(*(int*) (SLOTPTR(i) + 4), 1);
 		}
 	}
