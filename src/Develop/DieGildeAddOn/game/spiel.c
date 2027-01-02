@@ -10571,10 +10571,8 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 			 ((ENTITY_SLOT*) fromEntity)->entity_state.u8 == 5) &&
 			toEntity == (void*) gm_CityEntity) {
 			for (i = 0; i < 0x300; i++) {
-				if ((*(unsigned char*) ((char*) ((char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) +
-										i * 0x21c - 2) == 6 ||
-					 *(unsigned char*) ((char*) ((char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) +
-										i * 0x21c - 2) == 7) &&
+				if ((((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + i * 0x21c))->entity_state.u8 == 6 ||
+					 ((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + i * 0x21c))->entity_state.u8 == 7) &&
 					*(int*) ((char*) ((char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) + i * 0x21c) !=
 						*(int*) ((char*) fromEntity + 4)) {
 					io_sprintf(buf, 0x1c4d, *(unsigned short*) fromEntity);
