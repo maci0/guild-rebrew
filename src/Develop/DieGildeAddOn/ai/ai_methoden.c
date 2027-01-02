@@ -3074,7 +3074,7 @@ int am_EvalDesireSabotage(
 	*firstScore = 0;
 	*secondScore = 0;
 	gm_GetLawEntry(0x18, &law);
-	if (law.value && (entity[2] != 5 || !(entity[0x1c8] & 2))) {
+	if (law.value && (((ENTITY_SLOT*) entity)->entity_state.u8 != 5 || !(entity[0x1c8] & 2))) {
 		return ai_ComputeActionScore(firstScore, secondScore, idx, (char*) entity, &law);
 	}
 	return amt_EvalDesireStd(firstScore, secondScore, idx, entity, extra, firstResult, secondResult);
