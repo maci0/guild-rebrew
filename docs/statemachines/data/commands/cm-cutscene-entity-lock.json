@@ -118,7 +118,7 @@
         "ret = 1"
       ],
       "doc": "Logs 'cm_ChkCutsceneReady(): failed...'. The handler writes status 2.",
-      "src": "SERVER.cm_ChkCutsceneReady:15"
+      "src": "SERVER.cm_ChkCutsceneReady:16"
     },
     {
       "from": "reserved",

@@ -42,7 +42,7 @@ stateDiagram-v2
 | 0 | Not reserved | reserve | `cut_id == -1` | Not reserved | A reservation without a cutscene id is refused. | `ret = 1` |  | `SERVER.cm_ChkCutsceneReady:8` |
 | 1 | Not reserved | reserve |  | Reserved for a cutscene | A cutscene casts the character. | `owner = cut_id`<br>`ret = 0` |  | `SERVER.cm_ExCutsceneReady:19` |
 | 2 | Reserved for a cutscene | reserve | `cut_id == -1` | Reserved for a cutscene | A reservation without a cutscene id is refused. | `ret = 1` |  | `SERVER.cm_ChkCutsceneReady:8` |
-| 3 | Reserved for a cutscene | reserve | `player_kind && owner != cut_id` | Reserved for a cutscene | Logs 'cm_ChkCutsceneReady(): failed...'. The handler writes status 2. | `ret = 1` |  | `SERVER.cm_ChkCutsceneReady:15` |
+| 3 | Reserved for a cutscene | reserve | `player_kind && owner != cut_id` | Reserved for a cutscene | Logs 'cm_ChkCutsceneReady(): failed...'. The handler writes status 2. | `ret = 1` |  | `SERVER.cm_ChkCutsceneReady:16` |
 | 4 | Reserved for a cutscene | reserve |  | Reserved for a cutscene | Same cutscene, or a record of another kind, which is overwritten without a test. | `owner = cut_id`<br>`ret = 0` |  | `SERVER.cm_ExCutsceneReady:19` |
 
 ## Events

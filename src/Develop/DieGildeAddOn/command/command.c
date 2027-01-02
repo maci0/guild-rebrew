@@ -6756,7 +6756,8 @@ int cm_ChkCutsceneReady(char* obj)
 	}
 	for (i = 0, id_ptr = (int*) (obj + 0x14); i < 0x10; i++, id_ptr++) {
 		entity_ptr = gm_LookupEntityRecordById(*id_ptr);
-		if (entity_ptr != 0 && (*(char*) (entity_ptr + 2) == '\x06' || *(char*) (entity_ptr + 2) == '\a') &&
+		if (entity_ptr != 0 &&
+			(((ENTITY_SLOT*) entity_ptr)->entity_state.c == 6 || ((ENTITY_SLOT*) entity_ptr)->entity_state.c == 7) &&
 			*(int*) (entity_ptr + 0x20c) != -1 && *(int*) (entity_ptr + 0x20c) != *(int*) (obj + 0x10)) {
 			err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x26db, "cm_ChkCutsceneReady(): failed...", 1);
 			return 1;
