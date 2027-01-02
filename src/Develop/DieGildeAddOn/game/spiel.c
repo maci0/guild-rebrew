@@ -14714,8 +14714,8 @@ unsigned int gm_GenerateLoanOffers(
 				interest_rate_percent =
 					(interest_floor + (bank->f_65.s32 * 1.5 - interest_floor) * ((float) term_days * 0.16666667f));
 				lender_entity_kind =
-					*((unsigned int) bank->slot_index.u16 * 0x21c +
-					  (char*) ((GM_SLOT_TABLE_KIND*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x2)));
+					((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + (unsigned int) bank->slot_index.u16 * 0x21c))
+						->entity_state.c;
 				if (lender_entity_kind != 6 && lender_entity_kind != 7 &&
 					((char) borrower[1] == 6 || (char) borrower[1] == 7)) {
 					favor = (gm_CalcEntityFavor(*borrower, bank->slot_index.u16, 1) - 50.0f) * 0.01;
