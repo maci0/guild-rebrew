@@ -10891,8 +10891,8 @@ int gm_CanDeleteEntity(unsigned char* p)
 		found = 0;
 		cnt = 0;
 		if (((Ent21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].x4 != id &&
-			(((Ent21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].x2 == 6 ||
-			 ((Ent21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].x2 == 7)) {
+			(((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + i * 0x21c))->entity_state.u8 == 6 ||
+			 ((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + i * 0x21c))->entity_state.u8 == 7)) {
 			if (((Ent21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].x5c == id ||
 				((Ent21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].x60 == id ||
 				((Ent21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].x64 == id) {
