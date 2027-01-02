@@ -10567,8 +10567,8 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 		cm_RequestChangeAttribute();
 	}
 	if (((ENTITY_SLOT*) toEntity)->entity_state.u8 != 6 && ((ENTITY_SLOT*) toEntity)->entity_state.u8 != 7) {
-		if ((*((unsigned char*) fromEntity + 2) == 6 || *((unsigned char*) fromEntity + 2) == 7 ||
-			 *((unsigned char*) fromEntity + 2) == 5) &&
+		if ((((ENTITY_SLOT*) fromEntity)->entity_state.u8 == 6 || ((ENTITY_SLOT*) fromEntity)->entity_state.u8 == 7 ||
+			 ((ENTITY_SLOT*) fromEntity)->entity_state.u8 == 5) &&
 			toEntity == (void*) gm_CityEntity) {
 			for (i = 0; i < 0x300; i++) {
 				if ((*(unsigned char*) ((char*) ((char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) +
