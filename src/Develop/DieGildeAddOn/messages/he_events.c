@@ -6180,8 +6180,8 @@ void he_RunTaschendieb(int event)
 						skill_gap_or_type_or_query = *(unsigned char*) (victim_entity_or_total_yield + 0x82) -
 													 thief_entity_or_converted_amount->slot_name.u8[2];
 						if (skill_gap_or_type_or_query > (gm_RandomMod(0x7e) & 0xffff)) {
-							if (*(char*) (victim_entity_or_total_yield + 2) == 6 ||
-								*(char*) (victim_entity_or_total_yield + 2) == 7) {
+							if (((ENTITY_SLOT*) victim_entity_or_total_yield)->entity_state.c == 6 ||
+								((ENTITY_SLOT*) victim_entity_or_total_yield)->entity_state.c == 7) {
 								io_sprintf(message_buffer, 0x19f3);
 								he_PostEntityMessage(
 									*(int*) (victim_entity_or_total_yield + 4),
@@ -6200,8 +6200,8 @@ void he_RunTaschendieb(int event)
 								gm_ActiveTownIndex,
 								elapsed_minutes_or_credit_amount
 							);
-							if (*(char*) (victim_entity_or_total_yield + 2) == 6 ||
-								*(char*) (victim_entity_or_total_yield + 2) == 7) {
+							if (((ENTITY_SLOT*) victim_entity_or_total_yield)->entity_state.c == 6 ||
+								((ENTITY_SLOT*) victim_entity_or_total_yield)->entity_state.c == 7) {
 								io_sprintf(message_buffer, 0x19f2, elapsed_minutes_or_credit_amount);
 								he_PostEntityMessage(
 									*(int*) (victim_entity_or_total_yield + 4),
@@ -6310,7 +6310,7 @@ void he_RunTaschendieb(int event)
 			);
 			*(int*) (building_type_or_search_result + 0x4d) =
 				*(int*) (building_type_or_search_result + 0x4d) + elapsed_minutes_or_credit_amount;
-			if (*(char*) (source_entity + 2) == 6) {
+			if (((ENTITY_SLOT*) source_entity)->entity_state.c == 6) {
 				building_or_skill_or_search_budget = (int) gm_GetEntityTableEntry((char*) source_entity);
 				if (building_or_skill_or_search_budget != 0) {
 					*(int*) (building_or_skill_or_search_budget + 0x18) =
