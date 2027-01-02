@@ -613,8 +613,8 @@ int d2_DrawPersonCardGrid(int window, int mode, int filter, int itemCount, D2_PE
 		left = x - (int) *(short*) (d2_FileObjTable + 0x1ebd8) / 2;
 		item->win = d2_AddElementToWindow(left, y, 0x5da, d2_CurrentWindowId);
 		if (item->obj != 0) {
-			if (*(char*) ((int) item->obj + 2) == 6 || *(char*) ((int) item->obj + 2) == 7 ||
-				*(char*) ((int) item->obj + 2) == 5) {
+			if (((ENTITY_SLOT*) item->obj)->entity_state.c == 6 || ((ENTITY_SLOT*) item->obj)->entity_state.c == 7 ||
+				((ENTITY_SLOT*) item->obj)->entity_state.c == 5) {
 				d2_AddElementToWindow(left - 0x20, y, *(int*) ((int) item->obj + 0x54), d2_CurrentWindowId);
 			}
 			item->cw18 = d2_AddElementToWindow(
