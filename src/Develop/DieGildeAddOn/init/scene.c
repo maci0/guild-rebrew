@@ -2701,7 +2701,9 @@ void init_Besitz(void)
 				break;
 			}
 			if (*(unsigned short*) (entity_zeiger - 2) != 0xffff &&
-				(*entity_zeiger == 6 || *entity_zeiger == 7 || *entity_zeiger == 5)) {
+				(((ENTITY_SLOT*) (entity_zeiger - 2))->entity_state.c == 6 ||
+				 ((ENTITY_SLOT*) (entity_zeiger - 2))->entity_state.c == 7 ||
+				 ((ENTITY_SLOT*) (entity_zeiger - 2))->entity_state.c == 5)) {
 				initial_entity_records[gesamt] = (int) (entity_zeiger - 2);
 				gesamt++;
 			}
@@ -2712,8 +2714,9 @@ void init_Besitz(void)
 			if (entity_zeiger == 0) {
 				continue;
 			}
-			if (!(*(unsigned char*) (entity_zeiger + 2) == 6 || *(unsigned char*) (entity_zeiger + 2) == 7 ||
-				  *(unsigned char*) (entity_zeiger + 2) == 5)) {
+			if (!(((ENTITY_SLOT*) entity_zeiger)->entity_state.u8 == 6 ||
+				  ((ENTITY_SLOT*) entity_zeiger)->entity_state.u8 == 7 ||
+				  ((ENTITY_SLOT*) entity_zeiger)->entity_state.u8 == 5)) {
 				continue;
 			}
 			done = 0;
@@ -2787,7 +2790,8 @@ void init_Besitz(void)
 			if (h && gm_CheckEntityType((Player*) (unsigned char*) h)) {
 				h = 0;
 			}
-			if (*(unsigned char*) (entity_zeiger + 2) != 5 && *(unsigned char*) (entity_zeiger + 2) != 4) {
+			if (((ENTITY_SLOT*) entity_zeiger)->entity_state.u8 != 5 &&
+				((ENTITY_SLOT*) entity_zeiger)->entity_state.u8 != 4) {
 				if (h) {
 					q = gm_FindNearestEligibleEntity((unsigned char*) h, 4);
 					if (!q) {
@@ -3107,7 +3111,7 @@ void init_Besitz(void)
 			k = 0;
 			entity_zeiger = ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 2;
 			do {
-				if (*entity_zeiger == 6) {
+				if (((ENTITY_SLOT*) (entity_zeiger - 2))->entity_state.c == 6) {
 					break;
 				}
 				entity_zeiger += sizeof(ENTITY_RECORD);
@@ -3130,14 +3134,22 @@ void init_Besitz(void)
 		he_SupervisorKirche();
 		for (i = 0; i < 0x2ff; i++) {
 			entity_zeiger = ((char*) spiel_ActorSlots.gm_EntitySlotTable) + i * sizeof(ENTITY_RECORD) + 2;
-			if (*entity_zeiger == 6 || *entity_zeiger == 7 || *entity_zeiger == 5 || *entity_zeiger == 3 ||
-				*entity_zeiger == 4 || *entity_zeiger == 2) {
+			if (((ENTITY_SLOT*) (entity_zeiger - 2))->entity_state.c == 6 ||
+				((ENTITY_SLOT*) (entity_zeiger - 2))->entity_state.c == 7 ||
+				((ENTITY_SLOT*) (entity_zeiger - 2))->entity_state.c == 5 ||
+				((ENTITY_SLOT*) (entity_zeiger - 2))->entity_state.c == 3 ||
+				((ENTITY_SLOT*) (entity_zeiger - 2))->entity_state.c == 4 ||
+				((ENTITY_SLOT*) (entity_zeiger - 2))->entity_state.c == 2) {
 				gesamt = 0;
 				for (j = i + 1; j < 0x300; j++) {
 					favor_zeiger = ((char*) spiel_ActorSlots.gm_EntitySlotTable) + j * sizeof(ENTITY_RECORD) + 2;
 					{
-						if (*favor_zeiger == 6 || *favor_zeiger == 7 || *favor_zeiger == 5 || *favor_zeiger == 3 ||
-							*favor_zeiger == 4 || *favor_zeiger == 2) {
+						if (((ENTITY_SLOT*) (favor_zeiger - 2))->entity_state.c == 6 ||
+							((ENTITY_SLOT*) (favor_zeiger - 2))->entity_state.c == 7 ||
+							((ENTITY_SLOT*) (favor_zeiger - 2))->entity_state.c == 5 ||
+							((ENTITY_SLOT*) (favor_zeiger - 2))->entity_state.c == 3 ||
+							((ENTITY_SLOT*) (favor_zeiger - 2))->entity_state.c == 4 ||
+							((ENTITY_SLOT*) (favor_zeiger - 2))->entity_state.c == 2) {
 							cm_RequestCopyEntityData(
 								*(int*) (entity_zeiger + 2),
 								*(int*) (favor_zeiger + 2),
