@@ -2000,7 +2000,7 @@ int am_PssblRaumKaufen(int unused, char* entity, int mode, char* itemReq, char* 
 	char* slot;
 	BUILDING_PROTOTYPE* limit;
 
-	if (entity[2] == 3) {
+	if (((ENTITY_SLOT*) entity)->entity_state.c == 3) {
 		return 0;
 	}
 	if (mode != 1) {
