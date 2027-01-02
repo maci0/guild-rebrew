@@ -7021,7 +7021,9 @@ void cut_RunCombatCutscene(char* event)
 			cmb_Finished(p);
 			((void (*)(COMBAT_CUTSCENE_DLG*)) cmb_Outro)(p);
 		}
-		else if (*&cut_PlunderedAmount != 0 && *(char*) (*(int*) &cut_CombatDefenderEntity + 2) == 6) {
+		else if (
+			*&cut_PlunderedAmount != 0 && ((ENTITY_SLOT*) *(int*) &cut_CombatDefenderEntity)->entity_state.c == 6
+		) {
 			v = 0;
 			w = (int)
 				gm_StartFilteredEntitySearch(1, 1, *(int*) (*(int*) ((int) &cut_CombatAttackerEntity + 0x1c) + 0x10c));

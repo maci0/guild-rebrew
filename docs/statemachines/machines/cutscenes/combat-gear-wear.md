@@ -50,7 +50,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `attack` | Fighter attacks | cut_ExecuteCombatAttack or the combat task step in cmb_ExecuteCommandsMaster issues an attack for the fighter. |
-| `combat-end` | cmb_CheckWeaponUse(fighter) | Run when a combat ends. After a shown fight cmb_Finished checks both teams (+0x80, then +0xc0), but only on the machine that owns the cutscene (0x004d6203, calls 0x004d6231 and 0x004d625f). After an auto-resolved fight cut_RunCombatCutscene checks party two and then looks up party two's fighter again for each used slot of party one, so party one's gear is not checked there (cut_RunCombatCutscene:141-150). |
+| `combat-end` | cmb_CheckWeaponUse(fighter) | Run when a combat ends. After a shown fight cmb_Finished checks both teams (+0x80, then +0xc0), but only on the machine that owns the cutscene (0x004d6203, calls 0x004d6231 and 0x004d625f). After an auto-resolved fight cut_RunCombatCutscene checks party two and then looks up party two's fighter again for each used slot of party one, so party one's gear is not checked there (cut_RunCombatCutscene:143-152). |
 
 ## Variables
 
