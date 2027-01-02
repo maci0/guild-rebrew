@@ -8206,9 +8206,11 @@ void gm_SetEntityLevel(int id, int nk)
 	o = (unsigned char*) gm_GetEntityTableEntry(
 		(char*) ((unsigned char*) &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id])
 	);
-	if (o != 0 && (((unsigned char*) &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id])[2] == 6 ||
-				   ((unsigned char*) &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id])[2] == 7 ||
-				   ((unsigned char*) &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id])[2] == 5)) {
+	if (o != 0 &&
+		(((ENTITY_SLOT*) &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id])->entity_state.u8 == 6 ||
+		 ((ENTITY_SLOT*) &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id])->entity_state.u8 == 7 ||
+		 ((ENTITY_SLOT*) &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id])->entity_state.u8 ==
+			 5)) {
 		a = gm_MapEntityStatRange(
 			((unsigned char*) &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id])[0x164]
 		);
