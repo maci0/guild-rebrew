@@ -3104,7 +3104,7 @@ int am_PssblSabotieren(int who, char* entity, int busy, struct Msg* first_result
 	if (busy != 0) {
 		return 0;
 	}
-	if (*(int*) (entity + 0x170) == 0 && entity[2] != 3) {
+	if (*(int*) (entity + 0x170) == 0 && ((ENTITY_SLOT*) entity)->entity_state.c != 3) {
 		b1.kind = 0;
 		b1.a = 0;
 		b1.b = 0;
@@ -3118,7 +3118,7 @@ int am_PssblSabotieren(int who, char* entity, int busy, struct Msg* first_result
 		}
 		return r;
 	}
-	if (entity[2] == 3) {
+	if (((ENTITY_SLOT*) entity)->entity_state.c == 3) {
 		if ((entity[0x1e8] & 2) == 0) {
 			return 0;
 		}
