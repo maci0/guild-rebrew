@@ -10022,7 +10022,8 @@ void gm_RankPlayers(int* pn, PLAYER_RANK_ROW* rows)
 			if (*(unsigned short*) (p - 2) == 0xffff) {
 				continue;
 			}
-			if (*p == 6 || *p == 7 || *p == 5 || *p == 4) {
+			if (((ENTITY_SLOT*) (p - 2))->entity_state.u8 == 6 || ((ENTITY_SLOT*) (p - 2))->entity_state.u8 == 7 ||
+				((ENTITY_SLOT*) (p - 2))->entity_state.u8 == 5 || ((ENTITY_SLOT*) (p - 2))->entity_state.u8 == 4) {
 				fsum += gm_CalcEntityFavor(r->id, j, 1);
 				cnt++;
 			}
