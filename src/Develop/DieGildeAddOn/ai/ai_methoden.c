@@ -6940,7 +6940,7 @@ unsigned int am_PssblChangeProfession(int context, char* actor, int phaseFlag, i
 	unsigned char* p;
 
 	entity_entry_or_budget_or_stat_id = (int) gm_GetEntityTableEntry((char*) actor);
-	if (actor[2] != 5) {
+	if (((ENTITY_SLOT*) actor)->entity_state.c != 5) {
 		return 0;
 	}
 	if (*(int*) (actor + 0x194) < 4) {
