@@ -3301,7 +3301,7 @@ void cut_RunDuelTurn(char* e, char* foe)
 			d2_SetForm(cut_DuelHudFormId, 0);
 			a = gm_GetEntitySkill(e, 2);
 			if (cut_rndfloat() < a) {
-				if (e[2] == 6 || e[2] == 7) {
+				if (((ENTITY_SLOT*) e)->entity_state.c == 6 || ((ENTITY_SLOT*) e)->entity_state.c == 7) {
 					io_Text((char*) (0x10f6), *(unsigned short*) e);
 				}
 				else {
@@ -3315,7 +3315,7 @@ void cut_RunDuelTurn(char* e, char* foe)
 				}
 			}
 			else {
-				if (e[2] == 6 || e[2] == 7) {
+				if (((ENTITY_SLOT*) e)->entity_state.c == 6 || ((ENTITY_SLOT*) e)->entity_state.c == 7) {
 					io_Text((char*) (0x10f8), *(unsigned short*) e);
 				}
 				else {
@@ -3338,7 +3338,7 @@ void cut_RunDuelTurn(char* e, char* foe)
 			a += cut_rndfloat();
 			if (cut_rndfloat() + b < a) {
 				d2_SetForm(cut_DuelHudFormId, 0);
-				if (foe[2] == 6 || foe[2] == 7) {
+				if (((ENTITY_SLOT*) foe)->entity_state.c == 6 || ((ENTITY_SLOT*) foe)->entity_state.c == 7) {
 					io_Text((char*) (0x10f2), *(unsigned short*) foe);
 				}
 				else {
@@ -3353,7 +3353,7 @@ void cut_RunDuelTurn(char* e, char* foe)
 			}
 			else {
 				d2_SetForm(cut_DuelHudFormId, 0);
-				if (foe[2] == 6 || foe[2] == 7) {
+				if (((ENTITY_SLOT*) foe)->entity_state.c == 6 || ((ENTITY_SLOT*) foe)->entity_state.c == 7) {
 					io_Text((char*) (0x10f4), *(unsigned short*) foe);
 				}
 				else {
