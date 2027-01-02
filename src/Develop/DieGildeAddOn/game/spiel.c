@@ -10554,7 +10554,7 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 		int newState;
 
 		amount = gm_SumTreasury(fromEntity);
-		newState = 4 + (*((unsigned char*) fromEntity + 2) == 5);
+		newState = 4 + (((ENTITY_SLOT*) fromEntity)->entity_state.u8 == 5);
 		cm_RequestMoveCredits(*(int*) ((char*) toEntity + 4), -1, gm_ActiveTownIndex, amount);
 		amount = gm_CalcPersonWealth(*(unsigned short*) fromEntity);
 		cm_BeginPacketFieldDelta(toEntity, *(int*) ((char*) toEntity + 4));
