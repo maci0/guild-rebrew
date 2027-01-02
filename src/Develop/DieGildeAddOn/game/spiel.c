@@ -14726,7 +14726,7 @@ unsigned int gm_GenerateLoanOffers(
 				((LOAN_OFFER*) outOffers)[offer_index].principal_amount = principal;
 				((LOAN_OFFER*) outOffers)[offer_index].term_days = term_days;
 			}
-			if ((char) borrower[1] == 6) {
+			if (((ENTITY_SLOT*) borrower)->entity_state.c == 6) {
 				LOAN_OFFER* src;
 				LOAN_OFFER* dst;
 				offers_to_copy = 3;
