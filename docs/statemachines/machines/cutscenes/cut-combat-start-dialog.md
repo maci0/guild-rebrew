@@ -73,8 +73,8 @@ stateDiagram-v2
 | 1 | Open form | automatic |  | Who answers | A computer aggressor never backs out. |  | `d2_LoadForm` `gm_StartFilteredEntitySearch` `cut_GetBuildingCombatType` | `cmb_Begin:106` |
 | 2 | Aggressor confirms | accept |  | Who answers | The aggressor wants to fight. | `answer = 1` |  | `cmb_Begin:93` |
 | 3 | Aggressor confirms | decline |  | Called off | The aggressor backs out; the fight is marked resolved. | `resolved = 1`<br>`answer = 0` |  | `cmb_Begin:97` |
-| 4 | Who answers | automatic | `(flags & 1) && victim_human` | Victim's escape page | A raided human cart owner may try to escape. |  | `gm_ff_Objekt` `gm_SearchTable67` `gm_GetScaledEntitySkill` `d2_DrawPartyStoreItems` `gm_FindObjektById` `gm_CalcEntityInventoryStats` `gm_GetSeasonPrice` `d2_SetSlotVisibility` | `cmb_Begin:106` |
-| 5 | Who answers | automatic | `flags & 1` | Computer victim decides | A raided computer cart owner decides by dice. |  | `gm_RandomMod` | `cmb_Begin:249` |
+| 4 | Who answers | automatic | `(flags & 1) && victim_human` | Victim's escape page | A raided human cart owner may try to escape. |  | `gm_ff_Objekt` `gm_SearchTable67` `gm_GetScaledEntitySkill` `d2_DrawPartyStoreItems` `gm_FindObjektById` `gm_CalcEntityInventoryStats` `gm_GetSeasonPrice` `d2_SetSlotVisibility` | `cmb_Begin:106-107` |
+| 5 | Who answers | automatic | `flags & 1` | Computer victim decides | A raided computer cart owner decides by dice. |  | `gm_RandomMod` | `cmb_Begin:249-250` |
 | 6 | Who answers | automatic |  | Fight | Building attacks and ambushes have no escape choice. |  | `d2_DestroyForm` | `cmb_Begin:294` |
 | 7 | Victim's escape page | pay10 |  | Escape roll | The victim drops a tenth of the goods. | `offer = 10` |  | `cmb_Begin:214` |
 | 8 | Victim's escape page | pay50 |  | Escape roll | The victim drops half of the goods. | `offer = 50` |  | `cmb_Begin:217` |

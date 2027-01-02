@@ -282,14 +282,14 @@
         "gm_GetSeasonPrice",
         "d2_SetSlotVisibility"
       ],
-      "src": "cmb_Begin:106",
+      "src": "cmb_Begin:106-107",
       "doc": "A raided human cart owner may try to escape."
     },
     {
       "from": "route",
       "to": "ai-victim",
       "guard": "flags & 1",
-      "src": "cmb_Begin:249",
+      "src": "cmb_Begin:249-250",
       "doc": "A raided computer cart owner decides by dice.",
       "calls": [
         "gm_RandomMod"

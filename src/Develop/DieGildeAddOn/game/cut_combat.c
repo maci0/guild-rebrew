@@ -5976,7 +5976,7 @@ unsigned int cmb_Begin(int dialogState)
 	rec = (int) gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (dialogState + 0x10c));
 	k = cut_GetBuildingCombatType((unsigned char*) rec);
 	d2_SetForm(win, 1);
-	if (*((char*) cut_CombatDefenderEntity + 2) == 6) {
+	if (((ENTITY_SLOT*) cut_CombatDefenderEntity)->entity_state.c == 6) {
 		if (*(unsigned char*) (dialogState + 0x7c) & 2) {
 			io_Text((char*) (0x1138), k + 0x1125, rec, *cut_CombatAttackerEntity, id);
 			d2_SetForm(win, 2);
@@ -6049,8 +6049,8 @@ unsigned int cmb_Begin(int dialogState)
 			t = MASTER((int) cmb_Begin, 0x7d6c6);
 		}
 	}
-	if ((*(unsigned char*) (dialogState + 0x7c) & 1) && *((char*) cut_CombatAttackerEntity + 2) == 6 &&
-		!cut_CombatResolved) {
+	if ((*(unsigned char*) (dialogState + 0x7c) & 1) &&
+		((ENTITY_SLOT*) cut_CombatAttackerEntity)->entity_state.c == 6 && !cut_CombatResolved) {
 
 		items.count_a = 0;
 		total = 0;
@@ -6192,8 +6192,8 @@ unsigned int cmb_Begin(int dialogState)
 		}
 	}
 	else if (
-		(*(unsigned char*) (dialogState + 0x7c) & 1) && *((char*) cut_CombatAttackerEntity + 2) != 6 &&
-		!cut_CombatResolved
+		(*(unsigned char*) (dialogState + 0x7c) & 1) &&
+		((ENTITY_SLOT*) cut_CombatAttackerEntity)->entity_state.c != 6 && !cut_CombatResolved
 	) {
 
 		clicked = 0;
