@@ -14635,8 +14635,8 @@ unsigned int gm_GenerateLoanOffers(
 			if (gm_ClockTimestampNow.a < 6) {
 				bank_slot = bank->slot_index.u16;
 				lender_entity_kind =
-					*((unsigned int) bank_slot * 0x21c +
-					  (char*) ((GM_SLOT_TABLE_KIND*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x2)));
+					((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + (unsigned int) bank_slot * 0x21c))
+						->entity_state.c;
 				if (lender_entity_kind != 6 && lender_entity_kind != 7) {
 					credit_top_up = gm_CalcPersonWealth(*borrower) * 0.2;
 					bank_balance = available_bank_credits;
