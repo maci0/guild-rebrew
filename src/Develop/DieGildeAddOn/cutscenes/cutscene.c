@@ -6651,7 +6651,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 				continue;
 			}
 			rec = &((rec35c*) cutscene_Workspace.cut_ParticipantSlots)[i];
-			if (*(unsigned char*) ((char*) cut_ActivePlayerEntity + 2) == 6) {
+			if (((ENTITY_SLOT*) cut_ActivePlayerEntity)->entity_state.u8 == 6) {
 				cut_ClockDeadline = cut_CurrentTick + cut_TurnDurationTicks;
 				cut_ClockExpired = 0;
 				((cmd_entry*) (cutscene_Workspace.he_EventCallbacks + 4))[cutscene[8]].f0(rec, id);
@@ -6680,8 +6680,8 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 
 						next = ids + 1;
 						ent = (int) gm_LookupEntityRecordById(*ids);
-						if (ent != 0 && *(unsigned char*) (ent + 2) != 6 && *(unsigned char*) (ent + 2) != 7 &&
-							rec->f8 == 0) {
+						if (ent != 0 && ((ENTITY_SLOT*) ent)->entity_state.u8 != 6 &&
+							((ENTITY_SLOT*) ent)->entity_state.u8 != 7 && rec->f8 == 0) {
 							rec35c c1;
 
 							c1 = *rec;
@@ -6772,7 +6772,8 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 														 (unsigned int) gm_LocalPlayerSlot * 0x21c)) {
 					for (i = 0; i < (int) cutscene[0x30]; i++) {
 						ent = (int) gm_LookupEntityRecordById(((int*) (cutscene + 0x34))[i]);
-						if (ent != 0 && *(unsigned char*) (ent + 2) != 6 && *(unsigned char*) (ent + 2) != 7 &&
+						if (ent != 0 && ((ENTITY_SLOT*) ent)->entity_state.u8 != 6 &&
+							((ENTITY_SLOT*) ent)->entity_state.u8 != 7 &&
 							(i == 0 ||
 							 ((rec35c*) cutscene_Workspace.cut_ParticipantSlots)[cut_FindPrevActiveSlot(cutscene, i)]
 									 .f8 == 1) &&
