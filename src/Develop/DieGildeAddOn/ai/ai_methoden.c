@@ -3324,7 +3324,7 @@ int am_PssblVerpruegeln(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_
 	if ((float) va * 0.22f < (float) vb) {
 		return 0;
 	}
-	if (*(int*) (e + 0x170) == 0 && e[2] != 3) {
+	if (*(int*) (e + 0x170) == 0 && ((ENTITY_SLOT*) e)->entity_state.c != 3) {
 		msg0.type = 5;
 		msg0.a = 4;
 		msg0.b = 1;
@@ -3338,7 +3338,7 @@ int am_PssblVerpruegeln(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_
 		}
 		return r;
 	}
-	if (e[2] == 3) {
+	if (((ENTITY_SLOT*) e)->entity_state.c == 3) {
 		if ((*(unsigned char*) (e + 0x1e8) & 2) == 0) {
 			return 0;
 		}
