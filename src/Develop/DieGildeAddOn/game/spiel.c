@@ -10888,7 +10888,7 @@ int gm_CanDeleteEntity(unsigned char* p)
 	int found;
 	int cnt;
 
-	if (p[2] == 6 || p[2] == 7) {
+	if (((ENTITY_SLOT*) p)->entity_state.u8 == 6 || ((ENTITY_SLOT*) p)->entity_state.u8 == 7) {
 		return 0;
 	}
 	id = *(int*) (p + 4);
