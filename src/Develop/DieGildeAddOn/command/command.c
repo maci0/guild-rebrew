@@ -6634,7 +6634,7 @@ int cm_ChkHandleStammtisch(int* cmd)
 			if (*(unsigned char*) (rec + 8) == 0) {
 				goto cler_query;
 			}
-			if (*(unsigned char*) (rec + 2) != 0xf) {
+			if (((ENTITY_SLOT*) rec)->entity_state.u8 != 0xf) {
 				return 1;
 			}
 		}
@@ -6728,7 +6728,7 @@ int cm_ChkHandleStammtisch(int* cmd)
 			if (*(unsigned char*) (rec + 8) == 0) {
 				goto cler_query;
 			}
-			if (*(unsigned char*) (rec + 2) != 0xf) {
+			if (((ENTITY_SLOT*) rec)->entity_state.u8 != 0xf) {
 				return 1;
 			}
 		}
