@@ -909,7 +909,7 @@ int am_PssblBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 	if (mode != 0) {
 		return 0;
 	}
-	if (*(int*) (actorEntity + 0x170) == 0 && actorEntity[2] != 3) {
+	if (*(int*) (actorEntity + 0x170) == 0 && ((ENTITY_SLOT*) actorEntity)->entity_state.c != 3) {
 		u.msg.extra.mode = 0;
 		u.msg.extra.f1 = 0;
 		u.msg.extra.f2 = 0;
@@ -1020,7 +1020,7 @@ int am_PssblBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 	while (used[sel] == 0) {
 		sel = (sel + 1) % 5;
 	}
-	if (actorEntity[2] == 3) {
+	if (((ENTITY_SLOT*) actorEntity)->entity_state.c == 3) {
 		if (sel == 4) {
 			if ((*(unsigned char*) (actorEntity + 0x1e8) & 4) == 0) {
 				return 0;
