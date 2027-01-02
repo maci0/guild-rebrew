@@ -14870,7 +14870,10 @@ char* gm_FindBuildingOwner(int building)
 	cursor = (int) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 2);
 	while (cursor < (int) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 2 + 768 * (int) sizeof(ENTITY_RECORD))) {
 		if (*(char*) (cursor + 0x162) != 0 && *(int*) (cursor + 0x16a) == building) {
-			if (*(char*) cursor == 6 || *(char*) cursor == 7 || *(char*) cursor == 1 || *(char*) cursor == 2) {
+			if (((ENTITY_SLOT*) (cursor - 2))->entity_state.c == 6 ||
+				((ENTITY_SLOT*) (cursor - 2))->entity_state.c == 7 ||
+				((ENTITY_SLOT*) (cursor - 2))->entity_state.c == 1 ||
+				((ENTITY_SLOT*) (cursor - 2))->entity_state.c == 2) {
 				record = (char*) &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i];
 				break;
 			}
