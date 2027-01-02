@@ -633,8 +633,8 @@ void amt_GenTargets4Plr(AI_TURN_ENTITY* subjectArg)
 	}
 	erfolg_flag = (4 - gm_DifficultyLevel) * 5;
 	for (i = 0; i < kandidaten_zahl; i++) {
-		if (*(unsigned char*) (ai_ActionCandidates[i].entity + 2) == 6 ||
-			*(unsigned char*) (ai_ActionCandidates[i].entity + 2) == 7) {
+		if (((ENTITY_SLOT*) ai_ActionCandidates[i].entity)->entity_state.u8 == 6 ||
+			((ENTITY_SLOT*) ai_ActionCandidates[i].entity)->entity_state.u8 == 7) {
 			ai_ActionCandidates[i].score += (float) erfolg_flag;
 		}
 	}
