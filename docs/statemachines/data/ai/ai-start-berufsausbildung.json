@@ -224,7 +224,7 @@
         "he_ff_Handlung"
       ],
       "returns": "0",
-      "src": "am_PssblBerufsausbildung:50",
+      "src": "am_PssblBerufsausbildung:51",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -234,7 +234,7 @@
         "gm_LookupEntityRecordById",
         "he_ff_Handlung"
       ],
-      "src": "am_PssblBerufsausbildung:50",
+      "src": "am_PssblBerufsausbildung:51",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -246,7 +246,7 @@
         "gm_GetSeasonTreasury"
       ],
       "returns": "0",
-      "src": "am_PssblBerufsausbildung:54",
+      "src": "am_PssblBerufsausbildung:55",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -257,7 +257,7 @@
         "gm_CalcPersonWealth",
         "gm_GetSeasonTreasury"
       ],
-      "src": "am_PssblBerufsausbildung:57",
+      "src": "am_PssblBerufsausbildung:58",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -275,7 +275,7 @@
       ],
       "returns": "0x3a",
       "doc": "Probes 16 slots at table entry +0x74 from a random start for a nonzero index with a zero byte; keeps the random 1..15 value when none is found.",
-      "src": "am_PssblBerufsausbildung:59"
+      "src": "am_PssblBerufsausbildung:60"
     },
     {
       "from": "c-prof",
@@ -290,7 +290,7 @@
         "gm_GetRangeStatId"
       ],
       "returns": "0x3a",
-      "src": "am_PssblBerufsausbildung:71",
+      "src": "am_PssblBerufsausbildung:72",
       "doc": "The parent has a profession and the child is trained in the same field."
     },
     {
@@ -304,7 +304,7 @@
         "gm_GetRangeStatId"
       ],
       "returns": "0x3a",
-      "src": "am_PssblBerufsausbildung:74",
+      "src": "am_PssblBerufsausbildung:75",
       "doc": "The parent has no profession, so a random one is chosen."
     }
   ]

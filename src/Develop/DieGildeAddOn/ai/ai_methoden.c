@@ -8094,10 +8094,11 @@ int am_PssblBerufsausbildung(int busy, char* ent, int pending, char* out1, char*
 	if (busy != 0) {
 		return 0;
 	}
-	if (*(unsigned char*) (ent + 2) != 5) {
+	if (((ENTITY_SLOT*) ent)->entity_state.u8 != 5) {
 		q = gm_LookupEntityRecordById(*(int*) (ent + 0x5c));
 		if (q != 0) {
-			if (*(unsigned char*) (q + 2) == 5 || *(unsigned char*) (q + 2) == 6 || *(unsigned char*) (q + 2) == 7) {
+			if (((ENTITY_SLOT*) q)->entity_state.u8 == 5 || ((ENTITY_SLOT*) q)->entity_state.u8 == 6 ||
+				((ENTITY_SLOT*) q)->entity_state.u8 == 7) {
 				return 0;
 			}
 			if (q[9] == 0) {
@@ -8135,7 +8136,7 @@ int am_PssblBerufsausbildung(int busy, char* ent, int pending, char* out1, char*
 	}
 	w = gm_RandomMod(0xf);
 	idx = w + 1;
-	if (*(unsigned char*) (ent + 2) == 5) {
+	if (((ENTITY_SLOT*) ent)->entity_state.u8 == 5) {
 		q = (char*) gm_GetEntityTableEntry(ent);
 		rnd = gm_RandomMod(0x10) & 0xffff;
 		slots = q + 0x74;
