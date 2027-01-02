@@ -1552,7 +1552,8 @@ int d2_DrawPersonTile(int x, int y, int win, void* tile_selection)
 			((D2_CONTROL_TL*) d2_GuiElementTable)[selection->tile].associated_object = selection->e;
 #endif
 		}
-		if (selection->e[2] == 5 || selection->e[2] == 6 || selection->e[2] == 7) {
+		if (((ENTITY_SLOT*) selection->e)->entity_state.c == 5 || ((ENTITY_SLOT*) selection->e)->entity_state.c == 6 ||
+			((ENTITY_SLOT*) selection->e)->entity_state.c == 7) {
 			d2_AddElementToWindow(x - 0x20, y, *(int*) (selection->e + 0x54), d2_CurrentWindowId);
 		}
 	}
