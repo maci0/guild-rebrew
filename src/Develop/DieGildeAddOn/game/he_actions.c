@@ -4836,7 +4836,8 @@ void he_RunPruegel(int eventCursor)
 				io_sprintf(buf, 0x1012, *(unsigned short*) target_entity, 2);
 				he_PostEntityMessage(actionHouseEntity->entity_id.s32, -1, buf, 0, 0x5fa, 0);
 			}
-			if (*(char*) (target_entity + 2) == 6 || *(char*) (target_entity + 2) == 7) {
+			if (((ENTITY_SLOT*) target_entity)->entity_state.c == 6 ||
+				((ENTITY_SLOT*) target_entity)->entity_state.c == 7) {
 				io_sprintf(buf, 0x1010);
 				he_PostEntityMessage(*(int*) (target_entity + 4), -1, buf, 0, 0x5fb, "_NACHRICHTEN_HS_17");
 			}
@@ -4852,7 +4853,7 @@ void he_RunPruegel(int eventCursor)
 			return;
 		}
 		else {
-			targetType = *(char*) (target_entity + 2);
+			targetType = ((ENTITY_SLOT*) target_entity)->entity_state.c;
 			if (privilege_result != 0) {
 				if (targetType == 6 || targetType == 7) {
 					io_sprintf(buf, 0x173b, 2);
@@ -4887,7 +4888,7 @@ void he_RunPruegel(int eventCursor)
 				*(int*) (eventBase + 0xb4),
 				*(int*) (eventBase + 0xac)
 			);
-			targetType = *(char*) (target_entity + 2);
+			targetType = ((ENTITY_SLOT*) target_entity)->entity_state.c;
 			if (targetType != 6 && targetType != 7) {
 				cm_RequestCopyEntityData(actionHouseEntity->entity_id.s32, *(int*) (target_entity + 4), -0x19, 1);
 			}

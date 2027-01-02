@@ -530,7 +530,7 @@
         "he_PostEntityMessage"
       ],
       "doc": "Victim holds object 0x2c0: the house entity loses 1 action point. Messages 0x1012 (to the instigator) and 0x1010 (to the victim) go only to entity types 6 and 7.",
-      "src": "he_RunPruegel:170"
+      "src": "he_RunPruegel:171"
     },
     {
       "from": "s4",
@@ -546,7 +546,7 @@
         "he_PostEntityMessage"
       ],
       "doc": "Victim holds object 0x17c: no damage, message 0xff3 to the instigator.",
-      "src": "he_RunPruegel:178"
+      "src": "he_RunPruegel:179"
     },
     {
       "from": "s4",
@@ -565,7 +565,7 @@
         "cm_RequestCopyEntityData"
       ],
       "doc": "Success: messages 0x173b and 0x173a, victim loses 2 action points (1 with object 0x2b4), crime 0x15 recorded, cm_RequestCopyEntityData(-0x19) unless the victim is type 6 or 7.",
-      "src": "he_RunPruegel:222"
+      "src": "he_RunPruegel:223"
     },
     {
       "from": "s4",
@@ -582,7 +582,7 @@
         "cm_RequestCopyEntityData"
       ],
       "doc": "Failure: messages 0x173d and 0x173c, no damage, crime 0x15 still recorded, and cm_RequestCopyEntityData(-0x19) unless the victim is type 6 or 7, as on success.",
-      "src": "he_RunPruegel:222"
+      "src": "he_RunPruegel:223"
     },
     {
       "from": "s5",
@@ -601,7 +601,7 @@
       "event": "tick",
       "guard": "!fighter_found",
       "doc": "The thug is gone before reaching home; the action ends.",
-      "src": "he_RunPruegel:227"
+      "src": "he_RunPruegel:228"
     },
     {
       "from": "s5",
@@ -612,7 +612,7 @@
         "gm_AddTime"
       ],
       "doc": "The thug is still walking. The next check is 4 minutes from now (+0x52).",
-      "src": "he_RunPruegel:233"
+      "src": "he_RunPruegel:234"
     },
     {
       "from": "s5",
@@ -620,7 +620,7 @@
       "event": "tick",
       "guard": "fighter_found && !fighter_moving",
       "doc": "The thug has stopped moving (home again after a patrol release, or still at the victim after a beating) and his job is done.",
-      "src": "he_RunPruegel:235"
+      "src": "he_RunPruegel:236"
     },
     {
       "from": "sm1",
@@ -634,7 +634,7 @@
         "he_FreeHandlungsEinheit"
       ],
       "doc": "The job is over or failed: the hired thug is removed from the game and the record is released.",
-      "src": "he_RunPruegel:242"
+      "src": "he_RunPruegel:243"
     },
     {
       "from": "sm2",
@@ -648,7 +648,7 @@
         "he_FreeHandlungsEinheit"
       ],
       "doc": "The action was cancelled: the hired thug is removed from the game and the record is released.",
-      "src": "he_RunPruegel:242"
+      "src": "he_RunPruegel:243"
     },
     {
       "from": "s0",
