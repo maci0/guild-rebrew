@@ -188,7 +188,7 @@
         "ret = 1"
       ],
       "doc": "The person is complete and the caller gets the slot index.",
-      "src": "gm_AllocSpieler:615"
+      "src": "gm_AllocSpieler:617"
     },
     {
       "from": "alive",

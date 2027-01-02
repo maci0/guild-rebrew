@@ -350,7 +350,7 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "The child is entered in each parent's five child entries at the first one that is empty (-1) or names a dead person (role 0xf). If none is, that parent does not list the child.",
-      "src": "gm_AllocSpieler:501"
+      "src": "gm_AllocSpieler:502"
     },
     {
       "from": "tail",
@@ -364,7 +364,7 @@
         "gm_RandomMod"
       ],
       "doc": "The finished person is logged with id and name and handed to the caller.",
-      "src": "gm_AllocSpieler:600"
+      "src": "gm_AllocSpieler:602"
     }
   ],
   "notes": [

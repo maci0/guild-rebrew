@@ -85,4 +85,4 @@ stateDiagram-v2
 
 ## Notes
 
-- Preset citizens (role 0x10) also draw from the common counter (gm_AllocSpieler:156). Children take the family word of a parent and do not touch the counters (gm_AllocSpieler:534).
+- Preset citizens (role 0x10) also draw from the common counter (gm_AllocSpieler:156). Children take the family word of a parent and do not touch the counters (gm_AllocSpieler:536).

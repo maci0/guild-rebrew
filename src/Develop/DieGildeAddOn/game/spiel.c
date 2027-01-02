@@ -11511,14 +11511,15 @@ unsigned short gm_AllocSpieler(
 	 * where "every one scores identically".  False: `/Ow` is heavily
 	 * load-bearing (766 -> 317 without it) while `/Oa` is entirely inert. */
 	slot[0xd] = 1;
-	if (mother[2] == 6 || mother[2] == 7 ||
-		mother[2] == 5) { /* NOLINT(bugprone-branch-clone): Preserve native stores. */
+	if (((ENTITY_SLOT*) mother)->entity_state.c == 6 || ((ENTITY_SLOT*) mother)->entity_state.c == 7 ||
+		((ENTITY_SLOT*) mother)->entity_state.c == 5) { /* NOLINT(bugprone-branch-clone): Preserve native stores. */
 		slot[0xc] = mother[0xc];
 		*(int*) (slot + 0x1d0) = *(int*) (mother + 0x1d0);
 		slot[0x217] = mother[0x217];
 	}
 	else if (
-		father[2] == 6 || father[2] == 7 || father[2] == 5
+		((ENTITY_SLOT*) father)->entity_state.c == 6 || ((ENTITY_SLOT*) father)->entity_state.c == 7 ||
+		((ENTITY_SLOT*) father)->entity_state.c == 5
 	) { /* NOLINT(bugprone-branch-clone): Preserve native stores. */
 		slot[0xc] = father[0xc];
 		*(int*) (slot + 0x1d0) = *(int*) (father + 0x1d0);
@@ -11625,7 +11626,8 @@ unsigned short gm_AllocSpieler(
 		}
 	}
 	*(int*) (slot + 0x7c) = 0;
-	if (father[2] == 6 || father[2] == 7 || father[2] == 5) {
+	if (((ENTITY_SLOT*) father)->entity_state.c == 6 || ((ENTITY_SLOT*) father)->entity_state.c == 7 ||
+		((ENTITY_SLOT*) father)->entity_state.c == 5) {
 		*(unsigned short*) (slot + 0x50) = *(unsigned short*) (father + 0x50);
 		slot[0x58] = (char) (father[0x58] + 1);
 		((ENTITY_SLOT*) slot)->wappen = ((ENTITY_SLOT*) father)->wappen;
@@ -11965,8 +11967,10 @@ unsigned short gm_AllocClientSpieler(
 		double scale;
 
 		B(slot, 0xd) = 1;
-		if (B(mother, 2) != 6 && B(mother, 2) != 7 && B(mother, 2) != 5) {
-			if (B(father, 2) != 6 && B(father, 2) != 7 && B(father, 2) != 5) {
+		if (((ENTITY_SLOT*) mother)->entity_state.u8 != 6 && ((ENTITY_SLOT*) mother)->entity_state.u8 != 7 &&
+			((ENTITY_SLOT*) mother)->entity_state.u8 != 5) {
+			if (((ENTITY_SLOT*) father)->entity_state.u8 != 6 && ((ENTITY_SLOT*) father)->entity_state.u8 != 7 &&
+				((ENTITY_SLOT*) father)->entity_state.u8 != 5) {
 				if (B(mother, 0xd) >= B(father, 0xd)) {
 					B(slot, 0xc) = B(mother, 0xc);
 					D(slot, 0x1d0) = D(mother, 0x1d0);
@@ -12050,7 +12054,8 @@ unsigned short gm_AllocClientSpieler(
 			}
 		}
 		D(slot, 0x7c) = 0;
-		if (B(father, 2) != 6 && B(father, 2) != 7 && B(father, 2) != 5) {
+		if (((ENTITY_SLOT*) father)->entity_state.u8 != 6 && ((ENTITY_SLOT*) father)->entity_state.u8 != 7 &&
+			((ENTITY_SLOT*) father)->entity_state.u8 != 5) {
 			W(slot, 0x50) = W(mother, 0x50);
 			B(slot, 0x58) = (char) (B(mother, 0x58) + 1);
 			((ENTITY_SLOT*) slot)->wappen = ((ENTITY_SLOT*) mother)->wappen;
@@ -12077,7 +12082,8 @@ unsigned short gm_AllocClientSpieler(
 		spiel_DiplomacyRecords.gm_EntityRelationMatrix[W(mother, 0)][W(slot, 0)] = 0x7f - gm_RandomMod(0x20);
 		spiel_DiplomacyRecords.gm_EntityRelationMatrix[W(slot, 0)][W(father, 0)] = 0x7f - gm_RandomMod(0x20);
 		spiel_DiplomacyRecords.gm_EntityRelationMatrix[W(father, 0)][W(slot, 0)] = 0x7f - gm_RandomMod(0x20);
-		if (B(father, 2) != 6 && B(father, 2) != 7 && B(father, 2) != 5) {
+		if (((ENTITY_SLOT*) father)->entity_state.u8 != 6 && ((ENTITY_SLOT*) father)->entity_state.u8 != 7 &&
+			((ENTITY_SLOT*) father)->entity_state.u8 != 5) {
 			strcpy(S(slot)->surname, S(mother)->surname);
 		}
 		else {

@@ -90,8 +90,8 @@ stateDiagram-v2
 | 13 | Assign family | automatic | `type == 5 \|\| type == 6 \|\| type == 7` | Aging and finish | The person founds a dynasty and gets the next of the 16 dynasty records. Bit 0x8000 marks a dynasty family. | `fam = human_families \| 0x8000`<br>`human_families++` |  | `gm_AllocSpieler:368` |
 | 14 | Assign family | automatic | `type >= 0xa` | Aging and finish | Roles from 0xa up belong to no family. | `fam = 0x7fff` |  | `gm_AllocSpieler:372` |
 | 15 | Assign family | automatic |  | Aging and finish | A common person gets the next running family number. | `fam = next_family`<br>`next_family++` |  | `gm_AllocSpieler:376` |
-| 16 | Inherit from parents | step |  | Aging and finish | The child is entered in each parent's five child entries at the first one that is empty (-1) or names a dead person (role 0xf). If none is, that parent does not list the child. |  | `gm_RandomFloat01` `gm_RandomQuadratic` `gm_LookupEntityRecordById` | `gm_AllocSpieler:501` |
-| 17 | Aging and finish | step |  | Slot index returned | The finished person is logged with id and name and handed to the caller. | `ret = 1` | `ai_InitMeister` `gm_RandomMod` | `gm_AllocSpieler:600` |
+| 16 | Inherit from parents | step |  | Aging and finish | The child is entered in each parent's five child entries at the first one that is empty (-1) or names a dead person (role 0xf). If none is, that parent does not list the child. |  | `gm_RandomFloat01` `gm_RandomQuadratic` `gm_LookupEntityRecordById` | `gm_AllocSpieler:502` |
+| 17 | Aging and finish | step |  | Slot index returned | The finished person is logged with id and name and handed to the caller. | `ret = 1` | `ai_InitMeister` `gm_RandomMod` | `gm_AllocSpieler:602` |
 
 ## Events
 
