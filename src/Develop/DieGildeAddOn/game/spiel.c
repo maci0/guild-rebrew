@@ -10559,8 +10559,9 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 		amount = gm_CalcPersonWealth(*(unsigned short*) fromEntity);
 		cm_BeginPacketFieldDelta(toEntity, *(int*) ((char*) toEntity + 4));
 		cm_AppendPacketFieldValue(4, 1, (int) toEntity - (int) cm_AttrDeltaBase + 0x1a8, &amount);
-		if (flag != 0 && (*((unsigned char*) toEntity + 2) == 3 || *((unsigned char*) toEntity + 2) == 8 ||
-						  *((unsigned char*) toEntity + 2) == 9)) {
+		if (flag != 0 &&
+			(((ENTITY_SLOT*) toEntity)->entity_state.u8 == 3 || ((ENTITY_SLOT*) toEntity)->entity_state.u8 == 8 ||
+			 ((ENTITY_SLOT*) toEntity)->entity_state.u8 == 9)) {
 			cm_AppendPacketFieldDelta(1, 1, (int) toEntity - (int) cm_AttrDeltaBase + 2, &newState);
 		}
 		cm_RequestChangeAttribute();
