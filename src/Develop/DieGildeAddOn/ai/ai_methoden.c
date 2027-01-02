@@ -5445,7 +5445,7 @@ int am_PssblPamphlet(int unused_method, char* e, int busy, struct Msg* first_res
 			return 0;
 		}
 	}
-	if (*(int*) (e + 0x170) == 0 && e[2] != 3) {
+	if (*(int*) (e + 0x170) == 0 && ((ENTITY_SLOT*) e)->entity_state.c != 3) {
 		a.type = 5;
 		a.a = 4;
 		a.b = 1;
@@ -5459,7 +5459,7 @@ int am_PssblPamphlet(int unused_method, char* e, int busy, struct Msg* first_res
 		}
 		return r;
 	}
-	if (e[2] == 3) {
+	if (((ENTITY_SLOT*) e)->entity_state.c == 3) {
 		if ((e[0x1e8] & 4) == 0) {
 			return 0;
 		}
