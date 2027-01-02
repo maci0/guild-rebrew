@@ -15454,7 +15454,7 @@ int gm_CheckInventoryCapacity(char* obj, int entity_index, int requested)
 			break;
 		}
 	}
-	if (obj[2] == 6 || obj[2] == 7) {
+	if (((ENTITY_SLOT*) obj)->entity_state.c == 6 || ((ENTITY_SLOT*) obj)->entity_state.c == 7) {
 		if (cmb_GetWeaponDesc(entity_index) != 0) {
 			return 0;
 		}
