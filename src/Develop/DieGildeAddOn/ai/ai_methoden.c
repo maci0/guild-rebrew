@@ -8040,10 +8040,10 @@ int am_EvalDesireBerufsausbildung(
 		*s2 = -1.0e30f;
 		return 0;
 	}
-	if (actor[2] != 5) {
+	if (((ENTITY_SLOT*) actor)->entity_state.u8 != 5) {
 		other = gm_LookupEntityRecordById(*(int*) (actor + 0x5c));
 		if (other != 0) {
-			if (other[2] == 5) {
+			if (((ENTITY_SLOT*) other)->entity_state.c == 5) {
 				return 0;
 			}
 			if (other[9] == 0 && ai_IsSimulated(other) != 0) {
