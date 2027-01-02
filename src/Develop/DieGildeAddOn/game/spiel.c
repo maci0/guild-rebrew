@@ -14717,7 +14717,8 @@ unsigned int gm_GenerateLoanOffers(
 					((ENTITY_SLOT*) (spiel_ActorSlots.gm_EntitySlotTable + (unsigned int) bank->slot_index.u16 * 0x21c))
 						->entity_state.c;
 				if (lender_entity_kind != 6 && lender_entity_kind != 7 &&
-					((char) borrower[1] == 6 || (char) borrower[1] == 7)) {
+					(((ENTITY_SLOT*) borrower)->entity_state.c == 6 ||
+					 ((ENTITY_SLOT*) borrower)->entity_state.c == 7)) {
 					favor = (gm_CalcEntityFavor(*borrower, bank->slot_index.u16, 1) - 50.0f) * 0.01;
 					interest_rate_percent = interest_rate_percent - favor * 5.0f;
 				}
