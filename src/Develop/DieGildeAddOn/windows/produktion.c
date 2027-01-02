@@ -10231,7 +10231,7 @@ int d2_ShowWirtshausRoundResult(char* playerEntity, int window)
 	d2_ClearWindowChildren(*&d2_CurrentWindowId, 1);
 	self = playerEntity;
 
-	if (*(unsigned char*) (*(char**) (self + 0xc) + 2) == 6) {
+	if (((ENTITY_SLOT*) *(char**) (self + 0xc))->entity_state.u8 == 6) {
 		d2_SetForm(window, 3);
 		io_Text("$C$Z%s", *(char**) (self + 0xc) + 0x30);
 		i = 0;
@@ -10273,7 +10273,7 @@ int d2_ShowWirtshausRoundResult(char* playerEntity, int window)
 		}
 	}
 
-	if (*(unsigned char*) (*(char**) (self + 0x30) + 2) == 6) {
+	if (((ENTITY_SLOT*) *(char**) (self + 0x30))->entity_state.u8 == 6) {
 		d2_SetForm(window, 3);
 		io_Text("$C$Z%s", *(char**) (self + 0x30) + 0x30);
 		i = 0;
@@ -10317,8 +10317,8 @@ int d2_ShowWirtshausRoundResult(char* playerEntity, int window)
 
 	d2_SetForm(window, 4);
 	d2_ClearWindowChildren(*&d2_CurrentWindowId, 1);
-	if ((*(int*) (self + 8) == 5 && *(unsigned char*) (*(char**) (self + 0xc) + 2) == 6) ||
-		(*(int*) (self + 8) == 6 && *(unsigned char*) (*(char**) (self + 0x30) + 2) == 6)) {
+	if ((*(int*) (self + 8) == 5 && ((ENTITY_SLOT*) *(char**) (self + 0xc))->entity_state.u8 == 6) ||
+		(*(int*) (self + 8) == 6 && ((ENTITY_SLOT*) *(char**) (self + 0x30))->entity_state.u8 == 6)) {
 		return io_Text((char*) (0x1887), *(int*) (self + 0x54));
 	}
 	return io_Text((char*) (0x1888), *(int*) (self + 0x54) / 2);
