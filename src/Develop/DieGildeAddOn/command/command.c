@@ -10545,7 +10545,7 @@ int cm_ExAddStraftat(char* src, char* out)
 	idx = cm_FindFreeCrimeSlot();
 	if (idx != -1) {
 		ent = (Straftat*) gm_LookupEntityRecordById(*(int*) (src + 0x26));
-		if (ent != 0 && *(char*) ((char*) ent + 2) == 6) {
+		if (ent != 0 && ((ENTITY_SLOT*) ent)->entity_state.c == 6) {
 			mis_Notify((char*) ent, 0x17);
 		}
 		rec = &gesetz_Storage.cm_CrimeRecords[idx];
