@@ -893,7 +893,7 @@ void d2_UpdateCityScrollMap(int* state)
 			if (i != -1 && i == *(int*) (p - 4)) {
 				w = *(unsigned short*) (*(int*) p + 0x27);
 				if (w != 0xffff &&
-					*(unsigned char*) (w * 0x21c + ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x2)) < 10) {
+					((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + w * 0x21c))->entity_state.u8 < 10) {
 					MAP_PERSON(((char*) spiel_ActorSlots.gm_EntitySlotTable) + w * 0x21c);
 					i = d2_CurrentElementId;
 				}
