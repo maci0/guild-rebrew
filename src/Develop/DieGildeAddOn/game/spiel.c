@@ -14631,7 +14631,7 @@ unsigned int gm_GenerateLoanOffers(
 	found_cached_offers = 0;
 	if (borrower && bank && bank->slot_index.u16 != 0xffff && maxOffers) {
 		available_bank_credits = gm_QueryEntitySum(bank->object_list_head.s32, gm_ActiveTownIndex);
-		if ((char) borrower[1] == 6) {
+		if (((ENTITY_SLOT*) borrower)->entity_state.c == 6) {
 			if (gm_ClockTimestampNow.a < 6) {
 				bank_slot = bank->slot_index.u16;
 				lender_entity_kind =
