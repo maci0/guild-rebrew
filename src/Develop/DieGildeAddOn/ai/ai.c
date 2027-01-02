@@ -280,7 +280,7 @@ void ai_CalcBeduerfnisByTime(char* entity_bytes)
 				}
 			}
 			else if (drive_index == 2) {
-				if (*(int*) (entity_bytes + 0x170) != 0 || entity_bytes[2] == 3) {
+				if (*(int*) (entity_bytes + 0x170) != 0 || ((ENTITY_SLOT*) entity_bytes)->entity_state.c == 3) {
 					entity->drives[2].score = 0.0f;
 				}
 				else {
