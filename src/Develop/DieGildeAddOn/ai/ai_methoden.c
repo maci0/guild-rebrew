@@ -2976,7 +2976,7 @@ int am_PssblUpgradeBetriebCredits(int actionKind, char* actor, int busy, Blk24* 
 	register int one;
 	F8 f;
 
-	if (actionKind != 0 || actor[2] == 3) {
+	if (actionKind != 0 || ((ENTITY_SLOT*) actor)->entity_state.c == 3) {
 		return 0;
 	}
 	if (busy == 0 && out1->kind != 0) {
