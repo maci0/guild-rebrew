@@ -12498,7 +12498,7 @@ float gm_GetTypeWageBase(unsigned char* p, int k, int a, int b)
 	else if (b != -1) {
 		r = (t[0x233 + b] * 896);
 	}
-	if (p[2] == 6 || p[2] == 7) {
+	if (((ENTITY_SLOT*) p)->entity_state.u8 == 6 || ((ENTITY_SLOT*) p)->entity_state.u8 == 7) {
 		r = (r * (1.0 - (2 - gm_DifficultyLevel) * 0.25));
 	}
 	return r;
