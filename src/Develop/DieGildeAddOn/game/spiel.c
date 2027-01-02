@@ -10566,7 +10566,7 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 		}
 		cm_RequestChangeAttribute();
 	}
-	if (*((unsigned char*) toEntity + 2) != 6 && *((unsigned char*) toEntity + 2) != 7) {
+	if (((ENTITY_SLOT*) toEntity)->entity_state.u8 != 6 && ((ENTITY_SLOT*) toEntity)->entity_state.u8 != 7) {
 		if ((*((unsigned char*) fromEntity + 2) == 6 || *((unsigned char*) fromEntity + 2) == 7 ||
 			 *((unsigned char*) fromEntity + 2) == 5) &&
 			toEntity == (void*) gm_CityEntity) {
