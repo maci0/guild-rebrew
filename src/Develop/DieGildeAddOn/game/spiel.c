@@ -16868,7 +16868,7 @@ void gm_ChangeGebaeudeZustand(char* o, int delta)
 			for (p = ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4);
 				 (int) p < (int) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + 0x65400);
 				 p += sizeof(ENTITY_RECORD)) {
-				if (*(unsigned char*) (p - 2) == 6 || *(unsigned char*) (p - 2) == 7) {
+				if (((ENTITY_SLOT*) (p - 4))->entity_state.u8 == 6 || ((ENTITY_SLOT*) (p - 4))->entity_state.u8 == 7) {
 					if (*(unsigned short*) (p - 4) != *(unsigned short*) (o + 0x27)) {
 						io_sprintf(other, 0x1c52, *(unsigned short*) (o + 0x27), o);
 						he_PostEntityMessage(*(int*) p, -1, (int) other, 0, 0x5fe, "_NACHRICHTEN_HS_67");
